@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-28T21:14:55.137Z",
+  "snapshotAt": "2026-11-28T21:34:52.665Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17668,
   "orders": [
@@ -461,7 +461,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "EPTFixed ContactC Plating Packing(Thailand)LOOP LINE TERM-LOW",
       "department": "Electrical Post-Processing Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Materials Not Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5004BM00082",
       "materialName": "EPTFixed ContactC Plating(Thailand)LOOP LINE TERM-LOW",
       "specification": "48187251",
@@ -473,13 +473,13 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 14700,
-      "ppbomIssuedQty": 0,
-      "ppbomUnissuedQty": 14700,
+      "ppbomIssuedQty": 14700,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
       "consumedQty": 0,
-      "wipQty": 0,
+      "wipQty": 14700,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-11-28 18:03:46"
     },
@@ -48178,8 +48178,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 3798.3,
+      "consumedQty": 1063.524,
+      "wipQty": 2734.776,
       "issuingWarehouse": "Raw Material Warehouse",
       "requiredTime": "2026-11-23 14:27:22"
     },
