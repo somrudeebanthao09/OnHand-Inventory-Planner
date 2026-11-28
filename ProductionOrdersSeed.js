@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-28T17:54:49.530Z",
+  "snapshotAt": "2026-11-28T18:14:56.868Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17668,
   "orders": [
@@ -11681,7 +11681,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "PF Inner base-LH(RHD) Die Casting Deburring Packing",
       "department": "Aluminum Die Casting - Post-Processing Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Materials Not Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5003DM00004",
       "materialName": "PF Inner base-LH(RHD) Die Casting Deburring",
       "specification": "7186910122",
@@ -11693,13 +11693,13 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 125,
-      "ppbomIssuedQty": 0,
-      "ppbomUnissuedQty": 125,
+      "ppbomIssuedQty": 125,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
       "consumedQty": 0,
-      "wipQty": 0,
+      "wipQty": 125,
       "issuingWarehouse": "Aluminum Die Casting Semi-Finished Product Warehouse-Waiting Packaging",
       "requiredTime": "2026-11-28 14:24:30"
     },
@@ -21118,8 +21118,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 548,
-      "wipQty": 23,
+      "consumedQty": 561,
+      "wipQty": 10,
       "issuingWarehouse": "Aluminum Die Casting Semi-Finished Product Warehouse-Waiting Packaging",
       "requiredTime": "2026-11-26 11:44:44"
     },
