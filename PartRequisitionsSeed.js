@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-28T23:20:12.657Z",
+  "updatedAt": "2026-11-28T23:23:26.287Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -81,17 +81,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderB",
       "shift": "B",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "CC-06-08A",
+          "qty": 72,
+          "lot": "2026111401"
+        }
+      ],
+      "locationsSummary": "Loc#1: CC-06-08A (72 PCS) [Lot: 2026111401]",
       "onHandLocation": "ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CC-06-08A (Customer Supplied Material Warehouse) | CC-07-09A (Customer Supplied Material Warehouse) | Public area (Customer Supplied Material Warehouse)",
-      "lotSummary": "2026083001, 2026091501, 2026092501, 2026111402, 2026111401, 2026112401, 2026112402",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026111401",
+      "issuerName": "สาวิตรี",
+      "issuedAt": "29/11/2026 06:23:20",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "29/11/2026 06:15:38",
-      "photoTakenAt": ""
+      "updatedAt": "29/11/2026 06:23:20",
+      "photoTakenAt": "29/11/2026 06:23:20",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261129-38252.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261129-88861",
