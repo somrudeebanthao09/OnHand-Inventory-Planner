@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-28T20:10:07.970Z",
+  "updatedAt": "2026-11-28T20:14:16.081Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -52,7 +52,7 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderB",
       "shift": "B",
       "requesterNote": "ไม่เคยครบ",
-      "status": "pending",
+      "status": "cancelled",
       "locations": [],
       "locationsSummary": "",
       "onHandLocation": "ไม่ระบุ Location (H9 Assembly-Workshop Warehouse)",
@@ -61,8 +61,12 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "29/11/2026 02:46:34",
-      "photoTakenAt": ""
+      "updatedAt": "29/11/2026 03:14:15",
+      "photoTakenAt": "",
+      "cancelledAt": "2026-11-28T20:14:15.383Z",
+      "cancelledBy": "สาวิตรี",
+      "cancelledByRole": "warehouse",
+      "cancelReason": "ไม่มีงาน / ไม่มีของในคลัง"
     },
     {
       "reqId": "REQ-20261128-41842",
