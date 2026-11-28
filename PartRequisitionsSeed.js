@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-28T20:14:16.081Z",
+  "updatedAt": "2026-11-28T21:44:49.605Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261129-88861",
+      "requestDate": "29/11/2026 04:44:48",
+      "requestedAt": "29/11/2026 04:44:48",
+      "moNumber": "MO-20261124-003947",
+      "ppbomNumber": "PPBOM-20261124-004276",
+      "directTransferDocs": "ZJDB-261124-000022",
+      "materialCode": "1005QT00167",
+      "materialName": "SUMP",
+      "specification": "BRU53755",
+      "requestQty": 4,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "เจนภพ",
+      "requesterUsername": "LeaderB",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | Public area (Scrap Warehouse) | CC-09-04B (Customer Supplied Material Warehouse) | Public area (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026090501, 2026090701, 2026090702, 2026090703, 2026090704, 2026090705, 2026090706, 2026090707, 2026090709, 2026090801, 2026090802, 2026100901, 2026102201, 2026111001, 2026090708, 2026090901, 2026090902, 2026090903, 2026090904, 2026112103, 2026112105, 2026112501",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "29/11/2026 04:44:48",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261129-94986",
       "requestDate": "29/11/2026 02:46:34",
