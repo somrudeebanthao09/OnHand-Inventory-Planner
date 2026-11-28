@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-28T23:15:02.916Z",
+  "snapshotAt": "2026-11-28T23:34:54.895Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17668,
   "orders": [
@@ -478,8 +478,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 14700,
+      "consumedQty": 14700,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-11-28 18:03:46"
     },
@@ -18208,8 +18208,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 7572,
-      "wipQty": 1428,
+      "consumedQty": 7588,
+      "wipQty": 1412,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-11-26 20:13:55"
     },
@@ -24358,8 +24358,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 600,
-      "wipQty": 2900,
+      "consumedQty": 1000,
+      "wipQty": 2500,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-11-25 21:11:22"
     },
@@ -40318,8 +40318,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1989,
-      "wipQty": 204,
+      "consumedQty": 2193,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-11-24 12:24:58"
     },
@@ -40348,8 +40348,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1989,
-      "wipQty": 204,
+      "consumedQty": 2193,
+      "wipQty": 0,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-11-24 12:24:58"
     },
