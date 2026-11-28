@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-28T22:10:07.643Z",
+  "updatedAt": "2026-11-28T23:16:14.789Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261129-38252",
+      "requestDate": "29/11/2026 06:15:37",
+      "requestedAt": "29/11/2026 06:15:37",
+      "moNumber": "MO-20261124-003940",
+      "ppbomNumber": "PPBOM-20261124-004268",
+      "directTransferDocs": "ZJDB-261124-000011",
+      "materialCode": "1005QT00706",
+      "materialName": "OUTGOING COVER 18",
+      "specification": "75170111AA",
+      "requestQty": 72,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "เจนภพ",
+      "requesterUsername": "LeaderB",
+      "shift": "B",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CC-06-08A (Customer Supplied Material Warehouse) | CC-07-09A (Customer Supplied Material Warehouse) | Public area (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026091501, 2026092501, 2026111402, 2026111401, 2026112401, 2026112402",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "29/11/2026 06:15:38",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261129-88861",
       "requestDate": "29/11/2026 04:44:48",
