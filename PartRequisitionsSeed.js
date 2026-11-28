@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-28T18:37:21.087Z",
+  "updatedAt": "2026-11-28T19:46:35.848Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261129-94986",
+      "requestDate": "29/11/2026 02:46:34",
+      "requestedAt": "29/11/2026 02:46:34",
+      "moNumber": "MO-20261125-004028",
+      "ppbomNumber": "PPBOM-20261125-004362",
+      "directTransferDocs": "ZJDB-261125-000051",
+      "materialCode": "1005QT00497",
+      "materialName": "DBS15/302 BOT ECAP WH 2008",
+      "specification": "827097",
+      "requestQty": 84,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "เจนภพ",
+      "requesterUsername": "LeaderB",
+      "shift": "B",
+      "requesterNote": "ไม่เคยครบ",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (H9 Assembly-Workshop Warehouse)",
+      "lotSummary": "2026083001",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "29/11/2026 02:46:34",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261128-41842",
       "requestDate": "28/11/2026 23:55:40",
