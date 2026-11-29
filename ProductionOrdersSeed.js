@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-29T00:54:52.445Z",
+  "snapshotAt": "2026-11-29T01:15:03.824Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17670,
   "orders": [
@@ -17968,8 +17968,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 2630.131,
-      "wipQty": 2231.438,
+      "consumedQty": 3474.447,
+      "wipQty": 1387.122,
       "issuingWarehouse": "Raw Material Warehouse",
       "requiredTime": "2026-11-27 10:21:37"
     },
@@ -20590,7 +20590,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5001HJ00214",
       "productName": "FRONT COVER 2 + 6,6 WAY Welding",
       "department": "Welding & Riveting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5001CY00099",
       "materialName": "FRONT COVER 2 + 6,6 WAY Process 4",
@@ -20620,7 +20620,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5001HJ00214",
       "productName": "FRONT COVER 2 + 6,6 WAY Welding",
       "department": "Welding & Riveting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "1005CY00919",
       "materialName": "FRONT SIDE COVER stamping",
