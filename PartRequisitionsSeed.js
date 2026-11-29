@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T01:32:06.093Z",
+  "updatedAt": "2026-11-29T01:37:10.242Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -52,17 +52,34 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "CI-02-14A",
+          "qty": 6,
+          "lot": "2026083001, 2026102101"
+        }
+      ],
+      "locationsSummary": "Loc#1: CI-02-14A (6 PCS) [Lot: 2026083001, 2026102101]",
       "onHandLocation": "CI-02-14A (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | FR056 (Customer Supplied Material Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CJ-01-03B (Customer Supplied Material Warehouse) | Public area (Semi-finished Product Warehouse-Waiting Assembly) | CJ-01-09B (Customer Supplied Material Warehouse)",
-      "lotSummary": "2026083001, 2026102101, 2026090901, 2026100999",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026083001, 2026102101",
+      "issuerName": "ธนวัฒน์",
+      "issuedAt": "29/11/2026 08:35:26",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "29/11/2026 08:32:05",
-      "photoTakenAt": ""
+      "updatedAt": "29/11/2026 08:37:10",
+      "photoTakenAt": "29/11/2026 08:35:26",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261129-25754.jpg",
+      "hasPhoto": true,
+      "sheetRow": 299,
+      "kingdeeTransferDoc": "ZJDB-261129-000010",
+      "kingdeeTransferItem": "1005QT00199 | Spec: BRU53760",
+      "kingdeeTransferFromBin": "CI-02-14A (6)",
+      "kingdeeTransferToWh": "CK028",
+      "kingdeeTransferQty": "6 PCS",
+      "kingdeeTransferredAt": "29/11/2026 08:37:10",
+      "kingdeeTransferStatus": "ตัดจ่ายในระบบแล้ว (ZJDB-261129-000010)"
     },
     {
       "reqId": "REQ-20261129-10923",
