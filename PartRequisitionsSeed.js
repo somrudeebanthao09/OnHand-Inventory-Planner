@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T02:25:38.058Z",
+  "updatedAt": "2026-11-29T02:26:05.961Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261129-65687",
+      "requestDate": "29/11/2026 09:26:05",
+      "requestedAt": "29/11/2026 09:26:05",
+      "moNumber": "MO-20261124-003940",
+      "ppbomNumber": "PPBOM-20261124-004268",
+      "directTransferDocs": "ZJDB-261124-000011",
+      "materialCode": "1005QT00338",
+      "materialName": "BUSBAR 18",
+      "specification": "75170121AA",
+      "requestQty": 40,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "FR059 (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CC-05-12B (Customer Supplied Material Warehouse) | FR056 (Customer Supplied Material Warehouse) | CD-01-04B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CD-01-02A (Customer Supplied Material Warehouse) | CH-02-03E (Customer Supplied Material Warehouse) | CO-04-09B (Customer Supplied Material Warehouse) | CC-08-05A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026090701, 2026100201, 2026100299, 2026102201, 2026102601",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "29/11/2026 09:26:05",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261129-72682",
       "requestDate": "29/11/2026 09:21:12",
