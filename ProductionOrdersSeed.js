@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-29T09:34:56.388Z",
+  "snapshotAt": "2026-11-29T09:54:56.023Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17676,
   "orders": [
@@ -970,7 +970,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5004PT00024",
       "productName": "Cover EZ100 750mm 36w Bending Coating(White)",
       "department": "Painting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5001ZW00262",
       "materialName": "Cover EZ100 750mm 36w Bending",
@@ -5950,7 +5950,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5004PT00016",
       "productName": "Door ASM 450mm Diffuse Coating",
       "department": "Painting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5001HJ00208",
       "materialName": "Door 450 Process 2 Welding",
@@ -18160,7 +18160,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5004PT00011",
       "productName": "Gland plate painted Welding Coating",
       "department": "Painting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5001HJ00206",
       "materialName": "Gland plate painted Welding",
