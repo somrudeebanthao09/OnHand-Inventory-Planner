@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T02:32:39.807Z",
+  "updatedAt": "2026-11-29T02:36:50.724Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -151,11 +151,19 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "29/11/2026 09:32:35",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "29/11/2026 09:32:35",
+      "updatedAt": "29/11/2026 09:36:50",
       "photoTakenAt": "29/11/2026 09:32:35",
       "issuerUsername": "wh",
       "photoUrl": "part-photos/REQ-20261129-42228.jpg",
-      "hasPhoto": true
+      "hasPhoto": true,
+      "sheetRow": 306,
+      "kingdeeTransferDoc": "ZJDB-261129-000013",
+      "kingdeeTransferItem": "1005QT00165 | Spec: BRU87274",
+      "kingdeeTransferFromBin": "Public area (6)",
+      "kingdeeTransferToWh": "CK028",
+      "kingdeeTransferQty": "6 PCS",
+      "kingdeeTransferredAt": "29/11/2026 09:36:50",
+      "kingdeeTransferStatus": "ตัดจ่ายในระบบแล้ว (ZJDB-261129-000013)"
     },
     {
       "reqId": "REQ-20261129-47513",
