@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T10:10:08.981Z",
+  "updatedAt": "2026-11-29T12:00:24.297Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261129-23974",
+      "requestDate": "29/11/2026 19:00:23",
+      "requestedAt": "29/11/2026 19:00:23",
+      "moNumber": "MO-20261127-004147",
+      "ppbomNumber": "PPBOM-20261127-004490",
+      "directTransferDocs": "ZJDB-261127-000054",
+      "materialCode": "1005QT00351",
+      "materialName": "Busbar 30 with clinching nut 100A CCA",
+      "specification": "NVE14525",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | FR056 (Customer Supplied Material Warehouse) | CJ-01-11A (Customer Supplied Material Warehouse) | CJ-01-10B (Customer Supplied Material Warehouse) | CF-02-01B (Customer Supplied Material Warehouse) | CO-04-13A (Customer Supplied Material Warehouse) | CF-02-04A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026090901, 2026103001, 2026103002",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "29/11/2026 19:00:23",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261129-73942",
       "requestDate": "29/11/2026 16:37:53",
