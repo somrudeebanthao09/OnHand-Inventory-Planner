@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-29T08:14:55.922Z",
+  "snapshotAt": "2026-11-29T08:34:56.034Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17676,
   "orders": [
@@ -12160,7 +12160,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5004PT00009",
       "productName": "COVER 100EZ 600 Stamping Process 2 Bending Coating",
       "department": "Painting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5001ZW00256",
       "materialName": "COVER 100EZ 600 Stamping Process 2 Bending",
@@ -18178,8 +18178,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 1653,
+      "consumedQty": 1000,
+      "wipQty": 653,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Powder Coating",
       "requiredTime": "2026-11-27 10:05:48"
     },
