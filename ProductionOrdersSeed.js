@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-29T08:34:56.034Z",
+  "snapshotAt": "2026-11-29T08:54:59.134Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17676,
   "orders": [
@@ -5968,8 +5968,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 120,
+      "consumedQty": 77,
+      "wipQty": 43,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-11-28 15:13:01"
     },
@@ -24850,7 +24850,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5004PT00016",
       "productName": "Door ASM 450mm Diffuse Coating",
       "department": "Painting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Complete",
       "pickStatus": "Fully Issued",
       "materialCode": "5001HJ00208",
       "materialName": "Door 450 Process 2 Welding",
@@ -48418,8 +48418,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1861.167,
-      "wipQty": 1937.133,
+      "consumedQty": 2127.048,
+      "wipQty": 1671.252,
       "issuingWarehouse": "Raw Material Warehouse",
       "requiredTime": "2026-11-23 14:27:22"
     },
