@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-29T09:54:56.023Z",
+  "snapshotAt": "2026-11-29T10:34:47.384Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17676,
   "orders": [
@@ -31480,7 +31480,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5004PT00004",
       "productName": "600 BOX WARP Stamping Process 2 Bending Welding Coating",
       "department": "Painting Production Line",
-      "taskStatus": "Partially Completed",
+      "taskStatus": "Complete",
       "pickStatus": "Fully Issued",
       "materialCode": "5001TK00234",
       "materialName": "600 BOX WARP Stamping Process 2 Bending Welding Tapping",
