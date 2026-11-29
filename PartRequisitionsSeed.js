@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T01:57:32.607Z",
+  "updatedAt": "2026-11-29T01:59:23.828Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261129-63529",
+      "requestDate": "29/11/2026 08:59:23",
+      "requestedAt": "29/11/2026 08:59:23",
+      "moNumber": "MO-20261125-004038",
+      "ppbomNumber": "PPBOM-20261125-004378",
+      "directTransferDocs": "ZJDB-261125-000067",
+      "materialCode": "1005QT00625",
+      "materialName": "LUG ASSY 200 AM",
+      "specification": "48010-083-50",
+      "requestQty": 144,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "Public area (Defective Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Scrap Warehouse) | CJ-01-11B (Customer Supplied Material Warehouse) | CJ-01-11B (Semi-finished Product Warehouse-Waiting Bending) | CJ-01-11B (Semi-finished Product Warehouse-Waiting Assembly) | Public area (Semi-finished Product Warehouse-Waiting Assembly) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CQ-04-12A (Customer Supplied Material Warehouse) | CC-07-05A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026091401, 2026101901, 2026090701, 2026090702, 2026090703, 2026090704, 2026090705, 2026090801, 2026090901, 2026090902, 2026090903, 2026090904, 2026090905, 2026112601, 2026091001, 2026091002, 2026110701",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "29/11/2026 08:59:23",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261129-52321",
       "requestDate": "29/11/2026 08:57:32",
