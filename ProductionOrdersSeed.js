@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-29T01:15:03.824Z",
+  "snapshotAt": "2026-11-29T01:34:59.062Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17670,
   "orders": [
@@ -17728,8 +17728,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 196,
-      "wipQty": 304,
+      "consumedQty": 500,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-11-27 10:44:38"
     },
@@ -17758,8 +17758,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 392,
-      "wipQty": 608,
+      "consumedQty": 1000,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-11-27 10:44:38"
     },
@@ -17788,8 +17788,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 784,
-      "wipQty": 1216,
+      "consumedQty": 2000,
+      "wipQty": 0,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-11-27 10:44:38"
     },
@@ -17818,8 +17818,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 196,
-      "wipQty": 304,
+      "consumedQty": 500,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-11-27 10:44:38"
     },
@@ -17848,8 +17848,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 392,
-      "wipQty": 608,
+      "consumedQty": 1000,
+      "wipQty": 0,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-11-27 10:44:38"
     },
@@ -17878,8 +17878,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 392,
-      "wipQty": 608,
+      "consumedQty": 1000,
+      "wipQty": 0,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-11-27 10:44:38"
     },
@@ -17908,8 +17908,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 392,
-      "wipQty": 608,
+      "consumedQty": 1000,
+      "wipQty": 0,
       "issuingWarehouse": "Customer Supplied Material Warehouse",
       "requiredTime": "2026-11-27 10:44:38"
     },
@@ -17938,8 +17938,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 196,
-      "wipQty": 304,
+      "consumedQty": 500,
+      "wipQty": 0,
       "issuingWarehouse": "Customer Supplied Material Warehouse",
       "requiredTime": "2026-11-27 10:44:38"
     },
