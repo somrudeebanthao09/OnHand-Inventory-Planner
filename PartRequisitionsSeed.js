@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T02:26:05.961Z",
+  "updatedAt": "2026-11-29T02:26:48.171Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -339,11 +339,13 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "29/11/2026 09:21:10",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "29/11/2026 09:21:10",
+      "updatedAt": "29/11/2026 09:26:48",
       "photoTakenAt": "29/11/2026 09:21:10",
       "issuerUsername": "wh",
       "photoUrl": "part-photos/REQ-20261129-52321.jpg",
-      "hasPhoto": true
+      "hasPhoto": true,
+      "sheetRow": 300,
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): สต็อกใน Bin Public area มีไม่พอ (3 < 144) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)"
     },
     {
       "reqId": "REQ-20261129-25754",
