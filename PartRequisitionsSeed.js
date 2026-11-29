@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T01:59:23.828Z",
+  "updatedAt": "2026-11-29T02:04:09.870Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261129-49561",
+      "requestDate": "29/11/2026 09:04:09",
+      "requestedAt": "29/11/2026 09:04:09",
+      "moNumber": "MO-20261124-003940",
+      "ppbomNumber": "PPBOM-20261124-004268",
+      "directTransferDocs": "ZJDB-261124-000011",
+      "materialCode": "1005QT00538",
+      "materialName": "EARTH TERMINAL 250A 18W",
+      "specification": "75503579HA",
+      "requestQty": 2,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "FR057 (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | Public area (Defective Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CC-01-05B (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026090701, 2026090901, 2026102201",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "29/11/2026 09:04:09",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261129-63529",
       "requestDate": "29/11/2026 08:59:23",
