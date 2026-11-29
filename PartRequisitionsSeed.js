@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T02:19:02.482Z",
+  "updatedAt": "2026-11-29T02:20:01.235Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -214,17 +214,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 144,
+          "lot": "2026083001, 2026091401, 2026101901"
+        }
+      ],
+      "locationsSummary": "Loc#1: Public area (144 PCS) [Lot: 2026083001, 2026091401, 2026101901]",
       "onHandLocation": "Public area (Defective Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Scrap Warehouse) | CJ-01-11B (Customer Supplied Material Warehouse) | CJ-01-11B (Semi-finished Product Warehouse-Waiting Bending) | CJ-01-11B (Semi-finished Product Warehouse-Waiting Assembly) | Public area (Semi-finished Product Warehouse-Waiting Assembly) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CQ-04-12A (Customer Supplied Material Warehouse) | CC-07-05A (Customer Supplied Material Warehouse)",
-      "lotSummary": "2026083001, 2026091401, 2026101901, 2026090701, 2026090702, 2026090703, 2026090704, 2026090705, 2026090801, 2026090901, 2026090902, 2026090903, 2026090904, 2026090905, 2026112601, 2026091001, 2026091002, 2026110701",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026083001, 2026091401, 2026101901",
+      "issuerName": "ธนวัฒน์",
+      "issuedAt": "29/11/2026 09:19:56",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "29/11/2026 08:59:23",
-      "photoTakenAt": ""
+      "updatedAt": "29/11/2026 09:19:56",
+      "photoTakenAt": "29/11/2026 09:19:56",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261129-63529.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261129-52321",
