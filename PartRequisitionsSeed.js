@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T02:10:33.691Z",
+  "updatedAt": "2026-11-29T02:16:38.381Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261129-96402",
+      "requestDate": "29/11/2026 09:16:36",
+      "requestedAt": "29/11/2026 09:16:36",
+      "moNumber": "MO-20261124-003940",
+      "ppbomNumber": "PPBOM-20261124-004268",
+      "directTransferDocs": "ZJDB-261124-000004",
+      "materialCode": "1005QT00138",
+      "materialName": "Neutral busbar_L 18way",
+      "specification": "BRU53699",
+      "requestQty": 2,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | CI-01-15A (Customer Supplied Material Warehouse) | CI-01-11E (Customer Supplied Material Warehouse) | Public area (Purchased parts warehouse) | CF-06-01B (Purchased parts warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CH-01-15B (Customer Supplied Material Warehouse) | CC-01-02A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026092502, 2026101703, 2026091802, 2026092501, 2026110501, 2026101702, 2026111701",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "29/11/2026 09:16:36",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261129-49561",
       "requestDate": "29/11/2026 09:04:09",
