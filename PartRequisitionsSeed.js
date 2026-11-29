@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-29T03:51:17.145Z",
+  "updatedAt": "2026-11-29T04:01:34.239Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -67,11 +67,13 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "29/11/2026 10:51:11",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "29/11/2026 10:51:11",
+      "updatedAt": "29/11/2026 11:01:34",
       "photoTakenAt": "29/11/2026 10:51:11",
       "issuerUsername": "wh",
       "photoUrl": "part-photos/REQ-20261129-67118.jpg",
-      "hasPhoto": true
+      "hasPhoto": true,
+      "sheetRow": 309,
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): ไม่พบ Storage Bin CG-05-01A สำหรับ Spec BRU53768 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)"
     },
     {
       "reqId": "REQ-20261129-65687",
