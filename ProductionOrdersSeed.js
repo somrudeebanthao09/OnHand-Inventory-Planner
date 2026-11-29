@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-11-29T01:34:59.062Z",
+  "snapshotAt": "2026-11-29T01:54:56.135Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 17670,
   "orders": [
@@ -88,8 +88,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 50,
+      "consumedQty": 50,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Powder Coating",
       "requiredTime": "2026-11-28 18:56:53"
     },
@@ -31390,7 +31390,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5004PT00017",
       "productName": "Door ASM 600mm Diffuse Welding Coating",
       "department": "Painting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5001HJ00209",
       "materialName": "Door 600 Process 2 Welding",
