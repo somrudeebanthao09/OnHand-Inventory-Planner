@@ -9577,8 +9577,8 @@
     const sel = el('pickPickerName'); if (!sel) return;
     let saved = ''; try { saved = localStorage.getItem('pickingPickerName') || ''; } catch (_) {}
     const curr = sel.value || saved || pickDefaultPicker();
-    const roster = typeof loadPartStaffRoster === 'function' ? loadPartStaffRoster() : { issuers: [] };
-    const names = [...new Set([curr, pickDefaultPicker(), ...(roster.issuers || [])].map(s => String(s || '').trim()).filter(Boolean))];
+    const roster = typeof loadPartStaffRoster === 'function' ? loadPartStaffRoster() : { issuers: [], requesters: [] };
+    const names = [...new Set([curr, pickDefaultPicker(), ...(roster.issuers || []), ...(roster.requesters || [])].map(s => String(s || '').trim()).filter(Boolean))];
     sel.innerHTML = names.map(nm => `<option value="${esc(nm)}" ${nm === curr ? 'selected' : ''}>${esc(nm)}</option>`).join('') || '<option value="">ไม่ระบุชื่อ</option>';
   }
   function pickApiAvailable(){ return typeof isPartReqSharedApiConfigured === 'function' && isPartReqSharedApiConfigured() && !!(typeof getCurrentUser === 'function' && getCurrentUser()); }
@@ -9965,7 +9965,7 @@
       deptSel.innerHTML = `<option value="">🏢 ทุกแผนก (${depts.length})</option>` + depts.map(d => `<option value="${esc(d)}" ${d === curr ? 'selected' : ''}>${esc(d)}</option>`).join('');
       pickDeptInit = true;
     }
-    if (el('pickPickerName') && !el('pickPickerName').options.length) pickRenderPickerSelect();
+    if (el('pickPickerName')) pickRenderPickerSelect();
     const seed = window.PRODUCTION_EXECUTION_SEED || {};
     const dates = docs.map(d => d.businessDate).filter(Boolean).sort();
     if (el('pickSyncInfo')) el('pickSyncInfo').innerHTML = docs.length
