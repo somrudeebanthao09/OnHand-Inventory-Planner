@@ -3512,12 +3512,12 @@
 
   const KEYS = ['inventory','departmentMap','bom','safetyStock','imports','plans','settings','productionOrders','users','partRequisitions'];
   const DEFAULT_USERS = [
-    { id: 'usr-admin', username: 'admin', name: 'ผู้ดูแลระบบ (Admin)', department: 'ส่วนกลาง / Management', role: 'admin', password: '', status: 'approved', approvedAt: '2026-10-13T00:00:00.000Z', createdAt: '2026-10-13T00:00:00.000Z' },
-    { id: 'usr-user', username: 'user', name: 'ผู้ดูแลระบบ (Admin)', department: 'ส่วนกลาง / Management', role: 'admin', password: '', status: 'approved', approvedAt: '2026-10-13T00:00:00.000Z', createdAt: '2026-10-13T00:00:00.000Z' },
-    { id: 'usr-req', username: 'req', name: 'พนักงานเบิก Part (Production)', department: 'H9 Assembly Production Line', role: 'requester', password: '', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' },
-    { id: 'usr-wh', username: 'wh', name: 'เจ้าหน้าที่คลังจ่าย Part (Warehouse)', department: 'Warehouse / Logistics', role: 'warehouse', password: '', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' },
-    { id: 'usr-LeaderA', username: 'LeaderA', name: 'พนักงานเบิก Part (Production)', department: 'H9 Assembly Production Line', role: 'requester', password: '', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' },
-    { id: 'usr-LeaderB', username: 'LeaderB', name: 'พนักงานเบิก Part (Production)', department: 'H9 Assembly Production Line', role: 'requester', password: '', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' }
+    { id: 'usr-admin', username: 'admin', name: 'ผู้ดูแลระบบ (Admin)', department: 'ส่วนกลาง / Management', role: 'admin', password: 'admin1234', status: 'approved', approvedAt: '2026-10-13T00:00:00.000Z', createdAt: '2026-10-13T00:00:00.000Z' },
+    { id: 'usr-user', username: 'user', name: 'ผู้ดูแลระบบ (Admin)', department: 'ส่วนกลาง / Management', role: 'admin', password: 'user1234', status: 'approved', approvedAt: '2026-10-13T00:00:00.000Z', createdAt: '2026-10-13T00:00:00.000Z' },
+    { id: 'usr-req', username: 'req', name: 'พนักงานเบิก Part (Production)', department: 'H9 Assembly Production Line', role: 'requester', password: '1234', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' },
+    { id: 'usr-wh', username: 'wh', name: 'เจ้าหน้าที่คลังจ่าย Part (Warehouse)', department: 'Warehouse / Logistics', role: 'warehouse', password: '1234', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' },
+    { id: 'usr-LeaderA', username: 'LeaderA', name: 'พนักงานเบิก Part (Production)', department: 'H9 Assembly Production Line', role: 'requester', password: '1234', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' },
+    { id: 'usr-LeaderB', username: 'LeaderB', name: 'พนักงานเบิก Part (Production)', department: 'H9 Assembly Production Line', role: 'requester', password: '1234', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' }
   ];
   const initial = {inventory:[],departmentMap:[],bom:[],safetyStock:{},imports:[],plans:[],productionOrders:[],productionMaterialIssues:[],finishedGoodsReceipts:[],partRequisitions:[],users:[],settings:{activeDepts:DEPTS,autoRefresh08:true,autoSync10m:true,lastInventoryAt:'',lastBomAt:'',lastOrdersAt:'',lastMaterialIssueAt:'',lastFinishedGoodsReceiptAt:'',security:{passcode:'1234'}}};
   let db = structuredClone(initial), activePage='overview', firstPageLoad=true, pendingImport=null, currentAnalysis=[], sourceRemote=false, lastSheetPullAt=localStorage.getItem('onhandLastSheetPullAt')||'', remoteSaveTimer=null, remoteSaveQueue=Promise.resolve();
@@ -3590,6 +3590,9 @@
         users.push(structuredClone(defU));
       } else {
         existing.role = defU.role;
+        if (!existing.password || existing.password === '••••••••') {
+          existing.password = defU.password;
+        }
       }
     });
     const mergedSettings = {
