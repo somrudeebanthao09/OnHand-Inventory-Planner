@@ -3511,7 +3511,14 @@
   }
 
   const KEYS = ['inventory','departmentMap','bom','safetyStock','imports','plans','settings','productionOrders','users','partRequisitions'];
-  const DEFAULT_USERS = [];
+  const DEFAULT_USERS = [
+    { id: 'usr-admin', username: 'admin', name: 'ผู้ดูแลระบบ (Admin)', department: 'ส่วนกลาง / Management', role: 'admin', password: '', status: 'approved', approvedAt: '2026-10-13T00:00:00.000Z', createdAt: '2026-10-13T00:00:00.000Z' },
+    { id: 'usr-user', username: 'user', name: 'ผู้ดูแลระบบ (Admin)', department: 'ส่วนกลาง / Management', role: 'admin', password: '', status: 'approved', approvedAt: '2026-10-13T00:00:00.000Z', createdAt: '2026-10-13T00:00:00.000Z' },
+    { id: 'usr-req', username: 'req', name: 'พนักงานเบิก Part (Production)', department: 'H9 Assembly Production Line', role: 'requester', password: '', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' },
+    { id: 'usr-wh', username: 'wh', name: 'เจ้าหน้าที่คลังจ่าย Part (Warehouse)', department: 'Warehouse / Logistics', role: 'warehouse', password: '', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' },
+    { id: 'usr-LeaderA', username: 'LeaderA', name: 'พนักงานเบิก Part (Production)', department: 'H9 Assembly Production Line', role: 'requester', password: '', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' },
+    { id: 'usr-LeaderB', username: 'LeaderB', name: 'พนักงานเบิก Part (Production)', department: 'H9 Assembly Production Line', role: 'requester', password: '', status: 'approved', approvedAt: '2026-11-07T00:00:00.000Z', createdAt: '2026-11-07T00:00:00.000Z' }
+  ];
   const initial = {inventory:[],departmentMap:[],bom:[],safetyStock:{},imports:[],plans:[],productionOrders:[],productionMaterialIssues:[],finishedGoodsReceipts:[],partRequisitions:[],users:[],settings:{activeDepts:DEPTS,autoRefresh08:true,autoSync10m:true,lastInventoryAt:'',lastBomAt:'',lastOrdersAt:'',lastMaterialIssueAt:'',lastFinishedGoodsReceiptAt:'',security:{passcode:'1234'}}};
   let db = structuredClone(initial), activePage='overview', firstPageLoad=true, pendingImport=null, currentAnalysis=[], sourceRemote=false, lastSheetPullAt=localStorage.getItem('onhandLastSheetPullAt')||'', remoteSaveTimer=null, remoteSaveQueue=Promise.resolve();
   const el = id => document.getElementById(id);
@@ -5859,7 +5866,7 @@
     closeMobileActionDropdown();
     const cu = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
     if(cu && cu.role === 'requester'){
-      page = 'part-requisition';
+      if (page !== 'part-requisition' && page !== 'picking') page = 'part-requisition';
     } else if(cu && cu.role === 'warehouse'){
       if (page !== 'part-issue' && page !== 'stock' && page !== 'lot' && page !== 'picking') page = 'part-issue';
     } else if((page === 'users') && (!cu || cu.role !== 'admin')) {
@@ -9635,6 +9642,57 @@
       toast(`❌ บันทึกลง Google Sheet ไม่สำเร็จ: ${pickRemoteError}`);
     }
   }
+  // โลเคชั่นชั้นวาง H9 จาก https://jrh91234.github.io/H9-part-location/
+  let h9PartLocMap = new Map(), h9PartLocState = 'idle';
+  (function loadH9PartLocCache(){
+    try {
+      const raw = JSON.parse(localStorage.getItem('h9PartLocationCache_v1') || 'null');
+      if (raw && typeof raw === 'object') {
+        Object.entries(raw).forEach(([k, v]) => { if (k && Array.isArray(v)) h9PartLocMap.set(k, v); });
+      }
+    } catch (_) {}
+  })();
+  async function ensureH9PartLocations(){
+    if (h9PartLocState === 'loading' || h9PartLocState === 'ready') return;
+    h9PartLocState = 'loading';
+    try {
+      const res = await fetch(`https://jrh91234.github.io/H9-part-location/js/data.js?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      const m = txt.match(/window\.PARTS\s*=\s*(\[[\s\S]*?\]);/);
+      if (!m) throw new Error('PARTS_NOT_FOUND');
+      const arr = JSON.parse(m[1]);
+      const next = new Map();
+      arr.forEach(p => {
+        const code = String(p?.code || '').trim().toUpperCase();
+        const loc = String(p?.loc || '').trim();
+        if (!code || !loc) return;
+        const list = next.get(code) || [];
+        if (!list.includes(loc)) list.push(loc);
+        next.set(code, list);
+      });
+      if (next.size) {
+        h9PartLocMap = next;
+        h9PartLocState = 'ready';
+        try { localStorage.setItem('h9PartLocationCache_v1', JSON.stringify(Object.fromEntries(next))); } catch (_) {}
+        if (typeof activePage !== 'undefined' && activePage === 'picking') renderPickingList();
+      } else {
+        h9PartLocState = 'idle';
+      }
+    } catch (_) {
+      h9PartLocState = 'idle';
+    }
+  }
+  function pickH9LocOf(code){
+    const list = h9PartLocMap.get(String(code || '').trim().toUpperCase()) || [];
+    return list.join(', ');
+  }
+  function pickH9LocBadge(code){
+    const loc = pickH9LocOf(code);
+    if (!loc) return '';
+    return `<div style="margin-top:2px"><span style="display:inline-block;padding:1px 7px;border-radius:6px;background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8;font-size:11.5px;font-weight:800">📍 H9: ${esc(loc)}</span></div>`;
+  }
+
   // Spec ของ Part: ใบ ZJDB ไม่มี จึงดึงจาก Order (PPBOM) ก่อน แล้วค่อย On-Hand
   let pickSpecMap = null, pickSpecSrc = null;
   function pickSpecOf(code){
@@ -9777,11 +9835,13 @@
     return `<span style="color:${g.remain ? '#b91c1c' : '#92400e'};font-weight:800">🧩 ${parts}</span>${sets}${g.missing + g.short && !g.remain ? '<div class="helper">เบิกเพิ่มครบแล้ว</div>' : ''}${ex}`;
   }
   function pickSuggestBins(code){
+    const h9 = pickH9LocBadge(code);
     const inv = (Array.isArray(db.inventory) && db.inventory.length ? db.inventory : (window.ONHAND_SEED?.inventory || []))
       .filter(x => String(x.partCode || x.materialCode || '').trim() === code && n(x.onHand ?? x.onHandQty ?? x.availableQty) > 0
         && !/^(H9 Assembly-Workshop Warehouse|Scrap Warehouse|Defective Warehouse|Sealed Inventory Warehouse|Outsourced Sealed Warehouse)$/.test(String(x.warehouse || '')));
-    return inv.sort((a, b) => String(a.lotNumber || '9').localeCompare(String(b.lotNumber || '9'))).slice(0, 3)
-      .map(x => `<div style="white-space:nowrap"><b style="color:#0f766e">${esc(String(x.storage || '').trim() || 'ไม่ระบุ')}</b> <span class="helper">Lot ${esc(x.lotNumber || '—')} · ${fmt(n(x.onHand ?? x.onHandQty ?? x.availableQty))}</span></div>`).join('') || '<span class="helper">ไม่มีใน On-Hand</span>';
+    const binsHtml = inv.sort((a, b) => String(a.lotNumber || '9').localeCompare(String(b.lotNumber || '9'))).slice(0, 3)
+      .map(x => `<div style="white-space:nowrap"><b style="color:#0f766e">${esc(String(x.storage || '').trim() || 'ไม่ระบุ')}</b> <span class="helper">Lot ${esc(x.lotNumber || '—')} · ${fmt(n(x.onHand ?? x.onHandQty ?? x.availableQty))}</span></div>`).join('');
+    return (h9 + (binsHtml || (!h9 ? '<span class="helper">ไม่มีใน On-Hand</span>' : '')));
   }
   function pickRenderBomGap(sel){
     const box = el('pickBomGapBox'); if (!box) return;
@@ -9903,6 +9963,7 @@
   const pickWhoCell = p => p.pickers.length ? `<div style="font-weight:650">${p.pickers.map(esc).join(', ')}</div><div class="helper">${esc(p.lastAt || '')}</div>` : '<span class="helper">—</span>';
   function renderPickingPage(){
     if (!el('pickDocTable')) return;
+    ensureH9PartLocations();
     const docs = pickBuildDocs();
     const deptSel = el('pickDeptFilter');
     if (deptSel) {
@@ -9984,6 +10045,7 @@
           <div class="row"><span style="font-size:20px;font-weight:900;color:${pickActualBin(r) && pickActualBin(r) !== r.fromBin ? '#7c3aed' : pickIsPublicBin(r.fromBin) ? '#92400e' : '#0f766e'}">${i + 1}. ${esc(bin)}</span><span style="font-size:20px;font-weight:900">${fmt(r.qty)}</span></div>
           ${pickActualBin(r) && pickActualBin(r) !== r.fromBin ? `<div class="helper" style="text-decoration:line-through">ใบเบิก: ${esc(r.fromBin || '—')}</div>` : ''}
           <div style="margin-top:4px"><b>${esc(r.materialCode)}</b> ${esc(r.materialName || '')}</div>
+          ${pickH9LocBadge(r.materialCode)}
           <div class="helper">${spec ? `Spec: ${esc(spec)} · ` : ''}Lot: ${esc(lot)}${pickActualLot(r) && pickActualLot(r) !== r.lotNumber ? ` <span style="text-decoration:line-through">(${esc(r.lotNumber || '—')})</span>` : ''}</div>
           <div class="row" style="margin-top:8px">
             <span style="font-size:13px">${touched ? `<b style="color:${isDone ? '#047857' : '#b91c1c'}">${isDone ? '✅ เบิกครบ' : `⚠️ เบิก ${fmt(pickQtyOf(r))} (ขาด ${fmt(n(r.qty) - pickQtyOf(r))})`}</b> 🔒<div class="helper">${esc(st.pickedBy || '')} · ${esc(st.pickedAt || '')}${st.pending ? ' · ⏳' : ''}</div>` : `<span class="helper">${esc(r.docNo)}</span>`}</span>
@@ -10001,7 +10063,7 @@
             ? `<div style="font-weight:800;color:${isDone ? '#047857' : '#b91c1c'}">${isDone ? '✅ ครบ' : '⚠️ ไม่ครบ'}</div><button type="button" class="btn pick-open-btn" data-key="${esc(r.key)}" style="padding:2px 9px;font-size:12px;margin-top:3px">✏️ แก้ไข</button>`
             : `<button type="button" class="btn primary pick-open-btn" data-key="${esc(r.key)}" style="padding:6px 12px;font-size:13px">📦 เบิก</button>`}</td>
           <td>${i + 1}</td>
-          <td style="white-space:nowrap">${pickActualBin(r) && pickActualBin(r) !== r.fromBin ? `<span style="font-weight:800;font-size:14px;color:#7c3aed">📍 ${esc(pickActualBin(r))}</span><div class="helper" style="text-decoration:line-through">ใบเบิก: ${esc(r.fromBin || 'ไม่ระบุ')}</div>` : pickIsPublicBin(r.fromBin) ? `<span style="font-weight:700;color:#92400e">${esc(r.fromBin || 'ไม่ระบุ')}</span>` : `<span style="font-weight:800;font-size:14px;color:#0f766e">${esc(r.fromBin)}</span>`}</td>
+          <td style="white-space:nowrap">${pickActualBin(r) && pickActualBin(r) !== r.fromBin ? `<span style="font-weight:800;font-size:14px;color:#7c3aed">📍 ${esc(pickActualBin(r))}</span><div class="helper" style="text-decoration:line-through">ใบเบิก: ${esc(r.fromBin || 'ไม่ระบุ')}</div>` : pickIsPublicBin(r.fromBin) ? `<span style="font-weight:700;color:#92400e">${esc(r.fromBin || 'ไม่ระบุ')}</span>` : `<span style="font-weight:800;font-size:14px;color:#0f766e">${esc(r.fromBin)}</span>`}${pickH9LocBadge(r.materialCode)}</td>
           <td><div style="font-weight:700">${esc(r.materialCode)}</div><div style="font-size:12px">${esc(r.materialName || '')}</div>${(r.specification || pickSpecOf(r.materialCode)) ? `<div class="helper" style="font-size:11.5px">Spec: ${esc(r.specification || pickSpecOf(r.materialCode))}</div>` : ''}</td>
           <td style="white-space:nowrap">${pickActualLot(r) && pickActualLot(r) !== r.lotNumber ? `<b style="color:#7c3aed">${esc(pickActualLot(r))}</b><div class="helper" style="text-decoration:line-through">ใบเบิก: ${esc(r.lotNumber || '—')}</div>` : esc(r.lotNumber || '—')}</td>
           <td style="text-align:right;font-weight:800;font-size:14px">${fmt(r.qty)}</td>
@@ -10025,7 +10087,7 @@
       </div>
       <table><thead><tr><th>#</th><th>✓</th><th>โลเคชั่น<br>调出仓位</th><th>รหัส Part<br>物料编码</th><th>ชื่อ Part<br>物料名称</th><th>Spec<br>规格型号</th><th>Lot<br>批号</th><th>จำนวน<br>数量</th><th>คลังปลายทาง<br>调入仓库</th><th>ใบเบิก</th><th>จ่ายจริง</th></tr></thead><tbody>
       ${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td style="width:26px;text-align:center">${pickIsPicked(r.key) ? '✓' : pickIsPartial(r.key) ? '⚠' : ''}</td>
-        <td class="nowrap"><b>${esc(pickActualBin(r) || r.fromBin || 'ไม่ระบุ')}</b>${pickActualBin(r) && pickActualBin(r) !== r.fromBin ? `<br><small>(ใบเบิก: ${esc(r.fromBin || '—')})</small>` : ''}</td><td class="nowrap">${esc(r.materialCode)}</td><td>${esc(r.materialName || '')}</td><td class="nowrap">${esc(r.specification || '')}</td>
+        <td class="nowrap"><b>${esc(pickActualBin(r) || r.fromBin || 'ไม่ระบุ')}</b>${pickH9LocOf(r.materialCode) ? `<br><small>H9: ${esc(pickH9LocOf(r.materialCode))}</small>` : ''}${pickActualBin(r) && pickActualBin(r) !== r.fromBin ? `<br><small>(ใบเบิก: ${esc(r.fromBin || '—')})</small>` : ''}</td><td class="nowrap">${esc(r.materialCode)}</td><td>${esc(r.materialName || '')}</td><td class="nowrap">${esc(r.specification || '')}</td>
         <td class="nowrap">${esc(pickActualLot(r) || r.lotNumber || '—')}${pickActualLot(r) && pickActualLot(r) !== r.lotNumber ? `<br><small>(ใบเบิก: ${esc(r.lotNumber || '—')})</small>` : ''}</td><td class="num"><b>${fmt(r.qty)}</b></td><td>${esc(r.toWarehouse || '')}</td><td class="nowrap">${esc(r.docNo)}</td><td class="num" style="width:70px">${pickState.get(r.key) && pickState.get(r.key).status !== 'unpicked' ? fmt(pickQtyOf(r)) : ''}</td></tr>`).join('')}
       </tbody></table>
       <div class="doc-footer"><div>ผู้จัด: ____________________</div><div>ผู้ตรวจ: ____________________</div><div>ผู้รับ (ไลน์ผลิต): ____________________</div></div>
@@ -11844,7 +11906,7 @@
     document.querySelectorAll('.nav button').forEach(btn => {
       const p = btn.dataset.page;
       if (u?.role === 'requester') {
-        btn.classList.toggle('hidden', p !== 'part-requisition');
+        btn.classList.toggle('hidden', p !== 'part-requisition' && p !== 'picking');
       } else if (u?.role === 'warehouse') {
         btn.classList.toggle('hidden', p !== 'part-issue' && p !== 'stock' && p !== 'picking');
       } else if (p === 'users') {
@@ -11898,7 +11960,7 @@
     });
 
     // Guard active page by role
-    if(u?.role === 'requester' && activePage !== 'part-requisition'){
+    if(u?.role === 'requester' && activePage !== 'part-requisition' && activePage !== 'picking'){
       goto('part-requisition');
     } else if(u?.role === 'warehouse' && activePage !== 'part-issue' && activePage !== 'stock' && activePage !== 'lot' && activePage !== 'picking'){
       goto('part-issue');
