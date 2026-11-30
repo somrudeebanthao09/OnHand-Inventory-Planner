@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T13:45:02.288Z",
+  "updatedAt": "2026-11-30T13:45:18.511Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261130-18565",
+      "requestDate": "30/11/2026 20:45:18",
+      "requestedAt": "30/11/2026 20:45:18",
+      "moNumber": "MO-20261112-003402",
+      "ppbomNumber": "PPBOM-20261112-003685",
+      "directTransferDocs": "",
+      "materialCode": "1005QT00299",
+      "materialName": "BLANK RATING LABEL",
+      "specification": "75503587AA",
+      "requestQty": 2500,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "อรรถพร",
+      "requesterUsername": "LeaderB",
+      "shift": "B",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Defective Warehouse) | Public area (Scrap Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CI-02-01C (Customer Supplied Material Warehouse) | Public area (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026102701, 2026091401, 2026101601, 2026101701, 2026102401, 2026100501, 2026111401, 2026112103, 2026111301",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "30/11/2026 20:45:18",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261130-02356",
       "requestDate": "30/11/2026 20:45:02",
