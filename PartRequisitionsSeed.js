@@ -1,10 +1,10 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T04:54:38.700Z",
+  "updatedAt": "2026-11-30T06:03:35.237Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
   "apiTokens": {
-    "req": "",
+    "req": "13f5a7c3-a286-42d0-bb05-7e9f047cf66c72d66195537245cf889b1c81a09325e0",
     "wh": "ef038f8b-5b64-447d-a052-0b56075effad0bab174738c943db85beffe9eade81cc",
     "expiresAt": 1796036053769
   },
@@ -52,17 +52,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "ไม่พอ",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "ไม่ระบุ Location",
+          "qty": 1,
+          "lot": "2026111801, 2026111806, 2026111810"
+        }
+      ],
+      "locationsSummary": "Loc#1: ไม่ระบุ Location (1 PCS) [Lot: 2026111801, 2026111806, 2026111810]",
       "onHandLocation": "Public area (Defective Warehouse) | Public area (Scrap Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CF-03-01A (Customer Supplied Material Warehouse) | CF-08-02A (Customer Supplied Material Warehouse) | Public area (Customer Supplied Material Warehouse)",
-      "lotSummary": "2026083001, 2026093001, 2026100701, 2026101701, 2026101901, 2026101902, 2026110301, 2026110901, 2026111001, 2026111101, 2026112101, 2026100501, 2026111806, 2026092901, 2026093002, 2026100299, 2026111801, 2026111810, 2026111807, 2026112601, 2026112602, 2026112603, 2026112604, 2026112605, 2026112606",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026111801, 2026111806, 2026111810",
+      "issuerName": "ธนวัฒน์",
+      "issuedAt": "30/11/2026 13:03:31",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "30/11/2026 11:54:38",
-      "photoTakenAt": ""
+      "updatedAt": "30/11/2026 13:03:31",
+      "photoTakenAt": "30/11/2026 13:03:31",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261130-78228.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261130-94667",
