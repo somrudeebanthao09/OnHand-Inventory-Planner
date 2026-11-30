@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T12:10:33.270Z",
+  "updatedAt": "2026-11-30T13:45:02.288Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261130-02356",
+      "requestDate": "30/11/2026 20:45:02",
+      "requestedAt": "30/11/2026 20:45:02",
+      "moNumber": "MO-20261112-003402",
+      "ppbomNumber": "PPBOM-20261112-003685",
+      "directTransferDocs": "",
+      "materialCode": "1005QT00612",
+      "materialName": "LABEL BLANK 75X47 MATT",
+      "specification": "GEX45265",
+      "requestQty": 1000,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "อรรถพร",
+      "requesterUsername": "LeaderB",
+      "shift": "B",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CI-01-12B (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026090901, 2026112701",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "30/11/2026 20:45:02",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261130-92784",
       "requestDate": "30/11/2026 15:59:51",
