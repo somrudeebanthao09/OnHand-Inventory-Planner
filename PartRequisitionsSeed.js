@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T04:39:49.138Z",
+  "updatedAt": "2026-11-30T04:48:27.700Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261130-07285",
+      "requestDate": "30/11/2026 11:48:27",
+      "requestedAt": "30/11/2026 11:48:27",
+      "moNumber": "MO-20261127-004150",
+      "ppbomNumber": "PPBOM-20261127-004495",
+      "directTransferDocs": "ZJDB-261127-000057",
+      "materialCode": "1005QT00843",
+      "materialName": "WAY LABEL 24 (COVER)",
+      "specification": "75503785CA",
+      "requestQty": 2,
+      "unit": "PCS",
+      "reason": "งานเสีย/NG ในไลน์ผลิต",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | CI-01-10A (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse)",
+      "lotSummary": "20261102, 2026083001, 2026103001",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "30/11/2026 11:48:27",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261130-77514",
       "requestDate": "30/11/2026 11:31:16",
