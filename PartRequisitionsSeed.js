@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T04:06:14.907Z",
+  "updatedAt": "2026-11-30T04:08:58.869Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -52,17 +52,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "CD-01-05B",
+          "qty": 39,
+          "lot": "2026112303"
+        }
+      ],
+      "locationsSummary": "Loc#1: CD-01-05B (39 PCS) [Lot: 2026112303]",
       "onHandLocation": "Public area (Defective Warehouse) | CJ-01-11B (Semi-finished Product Warehouse-Waiting Assembly) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CD-05-02B (Customer Supplied Material Warehouse) | CD-04-04B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CD-01-05B (Customer Supplied Material Warehouse) | CD-06-03A (Customer Supplied Material Warehouse) | CD-03-03A (Customer Supplied Material Warehouse) | CD-04-03B (Customer Supplied Material Warehouse) | CD-03-05A (Customer Supplied Material Warehouse) | CD-06-04A (Customer Supplied Material Warehouse) | CD-04-02A (Customer Supplied Material Warehouse) | CD-04-02B (Customer Supplied Material Warehouse) | CD-06-04B (Customer Supplied Material Warehouse)",
-      "lotSummary": "2026083001, 2026090901, 2026100101, 2026100102, 2026100103, 2026102603, 2026112301, 2026112302, 2026112305, 2026112303, 2026112310, 2026112304, 2026112306, 2026112307, 2026112308, 2026112309, 2026112312, 2026112311, 2026112313",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026112303",
+      "issuerName": "ธนวัฒน์",
+      "issuedAt": "30/11/2026 11:08:54",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "30/11/2026 11:06:14",
-      "photoTakenAt": ""
+      "updatedAt": "30/11/2026 11:08:54",
+      "photoTakenAt": "30/11/2026 11:08:54",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261130-74450.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261130-76986",
