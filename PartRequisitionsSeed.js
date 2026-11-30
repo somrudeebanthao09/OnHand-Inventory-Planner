@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T08:36:36.799Z",
+  "updatedAt": "2026-11-30T08:40:56.035Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261130-46160",
+      "requestDate": "30/11/2026 15:40:45",
+      "requestedAt": "30/11/2026 15:40:45",
+      "moNumber": "MO-20261128-004200",
+      "ppbomNumber": "PPBOM-20261128-004549",
+      "directTransferDocs": "ZJDB-261128-000107",
+      "materialCode": "1005QT00548",
+      "materialName": "EZ100 SHROUD",
+      "specification": "75170102AA",
+      "requestQty": 20,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "จักรกฤษ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "ไม่พอ",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | CJ-01-11B (Customer Supplied Material Warehouse) | CJ-01-11B (Semi-finished Product Warehouse-Waiting Bending) | CJ-01-11B (Semi-finished Product Warehouse-Waiting Assembly) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CI-05-04B (Customer Supplied Material Warehouse) | CI-03-03A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026090501, 2026090701, 2026090703, 2026090704, 2026090705, 2026090801, 2026090902, 2026090906, 2026101201, 2026101202, 2026102403, 2026111701, 2026111802, 2026090702, 2026090901, 2026090903, 2026090904, 2026090905, 2026112702, 2026112703, 2026112701",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "30/11/2026 15:40:46",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261130-96654",
       "requestDate": "30/11/2026 15:36:36",
