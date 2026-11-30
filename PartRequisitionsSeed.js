@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T08:56:57.951Z",
+  "updatedAt": "2026-11-30T08:59:52.888Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261130-92784",
+      "requestDate": "30/11/2026 15:59:51",
+      "requestedAt": "30/11/2026 15:59:51",
+      "moNumber": "MO-20261128-004197",
+      "ppbomNumber": "PPBOM-20261128-004544",
+      "directTransferDocs": "ZJDB-261128-000104",
+      "materialCode": "1005QT00672",
+      "materialName": "NEUTRAL bar 2 + 10",
+      "specification": "75504067EA",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "Public area (Defective Warehouse) | CC-02-17A (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CC-01-17A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026100299, 2026112103",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "30/11/2026 15:59:52",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261130-66821",
       "requestDate": "30/11/2026 15:46:06",
