@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T04:05:40.879Z",
+  "updatedAt": "2026-11-30T04:06:14.907Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261130-74450",
+      "requestDate": "30/11/2026 11:06:14",
+      "requestedAt": "30/11/2026 11:06:14",
+      "moNumber": "MO-20261127-004150",
+      "ppbomNumber": "PPBOM-20261127-004495",
+      "directTransferDocs": "ZJDB-261127-000057",
+      "materialCode": "1005QT00703",
+      "materialName": "OUTGOING BASE 12",
+      "specification": "75170106AA",
+      "requestQty": 39,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "Public area (Defective Warehouse) | CJ-01-11B (Semi-finished Product Warehouse-Waiting Assembly) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CD-05-02B (Customer Supplied Material Warehouse) | CD-04-04B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CD-01-05B (Customer Supplied Material Warehouse) | CD-06-03A (Customer Supplied Material Warehouse) | CD-03-03A (Customer Supplied Material Warehouse) | CD-04-03B (Customer Supplied Material Warehouse) | CD-03-05A (Customer Supplied Material Warehouse) | CD-06-04A (Customer Supplied Material Warehouse) | CD-04-02A (Customer Supplied Material Warehouse) | CD-04-02B (Customer Supplied Material Warehouse) | CD-06-04B (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026090901, 2026100101, 2026100102, 2026100103, 2026102603, 2026112301, 2026112302, 2026112305, 2026112303, 2026112310, 2026112304, 2026112306, 2026112307, 2026112308, 2026112309, 2026112312, 2026112311, 2026112313",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "30/11/2026 11:06:14",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261130-76986",
       "requestDate": "30/11/2026 10:47:55",
