@@ -38,7 +38,7 @@ const out = fs.readFileSync(srcFile, 'utf8').split('\n').map(line => {
 fs.writeFileSync(path.join(buildDir, target), out);
 
 const manifest = JSON.parse(fs.readFileSync(path.join(remoteDir, 'appsscript.json'), 'utf8'));
-if (!manifest.webapp) manifest.webapp = { executeAs: 'USER_DEPLOYING', access: 'ANYONE_ANONYMOUS' };
+manifest.webapp = { executeAs: 'USER_DEPLOYING', access: 'ANYONE_ANONYMOUS' };
 fs.writeFileSync(path.join(buildDir, 'appsscript.json'), JSON.stringify(manifest, null, 2) + '\n');
 
 console.log(`แทนไฟล์ ${target} ด้วย ${srcFile}${apiFiles[0] ? '' : ' (ไฟล์ใหม่ — ไม่พบไฟล์ Part API เดิม)'}`);
