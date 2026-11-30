@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T04:31:17.933Z",
+  "updatedAt": "2026-11-30T04:39:49.138Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -96,11 +96,13 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "30/11/2026 11:08:54",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "30/11/2026 11:08:54",
+      "updatedAt": "30/11/2026 11:39:49",
       "photoTakenAt": "30/11/2026 11:08:54",
       "issuerUsername": "wh",
       "photoUrl": "part-photos/REQ-20261130-74450.jpg",
-      "hasPhoto": true
+      "hasPhoto": true,
+      "sheetRow": 315,
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): ไม่พบ Storage Bin CD-01-05B สำหรับ Spec 75170106AA (พบ Bin: Public area, CD-04-02A, CD-04-02B, CD-05-02B, CD-06-03A, CD-"
     },
     {
       "reqId": "REQ-20261130-76986",
