@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-11-30T02:10:09.951Z",
+  "updatedAt": "2026-11-30T03:47:57.473Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261130-76986",
+      "requestDate": "30/11/2026 10:47:55",
+      "requestedAt": "30/11/2026 10:47:55",
+      "moNumber": "MO-20261128-004204",
+      "ppbomNumber": "PPBOM-20261128-004553",
+      "directTransferDocs": "ZJDB-261128-000113",
+      "materialCode": "1005QT00534",
+      "materialName": "EARTH TERMINAL 100A 30W",
+      "specification": "75503579DA",
+      "requestQty": 24,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "CC-02-06B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | Public area (Defective Warehouse) | Public area (Scrap Warehouse) | CC-02-11A (Customer Supplied Material Warehouse) | CJ-01-11A (Customer Supplied Material Warehouse) | CC-02-07A (Customer Supplied Material Warehouse) | CD-02-03B (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026110301, 2026091501, 2026091802, 2026102201, 2026112001",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "30/11/2026 10:47:56",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261129-55547",
       "requestDate": "29/11/2026 19:17:35",
