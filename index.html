@@ -9685,12 +9685,12 @@
   }
   function pickH9LocOf(code){
     const list = h9PartLocMap.get(String(code || '').trim().toUpperCase()) || [];
-    return list.join(', ');
+    return list.map(loc => `H9:${String(loc).trim().replace(/^H9[-:\s]*/i, '')}`).join(', ');
   }
   function pickH9LocBadge(code){
     const loc = pickH9LocOf(code);
     if (!loc) return '';
-    return `<div style="margin-top:2px"><span style="display:inline-block;padding:1px 7px;border-radius:6px;background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8;font-size:11.5px;font-weight:800">📍 H9: ${esc(loc)}</span></div>`;
+    return `<div style="margin-top:2px"><span style="display:inline-block;padding:1px 7px;border-radius:6px;background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8;font-size:11.5px;font-weight:800">📍 ${esc(loc)}</span></div>`;
   }
 
   // Spec ของ Part: ใบ ZJDB ไม่มี จึงดึงจาก Order (PPBOM) ก่อน แล้วค่อย On-Hand
@@ -10087,7 +10087,7 @@
       </div>
       <table><thead><tr><th>#</th><th>✓</th><th>โลเคชั่น<br>调出仓位</th><th>รหัส Part<br>物料编码</th><th>ชื่อ Part<br>物料名称</th><th>Spec<br>规格型号</th><th>Lot<br>批号</th><th>จำนวน<br>数量</th><th>คลังปลายทาง<br>调入仓库</th><th>ใบเบิก</th><th>จ่ายจริง</th></tr></thead><tbody>
       ${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td style="width:26px;text-align:center">${pickIsPicked(r.key) ? '✓' : pickIsPartial(r.key) ? '⚠' : ''}</td>
-        <td class="nowrap"><b>${esc(pickActualBin(r) || r.fromBin || 'ไม่ระบุ')}</b>${pickH9LocOf(r.materialCode) ? `<br><small>H9: ${esc(pickH9LocOf(r.materialCode))}</small>` : ''}${pickActualBin(r) && pickActualBin(r) !== r.fromBin ? `<br><small>(ใบเบิก: ${esc(r.fromBin || '—')})</small>` : ''}</td><td class="nowrap">${esc(r.materialCode)}</td><td>${esc(r.materialName || '')}</td><td class="nowrap">${esc(r.specification || '')}</td>
+        <td class="nowrap"><b>${esc(pickActualBin(r) || r.fromBin || 'ไม่ระบุ')}</b>${pickH9LocOf(r.materialCode) ? `<br><small>${esc(pickH9LocOf(r.materialCode))}</small>` : ''}${pickActualBin(r) && pickActualBin(r) !== r.fromBin ? `<br><small>(ใบเบิก: ${esc(r.fromBin || '—')})</small>` : ''}</td><td class="nowrap">${esc(r.materialCode)}</td><td>${esc(r.materialName || '')}</td><td class="nowrap">${esc(r.specification || '')}</td>
         <td class="nowrap">${esc(pickActualLot(r) || r.lotNumber || '—')}${pickActualLot(r) && pickActualLot(r) !== r.lotNumber ? `<br><small>(ใบเบิก: ${esc(r.lotNumber || '—')})</small>` : ''}</td><td class="num"><b>${fmt(r.qty)}</b></td><td>${esc(r.toWarehouse || '')}</td><td class="nowrap">${esc(r.docNo)}</td><td class="num" style="width:70px">${pickState.get(r.key) && pickState.get(r.key).status !== 'unpicked' ? fmt(pickQtyOf(r)) : ''}</td></tr>`).join('')}
       </tbody></table>
       <div class="doc-footer"><div>ผู้จัด: ____________________</div><div>ผู้ตรวจ: ____________________</div><div>ผู้รับ (ไลน์ผลิต): ____________________</div></div>
