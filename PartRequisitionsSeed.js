@@ -1,12 +1,12 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T01:29:16.010Z",
+  "updatedAt": "2026-12-01T01:30:06.144Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
   "apiTokens": {
-    "req": "1662bd10-8aab-4f71-88df-355034524cba124662fca8e345e5a96831aa16a42d77",
-    "wh": "0c36c1ea-bc81-4c81-8b76-9555b8dda66d9e9e0fe6e8384efdb0b7142ea822f130",
-    "expiresAt": 1796110149675
+    "req": "be5d9b93-60d3-434f-b76d-576af063a1e6dc34306ec0e74c45b8f9998e91adf393",
+    "wh": "6ae65faa-f1ee-454a-8a15-7a987f30bffecf84f58c638a400db076486d683cd5ed",
+    "expiresAt": 1796110159466
   },
   "staffRoster": {
     "sheetName": "PartStaff",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-05463",
+      "requestDate": "01/12/2026 08:30:04",
+      "requestedAt": "01/12/2026 08:30:04",
+      "moNumber": "MO-20261128-004213",
+      "ppbomNumber": "PPBOM-20261128-004568",
+      "directTransferDocs": "ZJDB-261128-000122",
+      "materialCode": "1005QT00188",
+      "materialName": "Loading table paper",
+      "specification": "BRU53757",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Semi-finished Product Warehouse-Waiting Bending) | Public area (Semi-finished Product Warehouse-Waiting Assembly) | Public area (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse)",
+      "lotSummary": "2026090501, 2026090701, 2026090702, 2026090703, 2026090704, 2026090705, 2026090706, 2026090707, 2026090708, 2026090709, 2026090801, 2026090802, 2026090901, 2026100901, 2026090902, 2026090903, 2026090904, 2026090905, 2026090906, 2026090907, 2026090908, 2026112501",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 08:30:05",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-38591",
       "requestDate": "01/12/2026 08:27:17",
