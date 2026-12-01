@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T02:15:23.697Z",
+  "updatedAt": "2026-12-01T02:18:26.492Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -52,17 +52,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 4,
+          "lot": "2026083001, 2026091401, 2026110301, 2026110401, 2026110701, 2026111401"
+        }
+      ],
+      "locationsSummary": "Loc#1: Public area (4 PCS) [Lot: 2026083001, 2026091401, 2026110301, 2026110401, 2026110701, 2026111401]",
       "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | FR001 (Customer Supplied Material Warehouse) | CH-04-06A (Customer Supplied Material Warehouse) | CG-03-09A (Customer Supplied Material Warehouse) | CG-03-05B (Customer Supplied Material Warehouse) | CH-04-02B (Customer Supplied Material Warehouse) | CG-03-08A (Customer Supplied Material Warehouse) | CI-04-09A (Customer Supplied Material Warehouse) | CG-03-06A (Customer Supplied Material Warehouse) | CI-08-11B (Customer Supplied Material Warehouse) | CI-08-12A (Customer Supplied Material Warehouse) | CI-06-07B (Customer Supplied Material Warehouse) | CI-08-03A (Customer Supplied Material Warehouse) | Public area (Defective Warehouse) | CE-03-09B (Customer Supplied Material Warehouse) | Public area (Scrap Warehouse) | Public area (Customer Supplied Material Warehouse) | CH-03-16A (Customer Supplied Material Warehouse) | CI-07-10B (Customer Supplied Material Warehouse) | CH-04-10A (Customer Supplied Material Warehouse)",
-      "lotSummary": "2026083001, 2026092901, 2026100299, 2026091401, 2026110301, 2026110401, 2026110701, 2026111401",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026083001, 2026091401, 2026110301, 2026110401, 2026110701, 2026111401",
+      "issuerName": "อธิเบศ",
+      "issuedAt": "01/12/2026 09:18:20",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "01/12/2026 09:13:27",
-      "photoTakenAt": ""
+      "updatedAt": "01/12/2026 09:18:20",
+      "photoTakenAt": "01/12/2026 09:18:20",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261201-07431.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261201-43419",
