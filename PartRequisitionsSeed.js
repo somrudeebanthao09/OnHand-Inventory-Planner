@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T02:18:26.492Z",
+  "updatedAt": "2026-12-01T02:22:06.765Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-26184",
+      "requestDate": "01/12/2026 09:22:05",
+      "requestedAt": "01/12/2026 09:22:05",
+      "moNumber": "MO-20261128-004213",
+      "ppbomNumber": "PPBOM-20261128-004568",
+      "directTransferDocs": "ZJDB-261128-000123",
+      "materialCode": "1005QT00142",
+      "materialName": "Neutral busbar_L 30way",
+      "specification": "BRU53701",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "จักรกฤษ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | CJ-01-06B (Purchased parts warehouse) | CH-01-14D (Customer Supplied Material Warehouse) | CH-01-14E (Purchased parts warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CJ-01-11A (Purchased parts warehouse) | CJ-01-01B (Purchased parts warehouse) | CH-02-13C (Purchased parts warehouse) | CE-03-04B (Customer Supplied Material Warehouse) | CE-03-03B (Customer Supplied Material Warehouse) | Public area (Purchased parts warehouse)",
+      "lotSummary": "2026083001, 2026090701, 2026091201, 2026090201, 2026091202, 2026092302, 2026100999, 2026101701, 2026110502, 2026110503, 2026112401, 2026112502, 2026112503",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 09:22:06",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-07431",
       "requestDate": "01/12/2026 09:13:26",
