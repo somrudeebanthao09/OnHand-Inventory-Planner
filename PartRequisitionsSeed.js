@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T05:28:54.094Z",
+  "updatedAt": "2026-12-01T06:24:18.426Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-58044",
+      "requestDate": "01/12/2026 13:24:17",
+      "requestedAt": "01/12/2026 13:24:17",
+      "moNumber": "MO-20261112-003404",
+      "ppbomNumber": "PPBOM-20261112-003687",
+      "directTransferDocs": "",
+      "materialCode": "1005QT00722",
+      "materialName": "POLYBAG 200X270 PLAIN",
+      "specification": "659126",
+      "requestQty": 18,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "จักรกฤษ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "CC-01-01A (Customer Supplied Material Warehouse) | CI-01-04D (Customer Supplied Material Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse)",
+      "lotSummary": "2026083001",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 13:24:17",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-26184",
       "requestDate": "01/12/2026 09:22:05",
