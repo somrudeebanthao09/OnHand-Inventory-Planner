@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T01:31:49.512Z",
+  "updatedAt": "2026-12-01T01:35:14.052Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-40045",
+      "requestDate": "01/12/2026 08:33:59",
+      "requestedAt": "01/12/2026 08:33:59",
+      "moNumber": "MO-20261128-004213",
+      "ppbomNumber": "PPBOM-20261128-004568",
+      "directTransferDocs": "ZJDB-261128-000122, ZJDB-261128-000123",
+      "materialCode": "1005QT00186",
+      "materialName": "Banner for Project",
+      "specification": "BRU63102",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "CI-02-09B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse)",
+      "lotSummary": "2026083001, 2026100999",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 08:33:59",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-05463",
       "requestDate": "01/12/2026 08:30:04",
