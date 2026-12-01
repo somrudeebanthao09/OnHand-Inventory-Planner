@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T02:06:12.670Z",
+  "updatedAt": "2026-12-01T02:13:28.052Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-07431",
+      "requestDate": "01/12/2026 09:13:26",
+      "requestedAt": "01/12/2026 09:13:26",
+      "moNumber": "MO-20261128-004213",
+      "ppbomNumber": "PPBOM-20261128-004568",
+      "directTransferDocs": "ZJDB-261128-000122",
+      "materialCode": "1005QT00196",
+      "materialName": "Carton 750",
+      "specification": "BRU53769",
+      "requestQty": 4,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "จักรกฤษ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | FR001 (Customer Supplied Material Warehouse) | CH-04-06A (Customer Supplied Material Warehouse) | CG-03-09A (Customer Supplied Material Warehouse) | CG-03-05B (Customer Supplied Material Warehouse) | CH-04-02B (Customer Supplied Material Warehouse) | CG-03-08A (Customer Supplied Material Warehouse) | CI-04-09A (Customer Supplied Material Warehouse) | CG-03-06A (Customer Supplied Material Warehouse) | CI-08-11B (Customer Supplied Material Warehouse) | CI-08-12A (Customer Supplied Material Warehouse) | CI-06-07B (Customer Supplied Material Warehouse) | CI-08-03A (Customer Supplied Material Warehouse) | Public area (Defective Warehouse) | CE-03-09B (Customer Supplied Material Warehouse) | Public area (Scrap Warehouse) | Public area (Customer Supplied Material Warehouse) | CH-03-16A (Customer Supplied Material Warehouse) | CI-07-10B (Customer Supplied Material Warehouse) | CH-04-10A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026092901, 2026100299, 2026091401, 2026110301, 2026110401, 2026110701, 2026111401",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 09:13:27",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-43419",
       "requestDate": "01/12/2026 08:47:23",
