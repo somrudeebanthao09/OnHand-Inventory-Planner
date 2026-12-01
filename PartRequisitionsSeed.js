@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T09:28:54.213Z",
+  "updatedAt": "2026-12-01T10:49:41.931Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-81962",
+      "requestDate": "01/12/2026 17:49:41",
+      "requestedAt": "01/12/2026 17:49:41",
+      "moNumber": "MO-20261130-004312",
+      "ppbomNumber": "PPBOM-20261130-004665",
+      "directTransferDocs": "ZJDB-261130-000052",
+      "materialCode": "1005QT00154",
+      "materialName": "Recepticle",
+      "specification": "BRU53691",
+      "requestQty": 86,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "Public area (Defective Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Semi-finished Product Warehouse-Waiting Bending) | Public area (Semi-finished Product Warehouse-Waiting Assembly) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | Public area (Customer Supplied Material Warehouse) | CD-01-03B (Customer Supplied Material Warehouse) | CI-02-06A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026090501, 2026090701, 2026090702, 2026090703, 2026090704, 2026090705, 2026090706, 2026090707, 2026090801, 2026090802, 2026090901, 2026090902, 2026090908, 2026100701, 2026111601, 2026090903, 2026090904, 2026090905, 2026090906, 2026090907, 2026090909, 2026091001, 2026112501, 2026112601, 2026112701",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 17:49:41",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-49465",
       "requestDate": "01/12/2026 15:44:08",
