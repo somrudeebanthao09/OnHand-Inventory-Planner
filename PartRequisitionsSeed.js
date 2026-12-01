@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T07:45:30.709Z",
+  "updatedAt": "2026-12-01T07:56:50.303Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-10231",
+      "requestDate": "01/12/2026 14:56:49",
+      "requestedAt": "01/12/2026 14:56:49",
+      "moNumber": "MO-20261130-004277",
+      "ppbomNumber": "PPBOM-20261130-004630",
+      "directTransferDocs": "ZJDB-261130-000014",
+      "materialCode": "1005QT00338",
+      "materialName": "BUSBAR 18",
+      "specification": "75170121AA",
+      "requestQty": 23,
+      "unit": "Set",
+      "reason": "เบิกเพิ่มตามใบสั่งผลิต (MO)",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "FR059 (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | FR056 (Customer Supplied Material Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CD-01-02A (Customer Supplied Material Warehouse) | CO-04-09B (Customer Supplied Material Warehouse) | CC-08-05A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026100299, 2026090701, 2026100201, 2026102201, 2026102601",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 14:56:50",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-30575",
       "requestDate": "01/12/2026 14:45:29",
