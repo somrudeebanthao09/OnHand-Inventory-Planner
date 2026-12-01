@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T07:36:26.675Z",
+  "updatedAt": "2026-12-01T07:45:30.709Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-30575",
+      "requestDate": "01/12/2026 14:45:29",
+      "requestedAt": "01/12/2026 14:45:29",
+      "moNumber": "MO-20261130-004312",
+      "ppbomNumber": "PPBOM-20261130-004665",
+      "directTransferDocs": "ZJDB-261130-000052",
+      "materialCode": "1005QT00635",
+      "materialName": "Main breaker label 100A",
+      "specification": "75503802AA",
+      "requestQty": 1,
+      "unit": "Set",
+      "reason": "เบิกเพิ่มตามใบสั่งผลิต (MO)",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CI-02-03E (Customer Supplied Material Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CI-01-01C (Customer Supplied Material Warehouse) | CI-01-04A (Customer Supplied Material Warehouse) | Public area (Semi-finished Product Warehouse-Waiting Assembly) | Public area (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026112103, 2026090701, 2026090702, 2026090901",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 14:45:30",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-86463",
       "requestDate": "01/12/2026 14:36:25",
