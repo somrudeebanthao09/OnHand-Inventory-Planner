@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T01:41:25.869Z",
+  "updatedAt": "2026-12-01T01:47:24.088Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-43419",
+      "requestDate": "01/12/2026 08:47:23",
+      "requestedAt": "01/12/2026 08:47:23",
+      "moNumber": "MO-20261128-004213",
+      "ppbomNumber": "PPBOM-20261128-004568",
+      "directTransferDocs": "ZJDB-261128-000122",
+      "materialCode": "1005QT00212",
+      "materialName": "Banner for Diffuse",
+      "specification": "BRU53758",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | CQ-02-15B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CD-01-01A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026110901",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 08:47:23",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-40045",
       "requestDate": "01/12/2026 08:33:59",
