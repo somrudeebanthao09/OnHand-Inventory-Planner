@@ -10784,6 +10784,49 @@
       return;
     }
 
+    const dtDocMap = window.PRODUCTION_EXECUTION_SEED?.directTransferDocsByDoc || {};
+    const prList = (typeof partRequisitionsList !== 'undefined' && Array.isArray(partRequisitionsList) && partRequisitionsList.length)
+      ? partRequisitionsList
+      : (window.PART_REQUISITIONS_SEED?.items || []);
+    const getIssuedLotsHtml = (it) => {
+      const codeUpper = String(it.materialCode || '').trim().toUpperCase();
+      if (!codeUpper) return '';
+      const lotQtyMap = new Map();
+      const addLot = (lotRaw, q) => {
+        const lot = String(lotRaw || '').trim();
+        if (!lot) return;
+        lotQtyMap.set(lot, (lotQtyMap.get(lot) || 0) + n(q));
+      };
+      const docIds = String(it.directTransferDocs || mo.directTransferDocs || '').split(/[,;\s]+/).map(s => s.trim()).filter(Boolean);
+      docIds.forEach(docNo => {
+        const d = dtDocMap[docNo];
+        if (!d || !Array.isArray(d.items)) return;
+        d.items.forEach(x => {
+          if (String(x.materialCode || '').trim().toUpperCase() === codeUpper) {
+            addLot(x.lotNumber || x.lot, x.qty);
+          }
+        });
+      });
+      const moUpper = String(mo.moNumber || '').trim().toUpperCase();
+      if (moUpper && !lotQtyMap.size) {
+        prList.forEach(r => {
+          if (!r || r.deleted || r.status !== 'issued') return;
+          if (String(r.moNumber || '').trim().toUpperCase() !== moUpper) return;
+          if (String(r.materialCode || '').trim().toUpperCase() !== codeUpper) return;
+          if (Array.isArray(r.locations)) {
+            r.locations.forEach(l => {
+              if (l?.lot) String(l.lot).split(',').map(s => s.trim()).filter(Boolean).forEach(lt => addLot(lt, l.qty));
+            });
+          }
+        });
+      }
+      if (!lotQtyMap.size) return '';
+      const chips = [...lotQtyMap.entries()].map(([lot, q]) =>
+        `<span style="display:inline-block;padding:1px 5px;border-radius:4px;background:#ecfeff;border:1px solid #a5f3fc;color:#0e7490;font-size:9.5px;font-weight:700;font-family:ui-monospace,Consolas,monospace">${esc(lot)}${q > 0 ? ` (${fmtQty(q)})` : ''}</span>`
+      ).join(' ');
+      return `<div style="margin-top:3px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px;line-height:1.25">🏷️ ${chips}</div>`;
+    };
+
     const rowsHtml = displayItems.map((it, idx) => {
       const ppbomQty = n(it.ppbomIssuedQty);
       const ppbomDemandQty = n(it.ppbomDemandQty) || n(it.demandQty);
@@ -10869,6 +10912,7 @@
         <td class="num" style="padding:8px 5px;background:#f0fdf4;font-weight:800;font-size:13px;color:${it.issuedQty > 0 ? '#15803d' : (it.rollCoveredMode ? '#0369a1' : '#64748b')};overflow:hidden">
           <div style="white-space:nowrap">${fmtQty(it.issuedQty)} <span style="font-size:10.5px;font-weight:600">${esc(it.unit)}</span></div>
           ${zjdbDocTag}
+          ${getIssuedLotsHtml(it)}
         </td>
         <td class="num" style="padding:8px 5px;background:#eff6ff;font-weight:800;font-size:13px;color:${!it.hasPpBomIssueData ? '#94a3b8' : (ppbomMissingQty <= 1e-5 ? '#1d4ed8' : (ppbomQty > 0 ? '#b45309' : '#dc2626'))};overflow:hidden">
           <div style="white-space:nowrap">${it.hasPpBomIssueData ? `${fmtQty(ppbomQty)} / ${fmtQty(ppbomDemandQty)}` : '—'} <span style="font-size:10.5px;font-weight:600">${it.hasPpBomIssueData ? esc(it.unit) : ''}</span></div>
