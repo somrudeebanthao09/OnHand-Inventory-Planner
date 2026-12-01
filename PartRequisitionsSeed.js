@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-01T07:29:09.639Z",
+  "updatedAt": "2026-12-01T07:36:26.675Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261201-86463",
+      "requestDate": "01/12/2026 14:36:25",
+      "requestedAt": "01/12/2026 14:36:25",
+      "moNumber": "MO-20261130-004308",
+      "ppbomNumber": "PPBOM-20261130-004660",
+      "directTransferDocs": "ZJDB-261130-000044, ZJDB-261130-000043",
+      "materialCode": "1005QT00865",
+      "materialName": "BLANK LABEL STICKER SIZE12X12 OFFER1",
+      "specification": "51150308",
+      "requestQty": 4000,
+      "unit": "PCS",
+      "reason": "เบิกเพิ่มตามใบสั่งผลิต (MO)",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "CI-01-01C (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse)",
+      "lotSummary": "2026083001, 2026111301",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "01/12/2026 14:36:26",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261201-58044",
       "requestDate": "01/12/2026 13:24:17",
