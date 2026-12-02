@@ -1,12 +1,12 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-02T00:16:55.346Z",
+  "updatedAt": "2026-12-02T01:09:15.098Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
   "apiTokens": {
-    "req": "",
-    "wh": "42ac95b4-8145-477b-b697-0f13ed4025eeeda338901235496e909e480ae175272e",
-    "expiresAt": 1796192209135
+    "req": "3a707572-02ea-40c3-ab9c-7a43739de7055b111dc72f104a5bad4ceb2630a3e9c0",
+    "wh": "af771b89-48c8-4c90-a1be-a5350f04f75b7399b65759594baaa0226d5c9ac561aa",
+    "expiresAt": 1796192230188
   },
   "staffRoster": {
     "sheetName": "PartStaff",
@@ -418,7 +418,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "01/12/2026 21:05:14",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "01/12/2026 21:05:14",
+      "updatedAt": "02/12/2026 08:09:15",
       "photoTakenAt": "01/12/2026 21:05:14",
       "locationsJson": "[{\"location\":\"Public area\",\"qty\":27,\"lot\":\"2026083001, 2026093001, 2026100701, 2026101701, 2026101901, 2026101902, 2026110301, 2026110901, 2026111001, 2026111101, 2026112101\"}]",
       "issuerUsername": "wh",
@@ -431,7 +431,7 @@ window.PART_REQUISITIONS_SEED = {
       "kingdeeTransferToWh": "",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if",
       "deleted": false,
       "deletedAt": "",
       "photoAttachmentUrl": ""
