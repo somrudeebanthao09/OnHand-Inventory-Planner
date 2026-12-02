@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-02T01:27:38.597Z",
+  "updatedAt": "2026-12-02T01:31:27.756Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261202-86996",
+      "requestDate": "02/12/2026 08:31:26",
+      "requestedAt": "02/12/2026 08:31:26",
+      "moNumber": "MO-20261130-004313",
+      "ppbomNumber": "PPBOM-20261130-004666",
+      "directTransferDocs": "ZJDB-261130-000054",
+      "materialCode": "1005QT00363",
+      "materialName": "CARTON 600 Classic",
+      "specification": "75503789AA",
+      "requestQty": 2,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "จักรกฤษ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "Public area (Defective Warehouse) | Public area (Scrap Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026093001, 2026100701, 2026101701, 2026101901, 2026101902, 2026110301, 2026110901, 2026111001, 2026111101, 2026112101, 2026100501, 2026111806, 2026111801, 2026111810, 2026112601, 2026092901, 2026093002, 2026100299, 2026112602, 2026112603, 2026112604, 2026112605, 2026112606",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "02/12/2026 08:31:26",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261202-98477",
       "requestDate": "02/12/2026 08:18:17",
