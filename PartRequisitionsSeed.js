@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-02T02:11:19.146Z",
+  "updatedAt": "2026-12-02T02:13:54.846Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -52,17 +52,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 7,
+          "lot": "2026083001, 2026093001, 2026100701, 2026101701, 2026101901, 2026101902, 2026110301, 2026110901, 2026111001, 2026111101, 2026112101"
+        }
+      ],
+      "locationsSummary": "Loc#1: Public area (7 PCS) [Lot: 2026083001, 2026093001, 2026100701, 2026101701, 2026101901, 2026101902, 2026110301, 2026110901, 2026111001, 2026111101, 2026112101]",
       "onHandLocation": "Public area (Defective Warehouse) | Public area (Scrap Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Customer Supplied Material Warehouse)",
-      "lotSummary": "2026083001, 2026093001, 2026100701, 2026101701, 2026101901, 2026101902, 2026110301, 2026110901, 2026111001, 2026111101, 2026112101, 2026100501, 2026111806, 2026111801, 2026111810, 2026112601, 2026092901, 2026093002, 2026100299, 2026112602, 2026112603, 2026112604, 2026112605, 2026112606",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026083001, 2026093001, 2026100701, 2026101701, 2026101901, 2026101902, 2026110301, 2026110901, 2026111001, 2026111101, 2026112101",
+      "issuerName": "ธนวัฒน์",
+      "issuedAt": "02/12/2026 09:13:48",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "02/12/2026 09:05:32",
-      "photoTakenAt": ""
+      "updatedAt": "02/12/2026 09:13:48",
+      "photoTakenAt": "02/12/2026 09:13:48",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261202-32282.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261202-42546",
