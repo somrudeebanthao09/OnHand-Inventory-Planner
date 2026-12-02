@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-02T16:57:33.455Z",
+  "snapshotAt": "2026-12-02T17:19:35.118Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 18459,
   "orders": [
