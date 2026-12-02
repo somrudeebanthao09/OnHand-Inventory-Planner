@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-02T01:34:48.866Z",
+  "updatedAt": "2026-12-02T01:45:43.305Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261202-42546",
+      "requestDate": "02/12/2026 08:45:41",
+      "requestedAt": "02/12/2026 08:45:41",
+      "moNumber": "MO-20261130-004313",
+      "ppbomNumber": "PPBOM-20261130-004666",
+      "directTransferDocs": "ZJDB-261130-000054, ZJDB-261130-000053",
+      "materialCode": "1005QT00161",
+      "materialName": "Shroud EZ100",
+      "specification": "75170102AA",
+      "requestQty": 6,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (H9 Assembly-Workshop Warehouse)",
+      "lotSummary": "2026110701",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "02/12/2026 08:45:42",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261202-86996",
       "requestDate": "02/12/2026 08:31:26",
