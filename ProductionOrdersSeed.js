@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-02T04:59:13.787Z",
+  "snapshotAt": "2026-12-02T05:02:53.076Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 18437,
   "orders": [
@@ -1570,7 +1570,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6001BZ00023",
       "productName": "EPTFixed ContactC Plating Packing(Thailand)LOOP LINE TERM-LOW",
       "department": "Electrical Post-Processing Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5004BM00082",
       "materialName": "EPTFixed ContactC Plating(Thailand)LOOP LINE TERM-LOW",
