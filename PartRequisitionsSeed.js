@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-03T07:49:39.361Z",
+  "updatedAt": "2026-12-03T08:48:54.723Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261203-35393",
+      "requestDate": "03/12/2026 15:48:54",
+      "requestedAt": "03/12/2026 15:48:54",
+      "moNumber": "MO-20261202-004391",
+      "ppbomNumber": "PPBOM-20261202-004750",
+      "directTransferDocs": "ZJDB-261202-000006",
+      "materialCode": "1005QT00290",
+      "materialName": "BASE 2 + 2",
+      "specification": "75170029AA",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "งานเสีย/NG ในไลน์ผลิต",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | CO-04-02A (Customer Supplied Material Warehouse) | CQ-02-10A (Customer Supplied Material Warehouse) | CQ-04-10B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | Public area (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026100701, 2026110701, 2026111403, 2026111404, 2026112401",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "03/12/2026 15:48:55",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261203-93674",
       "requestDate": "03/12/2026 13:28:12",
