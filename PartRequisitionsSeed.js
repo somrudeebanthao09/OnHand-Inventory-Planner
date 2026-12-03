@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-03T08:48:54.723Z",
+  "updatedAt": "2026-12-03T08:51:37.775Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261203-98648",
+      "requestDate": "03/12/2026 15:51:38",
+      "requestedAt": "03/12/2026 15:51:38",
+      "moNumber": "MO-20261202-004391",
+      "ppbomNumber": "PPBOM-20261202-004750",
+      "directTransferDocs": "ZJDB-261202-000006",
+      "materialCode": "1005QT00507",
+      "materialName": "DOLLY COVER 2 + 10, 10 WAY",
+      "specification": "NVE96525",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CF-03-06A (Customer Supplied Material Warehouse)",
+      "lotSummary": "20261102, 2026111901, 2026112401, 2026112402, 2026112403, 2026112404, 2026112405, 2026112406, 2026112407",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "03/12/2026 15:51:38",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261203-35393",
       "requestDate": "03/12/2026 15:48:54",
