@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-03T05:49:39.364Z",
+  "updatedAt": "2026-12-03T06:28:13.022Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261203-93674",
+      "requestDate": "03/12/2026 13:28:12",
+      "requestedAt": "03/12/2026 13:28:12",
+      "moNumber": "MO-20261202-004391",
+      "ppbomNumber": "PPBOM-20261202-004750",
+      "directTransferDocs": "ZJDB-261202-000006, ZJDB-261202-000004",
+      "materialCode": "1005QT00763",
+      "materialName": "Schneider carton label",
+      "specification": "75503737AA",
+      "requestQty": 2000,
+      "unit": "PCS",
+      "reason": "งานเสีย/NG ในไลน์ผลิต",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "Public area (Defective Warehouse) | Public area (Scrap Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CI-01-12B (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026091401, 2026091701, 2026091702, 2026093001, 2026093002, 2026100702, 2026101601, 2026102402, 2026100504, 2026100701, 2026102401, 2026111001, 2026112701",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "03/12/2026 13:28:13",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261203-12711",
       "requestDate": "03/12/2026 08:03:32",
