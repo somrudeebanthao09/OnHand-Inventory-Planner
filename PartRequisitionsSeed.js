@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-03T00:18:58.814Z",
+  "updatedAt": "2026-12-03T00:26:18.413Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -81,17 +81,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "CC-04-05A",
+          "qty": 8,
+          "lot": "2026083001"
+        }
+      ],
+      "locationsSummary": "Loc#1: CC-04-05A (8 PCS) [Lot: 2026083001]",
       "onHandLocation": "CC-04-05A (Customer Supplied Material Warehouse) | Public area (Defective Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CD-01-06B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CJ-01-01B (Customer Supplied Material Warehouse) | CC-03-12A (Customer Supplied Material Warehouse) | Public area (Scrap Warehouse)",
-      "lotSummary": "2026083001, 2026093001, 2026110301, 2026100299, 2026100501",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026083001",
+      "issuerName": "อธิเบศ",
+      "issuedAt": "03/12/2026 07:26:15",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "03/12/2026 07:17:06",
-      "photoTakenAt": ""
+      "updatedAt": "03/12/2026 07:26:15",
+      "photoTakenAt": "03/12/2026 07:26:15",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261203-26844.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261203-07132",
@@ -110,17 +119,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "CC-03-01A",
+          "qty": 8,
+          "lot": "2026083001"
+        }
+      ],
+      "locationsSummary": "Loc#1: CC-03-01A (8 PCS) [Lot: 2026083001]",
       "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | CC-06-10B (Customer Supplied Material Warehouse) | CC-03-01A (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | Public area (Defective Warehouse) | CJ-01-06A (Customer Supplied Material Warehouse)",
-      "lotSummary": "20261102, 2026083001, 2026110301",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026083001",
+      "issuerName": "อธิเบศ",
+      "issuedAt": "03/12/2026 07:23:42",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "03/12/2026 07:16:47",
-      "photoTakenAt": ""
+      "updatedAt": "03/12/2026 07:23:42",
+      "photoTakenAt": "03/12/2026 07:23:42",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261203-07132.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261203-83200",
