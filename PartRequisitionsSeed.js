@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-03T00:17:06.615Z",
+  "updatedAt": "2026-12-03T00:18:58.814Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261203-78706",
+      "requestDate": "03/12/2026 07:17:58",
+      "requestedAt": "03/12/2026 07:17:58",
+      "moNumber": "MO-20261201-004362",
+      "ppbomNumber": "PPBOM-20261201-004721",
+      "directTransferDocs": "ZJDB-261201-000042",
+      "materialCode": "1005QT00494",
+      "materialName": "DBS15/2 END CAP WH CSL",
+      "specification": "827006",
+      "requestQty": 2,
+      "unit": "PCS",
+      "reason": "งานเสีย/NG ในไลน์ผลิต",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CH-09-09A (Customer Supplied Material Warehouse) | CF-08-06B (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "03/12/2026 07:17:58",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261203-26844",
       "requestDate": "03/12/2026 07:17:06",
