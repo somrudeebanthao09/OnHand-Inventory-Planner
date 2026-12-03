@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-02T23:13:51.201Z",
+  "updatedAt": "2026-12-03T00:16:46.930Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261203-07132",
+      "requestDate": "03/12/2026 07:16:46",
+      "requestedAt": "03/12/2026 07:16:46",
+      "moNumber": "MO-20261201-004362",
+      "ppbomNumber": "PPBOM-20261201-004721",
+      "directTransferDocs": "ZJDB-261201-000042",
+      "materialCode": "1005QT00465",
+      "materialName": "DBF15/71 EARTH BSBAR LNG 1-28",
+      "specification": "826643",
+      "requestQty": 8,
+      "unit": "PCS",
+      "reason": "งานเสีย/NG ในไลน์ผลิต",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | CC-06-10B (Customer Supplied Material Warehouse) | CC-03-01A (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | Public area (Defective Warehouse) | CJ-01-06A (Customer Supplied Material Warehouse)",
+      "lotSummary": "20261102, 2026083001, 2026110301",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "03/12/2026 07:16:47",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261203-83200",
       "requestDate": "03/12/2026 02:59:42",
