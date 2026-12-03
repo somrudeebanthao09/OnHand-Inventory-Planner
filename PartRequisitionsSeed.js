@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-03T09:14:53.316Z",
+  "updatedAt": "2026-12-03T09:20:00.028Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -102,17 +102,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "ไม่ระบุ Location",
+          "qty": 1,
+          "lot": "20261102"
+        }
+      ],
+      "locationsSummary": "Loc#1: ไม่ระบุ Location (1 PCS) [Lot: 20261102]",
       "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CF-03-06A (Customer Supplied Material Warehouse)",
-      "lotSummary": "20261102, 2026111901, 2026112401, 2026112402, 2026112403, 2026112404, 2026112405, 2026112406, 2026112407",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "20261102",
+      "issuerName": "สาวิตรี",
+      "issuedAt": "03/12/2026 16:19:56",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "03/12/2026 15:51:38",
-      "photoTakenAt": ""
+      "updatedAt": "03/12/2026 16:19:56",
+      "photoTakenAt": "03/12/2026 16:19:56",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261203-98648.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261203-35393",
