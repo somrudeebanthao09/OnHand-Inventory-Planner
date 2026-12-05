@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-05T01:49:49.738Z",
+  "updatedAt": "2026-12-05T01:52:07.332Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261205-25757",
+      "requestDate": "05/12/2026 08:52:04",
+      "requestedAt": "05/12/2026 08:52:04",
+      "moNumber": "1203",
+      "ppbomNumber": "",
+      "directTransferDocs": "",
+      "materialCode": "1005CY00016",
+      "materialName": "BUSWAY BASE 2 + 2 WAY",
+      "specification": "BRU30900",
+      "requestQty": 7,
+      "unit": "PCS",
+      "reason": "มีใน BOM แต่ไม่โดน Direct Transfer (ZJDB)",
+      "requesterName": "จักรกฤษ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Defective Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CO-05-15A (Customer Supplied Material Warehouse) | Public area (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026103199, 2026111301, 2026111701, 2026111702, 2026120401",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "05/12/2026 08:52:05",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261205-90025",
       "requestDate": "05/12/2026 08:49:49",
