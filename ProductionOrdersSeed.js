@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-06T00:13:14.753Z",
+  "snapshotAt": "2026-12-06T00:33:15.802Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 19791,
   "orders": [
@@ -3508,8 +3508,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 935,
-      "wipQty": 541,
+      "consumedQty": 955,
+      "wipQty": 521,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-12-05 15:57:56"
     },
@@ -35638,8 +35638,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 2940,
-      "wipQty": 760,
+      "consumedQty": 2960,
+      "wipQty": 740,
       "issuingWarehouse": "Automobile Semi-finished Product Warehouse-Waiting Packaging",
       "requiredTime": "2026-12-03 09:29:20"
     },
