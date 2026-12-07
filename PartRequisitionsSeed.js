@@ -1,12 +1,12 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-06T16:24:03.334Z",
+  "updatedAt": "2026-12-07T03:00:22.535Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
   "apiTokens": {
-    "req": "1f97b710-bed6-448b-8424-f0e2aece15050d8f238b03a049e981998de447de3ae2",
-    "wh": "c31a74cf-54d2-4902-9eb1-a3bd586a6a9bfa7ae3166a754363bd76cbef0bd2c73f",
-    "expiresAt": 1796594413383
+    "req": "f3fd5d18-8273-4cb4-be36-1b6d10768a233847b76bb8214bcc8a77e776df6e7da7",
+    "wh": "0446bfa7-c4ec-4ffc-b78c-f705200f82eb1c4f8b6ec96a4976acccf3cdd5215cc9",
+    "expiresAt": 1796626855089
   },
   "staffRoster": {
     "sheetName": "PartStaff",
