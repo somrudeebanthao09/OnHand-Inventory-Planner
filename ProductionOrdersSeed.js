@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-07T16:04:17.247Z",
+  "snapshotAt": "2026-12-07T16:25:02.761Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 20686,
   "orders": [
@@ -47758,8 +47758,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 2540.3345,
-      "wipQty": 2946.28838,
+      "consumedQty": 2750.4785,
+      "wipQty": 2736.14438,
       "issuingWarehouse": "Raw Material Warehouse",
       "requiredTime": "2026-12-01 17:05:51"
     },
@@ -47818,8 +47818,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 2528.459,
-      "wipQty": 2628.55118,
+      "consumedQty": 2736.011,
+      "wipQty": 2420.99918,
       "issuingWarehouse": "Raw Material Warehouse",
       "requiredTime": "2026-12-01 16:59:46"
     },
