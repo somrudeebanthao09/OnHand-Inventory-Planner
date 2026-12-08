@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-08T00:45:34.891Z",
+  "snapshotAt": "2026-12-08T01:05:29.522Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 20686,
   "orders": [
@@ -2458,8 +2458,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 726,
-      "wipQty": 804,
+      "consumedQty": 1266,
+      "wipQty": 264,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-07 09:25:09"
     },
@@ -2488,8 +2488,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 726,
-      "wipQty": 804,
+      "consumedQty": 1266,
+      "wipQty": 264,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-12-07 09:25:09"
     },
@@ -318838,8 +318838,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 4575,
-      "wipQty": 2593,
+      "consumedQty": 5529,
+      "wipQty": 1639,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-10-29 16:29:57"
     },
