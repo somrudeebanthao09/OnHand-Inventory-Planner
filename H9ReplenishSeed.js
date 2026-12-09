@@ -1,6 +1,38 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T08:32:10.818Z",
+  "updatedAt": "2026-12-09T08:45:01.111Z",
   "items": [
+    {
+      "repId": "H9R-20261209-98553",
+      "requestDate": "09/12/2026 15:44:01",
+      "requestedAt": "09/12/2026 15:45:00",
+      "materialCode": "1005QT00527",
+      "materialName": "EARTH PAD 100A",
+      "specification": "75170130AA",
+      "h9Location": "H9-L2-03 (ชั้น 2 · ช่อง 3)",
+      "requestQty": 27,
+      "unit": "EA",
+      "staffName": "นิตยา",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 3,
+          "lot": "2026090902"
+        },
+        {
+          "location": "CH-02-08B",
+          "qty": 24,
+          "lot": "2026120301"
+        }
+      ],
+      "locationsSummary": "#1: Public area (3 EA) [Lot: 2026090902] | #2: CH-02-08B (24 EA) [Lot: 2026120301]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "09/12/2026 15:45:00"
+    },
     {
       "repId": "H9R-20261209-93178",
       "requestDate": "09/12/2026 15:30:21",
