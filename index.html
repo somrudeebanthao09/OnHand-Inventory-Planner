@@ -2899,23 +2899,86 @@
         </div>
       </div>
 
-      <!-- PAGE: เติมสต็อค H9 (CK032) — แสดงเฉพาะ Warehouse -->
+      <!-- PAGE: เติมสต็อค H9 (CK032) — แสดงเฉพาะ Warehouse & Admin -->
       <section class="page" id="page-h9-replenish">
-        <div class="title-row" style="align-items:flex-start;margin-bottom:12px">
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+        <style>
+          #page-h9-replenish * { box-sizing: border-box; }
+          #page-h9-replenish .h9-rep-cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+          }
+          #page-h9-replenish .h9-rep-form-grid {
+            display: grid;
+            grid-template-columns: minmax(160px, 180px) 100px minmax(280px, 1fr) 120px 90px;
+            gap: 12px;
+            align-items: end;
+          }
+          #page-h9-replenish .h9-rep-form-grid > div { min-width: 0; }
+          #page-h9-replenish .h9-rep-bin-row {
+            display: grid;
+            grid-template-columns: minmax(180px, 1.6fr) minmax(95px, 0.8fr) minmax(130px, 1.1fr) 40px;
+            gap: 8px;
+            align-items: center;
+          }
+          #page-h9-replenish .h9-rep-bin-row input { width: 100%; min-width: 0; }
+          #page-h9-replenish .h9-rep-meta-grid {
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.5fr);
+            gap: 12px;
+            margin-top: 12px;
+          }
+          #page-h9-replenish .h9-rep-filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+          }
+          #page-h9-replenish #h9RepSearchInput { min-width: 260px; flex: 0 1 320px; height: 38px; }
+          #page-h9-replenish .part-req-mobile-list { display: none; }
+          #page-h9-replenish .part-req-desktop-table-wrap { display: block; }
+          @media (max-width: 960px) {
+            #page-h9-replenish .h9-rep-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            #page-h9-replenish .h9-rep-form-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            #page-h9-replenish .pr-col-part { grid-column: 1 / -1; }
+          }
+          @media (max-width: 768px) {
+            #page-h9-replenish .title-row { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+            #page-h9-replenish .title-row h1 { font-size: 19px !important; }
+            #page-h9-replenish .title-row p { font-size: 13px !important; }
+            #page-h9-replenish #refreshH9RepBtn { width: 100%; justify-content: center; }
+            #page-h9-replenish .h9-rep-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+            #page-h9-replenish .h9-rep-cards .metric { padding: 10px 12px !important; }
+            #page-h9-replenish .h9-rep-cards .metric-icon,
+            #page-h9-replenish .h9-rep-cards .metric-note { display: none !important; }
+            #page-h9-replenish .h9-rep-cards .metric-value { font-size: 21px !important; margin-top: 2px !important; }
+            #page-h9-replenish .h9-rep-bin-row { grid-template-columns: 1fr 96px 40px; gap: 8px; }
+            #page-h9-replenish .h9-rep-bin-row .h9-bin-lot { grid-column: 1 / -1; }
+            #page-h9-replenish .h9-rep-meta-grid { grid-template-columns: 1fr; gap: 10px; }
+            #page-h9-replenish #h9RepSubmitBtn { width: 100%; justify-content: center; }
+            #page-h9-replenish #h9RepSearchInput { width: 100%; min-width: 0 !important; flex: 1 1 100%; }
+            #page-h9-replenish .part-req-mobile-list { display: block; }
+            #page-h9-replenish .part-req-desktop-table-wrap { display: none; }
+          }
+        </style>
+        <div class="title-row" style="align-items:flex-start;margin-bottom:14px">
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
               <span class="badge" style="background:#0f766e;color:#fff;font-size:12.5px">🔄 เติมสต็อค H9 (ปลายทาง: CK032)</span>
               <span class="badge green" id="h9RepSyncStatusBadge" style="font-size:12px">🔗 เชื่อมต่อ Google Sheet (H9Replenish) &amp; Direct Transfer CK032</span>
             </div>
-            <h1>🔄 เติมสต็อค H9 (ย้ายเข้าคลัง CK032)</h1>
-            <p>สำหรับคลัง Warehouse บันทึกรายการย้าย Part จาก Bin ต้นทางไปคลัง H9 (CK032) พร้อมสั่ง Direct Transfer ใน Kingdee และติดตามสถานะเรียบร้อย/ไม่สำเร็จแบบเรียลไทม์</p>
+            <h1 style="margin:0 0 4px">🔄 เติมสต็อค H9 (ย้ายเข้าคลัง CK032)</h1>
+            <p style="margin:0">สำหรับคลัง Warehouse บันทึกรายการย้าย Part จาก Bin ต้นทางไปคลัง H9 (CK032) พร้อมสั่ง Direct Transfer ใน Kingdee และติดตามสถานะเรียบร้อย/ไม่สำเร็จแบบเรียลไทม์</p>
           </div>
-          <div class="row-actions" style="align-items:center;flex-wrap:wrap;gap:6px">
+          <div class="row-actions" style="align-items:center;flex-wrap:wrap;gap:6px;flex-shrink:0">
             <button class="btn primary" id="refreshH9RepBtn" type="button">↻ รีเฟรชสถานะ</button>
           </div>
         </div>
 
-        <div class="part-req-cards" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px">
+        <div class="h9-rep-cards">
           <div class="card metric" style="padding:12px 16px;cursor:pointer" id="h9RepCardAll">
             <div class="metric-top"><span>รายการทั้งหมด</span><span class="metric-icon">📋</span></div>
             <div class="metric-value" id="h9RepMetricTotal" style="font-size:24px">0</div>
@@ -2951,23 +3014,7 @@
           </div>
 
           <form id="h9ReplenishForm">
-            <style>
-              #page-h9-replenish .part-req-form-grid {
-                display: grid;
-                grid-template-columns: 165px 105px minmax(260px, 2.2fr) 115px 90px;
-                gap: 10px;
-                align-items: end;
-              }
-              @media (max-width: 960px) {
-                #page-h9-replenish .part-req-form-grid {
-                  grid-template-columns: 1fr 1fr;
-                }
-                #page-h9-replenish .pr-col-part {
-                  grid-column: 1 / -1;
-                }
-              }
-            </style>
-            <div class="part-req-form-grid">
+            <div class="h9-rep-form-grid">
               <div class="pr-col-date">
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">วัน-เวลา (Datetime) <span style="color:#dc2626">*</span></label>
                 <input type="text" id="h9RepDateInput" class="field" style="width:100%;height:40px;font-size:13px;font-weight:750;font-family:ui-monospace,Consolas,monospace;color:#0f172a" required>
@@ -3005,7 +3052,7 @@
               <div id="h9RepBinRows" style="display:flex;flex-direction:column;gap:8px"></div>
             </div>
 
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">
+            <div class="h9-rep-meta-grid">
               <div>
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">ผู้ทำรายการ (Warehouse) <span style="color:#dc2626">*</span></label>
                 <input type="text" id="h9RepStaffInput" class="field" placeholder="ชื่อพนักงานคลัง" style="width:100%;height:40px;font-size:14px;font-weight:700" required>
@@ -3025,7 +3072,7 @@
         </div>
 
         <div class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <div class="h9-rep-filter-bar">
             <div style="display:flex;gap:6px;flex-wrap:wrap" id="h9RepStatusTabs">
               <button type="button" class="btn soft active" data-h9tab="all">ทั้งหมด</button>
               <button type="button" class="btn soft" data-h9tab="pending">⏳ รอ Transfer</button>
@@ -17800,7 +17847,6 @@
     if (!wrap) return;
     const row = document.createElement('div');
     row.className = 'h9-rep-bin-row';
-    row.style.cssText = 'display:grid;grid-template-columns:1.5fr 0.9fr 1.2fr auto;gap:8px;align-items:center';
     row.innerHTML = `
       <input type="text" class="field h9-bin-loc" placeholder="Storage Bin ต้นทาง เช่น CC-01-14B หรือ Public area" value="${esc(bin)}" style="height:38px;font-size:13.5px;font-weight:700" required>
       <input type="number" class="field h9-bin-qty" placeholder="จำนวน" min="0.0001" step="any" value="${esc(qty)}" style="height:38px;font-size:13.5px;font-weight:800" required>
