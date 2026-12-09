@@ -25,6 +25,7 @@
   <script src="./BarcodeMasterSeed.js?v=20261118v1"></script>
   <script src="./PartRequisitionsSeed.js?v=20261107v3"></script>
   <script src="./H9ReplenishSeed.js?v=20261209v1"></script>
+  <script src="./H9PartLocationsSeed.js?v=20261209v1"></script>
   <script src="./BomSeed.js?v=20261107v3"></script>
   <style>
     :root{--ink:#17252d;--muted:#718087;--line:#e4e9ea;--paper:#fff;--canvas:#f4f6f8;--teal:#087e78;--teal2:#e6f5f3;--red:#c94848;--redbg:#fff0ef;--amber:#a66b08;--amberbg:#fff6df;--green:#287a55;--greenbg:#eaf6ef;--purple:#6d28d9;--purplebg:#f5f3ff;--nav:#18333a;--shadow:0 6px 24px #23363b0c}
@@ -17712,87 +17713,31 @@
 
   async function ensureH9PartLocationsLoaded() {
     if (h9PartLocLoaded && h9PartLocList.length) return h9PartLocList;
+    if (Array.isArray(window.H9_PART_LOCATIONS_SEED?.items) && window.H9_PART_LOCATIONS_SEED.items.length) {
+      h9PartLocList = window.H9_PART_LOCATIONS_SEED.items;
+    } else {
+      try {
+        const cached = JSON.parse(localStorage.getItem(H9_LOC_CACHE_KEY) || '[]');
+        if (Array.isArray(cached) && cached.length && !h9PartLocList.length) h9PartLocList = cached;
+      } catch (_) {}
+    }
     try {
-      const cached = JSON.parse(localStorage.getItem(H9_LOC_CACHE_KEY) || '[]');
-      if (Array.isArray(cached) && cached.length && !h9PartLocList.length) h9PartLocList = cached;
-    } catch (_) {}
-    const H9_LOC_API_URL = 'https://script.google.com/macros/s/AKfycbw2uGiJeKOy1Lgt8Utupf_LnuMQ70qo5I-XLG3jJk_U477quGu1FSh5JTpka9sJSii1Hg/exec';
-    const parseLvCol = (locStr) => {
-      const m = String(locStr || '').match(/L(\d+)-(\d+)/i);
-      return m ? { lv: Number(m[1]), col: Number(m[2]) } : { lv: '', col: '' };
-    };
-    try {
-      const [dataResp, assignResp, newPartsResp] = await Promise.all([
-        fetch('https://jrh91234.github.io/H9-part-location/js/data.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).catch(() => ''),
-        fetch(H9_LOC_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'getAssignments' }) }).then(r => r.json()).catch(() => null),
-        fetch(H9_LOC_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'getNewParts' }) }).then(r => r.json()).catch(() => null)
-      ]);
-      const baseList = [];
-      if (dataResp) {
-        const w = {};
-        new Function('window', dataResp)(w);
-        if (Array.isArray(w.PARTS)) {
-          for (const p of w.PARTS) {
-            baseList.push({
-              loc: String(p.loc || '').trim(),
-              lv: p.lv || '',
-              col: p.col || '',
-              line: p.line || '',
-              code: String(p.code || '').trim(),
-              spec: String(p.spec || '').trim(),
-              name: String(p.name || '').trim()
-            });
-          }
-        }
+      let freshItems = null;
+      const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+      if (base) {
+        const res = await fetchWithTimeout(`${base}/h9-part-locations`, { cache: 'no-store' }, 4500).then(r => r.json()).catch(() => null);
+        if (res?.ok && Array.isArray(res.items) && res.items.length) freshItems = res.items;
       }
-      if (newPartsResp?.ok && Array.isArray(newPartsResp.data)) {
-        for (const np of newPartsResp.data) {
-          const code = String(np.code || '').trim();
-          if (!code) continue;
-          const lc = parseLvCol(np.loc);
-          baseList.push({
-            loc: String(np.loc || '').trim(),
-            lv: np.lv || lc.lv,
-            col: np.col || lc.col,
-            line: np.line || '',
-            code,
-            spec: String(np.spec || '').trim(),
-            name: String(np.name || '').trim()
-          });
-        }
+      if (!freshItems && typeof callPartReqSharedApi === 'function') {
+        const gasRes = await callPartReqSharedApi('h9_part_locations_list').catch(() => null);
+        if (gasRes?.ok && Array.isArray(gasRes.items) && gasRes.items.length) freshItems = gasRes.items;
       }
-      if (assignResp?.ok && Array.isArray(assignResp.data)) {
-        const byCode = new Map(baseList.filter(p => p.code).map(p => [p.code.toUpperCase(), p]));
-        for (const a of assignResp.data) {
-          const loc = String(a.loc || '').trim();
-          const code = String(a.code || '').trim();
-          if (!loc || !code) continue;
-          const lc = parseLvCol(loc);
-          const existing = byCode.get(code.toUpperCase());
-          if (existing) {
-            existing.loc = loc;
-            if (lc.lv) existing.lv = lc.lv;
-            if (lc.col) existing.col = lc.col;
-          } else {
-            const added = {
-              loc,
-              lv: lc.lv,
-              col: lc.col,
-              line: '',
-              code,
-              spec: String(a.spec || '').trim(),
-              name: String(a.name || '').trim()
-            };
-            baseList.push(added);
-            byCode.set(code.toUpperCase(), added);
-          }
-        }
-      }
-      const filtered = baseList.filter(p => p.loc);
-      if (filtered.length) {
-        h9PartLocList = filtered;
+      if (freshItems && freshItems.length) {
+        h9PartLocList = freshItems;
         h9PartLocLoaded = true;
         try { localStorage.setItem(H9_LOC_CACHE_KEY, JSON.stringify(h9PartLocList)); } catch (_) {}
+      } else if (h9PartLocList.length) {
+        h9PartLocLoaded = true;
       }
     } catch (_) {}
     return h9PartLocList;

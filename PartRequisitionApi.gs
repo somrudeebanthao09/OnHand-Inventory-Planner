@@ -85,6 +85,8 @@ function doPost(e) {
       } else if (params.action === 'h9_replenish_save') {
         const record = JSON.parse(String(params.record || '{}'));
         result = h9ReplenishSave_(session, record);
+      } else if (params.action === 'h9_part_locations_list') {
+        result = { ok: true, items: h9PartLocationsList_() };
       } else {
         throw new Error('UNKNOWN_ACTION');
       }
@@ -1404,4 +1406,21 @@ function h9ReplenishSave_(session, record) {
   const targetRow = existingIdx >= 0 ? existingIdx + 2 : sheet.getLastRow() + 1;
   sheet.getRange(targetRow, 1, 1, headers.length).setValues([values]);
   return { ok: true, item: { ...rowObj, sheetRow: targetRow, locations: locs, deleted: rowObj.deleted === 'TRUE' } };
+}
+
+function h9PartLocationsList_() {
+  const ss = SpreadsheetApp.openById(PART_REQ_API_SPREADSHEET_ID);
+  const sheet = ss.getSheetByName('H9PartLocations');
+  if (!sheet || sheet.getLastRow() <= 1) return [];
+  const rows = partReqApiReadRows_(sheet);
+  return rows.map(r => ({
+    loc: String(r.loc || '').trim(),
+    lv: r.lv || '',
+    col: r.col || '',
+    line: r.line || '',
+    code: String(r.code || '').trim(),
+    spec: String(r.spec || '').trim(),
+    name: String(r.name || '').trim(),
+    grp: String(r.grp || '').trim()
+  })).filter(r => r.loc && r.code);
 }
