@@ -18227,7 +18227,6 @@
             </div>
             <div style="font-size:13.5px;font-weight:800;color:#0f766e">${esc(r.materialCode)} · <span style="color:#0f172a">${esc(r.materialName || '—')}</span></div>
             ${r.specification ? `<div style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:14px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
-            ${displayH9Loc ? `<div style="margin-top:4px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800">📍 โลเคชั่น H9: ${esc(displayH9Loc)}</span></div>` : ''}
             <div style="margin-top:6px;font-size:12.5px;color:#334155">
               <div><b>จำนวน:</b> <strong style="color:#166534">${fmtQty(r.requestQty)} ${esc(unitLabel)}</strong></div>
               <div><b>Bin ต้นทาง:</b> ${locsText}</div>
@@ -18262,7 +18261,6 @@
               <strong style="color:#087e78;font-family:ui-monospace,Consolas,monospace">${esc(r.materialCode)}</strong>
               <div style="font-weight:800;color:#0f172a">${esc(r.materialName || '—')}</div>
               ${r.specification ? `<div style="display:inline-block;margin-top:2px;padding:2px 7px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:13px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
-              ${displayH9Loc ? `<div style="margin-top:3px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:800;padding:2px 7px">📍 H9: ${esc(displayH9Loc)}</span></div>` : ''}
             </td>
             <td style="padding:9px 8px;text-align:right;font-weight:800;color:#166534;font-size:14px">${fmtQty(r.requestQty)} <span class="badge teal" style="font-size:10.5px">${esc(unitLabel)}</span></td>
             <td style="padding:9px 8px;font-size:12px">
