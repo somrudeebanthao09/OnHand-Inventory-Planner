@@ -17867,38 +17867,57 @@
     updateH9RepBadges();
     try { h9RepBroadcast?.postMessage({ record }); } catch (_) {}
 
-    let savedOk = false;
     const relayPromise = fetchWithTimeout(`https://ntfy.sh/${H9_REP_CLOUD_TOPIC}`, {
       method: 'POST',
       body: JSON.stringify(record)
     }, 5000).then(r => Boolean(r?.ok)).catch(() => false);
 
-    try {
-      const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
-      if (base) {
+    const helperPromise = (async () => {
+      try {
+        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+        if (!base) return false;
         const resp = await fetchWithTimeout(`${base}/h9-replenish`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ record })
-        }, 6000);
+        }, 5000);
         const data = await resp.json();
         if (data?.ok) {
-          savedOk = true;
-          if (Array.isArray(data.items)) saveH9RepLocal(data.items);
+          if (Array.isArray(data.items)) {
+            saveH9RepLocal(data.items);
+            renderH9ReplenishTable();
+            updateH9RepBadges();
+          }
+          return true;
         }
-      }
-    } catch (_) {}
+      } catch (_) {}
+      return false;
+    })();
 
-    if (typeof callPartReqSharedApi === 'function') {
+    const gasPromise = (async () => {
+      if (typeof callPartReqSharedApi !== 'function') return false;
       try {
         const res = await callPartReqSharedApi('h9_replenish_save', { record: JSON.stringify(record) });
-        if (res?.ok) savedOk = true;
-      } catch (_) {}
+        return Boolean(res?.ok);
+      } catch (_) { return false; }
+    })();
+
+    // Wait at most 700ms for the fastest channel so Save feels instant, while all 3 finish in background
+    const fastOk = await Promise.race([
+      relayPromise.then(ok => ok || new Promise(() => {})),
+      helperPromise.then(ok => ok || new Promise(() => {})),
+      gasPromise.then(ok => ok || new Promise(() => {})),
+      new Promise(r => setTimeout(() => r(null), 700))
+    ]);
+
+    if (fastOk !== true) {
+      Promise.all([relayPromise, helperPromise, gasPromise]).then(([rOk, hOk, gOk]) => {
+        if (rOk || hOk || gOk) {
+          toast(`✅ ซิงค์ ${record.materialCode} ลง Google Sheet แล้ว`);
+        }
+      }).catch(() => {});
     }
-    if (await relayPromise) savedOk = true;
-    renderH9ReplenishTable();
-    updateH9RepBadges();
-    return savedOk;
+    return fastOk === true;
   }
 
   function isH9RepDone(r) {
@@ -18455,7 +18474,9 @@
 
     el('h9ReplenishForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      await ensureH9PartLocationsLoaded();
+      if (!h9PartLocList.length) {
+        await Promise.race([ensureH9PartLocationsLoaded(), new Promise(r => setTimeout(r, 800))]);
+      }
       const rawPart = String(el('h9RepPartInput')?.value || '').trim();
       let matCode = h9RepSelectedPart?.materialCode || rawPart.split(/\s+|\(/)[0].trim();
       let spec = h9RepSelectedPart?.specification || '';
@@ -18513,7 +18534,7 @@
         el('h9RepResetFormBtn')?.click();
         toast(ok
           ? `✅ บันทึก ${matCode} ลง Google Sheet แล้ว (ตรวจสอบแล้วกด 🚀 กด Transfer เข้า CK032)`
-          : `⚠️ บันทึกไว้ในเครื่องชั่วคราว (ยังติดต่อ Google Sheet/Helper ไม่ได้ — ตรวจสอบว่าเปิดจากคอมเครื่องนี้หรือ Deploy Apps Script แล้ว)`);
+          : `⏳ บันทึก ${matCode} แล้ว กำลังซิงค์ลง Google Sheet...`);
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = '💾 บันทึกรายการ (ตรวจสอบก่อนกด Transfer)'; }
       }
