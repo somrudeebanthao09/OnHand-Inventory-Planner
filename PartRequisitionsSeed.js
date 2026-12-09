@@ -1,11 +1,11 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-09T03:06:34.106Z",
+  "updatedAt": "2026-12-09T03:16:42.775Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
   "apiTokens": {
     "req": "554c47fc-d55d-47c0-8f2d-703e9ce83aab988be02d3ca241ebae74a8f7d7814a70",
-    "wh": "47d1ebea-d77e-4174-8873-c10794bd8761a2486b9315064d1d8cd16a9e13faa444",
+    "wh": "23526654-778d-45d2-ab04-153344c5d181eaa6c9c3f72e477f807a4fc79005ca9d",
     "expiresAt": 1796807173832
   },
   "staffRoster": {
@@ -1353,23 +1353,24 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "01/12/2026 21:09:01",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "02/12/2026 08:18:26",
+      "updatedAt": "09/12/2026 10:16:42",
       "photoTakenAt": "01/12/2026 21:09:01",
       "locationsJson": "[{\"location\":\"CI-01-12B\",\"qty\":2000,\"lot\":\"2026112701\"}]",
       "issuerUsername": "wh",
       "hasPhoto": true,
       "photoUrl": "",
       "leadTimeSummary": "9 นาที 33 วินาที",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
-      "kingdeeTransferToWh": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferDoc": "ZJDB-261209-000010",
+      "kingdeeTransferItem": "1005QT00763 | Spec: 75503737AA",
+      "kingdeeTransferFromBin": "CI-01-12B (2000)",
+      "kingdeeTransferToWh": "CK028",
+      "kingdeeTransferQty": "2000 PCS",
+      "kingdeeTransferredAt": "09/12/2026 10:16:42",
+      "kingdeeTransferStatus": "ตัดจ่ายในระบบแล้ว (ZJDB-261209-000010)",
       "deleted": false,
       "deletedAt": "",
-      "photoAttachmentUrl": ""
+      "photoAttachmentUrl": "",
+      "sheetRow": 341
     },
     {
       "reqId": "REQ-20261201-52173",
