@@ -1295,7 +1295,8 @@ const H9_REPLENISH_HEADERS = [
   'staffName', 'staffUsername', 'shift', 'note', 'requestedAt', 'status',
   'locationsSummary', 'locationsJson', 'updatedAt',
   'kingdeeTransferDoc', 'kingdeeTransferItem', 'kingdeeTransferFromBin', 'kingdeeTransferToWh',
-  'kingdeeTransferQty', 'kingdeeTransferredAt', 'kingdeeTransferStatus', 'deleted', 'h9Location'
+  'kingdeeTransferQty', 'kingdeeTransferredAt', 'kingdeeTransferStatus', 'deleted', 'h9Location',
+  'cancelledBy', 'cancelledAt', 'cancelReason'
 ];
 
 function h9ReplenishGetSheet_() {
@@ -1348,7 +1349,10 @@ function h9ReplenishList_() {
     kingdeeTransferredAt: String(row.kingdeeTransferredAt || '').trim(),
     kingdeeTransferStatus: String(row.kingdeeTransferStatus || '').trim(),
     deleted: row.deleted === true || String(row.deleted || '').toUpperCase() === 'TRUE',
-    h9Location: String(row.h9Location || '').trim()
+    h9Location: String(row.h9Location || '').trim(),
+    cancelledBy: String(row.cancelledBy || '').trim(),
+    cancelledAt: String(row.cancelledAt || '').trim(),
+    cancelReason: String(row.cancelReason || '').trim()
   })).filter(r => r.repId && !r.deleted);
 }
 
@@ -1389,7 +1393,10 @@ function h9ReplenishSave_(session, record) {
     kingdeeTransferredAt: String(record.kingdeeTransferredAt !== undefined ? record.kingdeeTransferredAt : (existing.kingdeeTransferredAt || '')).trim(),
     kingdeeTransferStatus: String(record.kingdeeTransferStatus !== undefined ? record.kingdeeTransferStatus : (existing.kingdeeTransferStatus || '')).trim(),
     deleted: record.deleted === true ? 'TRUE' : (existing.deleted === true ? 'TRUE' : 'FALSE'),
-    h9Location: String(record.h9Location !== undefined ? record.h9Location : (existing.h9Location || '')).trim()
+    h9Location: String(record.h9Location !== undefined ? record.h9Location : (existing.h9Location || '')).trim(),
+    cancelledBy: String(record.cancelledBy !== undefined ? record.cancelledBy : (existing.cancelledBy || '')).trim(),
+    cancelledAt: String(record.cancelledAt !== undefined ? record.cancelledAt : (existing.cancelledAt || '')).trim(),
+    cancelReason: String(record.cancelReason !== undefined ? record.cancelReason : (existing.cancelReason || '')).trim()
   };
   const width = Math.max(sheet.getLastColumn(), H9_REPLENISH_HEADERS.length);
   const headers = sheet.getRange(1, 1, 1, width).getValues()[0].map(h => String(h || '').trim());

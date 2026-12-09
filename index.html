@@ -18147,7 +18147,10 @@
     });
 
     const getTransferBadge = (r) => {
-      if (r.status === 'cancelled') return { cls: 'gray', html: '🚫 ยกเลิกแล้ว', canTransfer: false, canRetry: false, canCancel: false };
+      if (r.status === 'cancelled') {
+        const why = r.cancelReason ? `<div style="font-size:11px;color:#64748b;margin-top:2px">💬 เหตุผล: ${esc(r.cancelReason)}${r.cancelledBy ? ` (${esc(r.cancelledBy)})` : ''}</div>` : '';
+        return { cls: 'gray', html: `🚫 ยกเลิกแล้ว${why}`, canTransfer: false, canRetry: false, canCancel: false };
+      }
       if (isH9RepDone(r)) {
         const doc = r.kingdeeTransferDoc ? ` (${esc(r.kingdeeTransferDoc)})` : '';
         const at = r.kingdeeTransferredAt ? `<div style="font-size:11px;color:#166534;margin-top:2px">🕒 ${esc(r.kingdeeTransferredAt)}</div>` : '';
@@ -18416,15 +18419,29 @@
         if (!repId) return;
         const item = h9RepItems.find(x => x.repId === repId);
         if (!item) return;
-        const okConfirm = window.confirm(
-          `ยืนยันยกเลิกรายการนี้ใช่หรือไม่?\n\nPart: ${item.materialCode}${item.specification ? ` (${item.specification})` : ''}\nจำนวน: ${item.requestQty} ${item.unit || 'PCS'}`
+        const reasonInput = window.prompt(
+          `ระบุเหตุผลที่ยกเลิกรายการนี้:\nPart: ${item.materialCode}${item.specification ? ` (${item.specification})` : ''} · จำนวน: ${item.requestQty} ${item.unit || 'PCS'}`,
+          'จำนวนผิด'
         );
-        if (!okConfirm) return;
-        const cancelled = { ...item, status: 'cancelled', deleted: false, updatedAt: formatPartReqDateTime(new Date()) };
+        if (reasonInput === null) return;
+        const cancelReason = String(reasonInput || '').trim() || 'ยกเลิกรายการ';
+        const cu = getCurrentUser();
+        const cancelledBy = cu?.name || cu?.username || item.staffName || '';
+        const cancelledAt = formatPartReqDateTime(new Date());
+        const cancelled = {
+          ...item,
+          status: 'cancelled',
+          deleted: false,
+          cancelReason,
+          cancelledBy,
+          cancelledAt,
+          kingdeeTransferStatus: `ยกเลิกแล้ว: ${cancelReason}${cancelledBy ? ` (${cancelledBy})` : ''}`,
+          updatedAt: cancelledAt
+        };
         await saveH9ReplenishRecord(cancelled);
         renderH9ReplenishTable();
         updateH9RepBadges();
-        toast('🚫 ยกเลิกรายการเรียบร้อยแล้ว (ดูประวัติได้ที่แท็บ 🚫 ยกเลิกแล้ว)');
+        toast(`🚫 ยกเลิกรายการแล้ว (${cancelReason})`);
         return;
       }
       const sendTransferBtn = e.target.closest('.h9-rep-send-transfer-btn');
@@ -18439,7 +18456,12 @@
         if (!okConfirm) return;
         sendTransferBtn.disabled = true;
         sendTransferBtn.textContent = '⏳ กำลังส่งเข้าคิว Transfer...';
-        const updatedItem = { ...item, status: 'pending', updatedAt: formatPartReqDateTime(new Date()) };
+        const updatedItem = {
+          ...item,
+          status: 'pending',
+          kingdeeTransferStatus: 'รอระบบ Transfer เข้า CK032',
+          updatedAt: formatPartReqDateTime(new Date())
+        };
         await saveH9ReplenishRecord(updatedItem);
         try {
           const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
@@ -18550,7 +18572,7 @@
         locations: locs,
         locationsSummary: locs.map((l, i) => `#${i + 1}: ${l.location} (${l.qty} ${unit})${l.lot ? ` [Lot: ${l.lot}]` : ''}`).join(' | '),
         kingdeeTransferToWh: 'CK032',
-        kingdeeTransferStatus: '',
+        kingdeeTransferStatus: 'บันทึกแล้ว (ยังไม่กด Transfer)',
         updatedAt: nowStr
       };
       const btn = el('h9RepSubmitBtn');
