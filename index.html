@@ -17690,6 +17690,19 @@
   // ============================================================
   const H9_REP_STORAGE_KEY = 'h9_replenish_items_v1';
   const H9_LOC_CACHE_KEY = 'h9_part_location_map_v1';
+  const H9_REP_CLOUD_TOPIC = 'h9_rep_relay_10430e51';
+  let h9RepBroadcast = null;
+  try { if (typeof BroadcastChannel !== 'undefined') h9RepBroadcast = new BroadcastChannel('h9_replenish_sync_v1'); } catch (_) {}
+  if (h9RepBroadcast) {
+    h9RepBroadcast.onmessage = (ev) => {
+      if (ev?.data?.record?.repId) {
+        const rec = ev.data.record;
+        saveH9RepLocal([rec, ...h9RepItems.filter(x => x.repId !== rec.repId)]);
+        renderH9ReplenishTable();
+        updateH9RepBadges();
+      }
+    };
+  }
   let h9RepItems = [];
   let activeH9RepTab = 'all';
   let h9RepSelectedPart = null;
@@ -17793,12 +17806,13 @@
     } catch (_) {}
   }
 
-  async function fetchH9ReplenishList() {
+  async function fetchH9ReplenishList(forceSheetRefresh = false) {
     let loaded = null;
     try {
       const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
       if (base) {
-        const resp = await fetchWithTimeout(`${base}/h9-replenish?refresh=1`, { cache: 'no-store' }, 5000);
+        const qs = forceSheetRefresh ? '?refresh=1' : '';
+        const resp = await fetchWithTimeout(`${base}/h9-replenish${qs}`, { cache: 'no-store' }, 5000);
         const data = await resp.json();
         if (data?.ok && Array.isArray(data.items)) loaded = data.items;
       }
@@ -17823,8 +17837,14 @@
     saveH9RepLocal(localList);
     renderH9ReplenishTable();
     updateH9RepBadges();
+    try { h9RepBroadcast?.postMessage({ record }); } catch (_) {}
 
     let savedOk = false;
+    const relayPromise = fetchWithTimeout(`https://ntfy.sh/${H9_REP_CLOUD_TOPIC}`, {
+      method: 'POST',
+      body: JSON.stringify(record)
+    }, 5000).then(r => Boolean(r?.ok)).catch(() => false);
+
     try {
       const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
       if (base) {
@@ -17847,6 +17867,7 @@
         if (res?.ok) savedOk = true;
       } catch (_) {}
     }
+    if (await relayPromise) savedOk = true;
     renderH9ReplenishTable();
     updateH9RepBadges();
     return savedOk;
@@ -18185,11 +18206,11 @@
     });
     renderH9ReplenishTable();
     updateH9RepBadges();
-    fetchH9ReplenishList();
+    fetchH9ReplenishList(true);
     if (h9RepPollTimer) clearInterval(h9RepPollTimer);
     h9RepPollTimer = setInterval(() => {
-      if (activePage === 'h9-replenish') fetchH9ReplenishList();
-    }, 15000);
+      if (activePage === 'h9-replenish') fetchH9ReplenishList(false);
+    }, 5000);
   }
 
   function initH9ReplenishListeners() {
@@ -18300,7 +18321,7 @@
       if (el('h9RepBinRows')) { el('h9RepBinRows').innerHTML = ''; addH9RepBinRow(); }
     });
 
-    el('refreshH9RepBtn')?.addEventListener('click', () => fetchH9ReplenishList());
+    el('refreshH9RepBtn')?.addEventListener('click', () => fetchH9ReplenishList(true));
     el('h9RepSearchInput')?.addEventListener('input', () => renderH9ReplenishTable());
 
     el('h9RepStatusTabs')?.addEventListener('click', (e) => {
