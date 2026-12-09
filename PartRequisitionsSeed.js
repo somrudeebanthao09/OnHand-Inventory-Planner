@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-09T04:01:13.116Z",
+  "updatedAt": "2026-12-09T04:04:32.905Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -1247,7 +1247,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "01/12/2026 23:49:08",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "02/12/2026 08:27:38",
+      "updatedAt": "09/12/2026 11:04:32",
       "photoTakenAt": "01/12/2026 23:49:08",
       "locationsJson": "[{\"location\":\"CI-01-13D\",\"qty\":2500,\"lot\":\"2026083001, 2026110601, 2026112201\"}]",
       "issuerUsername": "wh",
@@ -1260,10 +1260,11 @@ window.PART_REQUISITIONS_SEED = {
       "kingdeeTransferToWh": "",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): ไม่พบ Storage Bin CI-01-13D สำหรับ Spec 75503787AA (พบ Bin: L8-08) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "deletedAt": "",
-      "photoAttachmentUrl": ""
+      "photoAttachmentUrl": "",
+      "sheetRow": 344
     },
     {
       "reqId": "REQ-20261201-31734",
