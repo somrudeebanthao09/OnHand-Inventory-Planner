@@ -18102,7 +18102,7 @@
     for (const m of matches) {
       const wh = String(m.warehouse || '').trim();
       const bin = String(m.storage || m.storageBin || m.location || 'ไม่ระบุ Location').trim();
-      if (/H9|CK032/i.test(wh)) continue; // Exclude H9/CK032 itself as source
+      if (/H9|CK032|Defective|Scrap|Sealed/i.test(wh)) continue; // Exclude H9/CK032, Defective, Scrap, and Sealed Inventory
       const key = `${bin}__${wh}`;
       const cur = byBin.get(key) || { bin, wh, qty: 0, lots: new Set() };
       cur.qty += Number(m.availableQty ?? m.onHandQty ?? m.available ?? m.onHand ?? 0) || 0;
