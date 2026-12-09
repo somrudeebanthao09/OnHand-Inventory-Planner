@@ -18177,7 +18177,7 @@
       if (r.status === 'saved') {
         return { cls: 'amber', html: '📝 บันทึกแล้ว (รอตรวจสอบ/กด Transfer)', canTransfer: true, canRetry: false, canCancel: true };
       }
-      return { cls: 'amber', html: '⏳ กำลังรอระบบ Transfer เข้า CK032', canTransfer: false, canRetry: false, canCancel: true };
+      return { cls: 'amber', html: '⏳ กำลังรอระบบ Transfer เข้า CK032', canTransfer: false, canRetry: false, canCancel: false };
     };
 
     if (!filtered.length) {
