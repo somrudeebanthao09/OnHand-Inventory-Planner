@@ -2951,6 +2951,22 @@
           </div>
 
           <form id="h9ReplenishForm">
+            <style>
+              #page-h9-replenish .part-req-form-grid {
+                display: grid;
+                grid-template-columns: 165px 105px minmax(260px, 2.2fr) 115px 90px;
+                gap: 10px;
+                align-items: end;
+              }
+              @media (max-width: 960px) {
+                #page-h9-replenish .part-req-form-grid {
+                  grid-template-columns: 1fr 1fr;
+                }
+                #page-h9-replenish .pr-col-part {
+                  grid-column: 1 / -1;
+                }
+              }
+            </style>
             <div class="part-req-form-grid">
               <div class="pr-col-date">
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">วัน-เวลา (Datetime) <span style="color:#dc2626">*</span></label>
@@ -17606,10 +17622,66 @@
   // H9 Replenish (CK032) — Warehouse-only Stock Transfer Module
   // ============================================================
   const H9_REP_STORAGE_KEY = 'h9_replenish_items_v1';
+  const H9_LOC_CACHE_KEY = 'h9_part_location_map_v1';
   let h9RepItems = [];
   let activeH9RepTab = 'all';
   let h9RepSelectedPart = null;
   let h9RepPollTimer = null;
+  let h9PartLocList = [];
+  let h9PartLocLoaded = false;
+
+  async function ensureH9PartLocationsLoaded() {
+    if (h9PartLocLoaded && h9PartLocList.length) return h9PartLocList;
+    try {
+      const cached = JSON.parse(localStorage.getItem(H9_LOC_CACHE_KEY) || '[]');
+      if (Array.isArray(cached) && cached.length && !h9PartLocList.length) h9PartLocList = cached;
+    } catch (_) {}
+    try {
+      const resp = await fetch('https://jrh91234.github.io/H9-part-location/js/data.js?t=' + Date.now(), { cache: 'no-store' });
+      const txt = await resp.text();
+      const w = {};
+      new Function('window', txt)(w);
+      if (Array.isArray(w.PARTS) && w.PARTS.length) {
+        h9PartLocList = w.PARTS.map(p => ({
+          loc: String(p.loc || '').trim(),
+          lv: p.lv || '',
+          col: p.col || '',
+          line: p.line || '',
+          code: String(p.code || '').trim(),
+          spec: String(p.spec || '').trim(),
+          name: String(p.name || '').trim()
+        })).filter(p => p.loc);
+        h9PartLocLoaded = true;
+        try { localStorage.setItem(H9_LOC_CACHE_KEY, JSON.stringify(h9PartLocList)); } catch (_) {}
+      }
+    } catch (_) {}
+    return h9PartLocList;
+  }
+
+  function lookupH9PartLocations(code, spec, name = '') {
+    const c = String(code || '').trim().toUpperCase();
+    const s = String(spec || '').trim().toUpperCase();
+    const n = String(name || '').trim().toUpperCase();
+    const matches = [];
+    const seen = new Set();
+    for (const p of h9PartLocList) {
+      const pc = p.code.toUpperCase();
+      const ps = p.spec.toUpperCase();
+      const pn = p.name.toUpperCase();
+      if ((c && pc === c) || (s && ps === s) || (!c && !s && n && pn === n)) {
+        if (!seen.has(p.loc)) {
+          seen.add(p.loc);
+          matches.push(p);
+        }
+      }
+    }
+    return matches;
+  }
+
+  function formatH9LocLabel(matches) {
+    if (!Array.isArray(matches) || !matches.length) return '';
+    return matches.map(m => m.loc).join(', ');
+  }
 
   function loadH9RepLocal() {
     try {
@@ -17838,6 +17910,7 @@
             </div>
             <div style="font-size:13.5px;font-weight:800;color:#0f766e">${esc(r.materialCode)} · <span style="color:#0f172a">${esc(r.materialName || '—')}</span></div>
             ${r.specification ? `<div style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:14px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
+            ${r.h9Location ? `<div style="margin-top:4px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800">📍 โลเคชั่น H9: ${esc(r.h9Location)}</span></div>` : ''}
             <div style="margin-top:6px;font-size:12.5px;color:#334155">
               <div><b>จำนวน:</b> <strong style="color:#166534">${fmtQty(r.requestQty)} ${esc(unitLabel)}</strong></div>
               <div><b>Bin ต้นทาง ➔ CK032:</b> ${locsText}</div>
@@ -17866,6 +17939,7 @@
               <strong style="color:#087e78;font-family:ui-monospace,Consolas,monospace">${esc(r.materialCode)}</strong>
               <div style="font-weight:800;color:#0f172a">${esc(r.materialName || '—')}</div>
               ${r.specification ? `<div style="display:inline-block;margin-top:2px;padding:2px 7px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:13px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
+              ${r.h9Location ? `<div style="margin-top:3px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:800;padding:2px 7px">📍 H9: ${esc(r.h9Location)}</span></div>` : ''}
             </td>
             <td style="padding:9px 8px;text-align:right;font-weight:800;color:#166534;font-size:14px">${fmtQty(r.requestQty)} <span class="badge teal" style="font-size:10.5px">${esc(unitLabel)}</span></td>
             <td style="padding:9px 8px;font-size:12px">${locsText}<div style="font-size:11px;color:#0f766e;font-weight:700;margin-top:2px">➔ ปลายทาง: CK032</div></td>
@@ -17895,6 +17969,13 @@
       addH9RepBinRow();
     }
     if (!h9RepItems.length) saveH9RepLocal(loadH9RepLocal());
+    ensureH9PartLocationsLoaded().then(() => {
+      if (h9RepSelectedPart && el('h9RepSelectedPartInfo') && !el('h9RepSelectedPartInfo').classList.contains('hidden')) {
+        const locs = lookupH9PartLocations(h9RepSelectedPart.materialCode, h9RepSelectedPart.specification, h9RepSelectedPart.materialName);
+        const h9LocStr = formatH9LocLabel(locs);
+        if (h9LocStr) h9RepSelectedPart.h9Location = h9LocStr;
+      }
+    });
     renderH9ReplenishTable();
     updateH9RepBadges();
     fetchH9ReplenishList();
@@ -17919,14 +18000,35 @@
           const spec = String(r.specification || '').trim();
           if (!code) continue;
           if (!code.toLowerCase().includes(q) && !name.toLowerCase().includes(q) && !spec.toLowerCase().includes(q)) continue;
-          if (!seen.has(code)) seen.set(code, { materialCode: code, materialName: name, specification: spec, unit: r.unit || 'PCS' });
+          if (!seen.has(code)) {
+            const h9Locs = lookupH9PartLocations(code, spec, name);
+            seen.set(code, { materialCode: code, materialName: name, specification: spec, unit: r.unit || 'PCS', h9Location: formatH9LocLabel(h9Locs) });
+          }
           if (seen.size >= 25) break;
+        }
+        if (seen.size < 25) {
+          for (const p of h9PartLocList) {
+            const code = p.code;
+            const name = p.name;
+            const spec = p.spec;
+            if (!code) continue;
+            if (!code.toLowerCase().includes(q) && !name.toLowerCase().includes(q) && !spec.toLowerCase().includes(q) && !p.loc.toLowerCase().includes(q)) continue;
+            if (!seen.has(code)) {
+              const h9Locs = lookupH9PartLocations(code, spec, name);
+              seen.set(code, { materialCode: code, materialName: name, specification: spec, unit: 'PCS', h9Location: formatH9LocLabel(h9Locs) });
+            }
+            if (seen.size >= 25) break;
+          }
         }
         const items = Array.from(seen.values());
         if (!items.length) { dropdown.classList.add('hidden'); return; }
         dropdown.innerHTML = items.map(it => `
-          <div class="h9-part-opt" data-code="${esc(it.materialCode)}" data-name="${esc(it.materialName)}" data-spec="${esc(it.specification)}" data-unit="${esc(it.unit)}" style="padding:8px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer">
-            <div style="font-weight:800;color:#0f766e;font-size:13px">${esc(it.materialCode)} ${it.specification ? `<span style="background:#fef9c3;color:#713f12;padding:1px 6px;border-radius:5px;margin-left:4px">${esc(it.specification)}</span>` : ''}</div>
+          <div class="h9-part-opt" data-code="${esc(it.materialCode)}" data-name="${esc(it.materialName)}" data-spec="${esc(it.specification)}" data-unit="${esc(it.unit)}" data-h9loc="${esc(it.h9Location || '')}" style="padding:8px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer">
+            <div style="font-weight:800;color:#0f766e;font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span>${esc(it.materialCode)}</span>
+              ${it.specification ? `<span style="background:#fef9c3;color:#713f12;padding:1px 6px;border-radius:5px">${esc(it.specification)}</span>` : ''}
+              ${it.h9Location ? `<span style="background:#dbeafe;color:#1e40af;padding:1px 7px;border-radius:5px;font-size:11.5px">📍 H9: ${esc(it.h9Location)}</span>` : ''}
+            </div>
             <div style="font-size:12px;color:#334155">${esc(it.materialName)}</div>
           </div>
         `).join('');
@@ -17935,16 +18037,24 @@
       dropdown.addEventListener('click', (e) => {
         const opt = e.target.closest('.h9-part-opt');
         if (!opt) return;
+        const h9Locs = lookupH9PartLocations(opt.dataset.code || '', opt.dataset.spec || '', opt.dataset.name || '');
+        const h9LocStr = opt.dataset.h9loc || formatH9LocLabel(h9Locs);
         h9RepSelectedPart = {
           materialCode: opt.dataset.code || '',
           materialName: opt.dataset.name || '',
           specification: opt.dataset.spec || '',
-          unit: opt.dataset.unit || 'PCS'
+          unit: opt.dataset.unit || 'PCS',
+          h9Location: h9LocStr
         };
         partInput.value = `${h9RepSelectedPart.materialCode}${h9RepSelectedPart.specification ? ` (${h9RepSelectedPart.specification})` : ''}`;
         if (el('h9RepUnitInput')) el('h9RepUnitInput').value = h9RepSelectedPart.unit;
         if (el('h9RepSelectedPartInfo')) {
-          el('h9RepSelectedPartInfo').innerHTML = `<b>Part:</b> ${esc(h9RepSelectedPart.materialCode)} · <b>ชื่อ:</b> ${esc(h9RepSelectedPart.materialName)} · <b>Spec:</b> ${esc(h9RepSelectedPart.specification || '—')}`;
+          el('h9RepSelectedPartInfo').innerHTML = `
+            <div><b>Part:</b> ${esc(h9RepSelectedPart.materialCode)} · <b>ชื่อ:</b> ${esc(h9RepSelectedPart.materialName)} · <b>Spec:</b> ${esc(h9RepSelectedPart.specification || '—')}</div>
+            <div style="margin-top:4px">${h9LocStr
+              ? `<span class="badge" style="background:#dbeafe;color:#1e40af;font-size:12.5px;font-weight:800">📍 โลเคชั่นใน H9 (CK032): ${esc(h9LocStr)}</span>`
+              : `<span style="font-size:12px;color:#64748b">📍 โลเคชั่นใน H9: ยังไม่พบข้อมูลในระบบ H9-part-location</span>`}</div>
+          `;
           el('h9RepSelectedPartInfo').classList.remove('hidden');
         }
         dropdown.classList.add('hidden');
@@ -18029,10 +18139,16 @@
 
     el('h9ReplenishForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      await ensureH9PartLocationsLoaded();
       const rawPart = String(el('h9RepPartInput')?.value || '').trim();
-      const matCode = h9RepSelectedPart?.materialCode || rawPart.split(/\s+|\(/)[0].trim();
-      const spec = h9RepSelectedPart?.specification || '';
-      const matName = h9RepSelectedPart?.materialName || '';
+      let matCode = h9RepSelectedPart?.materialCode || rawPart.split(/\s+|\(/)[0].trim();
+      let spec = h9RepSelectedPart?.specification || '';
+      let matName = h9RepSelectedPart?.materialName || '';
+      const h9MatchedLocs = lookupH9PartLocations(matCode, spec, rawPart);
+      if (!spec && h9MatchedLocs.length) spec = h9MatchedLocs[0].spec || '';
+      if (!matName && h9MatchedLocs.length) matName = h9MatchedLocs[0].name || '';
+      if (!matCode && h9MatchedLocs.length) matCode = h9MatchedLocs[0].code || matCode;
+      const h9Location = h9RepSelectedPart?.h9Location || formatH9LocLabel(h9MatchedLocs);
       const unit = String(el('h9RepUnitInput')?.value || 'PCS').trim() || 'PCS';
       const locs = Array.from(document.querySelectorAll('#h9RepBinRows .h9-rep-bin-row')).map(row => ({
         location: String(row.querySelector('.h9-bin-loc')?.value || '').trim(),
@@ -18055,6 +18171,7 @@
         materialCode: matCode,
         materialName: matName,
         specification: spec,
+        h9Location,
         requestQty: totalQty,
         unit,
         staffName: String(el('h9RepStaffInput')?.value || cu?.name || cu?.username || '').trim(),
