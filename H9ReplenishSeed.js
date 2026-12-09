@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T09:22:36.304Z",
+  "updatedAt": "2026-12-09T09:22:39.311Z",
   "items": [
     {
       "repId": "H9R-20261209-85465",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "saved",
+      "status": "pending",
       "locations": [
         {
           "location": "CE-03-10A",
@@ -25,8 +25,9 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CE-03-10A (320 EA) [Lot: 2026102201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
-      "updatedAt": "09/12/2026 16:22:35"
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "09/12/2026 16:22:38",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261209-63352",
@@ -247,7 +248,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-01-16A",
@@ -257,7 +258,7 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-16A (2000 EA) [Lot: 2026090905]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบเอกสารตัวอย่าง Entrusted Processing Direct Transfer ในหน้ารายการ",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "updatedAt": "2026-12-09T09:10:23.550Z",
       "kingdeeTransferDoc": ""
     },
@@ -302,7 +303,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-03B",
@@ -312,7 +313,7 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-03B (100 EA) [Lot: 2026100299]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบเอกสารตัวอย่าง Entrusted Processing Direct Transfer ในหน้ารายการ",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "updatedAt": "2026-12-09T09:11:15.346Z",
       "kingdeeTransferDoc": ""
     },
@@ -330,7 +331,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CO-02-04A",
@@ -340,7 +341,7 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CO-02-04A (27 EA) [Lot: 2026110701]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบเอกสารตัวอย่าง Entrusted Processing Direct Transfer ในหน้ารายการ",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "updatedAt": "2026-12-09T09:12:07.239Z",
       "kingdeeTransferDoc": ""
     },
