@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-09T03:34:28.749Z",
+  "updatedAt": "2026-12-09T03:49:04.509Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -1257,7 +1257,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "01/12/2026 23:50:08",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "02/12/2026 08:24:34",
+      "updatedAt": "09/12/2026 10:49:04",
       "photoTakenAt": "01/12/2026 23:50:08",
       "locationsJson": "[{\"location\":\"CH-02-03F\",\"qty\":360,\"lot\":\"2026110901, 2026111301\"}]",
       "issuerUsername": "wh",
@@ -1270,10 +1270,11 @@ window.PART_REQUISITIONS_SEED = {
       "kingdeeTransferToWh": "",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): ไม่พบ Storage Bin CH-02-03F สำหรับ Spec EAV22183 (พบ Bin: Public area, L5-02) (ตรวจทั้ง Standard และ Entrusted Processin",
       "deleted": false,
       "deletedAt": "",
-      "photoAttachmentUrl": ""
+      "photoAttachmentUrl": "",
+      "sheetRow": 343
     },
     {
       "reqId": "REQ-20261201-87651",
