@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-09T03:26:30.084Z",
+  "updatedAt": "2026-12-09T03:31:00.574Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -2056,7 +2056,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "01/12/2026 08:31:44",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "01/12/2026 08:47:43",
+      "updatedAt": "09/12/2026 10:31:00",
       "photoTakenAt": "01/12/2026 08:31:44",
       "issuerUsername": "wh",
       "photoUrl": "part-photos/REQ-20261201-38591.jpg",
@@ -2069,10 +2069,11 @@ window.PART_REQUISITIONS_SEED = {
       "kingdeeTransferToWh": "",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): ไม่พบ Storage Bin ไม่ระบุ Location สำหรับ Spec BRU53763 (พบ Bin: L7-08) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว",
       "deleted": false,
       "deletedAt": "",
-      "photoAttachmentUrl": "part-photos/REQ-20261201-38591.jpg"
+      "photoAttachmentUrl": "part-photos/REQ-20261201-38591.jpg",
+      "sheetRow": 327
     },
     {
       "reqId": "REQ-20261201-81486",
