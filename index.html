@@ -18101,12 +18101,13 @@
     const byBin = new Map();
     for (const m of matches) {
       const wh = String(m.warehouse || '').trim();
-      const bin = String(m.storageBin || m.location || 'ไม่ระบุ Location').trim();
+      const bin = String(m.storage || m.storageBin || m.location || 'ไม่ระบุ Location').trim();
       if (/H9|CK032/i.test(wh)) continue; // Exclude H9/CK032 itself as source
       const key = `${bin}__${wh}`;
       const cur = byBin.get(key) || { bin, wh, qty: 0, lots: new Set() };
-      cur.qty += Number(m.available || m.onHand || 0) || 0;
-      if (m.lot) cur.lots.add(String(m.lot).trim());
+      cur.qty += Number(m.availableQty ?? m.onHandQty ?? m.available ?? m.onHand ?? 0) || 0;
+      const lotVal = String(m.lotNumber || m.lot || '').trim();
+      if (lotVal) cur.lots.add(lotVal);
       byBin.set(key, cur);
     }
     const list = Array.from(byBin.values()).sort((a, b) => b.qty - a.qty).slice(0, 10);
