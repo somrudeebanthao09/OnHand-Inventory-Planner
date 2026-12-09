@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-09T01:00:08.057Z",
+  "updatedAt": "2026-12-09T01:43:03.349Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261209-82838",
+      "requestDate": "09/12/2026 08:43:02",
+      "requestedAt": "09/12/2026 08:43:02",
+      "moNumber": "MO-20261205-004626",
+      "ppbomNumber": "PPBOM-20261205-004998",
+      "directTransferDocs": "ZJDB-261205-000034",
+      "materialCode": "1005QT00187",
+      "materialName": "Filler",
+      "specification": "BRU53756",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "อรรถพร",
+      "requesterUsername": "LeaderB",
+      "shift": "B",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CC-06-01B (Customer Supplied Material Warehouse) | CF-02-01A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026092501, 2026101701, 2026112501, 2026120301",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "09/12/2026 08:43:02",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261205-61137",
       "requestDate": "05/12/2026 09:27:40",
