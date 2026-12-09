@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-09T04:08:10.461Z",
+  "updatedAt": "2026-12-09T04:08:50.118Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -245,7 +245,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "05/12/2026 09:24:38",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "05/12/2026 09:35:38",
+      "updatedAt": "09/12/2026 11:08:50",
       "photoTakenAt": "05/12/2026 09:24:38",
       "locationsJson": "[{\"location\":\"Public area\",\"qty\":4000,\"lot\":\"2026091401, 2026091701, 2026091702, 2026093001, 2026093002, 2026100702, 2026101601, 2026102402\"}]",
       "issuerUsername": "wh",
@@ -258,11 +258,12 @@ window.PART_REQUISITIONS_SEED = {
       "kingdeeTransferToWh": "",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): สต็อกใน Bin Public area มีไม่พอ (1009 < 4000) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "deletedAt": "",
       "cancelReason": "",
-      "photoAttachmentUrl": "part-photos/REQ-20261205-90025.jpg"
+      "photoAttachmentUrl": "part-photos/REQ-20261205-90025.jpg",
+      "sheetRow": 364
     },
     {
       "reqId": "REQ-20261204-53670",
