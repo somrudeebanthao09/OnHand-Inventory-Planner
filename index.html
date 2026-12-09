@@ -12089,7 +12089,7 @@
       } else if (u?.role === 'warehouse') {
         btn.classList.toggle('hidden', p !== 'part-issue' && p !== 'h9-replenish' && p !== 'stock' && p !== 'picking');
       } else if (p === 'h9-replenish') {
-        btn.classList.add('hidden');
+        btn.classList.toggle('hidden', !isAdmin);
       } else if (p === 'users') {
         btn.classList.toggle('hidden', !isAdmin);
       } else {
