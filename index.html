@@ -17758,18 +17758,46 @@
     return matches;
   }
 
-  function populateH9RepStaffOptions() {
+  function populateH9RepStaffOptions(tryFetchIfEmpty = true) {
     const sel = el('h9RepStaffInput');
     if (!sel) return;
     const prev = sel.value;
     const roster = typeof loadPartStaffRoster === 'function' ? loadPartStaffRoster() : { issuers: [] };
-    const issuers = Array.isArray(roster?.issuers) ? roster.issuers.filter(Boolean) : [];
+    let issuers = Array.isArray(roster?.issuers) ? roster.issuers.filter(Boolean) : [];
+    if (!issuers.length && Array.isArray(window.PART_REQUISITIONS_SEED?.staffRoster?.issuers)) {
+      issuers = window.PART_REQUISITIONS_SEED.staffRoster.issuers.filter(Boolean);
+    }
+    if (!issuers.length && tryFetchIfEmpty) {
+      (async () => {
+        try {
+          if (typeof callPartReqSharedApi === 'function') {
+            const res = await callPartReqSharedApi('staff_list');
+            if (res?.ok && res.staffRoster?.issuers?.length) {
+              savePartStaffRoster(res.staffRoster, false);
+              populateH9RepStaffOptions(false);
+              return;
+            }
+          }
+        } catch (_) {}
+        try {
+          const base = typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null;
+          if (base) {
+            const data = await fetchWithTimeout(`${base}/part-requisitions`, { cache: 'no-store' }, 4000).then(r => r.json()).catch(() => null);
+            if (data?.staffRoster?.issuers?.length) {
+              savePartStaffRoster(data.staffRoster, false);
+              populateH9RepStaffOptions(false);
+            }
+          }
+        } catch (_) {}
+      })();
+    }
+    const finalIssuers = issuers.length ? issuers : ['นันทะกานต์', 'นิตยา', 'ภิญโญ', 'อุทิศ', 'ธนวัฒน์', 'นพพร', 'วุฒิภัทร', 'สาวิตรี', 'อธิเบศ'];
     const cu = getCurrentUser();
     const cuName = cu?.name && !/ผู้ดูแลระบบ|Admin/i.test(cu.name) ? cu.name : '';
-    sel.innerHTML = `<option value="">-- เลือกชื่อพนักงานคลัง (${issuers.length} คน) --</option>` +
-      issuers.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
-    if (prev && issuers.includes(prev)) sel.value = prev;
-    else if (cuName && issuers.includes(cuName)) sel.value = cuName;
+    sel.innerHTML = `<option value="">-- เลือกชื่อคนจ่าย Part (${finalIssuers.length} คน) --</option>` +
+      finalIssuers.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+    if (prev && finalIssuers.includes(prev)) sel.value = prev;
+    else if (cuName && finalIssuers.includes(cuName)) sel.value = cuName;
   }
 
   function formatH9LocLabel(matches) {
@@ -18035,9 +18063,7 @@
   }
 
   function syncH9RepTotalQtyFromBins() {
-    const rows = Array.from(document.querySelectorAll('#h9RepBinRows .h9-rep-bin-row'));
-    const sum = rows.reduce((s, r) => s + (Number(r.querySelector('.h9-bin-qty')?.value) || 0), 0);
-    if (sum > 0 && el('h9RepQtyInput')) el('h9RepQtyInput').value = sum;
+    // Do NOT overwrite #h9RepQtyInput! Keep user's top transfer qty untouched.
   }
 
   function populateH9RepSuggestedBins(partCode, spec) {
@@ -18065,9 +18091,9 @@
       box.innerHTML = '<span style="font-size:12px;color:#64748b">ไม่พบสต็อก Bin ต้นทางนอก H9 ในระบบ (สามารถพิมพ์ชื่อ Bin เองได้)</span>';
       return;
     }
-    box.innerHTML = `<span style="font-size:12px;color:#475569;font-weight:700;align-self:center">คลิกเลือก Bin ต้นทาง:</span>` + list.map(b => `
+    box.innerHTML = `<span style="font-size:12px;color:#475569;font-weight:700;align-self:center">คลิกเลือก Bin ต้นทาง (ยอดในวงเล็บ = สต็อกใน Kingdee):</span>` + list.map(b => `
       <button type="button" class="btn soft h9-suggest-bin-btn" data-bin="${esc(b.bin)}" data-qty="${b.qty}" data-lot="${esc(Array.from(b.lots).slice(0, 2).join(', '))}" style="padding:4px 10px;font-size:12px;font-weight:700;background:#fff;border-color:#94a3b8">
-        📍 ${esc(b.bin)} <span style="color:#0f766e">(${fmtQty(b.qty)})</span>
+        📍 ${esc(b.bin)} <span style="color:#0f766e">(ในคลัง: ${fmtQty(b.qty)})</span>
       </button>
     `).join('');
   }
@@ -18300,16 +18326,25 @@
     el('h9RepSuggestedBins')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.h9-suggest-bin-btn');
       if (!btn) return;
+      const stockQty = Number(btn.dataset.qty) || 0;
+      const wantedTotal = Number(el('h9RepQtyInput')?.value) || 0;
       const rows = Array.from(document.querySelectorAll('#h9RepBinRows .h9-rep-bin-row'));
+      const alreadyAllocated = rows.reduce((s, r) => s + (Number(r.querySelector('.h9-bin-qty')?.value) || 0), 0);
+      const remainingNeed = wantedTotal > 0 ? Math.max(0, wantedTotal - alreadyAllocated) : 0;
+      const suggestedFillQty = remainingNeed > 0 ? Math.min(remainingNeed, stockQty) : (wantedTotal > 0 ? Math.min(wantedTotal, stockQty) : '');
       const emptyRow = rows.find(r => !String(r.querySelector('.h9-bin-loc')?.value || '').trim());
       if (emptyRow) {
         emptyRow.querySelector('.h9-bin-loc').value = btn.dataset.bin || '';
-        if (!emptyRow.querySelector('.h9-bin-qty').value) emptyRow.querySelector('.h9-bin-qty').value = btn.dataset.qty || '';
+        if (!emptyRow.querySelector('.h9-bin-qty').value && suggestedFillQty !== '') {
+          emptyRow.querySelector('.h9-bin-qty').value = suggestedFillQty;
+        }
         if (!emptyRow.querySelector('.h9-bin-lot').value) emptyRow.querySelector('.h9-bin-lot').value = btn.dataset.lot || '';
       } else {
-        addH9RepBinRow(btn.dataset.bin || '', btn.dataset.qty || '', btn.dataset.lot || '');
+        addH9RepBinRow(btn.dataset.bin || '', suggestedFillQty, btn.dataset.lot || '');
       }
-      syncH9RepTotalQtyFromBins();
+      if (wantedTotal > 0 && stockQty < remainingNeed) {
+        toast(`ℹ️ Bin ${btn.dataset.bin} มีใน Kingdee ${fmtQty(stockQty)} (ยังไม่พอ ${fmtQty(remainingNeed)} สามารถเลือก Bin เพิ่มได้)`);
+      }
     });
 
     el('h9RepResetFormBtn')?.addEventListener('click', () => {
