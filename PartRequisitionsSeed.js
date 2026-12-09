@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-09T04:07:26.742Z",
+  "updatedAt": "2026-12-09T04:08:10.461Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -950,7 +950,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "02/12/2026 10:29:51",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "02/12/2026 10:34:19",
+      "updatedAt": "09/12/2026 11:08:10",
       "photoTakenAt": "02/12/2026 10:29:51",
       "issuerUsername": "wh",
       "photoUrl": "part-photos/REQ-20261202-40291.jpg",
@@ -963,10 +963,11 @@ window.PART_REQUISITIONS_SEED = {
       "kingdeeTransferToWh": "",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): ไม่พบ Storage Bin CF-05-06A สำหรับ Spec NVE96525 (พบ Bin: ไม่มี) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "deletedAt": "",
-      "photoAttachmentUrl": "part-photos/REQ-20261202-40291.jpg"
+      "photoAttachmentUrl": "part-photos/REQ-20261202-40291.jpg",
+      "sheetRow": 350
     },
     {
       "reqId": "REQ-20261202-70559",
