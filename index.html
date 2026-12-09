@@ -17821,6 +17821,27 @@
     return matches.map(m => (m.lv && m.col) ? `${m.loc} (ชั้น ${m.lv} · ช่อง ${m.col})` : m.loc).join(', ');
   }
 
+  function h9RepStatusRank(r) {
+    const st = String(r?.status || '').toLowerCase();
+    const kt = String(r?.kingdeeTransferStatus || '');
+    if (st === 'transferred' || kt.includes('โอนเข้า CK032 แล้ว')) return 5;
+    if (st === 'cancelled') return 4;
+    if (st === 'failed' || kt.startsWith('ข้าม')) return 3;
+    if (st === 'pending' || kt.includes('รอระบบ Transfer')) return 2;
+    return 1;
+  }
+
+  function mergeH9RepRecords(existing, incoming) {
+    if (!existing) return incoming;
+    if (!incoming) return existing;
+    const re = h9RepStatusRank(existing);
+    const ri = h9RepStatusRank(incoming);
+    if (ri !== re) return ri > re ? { ...existing, ...incoming } : { ...incoming, ...existing };
+    const ta = parsePartReqDateTimeMs(incoming.updatedAt || incoming.kingdeeTransferredAt || incoming.requestedAt || incoming.requestDate) || 0;
+    const tb = parsePartReqDateTimeMs(existing.updatedAt || existing.kingdeeTransferredAt || existing.requestedAt || existing.requestDate) || 0;
+    return ta >= tb ? { ...existing, ...incoming } : { ...incoming, ...existing };
+  }
+
   function loadH9RepLocal() {
     try {
       const seed = Array.isArray(window.H9_REPLENISH_SEED?.items) ? window.H9_REPLENISH_SEED.items : [];
@@ -17829,11 +17850,7 @@
       const map = new Map();
       for (const r of [...seed, ...local]) {
         if (!r || !r.repId) continue;
-        const ex = map.get(r.repId);
-        if (!ex) { map.set(r.repId, r); continue; }
-        const ta = parsePartReqDateTimeMs(r.updatedAt || r.kingdeeTransferredAt || r.requestedAt || r.requestDate) || 0;
-        const tb = parsePartReqDateTimeMs(ex.updatedAt || ex.kingdeeTransferredAt || ex.requestedAt || ex.requestDate) || 0;
-        map.set(r.repId, ta >= tb ? { ...ex, ...r } : { ...r, ...ex });
+        map.set(r.repId, mergeH9RepRecords(map.get(r.repId), r));
       }
       return Array.from(map.values()).filter(r => !r.deleted);
     } catch (_) {
@@ -17868,7 +17885,15 @@
       } catch (_) {}
     }
     if (Array.isArray(loaded)) {
-      saveH9RepLocal(loaded);
+      const localMap = new Map((h9RepItems || []).map(x => [x.repId, x]));
+      const mergedList = loaded.map(r => mergeH9RepRecords(localMap.get(r.repId), r));
+      for (const locItem of (h9RepItems || [])) {
+        if (locItem?.repId && !mergedList.some(m => m.repId === locItem.repId)) {
+          const t = parsePartReqDateTimeMs(locItem.updatedAt || locItem.requestedAt) || 0;
+          if (t && Date.now() - t < 5 * 60 * 1000) mergedList.push(locItem);
+        }
+      }
+      saveH9RepLocal(mergedList);
     } else if (!h9RepItems.length) {
       saveH9RepLocal(loadH9RepLocal());
     }
