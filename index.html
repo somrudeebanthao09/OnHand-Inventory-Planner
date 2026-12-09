@@ -18325,6 +18325,10 @@
         if (!repId) return;
         const item = h9RepItems.find(x => x.repId === repId);
         if (!item) return;
+        const okConfirm = window.confirm(
+          `ยืนยันยกเลิกรายการนี้ใช่หรือไม่?\n\nPart: ${item.materialCode}${item.specification ? ` (${item.specification})` : ''}\nจำนวน: ${item.requestQty} ${item.unit || 'PCS'}`
+        );
+        if (!okConfirm) return;
         const cancelled = { ...item, status: 'cancelled', deleted: true, updatedAt: formatPartReqDateTime(new Date()) };
         await saveH9ReplenishRecord(cancelled);
         saveH9RepLocal(h9RepItems.filter(x => x.repId !== repId));
@@ -18339,6 +18343,10 @@
         if (!repId) return;
         const item = h9RepItems.find(x => x.repId === repId);
         if (!item) return;
+        const okConfirm = window.confirm(
+          `ยืนยันส่งคำสั่ง Direct Transfer เข้าคลัง CK032 ใน Kingdee?\n\nPart: ${item.materialCode}${item.specification ? ` (${item.specification})` : ''}\nจำนวน: ${item.requestQty} ${item.unit || 'PCS'}\n\n(หมายเหตุ: หาก Transfer สำเร็จแล้วจะไม่สามารถยกเลิกได้)`
+        );
+        if (!okConfirm) return;
         sendTransferBtn.disabled = true;
         sendTransferBtn.textContent = '⏳ กำลังส่งเข้าคิว Transfer...';
         const updatedItem = { ...item, status: 'pending', updatedAt: formatPartReqDateTime(new Date()) };
@@ -18362,6 +18370,11 @@
       if (!retryBtn) return;
       const repId = retryBtn.dataset.id;
       if (!repId) return;
+      const retryItem = h9RepItems.find(x => x.repId === repId);
+      const okRetry = window.confirm(
+        `ยืนยันลองส่งคำสั่ง Transfer เข้า CK032 ใหม่อีกครั้ง?\n\nPart: ${retryItem?.materialCode || repId}`
+      );
+      if (!okRetry) return;
       retryBtn.disabled = true;
       retryBtn.textContent = '⏳ กำลังส่งคิวใหม่...';
       try {
@@ -18405,6 +18418,11 @@
         return;
       }
       const totalQty = Number(el('h9RepQtyInput')?.value) || locs.reduce((s, l) => s + l.qty, 0);
+      const locsTextConfirm = locs.map(l => `${l.location} (${l.qty})`).join(', ');
+      const okSave = window.confirm(
+        `ยืนยันบันทึกรายการเติมสต็อค H9 (CK032)?\n\nPart: ${matCode}${spec ? ` (${spec})` : ''}${h9Location ? `\nโลเคชั่น H9: ${h9Location}` : ''}\nจำนวน: ${totalQty} ${unit}\nBin ต้นทาง: ${locsTextConfirm}`
+      );
+      if (!okSave) return;
       const cu = getCurrentUser();
       const nowStr = formatPartReqDateTime(new Date());
       const dtStr = String(el('h9RepDateInput')?.value || nowStr).trim() || nowStr;
