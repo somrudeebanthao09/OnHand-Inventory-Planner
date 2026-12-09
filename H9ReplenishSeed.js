@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T08:45:09.030Z",
+  "updatedAt": "2026-12-09T08:45:48.887Z",
   "items": [
     {
       "repId": "H9R-20261209-98553",
@@ -48,7 +48,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CI-02-10A",
@@ -58,8 +58,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-10A (100 EA) [Lot: 2026120501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "09/12/2026 15:32:10",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบปุ่ม New ในหน้า Direct Transfers",
+      "updatedAt": "2026-12-09T08:45:48.886Z",
       "_sheetSyncPending": false
     },
     {
