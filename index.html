@@ -17794,17 +17794,17 @@
 
   async function fetchH9ReplenishList() {
     let loaded = null;
-    // Try helper server first (fast on LAN & reads/writes Google Sheet H9Replenish directly)
     try {
-      const base = (typeof getActiveHelperBaseUrl === 'function' ? getActiveHelperBaseUrl() : activeHelperBaseUrl) || 'http://127.0.0.1:49371';
-      const resp = await fetch(`${base}/h9-replenish?refresh=1`, { cache: 'no-store' });
-      const data = await resp.json();
-      if (data?.ok && Array.isArray(data.items)) loaded = data.items;
+      const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+      if (base) {
+        const resp = await fetchWithTimeout(`${base}/h9-replenish?refresh=1`, { cache: 'no-store' }, 5000);
+        const data = await resp.json();
+        if (data?.ok && Array.isArray(data.items)) loaded = data.items;
+      }
     } catch (_) {}
-    // Fallback / merge with GAS API if deployed
-    if (!loaded && typeof callPartReqGasApi === 'function') {
+    if (!loaded && typeof callPartReqSharedApi === 'function') {
       try {
-        const res = await callPartReqGasApi({ action: 'h9_replenish_list' });
+        const res = await callPartReqSharedApi('h9_replenish_list');
         if (res?.ok && Array.isArray(res.items)) loaded = res.items;
       } catch (_) {}
     }
@@ -17825,22 +17825,24 @@
 
     let savedOk = false;
     try {
-      const base = (typeof getActiveHelperBaseUrl === 'function' ? getActiveHelperBaseUrl() : activeHelperBaseUrl) || 'http://127.0.0.1:49371';
-      const resp = await fetch(`${base}/h9-replenish`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ record })
-      });
-      const data = await resp.json();
-      if (data?.ok) {
-        savedOk = true;
-        if (Array.isArray(data.items)) saveH9RepLocal(data.items);
+      const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+      if (base) {
+        const resp = await fetchWithTimeout(`${base}/h9-replenish`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ record })
+        }, 6000);
+        const data = await resp.json();
+        if (data?.ok) {
+          savedOk = true;
+          if (Array.isArray(data.items)) saveH9RepLocal(data.items);
+        }
       }
     } catch (_) {}
 
-    if (!savedOk && typeof callPartReqGasApi === 'function') {
+    if (typeof callPartReqSharedApi === 'function') {
       try {
-        const res = await callPartReqGasApi({ action: 'h9_replenish_save', record: JSON.stringify(record) });
+        const res = await callPartReqSharedApi('h9_replenish_save', { record: JSON.stringify(record) });
         if (res?.ok) savedOk = true;
       } catch (_) {}
     }
@@ -18342,12 +18344,12 @@
         const updatedItem = { ...item, status: 'pending', updatedAt: formatPartReqDateTime(new Date()) };
         await saveH9ReplenishRecord(updatedItem);
         try {
-          const base = (typeof getActiveHelperBaseUrl === 'function' ? getActiveHelperBaseUrl() : activeHelperBaseUrl) || 'http://127.0.0.1:49371';
-          const resp = await fetch(`${base}/h9-replenish`, {
+          const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+          const resp = await fetchWithTimeout(`${base}/h9-replenish`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ action: 'transfer', repId })
-          });
+          }, 6000);
           const data = await resp.json();
           if (data?.ok && Array.isArray(data.items)) saveH9RepLocal(data.items);
         } catch (_) {}
@@ -18363,12 +18365,12 @@
       retryBtn.disabled = true;
       retryBtn.textContent = '⏳ กำลังส่งคิวใหม่...';
       try {
-        const base = (typeof getActiveHelperBaseUrl === 'function' ? getActiveHelperBaseUrl() : activeHelperBaseUrl) || 'http://127.0.0.1:49371';
-        const resp = await fetch(`${base}/h9-replenish`, {
+        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+        const resp = await fetchWithTimeout(`${base}/h9-replenish`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'retry', repId })
-        });
+        }, 6000);
         const data = await resp.json();
         if (data?.ok && Array.isArray(data.items)) saveH9RepLocal(data.items);
         toast('🔄 ส่งรายการเข้าคิว Transfer CK032 ใหม่แล้ว');
@@ -18431,9 +18433,11 @@
       const btn = el('h9RepSubmitBtn');
       if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังบันทึกรายการ...'; }
       try {
-        await saveH9ReplenishRecord(record);
+        const ok = await saveH9ReplenishRecord(record);
         el('h9RepResetFormBtn')?.click();
-        toast(`✅ บันทึก ${matCode} แล้ว (ตรวจสอบความถูกต้องแล้วกดปุ่ม 🚀 กด Transfer เข้า CK032)`);
+        toast(ok
+          ? `✅ บันทึก ${matCode} ลง Google Sheet แล้ว (ตรวจสอบแล้วกด 🚀 กด Transfer เข้า CK032)`
+          : `⚠️ บันทึกไว้ในเครื่องชั่วคราว (ยังติดต่อ Google Sheet/Helper ไม่ได้ — ตรวจสอบว่าเปิดจากคอมเครื่องนี้หรือ Deploy Apps Script แล้ว)`);
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = '💾 บันทึกรายการ (ตรวจสอบก่อนกด Transfer)'; }
       }
