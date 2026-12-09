@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-09T10:41:15.908Z",
+  "snapshotAt": "2026-12-09T11:00:12.681Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 20948,
   "orders": [
@@ -8620,7 +8620,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5003DM00004",
       "productName": "PF Inner base-LH(RHD) Die Casting Deburring",
       "department": "Aluminum Die Casting - Grinding and Shot Blasting Production Line",
-      "taskStatus": "Partially Completed",
+      "taskStatus": "Complete",
       "pickStatus": "Fully Issued",
       "materialCode": "5003YZ00032",
       "materialName": "PF Inner base-LH(RHD) Die Casting",
@@ -8638,8 +8638,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 670,
-      "wipQty": 159,
+      "consumedQty": 829,
+      "wipQty": 0,
       "issuingWarehouse": "Aluminum Die Casting Semi-Finished Product Warehouse-Waiting Grinding",
       "requiredTime": "2026-12-07 14:44:07"
     },
