@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T04:20:49.018Z",
+  "updatedAt": "2026-12-09T04:23:34.371Z",
   "items": [
     {
       "repId": "H9R-20261209-37154",
@@ -26,7 +26,7 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: Public area (44 EA) [Lot: 2026091001, 2026090908]",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "09/12/2026 11:20:48"
+      "updatedAt": "09/12/2026 11:23:34"
     },
     {
       "repId": "H9R-20261209-24073",
