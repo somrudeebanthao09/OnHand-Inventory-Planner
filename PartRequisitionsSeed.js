@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-09T03:31:00.574Z",
+  "updatedAt": "2026-12-09T03:32:14.188Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -1510,7 +1510,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "01/12/2026 18:15:23",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "01/12/2026 18:35:02",
+      "updatedAt": "09/12/2026 10:32:14",
       "photoTakenAt": "01/12/2026 18:15:23",
       "locationsJson": "[{\"location\":\"CI-07-04A\",\"qty\":86,\"lot\":\"2026112601\"}]",
       "issuerUsername": "wh",
@@ -1523,11 +1523,12 @@ window.PART_REQUISITIONS_SEED = {
       "kingdeeTransferToWh": "",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ตัดจ่ายไม่ได้): ไม่พบคอลัมน์ Specification ใน Query Inventory",
       "deleted": false,
       "deletedAt": "",
       "cancelReason": "",
-      "photoAttachmentUrl": "part-photos/REQ-20261201-81962.jpg"
+      "photoAttachmentUrl": "part-photos/REQ-20261201-81962.jpg",
+      "sheetRow": 338
     },
     {
       "reqId": "REQ-20261201-49465",
