@@ -2942,8 +2942,8 @@
           #page-h9-replenish .part-req-desktop-table-wrap { display: block; }
           @media (max-width: 960px) {
             #page-h9-replenish .h9-rep-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-            #page-h9-replenish .h9-rep-form-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-            #page-h9-replenish .pr-col-part { grid-column: 1 / -1; }
+            #page-h9-replenish .h9-rep-form-grid { grid-template-columns: 1fr 110px; gap: 10px; }
+            #page-h9-replenish .h9-col-part { grid-column: 1 / -1; }
           }
           @media (max-width: 768px) {
             #page-h9-replenish .title-row { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
@@ -3015,27 +3015,27 @@
 
           <form id="h9ReplenishForm">
             <div class="h9-rep-form-grid">
-              <div class="pr-col-date">
+              <div class="h9-col-date">
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">วัน-เวลา (Datetime) <span style="color:#dc2626">*</span></label>
                 <input type="text" id="h9RepDateInput" class="field" style="width:100%;height:40px;font-size:13px;font-weight:750;font-family:ui-monospace,Consolas,monospace;color:#0f172a" required>
               </div>
-              <div class="pr-col-shift">
+              <div class="h9-col-shift">
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">กะ (Shift) <span style="color:#dc2626">*</span></label>
                 <select id="h9RepShiftSelect" class="field" style="width:100%;height:40px;font-size:14px;font-weight:700">
                   <option value="A" selected>กะ A</option>
                   <option value="B">กะ B</option>
                 </select>
               </div>
-              <div class="pr-col-part" style="position:relative">
+              <div class="h9-col-part" style="position:relative">
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">รหัส Part / Specification <span style="color:#dc2626">*</span></label>
                 <input type="text" id="h9RepPartInput" class="field" placeholder="พิมพ์รหัส Part เช่น 1005QT... หรือ Spec เช่น 7550..." autocomplete="off" style="width:100%;height:40px;font-size:14px;font-weight:700;color:#0f172a" required>
                 <div id="h9RepPartDropdown" class="hidden" style="position:absolute;left:0;right:0;top:66px;z-index:30;background:#fff;border:1px solid #94a3b8;border-radius:10px;max-height:270px;overflow:auto;box-shadow:0 12px 30px rgba(15,23,42,0.18)"></div>
               </div>
-              <div class="pr-col-qty">
+              <div class="h9-col-qty">
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">จำนวนรวม <span style="color:#dc2626">*</span></label>
                 <input type="number" id="h9RepQtyInput" class="field" min="0.0001" step="any" placeholder="เช่น 100" style="width:100%;height:40px;font-size:14px;font-weight:800" required>
               </div>
-              <div class="pr-col-unit">
+              <div class="h9-col-unit">
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">หน่วย</label>
                 <input type="text" id="h9RepUnitInput" class="field" value="PCS" style="width:100%;height:40px;font-size:13.5px;font-weight:700">
               </div>
