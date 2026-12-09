@@ -18114,9 +18114,9 @@
       box.innerHTML = '<span style="font-size:12px;color:#64748b">ไม่พบสต็อก Bin ต้นทางนอก H9 ในระบบ (สามารถพิมพ์ชื่อ Bin เองได้)</span>';
       return;
     }
-    box.innerHTML = `<span style="font-size:12px;color:#475569;font-weight:700;align-self:center">คลิกเลือก Bin ต้นทาง (ยอดในวงเล็บ = สต็อกใน Kingdee):</span>` + list.map(b => `
-      <button type="button" class="btn soft h9-suggest-bin-btn" data-bin="${esc(b.bin)}" data-qty="${b.qty}" data-lot="${esc(Array.from(b.lots).slice(0, 2).join(', '))}" style="padding:4px 10px;font-size:12px;font-weight:700;background:#fff;border-color:#94a3b8">
-        📍 ${esc(b.bin)} <span style="color:#0f766e">(ในคลัง: ${fmtQty(b.qty)})</span>
+    box.innerHTML = `<span style="font-size:12px;color:#475569;font-weight:700;align-self:center">คลิกเลือก Bin ต้นทาง (แสดงชื่อคลัง + สต็อกใน Kingdee):</span>` + list.map(b => `
+      <button type="button" class="btn soft h9-suggest-bin-btn" data-bin="${esc(b.bin)}" data-wh="${esc(b.wh)}" data-qty="${b.qty}" data-lot="${esc(Array.from(b.lots).slice(0, 2).join(', '))}" style="padding:4px 10px;font-size:12px;font-weight:700;background:#fff;border-color:#94a3b8">
+        📍 ${esc(b.bin)} <span style="color:#475569;font-weight:600">[${esc(b.wh || '-')}]</span> <span style="color:#0f766e">(มี ${fmtQty(b.qty)})</span>
       </button>
     `).join('');
   }
