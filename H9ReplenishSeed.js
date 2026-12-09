@@ -1,10 +1,10 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T03:47:08.328Z",
+  "updatedAt": "2026-12-09T03:53:05.157Z",
   "items": [
     {
       "repId": "H9R-20261209-18091",
-      "requestDate": "09/12/2026 10:43:36",
-      "requestedAt": "09/12/2026 10:44:04",
+      "requestDate": "09/12/2026​ 10:43:36",
+      "requestedAt": "09/12/2026​ 10:44:04",
       "materialCode": "1005QT00716",
       "materialName": "Plastic with glue size A4",
       "specification": "75503809AA",
@@ -26,8 +26,14 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: ไม่ระบุ Location (44 EA)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "",
-      "updatedAt": "09/12/2026 10:47:08",
-      "deleted": false
+      "updatedAt": "09/12/2026​ 10:47:08",
+      "deleted": false,
+      "sheetRow": 2,
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": ""
     }
   ]
 };
