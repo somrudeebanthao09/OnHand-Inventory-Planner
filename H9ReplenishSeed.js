@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T03:44:09.702Z",
+  "updatedAt": "2026-12-09T03:47:08.328Z",
   "items": [
     {
       "repId": "H9R-20261209-18091",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "saved",
+      "status": "cancelled",
       "locations": [
         {
           "location": "ไม่ระบุ Location",
@@ -26,7 +26,8 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: ไม่ระบุ Location (44 EA)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "",
-      "updatedAt": "09/12/2026 10:44:04"
+      "updatedAt": "09/12/2026 10:47:08",
+      "deleted": false
     }
   ]
 };
