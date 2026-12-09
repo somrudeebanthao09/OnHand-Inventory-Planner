@@ -7,21 +7,16 @@ const PART_REQ_API_HEADERS = [
   'materialCode','materialName','specification','requestQty','unit','reason',
   'requesterName','requesterUsername','shift','requesterNote','requestedAt','status',
   'locationsSummary','locationsJson','issuerName','issuerUsername','issuerNote','issuedAt',
-  'hasPhoto','photoTakenAt','updatedAt','photoUrl','leadTimeSummary','onHandLocation','lotSummary'
+  'hasPhoto','photoTakenAt','updatedAt','photoUrl','leadTimeSummary',
+  'kingdeeTransferDoc','kingdeeTransferItem','kingdeeTransferFromBin','kingdeeTransferToWh',
+  'kingdeeTransferQty','kingdeeTransferredAt','kingdeeTransferStatus'
 ];
 const PART_REQ_API_ITERATIONS = 30000;
 const PART_REQ_API_SESSION_TTL_SECONDS = 21600;
 const PART_REQ_API_ALLOWED_ORIGIN = '*';
+const PART_REQ_NTFY_WH_TOPIC = 'h9_wh_alert_10430e51';
+const PART_REQ_NTFY_REQ_TOPIC = 'h9_req_alert_10430e51';
 const PART_REQ_PLANNER_URL = 'https://somrudeebanthao09.github.io/OnHand-Inventory-Planner/';
-// URL ของ Cloud Web Push Worker (เช่น https://h9-part-push-worker.onrender.com) เพื่อให้ปลุกและส่งแจ้งเตือนทันที
-const PART_REQ_PUSH_WORKER_URL = '';
-// แจ้งเตือนผ่าน Telegram (แนะนำ: ใช้ Wi-Fi โรงงานได้, ฟรีไม่จำกัดข้อความ)
-const PART_REQ_TELEGRAM_BOT_TOKEN = '';
-const PART_REQ_TELEGRAM_WH_CHAT_ID = '';
-const PART_REQ_TELEGRAM_REQ_CHAT_ID = '';
-// หรือแจ้งเตือนผ่าน Discord Webhook (ใส่ URL ห้องแชตถ้าต้องการใช้ Discord)
-const PART_REQ_DISCORD_WH_WEBHOOK = '';
-const PART_REQ_DISCORD_REQ_WEBHOOK = '';
 
 function doGet() {
   return ContentService.createTextOutput('Part requisition API is ready.')
@@ -85,6 +80,11 @@ function doPost(e) {
         result = partReqApiSavePicks_(session, lines);
       } else if (params.action === 'kingdee_log_list') {
         result = { ok: true, items: partReqApiListKingdeeLogs_() };
+      } else if (params.action === 'h9_replenish_list') {
+        result = { ok: true, items: h9ReplenishList_() };
+      } else if (params.action === 'h9_replenish_save') {
+        const record = JSON.parse(String(params.record || '{}'));
+        result = h9ReplenishSave_(session, record);
       } else {
         throw new Error('UNKNOWN_ACTION');
       }
@@ -237,6 +237,7 @@ function partReqApiList_() {
     const isDeleted = String(row.issuerNote || '').includes('[DELETED_BY_ADMIN]');
     return {
       ...publicRow,
+      sheetRow: _sheetRow,
       deleted: isDeleted,
       deletedAt: isDeleted ? String(row.updatedAt || row.issuedAt || '') : '',
       requestQty: Number(row.requestQty) || 0,
@@ -276,43 +277,41 @@ function partReqApiSave_(session, record) {
 
     if (session.role === 'requester') {
       if (record.status === 'issued' || (existing && existing.status === 'issued')) throw new Error('REQUEST_ALREADY_ISSUED');
-      if (existing?.requesterUsername && String(existing.requesterUsername).toLowerCase() !== session.username) {
+      if (existing && existing.status === 'cancelled' && record.status !== 'cancelled') {
+        return { ok: true, reqId, status: 'cancelled', savedAt: existing.updatedAt || '', ignoredStaleUpdate: true };
+      }
+      if (existing?.requesterUsername && String(existing.requesterUsername).toLowerCase() !== session.username && record.status !== 'cancelled') {
         throw new Error('REQUEST_OWNER_MISMATCH');
       }
-      if (existing && storedAt > suppliedAt) {
+      if (existing && storedAt > suppliedAt && record.status !== 'cancelled') {
         return { ok: true, reqId, status: existing.status || 'pending', savedAt: existing.updatedAt || '', ignoredStaleUpdate: true };
       }
-      const nextStatus = (record.status === 'cancelled' || existing?.status === 'cancelled') ? 'cancelled' : 'pending';
-      const nextCancelNote = nextStatus === 'cancelled'
-        ? (String(record.issuerNote || '').trim() || `[CANCELLED] ${record.cancelReason || 'เบิกผิด'} (${record.cancelledBy || record.requesterName || session.username})`)
-        : (existing?.issuerNote || '');
+      const nextStatus = record.status === 'cancelled' ? 'cancelled' : 'pending';
       merged = {
         ...(existing || {}),
         ...record,
         reqId,
-        requesterUsername: session.username,
+        requesterUsername: existing?.requesterUsername || session.username,
         status: nextStatus,
-        issuerName: existing?.issuerName || '',
+        issuerName: nextStatus === 'cancelled' ? (record.issuerName || existing?.issuerName || '') : (existing?.issuerName || ''),
         issuerUsername: existing?.issuerUsername || '',
-        issuerNote: nextCancelNote,
+        issuerNote: nextStatus === 'cancelled' ? String(record.issuerNote || existing?.issuerNote || '') : (existing?.issuerNote || ''),
         issuedAt: existing?.issuedAt || '',
         locations: existing?.locations || [],
         updatedAt: String(record.updatedAt || record.requestedAt || new Date().toISOString())
       };
-    } else if (record.status === 'cancelled') {
-      if (existing && existing.status === 'issued') throw new Error('REQUEST_ALREADY_ISSUED');
-      const nextCancelNote = String(record.issuerNote || '').trim() || `[CANCELLED] ${record.cancelReason || 'เบิกผิด'} (${record.cancelledBy || session.username})`;
-      merged = {
-        ...(existing || {}),
-        ...record,
-        reqId,
-        status: 'cancelled',
-        issuerNote: nextCancelNote,
-        updatedAt: String(record.updatedAt || new Date().toISOString())
-      };
     } else {
-      if (record.status !== 'issued') throw new Error('WAREHOUSE_MUST_ISSUE');
-      if (existing?.status === 'issued' && storedAt >= suppliedAt) {
+      if (record.status !== 'issued' && record.status !== 'cancelled') throw new Error('WAREHOUSE_MUST_ISSUE');
+      if (record.status === 'cancelled') {
+        merged = {
+          ...(existing || {}),
+          ...record,
+          reqId,
+          status: 'cancelled',
+          issuerNote: String(record.issuerNote || existing?.issuerNote || '[CANCELLED]'),
+          updatedAt: String(record.updatedAt || new Date().toISOString())
+        };
+      } else if (existing?.status === 'issued' && storedAt >= suppliedAt && !record.kingdeeTransferStatus) {
         return { ok: true, reqId, status: 'issued', savedAt: existing.updatedAt || '', ignoredStaleUpdate: true };
       } else {
         const issuedAt = String(record.issuedAt || record.updatedAt || new Date().toISOString());
@@ -324,16 +323,23 @@ function partReqApiSave_(session, record) {
           requestDate: String(record.requestDate || existing.requestDate || ''),
           requestedAt: String(record.requestedAt || existing.requestedAt || ''),
           status: 'issued',
-          locations: Array.isArray(record.locations) ? record.locations : [],
-          locationsSummary: String(record.locationsSummary || ''),
-          issuerName: String(record.issuerName || session.username),
-          issuerUsername: session.username,
-          issuerNote: String(record.issuerNote || ''),
-          issuedAt,
+          locations: Array.isArray(record.locations) ? record.locations : (Array.isArray(existing.locations) ? existing.locations : []),
+          locationsSummary: String(record.locationsSummary || existing.locationsSummary || ''),
+          issuerName: String(record.issuerName || existing.issuerName || session.username),
+          issuerUsername: String(existing.issuerUsername || session.username),
+          issuerNote: String(record.issuerNote !== undefined ? record.issuerNote : (existing.issuerNote || '')),
+          issuedAt: String(existing.issuedAt || issuedAt),
           hasPhoto: Boolean(record.hasPhoto || record.issuePhotoDataUrl || finalPhotoUrl),
-          photoTakenAt: String(record.photoTakenAt || issuedAt),
+          photoTakenAt: String(record.photoTakenAt || existing.photoTakenAt || issuedAt),
           photoAttachmentUrl: finalPhotoUrl,
           photoUrl: finalPhotoUrl,
+          kingdeeTransferDoc: String(record.kingdeeTransferDoc !== undefined ? record.kingdeeTransferDoc : (existing.kingdeeTransferDoc || '')),
+          kingdeeTransferItem: String(record.kingdeeTransferItem !== undefined ? record.kingdeeTransferItem : (existing.kingdeeTransferItem || '')),
+          kingdeeTransferFromBin: String(record.kingdeeTransferFromBin !== undefined ? record.kingdeeTransferFromBin : (existing.kingdeeTransferFromBin || '')),
+          kingdeeTransferToWh: String(record.kingdeeTransferToWh !== undefined ? record.kingdeeTransferToWh : (existing.kingdeeTransferToWh || '')),
+          kingdeeTransferQty: String(record.kingdeeTransferQty !== undefined ? record.kingdeeTransferQty : (existing.kingdeeTransferQty || '')),
+          kingdeeTransferredAt: String(record.kingdeeTransferredAt !== undefined ? record.kingdeeTransferredAt : (existing.kingdeeTransferredAt || '')),
+          kingdeeTransferStatus: String(record.kingdeeTransferStatus !== undefined ? record.kingdeeTransferStatus : (existing.kingdeeTransferStatus || '')),
           updatedAt: String(record.updatedAt || issuedAt)
         } : {
           ...record,
@@ -352,7 +358,7 @@ function partReqApiSave_(session, record) {
     }
 
     const row = partReqApiWriteRecord_(sheet, merged, existing);
-    partReqApiSendPushAlert_(row);
+    partReqApiSendNtfyAlert_(row);
     return { ok: true, reqId, status: row.status, photoUrl: row.photoUrl || '', savedAt: new Date().toISOString() };
   } finally {
     lock.releaseLock();
@@ -509,8 +515,13 @@ function partReqApiToRow_(record) {
     leadTimeSummary: record.status === 'issued'
       ? (String(record.leadTimeSummary || '').trim() || formatPartReqLeadTime_(record.requestedAt || record.requestDate, record.issuedAt))
       : '',
-    onHandLocation: String(record.onHandLocation || ''),
-    lotSummary: String(record.lotSummary || '')
+    kingdeeTransferDoc: String(record.kingdeeTransferDoc || ''),
+    kingdeeTransferItem: String(record.kingdeeTransferItem || ''),
+    kingdeeTransferFromBin: String(record.kingdeeTransferFromBin || ''),
+    kingdeeTransferToWh: String(record.kingdeeTransferToWh || ''),
+    kingdeeTransferQty: String(record.kingdeeTransferQty || ''),
+    kingdeeTransferredAt: record.kingdeeTransferredAt ? formatPartReqDateTime_(record.kingdeeTransferredAt) : '',
+    kingdeeTransferStatus: String(record.kingdeeTransferStatus || '')
   };
 }
 
@@ -1234,96 +1245,41 @@ function partReqApiPushList_() {
   return out;
 }
 
-function partReqApiSendPushAlert_(row) {
+function partReqApiSendNtfyAlert_(row) {
   try {
     if (!row || !row.reqId) return;
     const isIssued = row.status === 'issued';
+    const topic = isIssued ? PART_REQ_NTFY_REQ_TOPIC : PART_REQ_NTFY_WH_TOPIC;
     const desc = [row.materialName, row.specification].filter(Boolean).join(' | ') || '-';
     const title = isIssued
       ? `✅ คลังจ่าย Part แล้ว (${row.materialCode || '-'})`
       : `🔔 มีใบเบิก Part ใหม่ (${row.materialCode || '-'})`;
-    const targetUrl = `${PART_REQ_PLANNER_URL}${isIssued ? '#part-requisition' : '#part-issue'}`;
     const lines = isIssued
       ? [
-          title,
           `รายการ: ${desc}`,
           `จำนวน: ${row.requestQty || 0} ${row.unit || 'PCS'} | MO: ${row.moNumber || '-'}`,
           `Location: ${row.locationsSummary || '-'} | ผู้จ่าย: ${row.issuerName || '-'}`,
-          row.leadTimeSummary ? `⏱️ ใช้เวลา: ${row.leadTimeSummary}` : '',
-          `เปิดระบบ: ${targetUrl}`
+          row.leadTimeSummary ? `⏱️ ใช้เวลา: ${row.leadTimeSummary}` : ''
         ]
       : [
-          title,
           `รายการ: ${desc}`,
           `จำนวน: ${row.requestQty || 0} ${row.unit || 'PCS'} | MO: ${row.moNumber || '-'}`,
           `ผู้เบิก: ${row.requesterName || '-'} (กะ ${row.shift || 'A'})`,
-          `สาเหตุ: ${row.reason || '-'}`,
-          `เปิดระบบ: ${targetUrl}`
+          `สาเหตุ: ${row.reason || '-'}`
         ];
-    const message = lines.filter(Boolean).join('\n');
-
-    const tgToken = String(PART_REQ_TELEGRAM_BOT_TOKEN || '').trim();
-    const tgChatId = String(isIssued ? PART_REQ_TELEGRAM_REQ_CHAT_ID : PART_REQ_TELEGRAM_WH_CHAT_ID).trim();
-    if (tgToken && tgChatId) {
-      UrlFetchApp.fetch(`https://api.telegram.org/bot${encodeURIComponent(tgToken)}/sendMessage`, {
-        method: 'post',
-        contentType: 'application/json',
-        muteHttpExceptions: true,
-        payload: JSON.stringify({
-          chat_id: tgChatId,
-          text: message,
-          disable_web_page_preview: true
-        })
-      });
-    }
-
-    const discordWebhook = String(isIssued ? PART_REQ_DISCORD_REQ_WEBHOOK : PART_REQ_DISCORD_WH_WEBHOOK).trim();
-    if (discordWebhook) {
-      UrlFetchApp.fetch(discordWebhook, {
-        method: 'post',
-        contentType: 'application/json',
-        muteHttpExceptions: true,
-        payload: JSON.stringify({ content: message })
-      });
-    }
-
-    const pushWorkerBase = String(PART_REQ_PUSH_WORKER_URL || '').trim().replace(/\/+$/, '');
-    if (pushWorkerBase) {
-      UrlFetchApp.fetch(`${pushWorkerBase}/trigger?reqId=${encodeURIComponent(row.reqId)}`, {
-        method: 'get',
-        muteHttpExceptions: true
-      });
-    }
+    UrlFetchApp.fetch('https://ntfy.sh/', {
+      method: 'post',
+      contentType: 'application/json',
+      muteHttpExceptions: true,
+      payload: JSON.stringify({
+        topic,
+        title,
+        message: lines.filter(Boolean).join('\n'),
+        priority: isIssued ? 4 : 5,
+        click: `${PART_REQ_PLANNER_URL}${isIssued ? '#part-requisition' : '#part-issue'}`
+      })
+    });
   } catch (_) {}
-}
-
-function setupTelegramFindChatIds() {
-  const tgToken = String(PART_REQ_TELEGRAM_BOT_TOKEN || '').trim();
-  if (!tgToken) {
-    Logger.log('กรุณาใส่ PART_REQ_TELEGRAM_BOT_TOKEN ด้านบนไฟล์ก่อนครับ');
-    return;
-  }
-  const res = UrlFetchApp.fetch(`https://api.telegram.org/bot${encodeURIComponent(tgToken)}/getUpdates`, {
-    method: 'get',
-    muteHttpExceptions: true
-  });
-  const data = JSON.parse(res.getContentText() || '{}');
-  if (!data.ok) {
-    Logger.log('Telegram Error: ' + (data.description || res.getContentText()));
-    return;
-  }
-  const seen = {};
-  (data.result || []).forEach(u => {
-    const msg = u.message || u.channel_post || u.my_chat_member;
-    const chat = msg && msg.chat;
-    if (chat && !seen[chat.id]) {
-      seen[chat.id] = true;
-      Logger.log(`Chat ID: ${chat.id} | ชื่อ: ${chat.title || chat.username || chat.first_name || '-'} | ประเภท: ${chat.type}`);
-    }
-  });
-  if (!Object.keys(seen).length) {
-    Logger.log('ยังไม่พบข้อความใหม่ — ให้ส่งข้อความอะไรก็ได้ 1 ครั้งในแชต/กลุ่มที่มี Bot แล้วกด Run ใหม่อีกครั้งครับ');
-  }
 }
 
 function partReqApiMessage_(result) {
@@ -1331,4 +1287,112 @@ function partReqApiMessage_(result) {
   const targetOrigin = JSON.stringify(PART_REQ_API_ALLOWED_ORIGIN);
   const html = `<!doctype html><html><head><meta charset="utf-8"></head><body><script>try{if(window.top&&window.top!==window)window.top.postMessage(${payload},${targetOrigin});}catch(_){}try{if(window.parent&&window.parent.parent&&window.parent.parent!==window.top)window.parent.parent.postMessage(${payload},${targetOrigin});}catch(_){}try{window.parent.postMessage(${payload},${targetOrigin});}catch(_){}</script></body></html>`;
   return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+const H9_REPLENISH_SHEET_NAME = 'H9Replenish';
+const H9_REPLENISH_HEADERS = [
+  'repId', 'requestDate', 'materialCode', 'materialName', 'specification', 'requestQty', 'unit',
+  'staffName', 'staffUsername', 'shift', 'note', 'requestedAt', 'status',
+  'locationsSummary', 'locationsJson', 'updatedAt',
+  'kingdeeTransferDoc', 'kingdeeTransferItem', 'kingdeeTransferFromBin', 'kingdeeTransferToWh',
+  'kingdeeTransferQty', 'kingdeeTransferredAt', 'kingdeeTransferStatus', 'deleted'
+];
+
+function h9ReplenishGetSheet_() {
+  const ss = SpreadsheetApp.openById(PART_REQ_API_SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(H9_REPLENISH_SHEET_NAME);
+  if (!sheet) sheet = ss.insertSheet(H9_REPLENISH_SHEET_NAME);
+  if (sheet.getLastRow() === 0) {
+    sheet.getRange(1, 1, 1, H9_REPLENISH_HEADERS.length).setValues([H9_REPLENISH_HEADERS]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function h9ReplenishParseLocations_(val) {
+  if (Array.isArray(val)) return val;
+  try {
+    const parsed = JSON.parse(String(val || '[]'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function h9ReplenishList_() {
+  const sheet = h9ReplenishGetSheet_();
+  const rows = partReqApiReadRows_(sheet);
+  return rows.map((row, idx) => ({
+    sheetRow: idx + 2,
+    repId: String(row.repId || '').trim(),
+    requestDate: formatPartReqDateTime_(row.requestDate, row.requestedAt),
+    materialCode: String(row.materialCode || '').trim(),
+    materialName: String(row.materialName || '').trim(),
+    specification: String(row.specification || '').trim(),
+    requestQty: Number(row.requestQty) || 0,
+    unit: String(row.unit || 'PCS').trim(),
+    staffName: String(row.staffName || '').trim(),
+    staffUsername: String(row.staffUsername || '').trim(),
+    shift: String(row.shift || 'A').trim(),
+    note: String(row.note || '').trim(),
+    requestedAt: formatPartReqDateTime_(row.requestedAt || row.requestDate, row.requestDate),
+    status: String(row.status || 'pending').trim() || 'pending',
+    locationsSummary: String(row.locationsSummary || '').trim(),
+    locations: h9ReplenishParseLocations_(row.locationsJson),
+    updatedAt: formatPartReqDateTime_(row.updatedAt || row.requestedAt, row.requestedAt),
+    kingdeeTransferDoc: String(row.kingdeeTransferDoc || '').trim(),
+    kingdeeTransferItem: String(row.kingdeeTransferItem || '').trim(),
+    kingdeeTransferFromBin: String(row.kingdeeTransferFromBin || '').trim(),
+    kingdeeTransferToWh: String(row.kingdeeTransferToWh || 'CK032').trim() || 'CK032',
+    kingdeeTransferQty: String(row.kingdeeTransferQty || '').trim(),
+    kingdeeTransferredAt: String(row.kingdeeTransferredAt || '').trim(),
+    kingdeeTransferStatus: String(row.kingdeeTransferStatus || '').trim(),
+    deleted: row.deleted === true || String(row.deleted || '').toUpperCase() === 'TRUE'
+  })).filter(r => r.repId && !r.deleted);
+}
+
+function h9ReplenishSave_(session, record) {
+  if (!session || (session.role !== 'warehouse' && session.role !== 'admin')) {
+    throw new Error('ROLE_NOT_ALLOWED');
+  }
+  const repId = String(record.repId || '').trim() || ('H9R-' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyyMMdd') + '-' + String(Math.floor(10000 + Math.random() * 90000)));
+  const sheet = h9ReplenishGetSheet_();
+  const rows = partReqApiReadRows_(sheet);
+  const existingIdx = rows.findIndex(r => String(r.repId || '').trim() === repId);
+  const existing = existingIdx >= 0 ? rows[existingIdx] : {};
+  const nowStr = formatPartReqDateTime_(new Date(), '');
+  const locs = h9ReplenishParseLocations_(record.locations || record.locationsJson);
+  const locsSummary = String(record.locationsSummary || '').trim() || locs.map((l, i) => `#${i + 1}: ${l.location} (${l.qty})${l.lot ? ` [Lot: ${l.lot}]` : ''}`).join(' | ');
+  const rowObj = {
+    repId,
+    requestDate: formatPartReqDateTime_(record.requestDate || existing.requestDate || nowStr, nowStr),
+    materialCode: String(record.materialCode !== undefined ? record.materialCode : (existing.materialCode || '')).trim(),
+    materialName: String(record.materialName !== undefined ? record.materialName : (existing.materialName || '')).trim(),
+    specification: String(record.specification !== undefined ? record.specification : (existing.specification || '')).trim(),
+    requestQty: Number(record.requestQty !== undefined ? record.requestQty : (existing.requestQty || 0)) || 0,
+    unit: String(record.unit !== undefined ? record.unit : (existing.unit || 'PCS')).trim() || 'PCS',
+    staffName: String(record.staffName !== undefined ? record.staffName : (existing.staffName || session.name || session.username || '')).trim(),
+    staffUsername: String(record.staffUsername !== undefined ? record.staffUsername : (existing.staffUsername || session.username || '')).trim(),
+    shift: String(record.shift !== undefined ? record.shift : (existing.shift || 'A')).trim() || 'A',
+    note: String(record.note !== undefined ? record.note : (existing.note || '')).trim(),
+    requestedAt: formatPartReqDateTime_(record.requestedAt || existing.requestedAt || nowStr, nowStr),
+    status: String(record.status !== undefined ? record.status : (existing.status || 'pending')).trim() || 'pending',
+    locationsSummary: locsSummary,
+    locationsJson: JSON.stringify(locs),
+    updatedAt: nowStr,
+    kingdeeTransferDoc: String(record.kingdeeTransferDoc !== undefined ? record.kingdeeTransferDoc : (existing.kingdeeTransferDoc || '')).trim(),
+    kingdeeTransferItem: String(record.kingdeeTransferItem !== undefined ? record.kingdeeTransferItem : (existing.kingdeeTransferItem || '')).trim(),
+    kingdeeTransferFromBin: String(record.kingdeeTransferFromBin !== undefined ? record.kingdeeTransferFromBin : (existing.kingdeeTransferFromBin || '')).trim(),
+    kingdeeTransferToWh: String(record.kingdeeTransferToWh !== undefined ? record.kingdeeTransferToWh : (existing.kingdeeTransferToWh || 'CK032')).trim() || 'CK032',
+    kingdeeTransferQty: String(record.kingdeeTransferQty !== undefined ? record.kingdeeTransferQty : (existing.kingdeeTransferQty || '')).trim(),
+    kingdeeTransferredAt: String(record.kingdeeTransferredAt !== undefined ? record.kingdeeTransferredAt : (existing.kingdeeTransferredAt || '')).trim(),
+    kingdeeTransferStatus: String(record.kingdeeTransferStatus !== undefined ? record.kingdeeTransferStatus : (existing.kingdeeTransferStatus || '')).trim(),
+    deleted: record.deleted === true ? 'TRUE' : (existing.deleted === true ? 'TRUE' : 'FALSE')
+  };
+  const width = Math.max(sheet.getLastColumn(), H9_REPLENISH_HEADERS.length);
+  const headers = sheet.getRange(1, 1, 1, width).getValues()[0].map(h => String(h || '').trim());
+  const values = headers.map(h => (h in rowObj ? rowObj[h] : ''));
+  const targetRow = existingIdx >= 0 ? existingIdx + 2 : sheet.getLastRow() + 1;
+  sheet.getRange(targetRow, 1, 1, headers.length).setValues([values]);
+  return { ok: true, item: { ...rowObj, sheetRow: targetRow, locations: locs, deleted: rowObj.deleted === 'TRUE' } };
 }

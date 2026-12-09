@@ -24,6 +24,7 @@
   <script src="./ProductionExecutionSeed.js?v=20261107v3"></script>
   <script src="./BarcodeMasterSeed.js?v=20261118v1"></script>
   <script src="./PartRequisitionsSeed.js?v=20261107v3"></script>
+  <script src="./H9ReplenishSeed.js?v=20261209v1"></script>
   <script src="./BomSeed.js?v=20261107v3"></script>
   <style>
     :root{--ink:#17252d;--muted:#718087;--line:#e4e9ea;--paper:#fff;--canvas:#f4f6f8;--teal:#087e78;--teal2:#e6f5f3;--red:#c94848;--redbg:#fff0ef;--amber:#a66b08;--amberbg:#fff6df;--green:#287a55;--greenbg:#eaf6ef;--purple:#6d28d9;--purplebg:#f5f3ff;--nav:#18333a;--shadow:0 6px 24px #23363b0c}
@@ -1798,6 +1799,7 @@
       <button data-page="picking" id="sidebarPickingBtn" style="display:flex;align-items:center"><span class="ico">🧺</span><span class="nav-label">จัดออร์เดอร์</span></button>
       <button data-page="part-requisition" id="sidebarPartReqBtn" style="display:flex;align-items:center"><span class="ico">📝</span><span class="nav-label">เบิก Part เพิ่มเติม</span></button>
       <button data-page="part-issue" id="sidebarPartIssueBtn" style="display:flex;align-items:center"><span class="ico">📦</span><span class="nav-label">จ่าย Part (Warehouse)</span><span id="sidebarPartReqPendingBadge" class="badge amber hidden" style="margin-left:auto;padding:2px 7px;font-size:11px">0</span></button>
+      <button data-page="h9-replenish" id="sidebarH9ReplenishBtn" class="hidden" style="display:flex;align-items:center"><span class="ico">🔄</span><span class="nav-label">เติมสต็อค H9 (CK032)</span><span id="sidebarH9RepPendingBadge" class="badge amber hidden" style="margin-left:auto;padding:2px 7px;font-size:11px">0</span></button>
       <button data-page="stock"><span class="ico">▤</span><span class="nav-label">คลังทั้งหมด</span></button>
       <button data-page="safety"><span class="ico">◇</span><span class="nav-label">Safety stock</span></button>
       <button data-page="imports" id="sidebarImportsBtn"><span class="ico">⇧</span><span class="nav-label">นำเข้าข้อมูล</span></button>
@@ -2896,6 +2898,145 @@
           </div>
         </div>
       </div>
+
+      <!-- PAGE: เติมสต็อค H9 (CK032) — แสดงเฉพาะ Warehouse -->
+      <section class="page" id="page-h9-replenish">
+        <div class="title-row" style="align-items:flex-start;margin-bottom:12px">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+              <span class="badge" style="background:#0f766e;color:#fff;font-size:12.5px">🔄 เติมสต็อค H9 (ปลายทาง: CK032)</span>
+              <span class="badge green" id="h9RepSyncStatusBadge" style="font-size:12px">🔗 เชื่อมต่อ Google Sheet (H9Replenish) &amp; Direct Transfer CK032</span>
+            </div>
+            <h1>🔄 เติมสต็อค H9 (ย้ายเข้าคลัง CK032)</h1>
+            <p>สำหรับคลัง Warehouse บันทึกรายการย้าย Part จาก Bin ต้นทางไปคลัง H9 (CK032) พร้อมสั่ง Direct Transfer ใน Kingdee และติดตามสถานะเรียบร้อย/ไม่สำเร็จแบบเรียลไทม์</p>
+          </div>
+          <div class="row-actions" style="align-items:center;flex-wrap:wrap;gap:6px">
+            <button class="btn primary" id="refreshH9RepBtn" type="button">↻ รีเฟรชสถานะ</button>
+          </div>
+        </div>
+
+        <div class="part-req-cards" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px">
+          <div class="card metric" style="padding:12px 16px;cursor:pointer" id="h9RepCardAll">
+            <div class="metric-top"><span>รายการทั้งหมด</span><span class="metric-icon">📋</span></div>
+            <div class="metric-value" id="h9RepMetricTotal" style="font-size:24px">0</div>
+            <div class="metric-note">ประวัติการเติมสต็อค H9</div>
+          </div>
+          <div class="card metric" style="padding:12px 16px;cursor:pointer;border-color:#fde68a;background:#fffdf5" id="h9RepCardPending">
+            <div class="metric-top"><span style="color:#b45309;font-weight:700">⏳ รอ Transfer</span><span class="metric-icon" style="background:#fef3c7">⏳</span></div>
+            <div class="metric-value" id="h9RepMetricPending" style="font-size:24px;color:#d97706">0</div>
+            <div class="metric-note" style="color:#92400e">กำลังรอโอนเข้า CK032</div>
+          </div>
+          <div class="card metric" style="padding:12px 16px;cursor:pointer;border-color:#bbf7d0;background:#f7fee7" id="h9RepCardDone">
+            <div class="metric-top"><span style="color:#15803d;font-weight:700">✅ Transfer เรียบร้อย</span><span class="metric-icon" style="background:#dcfce7">✅</span></div>
+            <div class="metric-value" id="h9RepMetricDone" style="font-size:24px;color:#16a34a">0</div>
+            <div class="metric-note" style="color:#166534">โอนเข้า CK032 สำเร็จ</div>
+          </div>
+          <div class="card metric" style="padding:12px 16px;cursor:pointer;border-color:#fecaca;background:#fef2f2" id="h9RepCardFailed">
+            <div class="metric-top"><span style="color:#b91c1c;font-weight:700">⚠️ โอนไม่สำเร็จ</span><span class="metric-icon" style="background:#fee2e2">⚠️</span></div>
+            <div class="metric-value" id="h9RepMetricFailed" style="font-size:24px;color:#dc2626">0</div>
+            <div class="metric-note" style="color:#991b1b">กดลองโอนใหม่หรือตรวจสอบ Bin</div>
+          </div>
+        </div>
+
+        <div class="panel" style="border:1.5px solid #cbd5e1;margin-bottom:16px">
+          <div class="panel-head" style="border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px">
+            <div>
+              <h2 style="font-size:17px;color:#0f172a;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span>📦 บันทึกรายการเติมสต็อค H9 (ปลายทาง: CK032)</span>
+                <span class="badge" style="background:#e0f2fe;color:#0369a1;font-size:11.5px">Auto Direct Transfer ➔ CK032</span>
+              </h2>
+              <p>เลือกรหัส Part / Specification และระบุ Storage Bin ต้นทาง + จำนวนที่ย้ายเข้าคลัง CK032</p>
+            </div>
+            <button type="button" class="btn soft" id="h9RepResetFormBtn" style="padding:6px 12px;font-size:12.5px">↺ ล้างฟอร์ม</button>
+          </div>
+
+          <form id="h9ReplenishForm">
+            <div class="part-req-form-grid">
+              <div class="pr-col-date">
+                <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">วัน-เวลา (Datetime) <span style="color:#dc2626">*</span></label>
+                <input type="text" id="h9RepDateInput" class="field" style="width:100%;height:40px;font-size:13px;font-weight:750;font-family:ui-monospace,Consolas,monospace;color:#0f172a" required>
+              </div>
+              <div class="pr-col-shift">
+                <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">กะ (Shift) <span style="color:#dc2626">*</span></label>
+                <select id="h9RepShiftSelect" class="field" style="width:100%;height:40px;font-size:14px;font-weight:700">
+                  <option value="A" selected>กะ A</option>
+                  <option value="B">กะ B</option>
+                </select>
+              </div>
+              <div class="pr-col-part" style="position:relative">
+                <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">รหัส Part / Specification <span style="color:#dc2626">*</span></label>
+                <input type="text" id="h9RepPartInput" class="field" placeholder="พิมพ์รหัส Part เช่น 1005QT... หรือ Spec เช่น 7550..." autocomplete="off" style="width:100%;height:40px;font-size:14px;font-weight:700;color:#0f172a" required>
+                <div id="h9RepPartDropdown" class="hidden" style="position:absolute;left:0;right:0;top:66px;z-index:30;background:#fff;border:1px solid #94a3b8;border-radius:10px;max-height:270px;overflow:auto;box-shadow:0 12px 30px rgba(15,23,42,0.18)"></div>
+              </div>
+              <div class="pr-col-qty">
+                <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">จำนวนรวม <span style="color:#dc2626">*</span></label>
+                <input type="number" id="h9RepQtyInput" class="field" min="0.0001" step="any" placeholder="เช่น 100" style="width:100%;height:40px;font-size:14px;font-weight:800" required>
+              </div>
+              <div class="pr-col-unit">
+                <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">หน่วย</label>
+                <input type="text" id="h9RepUnitInput" class="field" value="PCS" style="width:100%;height:40px;font-size:13.5px;font-weight:700">
+              </div>
+            </div>
+
+            <div id="h9RepSelectedPartInfo" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:9px;background:#f0fdf4;border:1px solid #86efac;font-size:13px;color:#14532d"></div>
+
+            <div style="margin-top:12px;padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+                <strong style="font-size:13.5px;color:#0f172a">📍 เลือก Storage Bin ต้นทาง (เพื่อ Transfer เข้า CK032) <span style="color:#dc2626">*</span></strong>
+                <button type="button" class="btn soft" id="h9RepAddBinRowBtn" style="padding:4px 10px;font-size:12px;font-weight:700">➕ เพิ่ม Bin ต้นทาง</button>
+              </div>
+              <div id="h9RepSuggestedBins" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
+              <div id="h9RepBinRows" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">
+              <div>
+                <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">ผู้ทำรายการ (Warehouse) <span style="color:#dc2626">*</span></label>
+                <input type="text" id="h9RepStaffInput" class="field" placeholder="ชื่อพนักงานคลัง" style="width:100%;height:40px;font-size:14px;font-weight:700" required>
+              </div>
+              <div>
+                <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">หมายเหตุ (Note)</label>
+                <input type="text" id="h9RepNoteInput" class="field" placeholder="เช่น เติมสต็อค H9 ประจำวัน" style="width:100%;height:40px;font-size:14px">
+              </div>
+            </div>
+
+            <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+              <button type="submit" id="h9RepSubmitBtn" class="btn primary" style="height:44px;padding:0 22px;font-size:14.5px;font-weight:800;background:#0f766e;border-color:#0d9488">
+                💾 บันทึกและส่งคำสั่ง Transfer เข้า CK032
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+            <div style="display:flex;gap:6px;flex-wrap:wrap" id="h9RepStatusTabs">
+              <button type="button" class="btn soft active" data-h9tab="all">ทั้งหมด</button>
+              <button type="button" class="btn soft" data-h9tab="pending">⏳ รอ Transfer</button>
+              <button type="button" class="btn soft" data-h9tab="done">✅ Transfer เรียบร้อย</button>
+              <button type="button" class="btn soft" data-h9tab="failed">⚠️ โอนไม่สำเร็จ</button>
+            </div>
+            <input type="text" id="h9RepSearchInput" class="field" placeholder="🔍 ค้นหารหัส Part / Spec / Bin / เลข ZJDB..." style="min-width:240px;height:36px">
+          </div>
+
+          <div id="h9RepMobileList" class="part-req-mobile-list"></div>
+          <div class="part-req-desktop-table-wrap" style="overflow:auto">
+            <table style="width:100%;border-collapse:collapse;min-width:980px;font-size:13px">
+              <thead>
+                <tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;text-align:left">
+                  <th style="padding:10px 8px">วัน-เวลา / เลขที่</th>
+                  <th style="padding:10px 8px">รหัส Part / ชื่อ / Spec</th>
+                  <th style="padding:10px 8px;text-align:right">จำนวน</th>
+                  <th style="padding:10px 8px">Bin ต้นทาง ➔ CK032</th>
+                  <th style="padding:10px 8px">ผู้ทำรายการ / หมายเหตุ</th>
+                  <th style="padding:10px 8px;text-align:center">สถานะ Transfer (Kingdee CK032)</th>
+                </tr>
+              </thead>
+              <tbody id="h9RepTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
       <section class="page" id="page-lot">
         <div class="title-row" style="align-items:flex-start;margin-bottom:14px">
           <div>
@@ -5861,7 +6002,7 @@
     if(cu && cu.role === 'requester'){
       if (page !== 'part-requisition' && page !== 'picking') page = 'part-requisition';
     } else if(cu && cu.role === 'warehouse'){
-      if (page !== 'part-issue' && page !== 'stock' && page !== 'lot' && page !== 'picking') page = 'part-issue';
+      if (page !== 'part-issue' && page !== 'h9-replenish' && page !== 'stock' && page !== 'lot' && page !== 'picking') page = 'part-issue';
     } else if((page === 'users') && (!cu || cu.role !== 'admin')) {
       page = 'overview';
     }
@@ -5878,12 +6019,13 @@
     if(page==='po-tracking'&&typeof renderPoTrackingPage==='function')renderPoTrackingPage();
     if(page==='picking'&&typeof renderPickingPage==='function'){renderPickingPage();window.pickRefresh?.(true);}
     if((page==='part-requisition'||page==='part-issue')&&typeof renderPartRequisitionPage==='function')renderPartRequisitionPage();
+    if(page==='h9-replenish'&&typeof renderH9ReplenishPage==='function')renderH9ReplenishPage();
     if(page==='users')renderUsersPage();
     if(page==='imports')renderImports();
     updateStockHScroll();
     updateSafetyHScroll();
   }
-  function updatePageTitle(){const labels={overview:'ภาพรวม',compare:'จำลองแผนผลิต',orders:'วิเคราะห์รุ่นที่ขึ้นได้ (ไม่รวมคลัง H9)','po-tracking':'ติดตาม Order ผลิต (Direct Transfer / Report / QC / Barcode)',picking:'จัดออร์เดอร์ (ใบเบิก ZJDB + โลเคชั่น)','part-requisition':'การเบิก Part & รายการเบิก','part-issue':'รายการเบิก Part รอจ่าย (Warehouse)',stock:'คลังทั้งหมด',safety:'Safety stock',imports:'นำเข้าข้อมูล',settings:'ตั้งค่า',lot:'รายละเอียด Lot',users:'จัดการสมาชิกและอนุมัติ'};el('pageTitle').textContent=labels[activePage]||''}
+  function updatePageTitle(){const labels={overview:'ภาพรวม',compare:'จำลองแผนผลิต',orders:'วิเคราะห์รุ่นที่ขึ้นได้ (ไม่รวมคลัง H9)','po-tracking':'ติดตาม Order ผลิต (Direct Transfer / Report / QC / Barcode)',picking:'จัดออร์เดอร์ (ใบเบิก ZJDB + โลเคชั่น)','part-requisition':'การเบิก Part & รายการเบิก','part-issue':'รายการเบิก Part รอจ่าย (Warehouse)','h9-replenish':'เติมสต็อค H9 (ย้ายเข้าคลัง CK032)',stock:'คลังทั้งหมด',safety:'Safety stock',imports:'นำเข้าข้อมูล',settings:'ตั้งค่า',lot:'รายละเอียด Lot',users:'จัดการสมาชิกและอนุมัติ'};el('pageTitle').textContent=labels[activePage]||''}
   let currentLotMaterial='',lotReturnPage='stock',currentLotWarehouse='';
   function openLotDetailPage(materialCode,warehouse='',fromPage=activePage){if(!materialCode)return;if(fromPage!=='lot')lotReturnPage=fromPage;currentLotMaterial=String(materialCode).trim();currentLotWarehouse=String(warehouse||'').trim();renderLotDetailPage(currentLotMaterial,currentLotWarehouse);goto('lot');window.scrollTo({top:0,behavior:'smooth'})}
   window.openLotDetailPage = openLotDetailPage;
@@ -11945,7 +12087,9 @@
       if (u?.role === 'requester') {
         btn.classList.toggle('hidden', p !== 'part-requisition' && p !== 'picking');
       } else if (u?.role === 'warehouse') {
-        btn.classList.toggle('hidden', p !== 'part-issue' && p !== 'stock' && p !== 'picking');
+        btn.classList.toggle('hidden', p !== 'part-issue' && p !== 'h9-replenish' && p !== 'stock' && p !== 'picking');
+      } else if (p === 'h9-replenish') {
+        btn.classList.add('hidden');
       } else if (p === 'users') {
         btn.classList.toggle('hidden', !isAdmin);
       } else {
@@ -11999,7 +12143,7 @@
     // Guard active page by role
     if(u?.role === 'requester' && activePage !== 'part-requisition' && activePage !== 'picking'){
       goto('part-requisition');
-    } else if(u?.role === 'warehouse' && activePage !== 'part-issue' && activePage !== 'stock' && activePage !== 'lot' && activePage !== 'picking'){
+    } else if(u?.role === 'warehouse' && activePage !== 'part-issue' && activePage !== 'h9-replenish' && activePage !== 'stock' && activePage !== 'lot' && activePage !== 'picking'){
       goto('part-issue');
     } else if(activePage === 'users' && !isAdmin){
       goto('overview');
@@ -15948,6 +16092,12 @@
                   <div>👤 <b>ผู้จ่าย:</b> <b>${esc(r.issuerName || '—')}</b> · 🕒 <b>จ่ายเมื่อ:</b> <span style="font-family:ui-monospace,Consolas,monospace">${esc(formatPartReqDateTime(r.issuedAt))}</span></div>
                   ${(r.leadTimeSummary || formatPartReqLeadTime(r.requestedAt || r.requestDate, r.issuedAt)) ? `<div style="color:#0369a1;font-weight:800;margin-top:2px">⏱️ <b>สรุปเวลาเบิก-จ่าย:</b> ${esc(r.leadTimeSummary || formatPartReqLeadTime(r.requestedAt || r.requestDate, r.issuedAt))}</div>` : ''}
                   ${r.issuerNote ? `<div>💬 <b>หมายเหตุผู้จ่าย:</b> ${esc(r.issuerNote)}</div>` : ''}
+                  ${(() => {
+                    const kt = String(r.kingdeeTransferStatus || '').trim();
+                    if (kt.includes('ตัดจ่ายในระบบแล้ว')) return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-weight:800;font-size:11.5px">✅ Kingdee Direct Transfer: ${esc(kt)}</div>`;
+                    if (kt.startsWith('ข้าม')) return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;font-weight:700;font-size:11.5px">⚠️ Kingdee: ${esc(kt)}</div>`;
+                    return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-weight:700;font-size:11.5px">⏳ Kingdee Direct Transfer: รอดำเนินการ</div>`;
+                  })()}
                 </div>
               ` : ''}
             </div>
@@ -16052,7 +16202,13 @@
                 ? `<div><strong style="color:#15803d">${esc(r.issuerName || '—')}</strong></div>
                    <div style="font-size:11.5px;color:#047857;font-weight:700;margin-top:2px;font-family:ui-monospace,Consolas,monospace" title="Timestamp ตอนที่คลังบันทึกจ่าย">🕒 จ่าย: ${esc(issAtStr)}</div>
                    ${(r.leadTimeSummary || formatPartReqLeadTime(r.requestedAt || r.requestDate, r.issuedAt)) ? `<div style="font-size:11.5px;color:#0369a1;font-weight:800;margin-top:2px">⏱️ ใช้เวลา: ${esc(r.leadTimeSummary || formatPartReqLeadTime(r.requestedAt || r.requestDate, r.issuedAt))}</div>` : ''}
-                   <div style="margin-top:3px;color:#475569;font-size:11.5px">💬 <b>หมายเหตุผู้จ่าย:</b> ${esc(r.issuerNote || '—')}</div>`
+                   <div style="margin-top:3px;color:#475569;font-size:11.5px">💬 <b>หมายเหตุผู้จ่าย:</b> ${esc(r.issuerNote || '—')}</div>
+                   ${(() => {
+                     const kt = String(r.kingdeeTransferStatus || '').trim();
+                     if (kt.includes('ตัดจ่ายในระบบแล้ว')) return `<div style="margin-top:4px"><span class="badge green" style="font-size:10.5px;padding:2px 7px">✅ ${esc(kt)}</span></div>`;
+                     if (kt.startsWith('ข้าม')) return `<div style="margin-top:4px"><span class="badge" style="background:#fee2e2;color:#991b1b;font-size:10.5px;padding:2px 7px">⚠️ ${esc(kt)}</span></div>`;
+                     return `<div style="margin-top:4px"><span class="badge amber" style="font-size:10.5px;padding:2px 7px">⏳ รอ Direct Transfer</span></div>`;
+                   })()}`
                 : `<span style="color:#94a3b8;font-size:11.5px">รอคลังบันทึกจ่ายและประทับเวลา</span>`)}
           </td>
           <td style="padding:9px 8px;text-align:center">
@@ -17446,6 +17602,485 @@
     });
   }
 
+  // ============================================================
+  // H9 Replenish (CK032) — Warehouse-only Stock Transfer Module
+  // ============================================================
+  const H9_REP_STORAGE_KEY = 'h9_replenish_items_v1';
+  let h9RepItems = [];
+  let activeH9RepTab = 'all';
+  let h9RepSelectedPart = null;
+  let h9RepPollTimer = null;
+
+  function loadH9RepLocal() {
+    try {
+      const seed = Array.isArray(window.H9_REPLENISH_SEED?.items) ? window.H9_REPLENISH_SEED.items : [];
+      const raw = JSON.parse(localStorage.getItem(H9_REP_STORAGE_KEY) || '[]');
+      const local = Array.isArray(raw) ? raw : [];
+      const map = new Map();
+      for (const r of [...seed, ...local]) {
+        if (!r || !r.repId) continue;
+        const ex = map.get(r.repId);
+        if (!ex) { map.set(r.repId, r); continue; }
+        const ta = parsePartReqDateTimeMs(r.updatedAt || r.kingdeeTransferredAt || r.requestedAt || r.requestDate) || 0;
+        const tb = parsePartReqDateTimeMs(ex.updatedAt || ex.kingdeeTransferredAt || ex.requestedAt || ex.requestDate) || 0;
+        map.set(r.repId, ta >= tb ? { ...ex, ...r } : { ...r, ...ex });
+      }
+      return Array.from(map.values()).filter(r => !r.deleted);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveH9RepLocal(items) {
+    h9RepItems = (Array.isArray(items) ? items : [])
+      .filter(r => r && r.repId && !r.deleted)
+      .sort((a, b) => parsePartReqDateTimeMs(b.requestedAt || b.requestDate) - parsePartReqDateTimeMs(a.requestedAt || a.requestDate));
+    try {
+      localStorage.setItem(H9_REP_STORAGE_KEY, JSON.stringify(h9RepItems));
+    } catch (_) {}
+  }
+
+  async function fetchH9ReplenishList() {
+    let loaded = null;
+    // Try helper server first (fast on LAN & reads/writes Google Sheet H9Replenish directly)
+    try {
+      const base = (typeof getActiveHelperBaseUrl === 'function' ? getActiveHelperBaseUrl() : activeHelperBaseUrl) || 'http://127.0.0.1:49371';
+      const resp = await fetch(`${base}/h9-replenish?refresh=1`, { cache: 'no-store' });
+      const data = await resp.json();
+      if (data?.ok && Array.isArray(data.items)) loaded = data.items;
+    } catch (_) {}
+    // Fallback / merge with GAS API if deployed
+    if (!loaded && typeof callPartReqGasApi === 'function') {
+      try {
+        const res = await callPartReqGasApi({ action: 'h9_replenish_list' });
+        if (res?.ok && Array.isArray(res.items)) loaded = res.items;
+      } catch (_) {}
+    }
+    if (Array.isArray(loaded)) {
+      saveH9RepLocal(loaded);
+    } else if (!h9RepItems.length) {
+      saveH9RepLocal(loadH9RepLocal());
+    }
+    renderH9ReplenishTable();
+    updateH9RepBadges();
+  }
+
+  async function saveH9ReplenishRecord(record) {
+    const localList = [record, ...h9RepItems.filter(x => x.repId !== record.repId)];
+    saveH9RepLocal(localList);
+    renderH9ReplenishTable();
+    updateH9RepBadges();
+
+    let savedOk = false;
+    try {
+      const base = (typeof getActiveHelperBaseUrl === 'function' ? getActiveHelperBaseUrl() : activeHelperBaseUrl) || 'http://127.0.0.1:49371';
+      const resp = await fetch(`${base}/h9-replenish`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ record })
+      });
+      const data = await resp.json();
+      if (data?.ok) {
+        savedOk = true;
+        if (Array.isArray(data.items)) saveH9RepLocal(data.items);
+      }
+    } catch (_) {}
+
+    if (!savedOk && typeof callPartReqGasApi === 'function') {
+      try {
+        const res = await callPartReqGasApi({ action: 'h9_replenish_save', record: JSON.stringify(record) });
+        if (res?.ok) savedOk = true;
+      } catch (_) {}
+    }
+    renderH9ReplenishTable();
+    updateH9RepBadges();
+    return savedOk;
+  }
+
+  function isH9RepDone(r) {
+    const kt = String(r?.kingdeeTransferStatus || '');
+    return r?.status === 'transferred' || kt.includes('โอนเข้า CK032 แล้ว') || kt.includes('ตัดจ่ายในระบบแล้ว');
+  }
+
+  function isH9RepFailed(r) {
+    const kt = String(r?.kingdeeTransferStatus || '');
+    return r?.status === 'failed' || kt.startsWith('ข้าม');
+  }
+
+  function updateH9RepBadges() {
+    const active = h9RepItems.filter(r => !r.deleted && r.status !== 'cancelled');
+    const pendingCount = active.filter(r => !isH9RepDone(r) && !isH9RepFailed(r)).length;
+    const doneCount = active.filter(r => isH9RepDone(r)).length;
+    const failedCount = active.filter(r => isH9RepFailed(r)).length;
+
+    if (el('h9RepMetricTotal')) el('h9RepMetricTotal').textContent = fmt(active.length);
+    if (el('h9RepMetricPending')) el('h9RepMetricPending').textContent = fmt(pendingCount);
+    if (el('h9RepMetricDone')) el('h9RepMetricDone').textContent = fmt(doneCount);
+    if (el('h9RepMetricFailed')) el('h9RepMetricFailed').textContent = fmt(failedCount);
+    if (el('sidebarH9RepPendingBadge')) {
+      el('sidebarH9RepPendingBadge').textContent = String(pendingCount);
+      el('sidebarH9RepPendingBadge').classList.toggle('hidden', pendingCount === 0);
+    }
+  }
+
+  function addH9RepBinRow(bin = '', qty = '', lot = '') {
+    const wrap = el('h9RepBinRows');
+    if (!wrap) return;
+    const row = document.createElement('div');
+    row.className = 'h9-rep-bin-row';
+    row.style.cssText = 'display:grid;grid-template-columns:1.5fr 0.9fr 1.2fr auto;gap:8px;align-items:center';
+    row.innerHTML = `
+      <input type="text" class="field h9-bin-loc" placeholder="Storage Bin ต้นทาง เช่น CC-01-14B หรือ Public area" value="${esc(bin)}" style="height:38px;font-size:13.5px;font-weight:700" required>
+      <input type="number" class="field h9-bin-qty" placeholder="จำนวน" min="0.0001" step="any" value="${esc(qty)}" style="height:38px;font-size:13.5px;font-weight:800" required>
+      <input type="text" class="field h9-bin-lot" placeholder="Lot (ถ้ามี)" value="${esc(lot)}" style="height:38px;font-size:13px">
+      <button type="button" class="btn soft h9-bin-remove" style="height:38px;padding:0 10px;color:#b91c1c" title="ลบแถวนี้">✕</button>
+    `;
+    row.querySelector('.h9-bin-remove').addEventListener('click', () => {
+      if (wrap.querySelectorAll('.h9-rep-bin-row').length > 1) row.remove();
+      syncH9RepTotalQtyFromBins();
+    });
+    row.querySelector('.h9-bin-qty').addEventListener('input', syncH9RepTotalQtyFromBins);
+    wrap.appendChild(row);
+  }
+
+  function syncH9RepTotalQtyFromBins() {
+    const rows = Array.from(document.querySelectorAll('#h9RepBinRows .h9-rep-bin-row'));
+    const sum = rows.reduce((s, r) => s + (Number(r.querySelector('.h9-bin-qty')?.value) || 0), 0);
+    if (sum > 0 && el('h9RepQtyInput')) el('h9RepQtyInput').value = sum;
+  }
+
+  function populateH9RepSuggestedBins(partCode, spec) {
+    const box = el('h9RepSuggestedBins');
+    if (!box) return;
+    const inv = Array.isArray(db?.inventory) ? db.inventory : [];
+    const matches = inv.filter(x => {
+      const cMatch = partCode && String(x.materialCode || '').trim() === partCode;
+      const sMatch = spec && String(x.specification || '').trim() === spec;
+      return (cMatch || sMatch) && Number(x.onHand || x.available || 0) > 0;
+    });
+    const byBin = new Map();
+    for (const m of matches) {
+      const wh = String(m.warehouse || '').trim();
+      const bin = String(m.storageBin || m.location || 'ไม่ระบุ Location').trim();
+      if (/H9|CK032/i.test(wh)) continue; // Exclude H9/CK032 itself as source
+      const key = `${bin}__${wh}`;
+      const cur = byBin.get(key) || { bin, wh, qty: 0, lots: new Set() };
+      cur.qty += Number(m.available || m.onHand || 0) || 0;
+      if (m.lot) cur.lots.add(String(m.lot).trim());
+      byBin.set(key, cur);
+    }
+    const list = Array.from(byBin.values()).sort((a, b) => b.qty - a.qty).slice(0, 10);
+    if (!list.length) {
+      box.innerHTML = '<span style="font-size:12px;color:#64748b">ไม่พบสต็อก Bin ต้นทางนอก H9 ในระบบ (สามารถพิมพ์ชื่อ Bin เองได้)</span>';
+      return;
+    }
+    box.innerHTML = `<span style="font-size:12px;color:#475569;font-weight:700;align-self:center">คลิกเลือก Bin ต้นทาง:</span>` + list.map(b => `
+      <button type="button" class="btn soft h9-suggest-bin-btn" data-bin="${esc(b.bin)}" data-qty="${b.qty}" data-lot="${esc(Array.from(b.lots).slice(0, 2).join(', '))}" style="padding:4px 10px;font-size:12px;font-weight:700;background:#fff;border-color:#94a3b8">
+        📍 ${esc(b.bin)} <span style="color:#0f766e">(${fmtQty(b.qty)})</span>
+      </button>
+    `).join('');
+  }
+
+  function renderH9ReplenishTable() {
+    const tbody = el('h9RepTableBody');
+    const mobileList = el('h9RepMobileList');
+    if (!tbody && !mobileList) return;
+
+    const q = String(el('h9RepSearchInput')?.value || '').trim().toLowerCase();
+    const filtered = h9RepItems.filter(r => {
+      if (r.deleted) return false;
+      const done = isH9RepDone(r);
+      const fail = isH9RepFailed(r);
+      if (activeH9RepTab === 'pending' && (done || fail || r.status === 'cancelled')) return false;
+      if (activeH9RepTab === 'done' && !done) return false;
+      if (activeH9RepTab === 'failed' && !fail) return false;
+      if (q) {
+        const hay = [
+          r.repId, r.materialCode, r.materialName, r.specification,
+          r.locationsSummary, r.staffName, r.note, r.kingdeeTransferDoc, r.kingdeeTransferStatus
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const getTransferBadge = (r) => {
+      if (r.status === 'cancelled') return { cls: 'gray', html: '🚫 ยกเลิกแล้ว', canRetry: false };
+      if (isH9RepDone(r)) {
+        const doc = r.kingdeeTransferDoc ? ` (${esc(r.kingdeeTransferDoc)})` : '';
+        const at = r.kingdeeTransferredAt ? `<div style="font-size:11px;color:#166534;margin-top:2px">🕒 ${esc(r.kingdeeTransferredAt)}</div>` : '';
+        return { cls: 'green', html: `✅ Transfer เรียบร้อย${doc}${at}`, canRetry: false };
+      }
+      if (isH9RepFailed(r)) {
+        return { cls: 'red', html: `⚠️ ${esc(r.kingdeeTransferStatus || 'โอนไม่สำเร็จ')}`, canRetry: true };
+      }
+      return { cls: 'amber', html: '⏳ รอระบบ Transfer เข้า CK032', canRetry: false };
+    };
+
+    if (!filtered.length) {
+      if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="padding:26px;text-align:center;color:#64748b">ยังไม่มีรายการเติมสต็อค H9 (CK032)</td></tr>';
+      if (mobileList) mobileList.innerHTML = '<div style="padding:22px;text-align:center;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px">ยังไม่มีรายการเติมสต็อค H9 (CK032)</div>';
+      return;
+    }
+
+    if (mobileList) {
+      mobileList.innerHTML = filtered.map(r => {
+        const badge = getTransferBadge(r);
+        const unitLabel = r.unit || 'PCS';
+        const locsText = Array.isArray(r.locations) && r.locations.length
+          ? r.locations.map((l, i) => `#${i + 1}: ${esc(l.location)} (${fmtQty(l.qty)} ${esc(unitLabel)})`).join(' · ')
+          : esc(r.locationsSummary || '—');
+        return `
+          <div style="border:1.5px solid ${badge.cls === 'green' ? '#86efac' : (badge.cls === 'red' ? '#fca5a5' : '#fcd34d')};background:#fff;border-radius:12px;padding:12px;margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+              <span class="badge ${badge.cls === 'red' ? '' : badge.cls}" style="${badge.cls === 'red' ? 'background:#fee2e2;color:#991b1b;' : ''}font-size:12px;font-weight:800;padding:4px 10px">${badge.html}</span>
+              <span style="font-size:11.5px;color:#475569;font-family:ui-monospace,Consolas,monospace">${esc(r.requestedAt || r.requestDate)}</span>
+            </div>
+            <div style="font-size:13.5px;font-weight:800;color:#0f766e">${esc(r.materialCode)} · <span style="color:#0f172a">${esc(r.materialName || '—')}</span></div>
+            ${r.specification ? `<div style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:14px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
+            <div style="margin-top:6px;font-size:12.5px;color:#334155">
+              <div><b>จำนวน:</b> <strong style="color:#166534">${fmtQty(r.requestQty)} ${esc(unitLabel)}</strong></div>
+              <div><b>Bin ต้นทาง ➔ CK032:</b> ${locsText}</div>
+              <div><b>ผู้ทำรายการ:</b> ${esc(r.staffName || '—')} (กะ ${esc(r.shift || 'A')})${r.note ? ` · ${esc(r.note)}` : ''}</div>
+            </div>
+            ${badge.canRetry ? `<button type="button" class="btn primary h9-rep-retry-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:8px;height:38px;background:#d97706;border-color:#b45309;font-weight:800">🔄 ลอง Transfer เข้า CK032 ใหม่</button>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (tbody) {
+      tbody.innerHTML = filtered.map(r => {
+        const badge = getTransferBadge(r);
+        const unitLabel = r.unit || 'PCS';
+        const locsText = Array.isArray(r.locations) && r.locations.length
+          ? r.locations.map((l, i) => `<div><b>#${i + 1}:</b> ${esc(l.location)} (<b>${fmtQty(l.qty)}</b> ${esc(unitLabel)})</div>`).join('')
+          : esc(r.locationsSummary || '—');
+        return `
+          <tr style="border-bottom:1px solid #e2e8f0">
+            <td style="padding:9px 8px;font-size:12px">
+              <div style="font-weight:800;font-family:ui-monospace,Consolas,monospace">${esc(r.requestedAt || r.requestDate)}</div>
+              <div style="font-size:11px;color:#0f766e;font-family:ui-monospace,Consolas,monospace">${esc(r.repId)}</div>
+            </td>
+            <td style="padding:9px 8px">
+              <strong style="color:#087e78;font-family:ui-monospace,Consolas,monospace">${esc(r.materialCode)}</strong>
+              <div style="font-weight:800;color:#0f172a">${esc(r.materialName || '—')}</div>
+              ${r.specification ? `<div style="display:inline-block;margin-top:2px;padding:2px 7px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:13px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
+            </td>
+            <td style="padding:9px 8px;text-align:right;font-weight:800;color:#166534;font-size:14px">${fmtQty(r.requestQty)} <span class="badge teal" style="font-size:10.5px">${esc(unitLabel)}</span></td>
+            <td style="padding:9px 8px;font-size:12px">${locsText}<div style="font-size:11px;color:#0f766e;font-weight:700;margin-top:2px">➔ ปลายทาง: CK032</div></td>
+            <td style="padding:9px 8px;font-size:12px">
+              <div><strong>${esc(r.staffName || '—')}</strong> <span class="badge gray" style="font-size:10.5px">กะ ${esc(r.shift || 'A')}</span></div>
+              ${r.note ? `<div style="color:#475569;font-size:11.5px;margin-top:2px">💬 ${esc(r.note)}</div>` : ''}
+            </td>
+            <td style="padding:9px 8px;text-align:center">
+              <span class="badge ${badge.cls === 'red' ? '' : badge.cls}" style="${badge.cls === 'red' ? 'background:#fee2e2;color:#991b1b;' : ''}font-size:11.5px;font-weight:800;padding:4px 10px;display:inline-block">${badge.html}</span>
+              ${badge.canRetry ? `<div style="margin-top:6px"><button type="button" class="btn soft h9-rep-retry-btn" data-id="${esc(r.repId)}" style="font-size:11.5px;padding:3px 9px;font-weight:700;border-color:#f59e0b;color:#b45309">🔄 ลองโอนใหม่</button></div>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+  }
+
+  function renderH9ReplenishPage() {
+    if (el('h9RepDateInput') && !el('h9RepDateInput').value) {
+      el('h9RepDateInput').value = formatPartReqDateTime(new Date());
+    }
+    if (el('h9RepStaffInput') && !el('h9RepStaffInput').value) {
+      const cu = getCurrentUser();
+      el('h9RepStaffInput').value = cu?.name || cu?.username || '';
+    }
+    if (el('h9RepBinRows') && !el('h9RepBinRows').children.length) {
+      addH9RepBinRow();
+    }
+    if (!h9RepItems.length) saveH9RepLocal(loadH9RepLocal());
+    renderH9ReplenishTable();
+    updateH9RepBadges();
+    fetchH9ReplenishList();
+    if (h9RepPollTimer) clearInterval(h9RepPollTimer);
+    h9RepPollTimer = setInterval(() => {
+      if (activePage === 'h9-replenish') fetchH9ReplenishList();
+    }, 15000);
+  }
+
+  function initH9ReplenishListeners() {
+    const partInput = el('h9RepPartInput');
+    const dropdown = el('h9RepPartDropdown');
+    if (partInput && dropdown) {
+      partInput.addEventListener('input', () => {
+        const q = String(partInput.value || '').trim().toLowerCase();
+        if (!q) { dropdown.classList.add('hidden'); return; }
+        const inv = Array.isArray(db?.inventory) ? db.inventory : [];
+        const seen = new Map();
+        for (const r of inv) {
+          const code = String(r.materialCode || '').trim();
+          const name = String(r.materialName || '').trim();
+          const spec = String(r.specification || '').trim();
+          if (!code) continue;
+          if (!code.toLowerCase().includes(q) && !name.toLowerCase().includes(q) && !spec.toLowerCase().includes(q)) continue;
+          if (!seen.has(code)) seen.set(code, { materialCode: code, materialName: name, specification: spec, unit: r.unit || 'PCS' });
+          if (seen.size >= 25) break;
+        }
+        const items = Array.from(seen.values());
+        if (!items.length) { dropdown.classList.add('hidden'); return; }
+        dropdown.innerHTML = items.map(it => `
+          <div class="h9-part-opt" data-code="${esc(it.materialCode)}" data-name="${esc(it.materialName)}" data-spec="${esc(it.specification)}" data-unit="${esc(it.unit)}" style="padding:8px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer">
+            <div style="font-weight:800;color:#0f766e;font-size:13px">${esc(it.materialCode)} ${it.specification ? `<span style="background:#fef9c3;color:#713f12;padding:1px 6px;border-radius:5px;margin-left:4px">${esc(it.specification)}</span>` : ''}</div>
+            <div style="font-size:12px;color:#334155">${esc(it.materialName)}</div>
+          </div>
+        `).join('');
+        dropdown.classList.remove('hidden');
+      });
+      dropdown.addEventListener('click', (e) => {
+        const opt = e.target.closest('.h9-part-opt');
+        if (!opt) return;
+        h9RepSelectedPart = {
+          materialCode: opt.dataset.code || '',
+          materialName: opt.dataset.name || '',
+          specification: opt.dataset.spec || '',
+          unit: opt.dataset.unit || 'PCS'
+        };
+        partInput.value = `${h9RepSelectedPart.materialCode}${h9RepSelectedPart.specification ? ` (${h9RepSelectedPart.specification})` : ''}`;
+        if (el('h9RepUnitInput')) el('h9RepUnitInput').value = h9RepSelectedPart.unit;
+        if (el('h9RepSelectedPartInfo')) {
+          el('h9RepSelectedPartInfo').innerHTML = `<b>Part:</b> ${esc(h9RepSelectedPart.materialCode)} · <b>ชื่อ:</b> ${esc(h9RepSelectedPart.materialName)} · <b>Spec:</b> ${esc(h9RepSelectedPart.specification || '—')}`;
+          el('h9RepSelectedPartInfo').classList.remove('hidden');
+        }
+        dropdown.classList.add('hidden');
+        populateH9RepSuggestedBins(h9RepSelectedPart.materialCode, h9RepSelectedPart.specification);
+      });
+      document.addEventListener('click', (e) => {
+        if (!partInput.contains(e.target) && !dropdown.contains(e.target)) dropdown.classList.add('hidden');
+      });
+    }
+
+    el('h9RepAddBinRowBtn')?.addEventListener('click', () => addH9RepBinRow());
+
+    el('h9RepSuggestedBins')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.h9-suggest-bin-btn');
+      if (!btn) return;
+      const rows = Array.from(document.querySelectorAll('#h9RepBinRows .h9-rep-bin-row'));
+      const emptyRow = rows.find(r => !String(r.querySelector('.h9-bin-loc')?.value || '').trim());
+      if (emptyRow) {
+        emptyRow.querySelector('.h9-bin-loc').value = btn.dataset.bin || '';
+        if (!emptyRow.querySelector('.h9-bin-qty').value) emptyRow.querySelector('.h9-bin-qty').value = btn.dataset.qty || '';
+        if (!emptyRow.querySelector('.h9-bin-lot').value) emptyRow.querySelector('.h9-bin-lot').value = btn.dataset.lot || '';
+      } else {
+        addH9RepBinRow(btn.dataset.bin || '', btn.dataset.qty || '', btn.dataset.lot || '');
+      }
+      syncH9RepTotalQtyFromBins();
+    });
+
+    el('h9RepResetFormBtn')?.addEventListener('click', () => {
+      el('h9ReplenishForm')?.reset();
+      h9RepSelectedPart = null;
+      if (el('h9RepDateInput')) el('h9RepDateInput').value = formatPartReqDateTime(new Date());
+      if (el('h9RepSelectedPartInfo')) el('h9RepSelectedPartInfo').classList.add('hidden');
+      if (el('h9RepSuggestedBins')) el('h9RepSuggestedBins').innerHTML = '';
+      if (el('h9RepBinRows')) { el('h9RepBinRows').innerHTML = ''; addH9RepBinRow(); }
+    });
+
+    el('refreshH9RepBtn')?.addEventListener('click', () => fetchH9ReplenishList());
+    el('h9RepSearchInput')?.addEventListener('input', () => renderH9ReplenishTable());
+
+    el('h9RepStatusTabs')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-h9tab]');
+      if (!btn) return;
+      activeH9RepTab = btn.dataset.h9tab || 'all';
+      el('h9RepStatusTabs').querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+      renderH9ReplenishTable();
+    });
+
+    const setTabAndFilter = (tab) => {
+      activeH9RepTab = tab;
+      el('h9RepStatusTabs')?.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.h9tab === tab));
+      renderH9ReplenishTable();
+    };
+    el('h9RepCardAll')?.addEventListener('click', () => setTabAndFilter('all'));
+    el('h9RepCardPending')?.addEventListener('click', () => setTabAndFilter('pending'));
+    el('h9RepCardDone')?.addEventListener('click', () => setTabAndFilter('done'));
+    el('h9RepCardFailed')?.addEventListener('click', () => setTabAndFilter('failed'));
+
+    document.addEventListener('click', async (e) => {
+      const retryBtn = e.target.closest('.h9-rep-retry-btn');
+      if (!retryBtn) return;
+      const repId = retryBtn.dataset.id;
+      if (!repId) return;
+      retryBtn.disabled = true;
+      retryBtn.textContent = '⏳ กำลังส่งคิวใหม่...';
+      try {
+        const base = (typeof getActiveHelperBaseUrl === 'function' ? getActiveHelperBaseUrl() : activeHelperBaseUrl) || 'http://127.0.0.1:49371';
+        const resp = await fetch(`${base}/h9-replenish`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'retry', repId })
+        });
+        const data = await resp.json();
+        if (data?.ok && Array.isArray(data.items)) saveH9RepLocal(data.items);
+        toast('🔄 ส่งรายการเข้าคิว Transfer CK032 ใหม่แล้ว');
+      } catch (_) {
+        toast('⚠️ ไม่สามารถเชื่อมต่อเครื่องเซิร์ฟเวอร์ Transfer ได้');
+      } finally {
+        renderH9ReplenishTable();
+        updateH9RepBadges();
+      }
+    });
+
+    el('h9ReplenishForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawPart = String(el('h9RepPartInput')?.value || '').trim();
+      const matCode = h9RepSelectedPart?.materialCode || rawPart.split(/\s+|\(/)[0].trim();
+      const spec = h9RepSelectedPart?.specification || '';
+      const matName = h9RepSelectedPart?.materialName || '';
+      const unit = String(el('h9RepUnitInput')?.value || 'PCS').trim() || 'PCS';
+      const locs = Array.from(document.querySelectorAll('#h9RepBinRows .h9-rep-bin-row')).map(row => ({
+        location: String(row.querySelector('.h9-bin-loc')?.value || '').trim(),
+        qty: Number(row.querySelector('.h9-bin-qty')?.value) || 0,
+        lot: String(row.querySelector('.h9-bin-lot')?.value || '').trim()
+      })).filter(l => l.location && l.qty > 0);
+      if (!matCode || !locs.length) {
+        toast('⚠️ กรุณาระบุรหัส Part และ Storage Bin ต้นทางพร้อมจำนวน');
+        return;
+      }
+      const totalQty = Number(el('h9RepQtyInput')?.value) || locs.reduce((s, l) => s + l.qty, 0);
+      const cu = getCurrentUser();
+      const nowStr = formatPartReqDateTime(new Date());
+      const dtStr = String(el('h9RepDateInput')?.value || nowStr).trim() || nowStr;
+      const repId = `H9R-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Math.floor(10000 + Math.random() * 90000)}`;
+      const record = {
+        repId,
+        requestDate: dtStr,
+        requestedAt: nowStr,
+        materialCode: matCode,
+        materialName: matName,
+        specification: spec,
+        requestQty: totalQty,
+        unit,
+        staffName: String(el('h9RepStaffInput')?.value || cu?.name || cu?.username || '').trim(),
+        staffUsername: cu?.username || 'wh',
+        shift: el('h9RepShiftSelect')?.value || 'A',
+        note: String(el('h9RepNoteInput')?.value || '').trim(),
+        status: 'pending',
+        locations: locs,
+        locationsSummary: locs.map((l, i) => `#${i + 1}: ${l.location} (${l.qty} ${unit})${l.lot ? ` [Lot: ${l.lot}]` : ''}`).join(' | '),
+        kingdeeTransferToWh: 'CK032',
+        kingdeeTransferStatus: '',
+        updatedAt: nowStr
+      };
+      const btn = el('h9RepSubmitBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังบันทึกและส่งคิว Transfer CK032...'; }
+      try {
+        await saveH9ReplenishRecord(record);
+        el('h9RepResetFormBtn')?.click();
+        toast(`✅ บันทึก ${matCode} เข้าคิว Transfer ไป CK032 แล้ว`);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '💾 บันทึกและส่งคำสั่ง Transfer เข้า CK032'; }
+      }
+    });
+  }
+
+  initH9ReplenishListeners();
   initPartRequisitionListeners();
 
   window.loadData = loadData;
