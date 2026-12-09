@@ -2042,6 +2042,9 @@
             </div>
           </div>
         </div>
+            <div id="h9QrStatus" style="margin-top:8px;font-size:12.5px;color:#0f766e;font-weight:700;text-align:center">⏳ กำลังเปิดกล้อง...</div>
+          </div>
+        </div>
       </section>
       <section class="page" id="page-po-tracking">
         <div class="title-row" style="margin-bottom:14px">
@@ -2168,6 +2171,9 @@
               <span id="poTrackingPageNumber" class="helper" style="font-size:13.5px">หน้า 1 / 1</span>
               <button id="poTrackingNextPage" class="btn" type="button">ถัดไป</button>
             </div>
+          </div>
+        </div>
+            <div id="h9QrStatus" style="margin-top:8px;font-size:12.5px;color:#0f766e;font-weight:700;text-align:center">⏳ กำลังเปิดกล้อง...</div>
           </div>
         </div>
       </section>
@@ -2301,6 +2307,9 @@
             </div>
           </div>
         </div>
+            <div id="h9QrStatus" style="margin-top:8px;font-size:12.5px;color:#0f766e;font-weight:700;text-align:center">⏳ กำลังเปิดกล้อง...</div>
+          </div>
+        </div>
       </section>
       <section class="page" id="page-imports">
         <div class="title-row"><div><h1>นำเข้าข้อมูลจาก Kingdee</h1><p>อัปโหลด Excel หรือ CSV ที่ export จากรายงาน ไม่แก้ไขข้อมูลใน Kingdee</p></div></div>
@@ -2415,6 +2424,9 @@
                 <button type="submit" class="btn primary" id="adminSubmitNewUserBtn">บันทึกและอนุมัติทันที</button>
               </div>
             </form>
+          </div>
+        </div>
+            <div id="h9QrStatus" style="margin-top:8px;font-size:12.5px;color:#0f766e;font-weight:700;text-align:center">⏳ กำลังเปิดกล้อง...</div>
           </div>
         </div>
       </section>
@@ -2670,6 +2682,9 @@
             </table>
           </div>
         </div>
+            <div id="h9QrStatus" style="margin-top:8px;font-size:12.5px;color:#0f766e;font-weight:700;text-align:center">⏳ กำลังเปิดกล้อง...</div>
+          </div>
+        </div>
       </section>
 
       <!-- ========================================================================= -->
@@ -2918,7 +2933,7 @@
           #page-h9-replenish .h9-rep-form-grid > div { min-width: 0; }
           #page-h9-replenish .h9-rep-bin-row {
             display: grid;
-            grid-template-columns: minmax(180px, 1.6fr) minmax(95px, 0.8fr) minmax(130px, 1.1fr) 40px;
+            grid-template-columns: minmax(180px, 1.6fr) auto minmax(95px, 0.75fr) minmax(120px, 1fr) 40px;
             gap: 8px;
             align-items: center;
           }
@@ -2955,7 +2970,9 @@
             #page-h9-replenish .h9-rep-cards .metric-icon,
             #page-h9-replenish .h9-rep-cards .metric-note { display: none !important; }
             #page-h9-replenish .h9-rep-cards .metric-value { font-size: 21px !important; margin-top: 2px !important; }
-            #page-h9-replenish .h9-rep-bin-row { grid-template-columns: 1fr 96px 40px; gap: 8px; }
+            #page-h9-replenish .h9-rep-bin-row { grid-template-columns: 1fr auto; gap: 8px; }
+            #page-h9-replenish .h9-rep-bin-row .h9-bin-qty { grid-column: 1 / 2; }
+            #page-h9-replenish .h9-rep-bin-row .h9-bin-remove { grid-column: 2 / 3; }
             #page-h9-replenish .h9-rep-bin-row .h9-bin-lot { grid-column: 1 / -1; }
             #page-h9-replenish .h9-rep-meta-grid { grid-template-columns: 1fr; gap: 10px; }
             #page-h9-replenish #h9RepSubmitBtn { width: 100%; justify-content: center; }
@@ -3099,6 +3116,9 @@
             </table>
           </div>
         </div>
+            <div id="h9QrStatus" style="margin-top:8px;font-size:12.5px;color:#0f766e;font-weight:700;text-align:center">⏳ กำลังเปิดกล้อง...</div>
+          </div>
+        </div>
       </section>
       <section class="page" id="page-lot">
         <div class="title-row" style="align-items:flex-start;margin-bottom:14px">
@@ -3171,6 +3191,22 @@
 
           <div id="lotTableWrap" class="table-wrap">
             <!-- ตาราง Lot แสดงที่นี่ -->
+          </div>
+        </div>
+
+        <!-- QR Scanner Modal for H9 Source Storage Bin -->
+        <div id="h9QrScanModal" class="modal-backdrop">
+          <div class="modal" style="max-width:460px;padding:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <h2 style="margin:0;font-size:17px">📷 สแกน QR Code คลังต้นทาง</h2>
+              <button type="button" class="btn soft" id="h9QrCloseBtn" style="padding:4px 10px">✕ ปิด</button>
+            </div>
+            <p style="margin:0 0 10px;font-size:13px;color:#475569">ส่องกล้องไปที่ QR Code / Barcode ของ Storage Bin ต้นทาง ระบบจะกรอกให้อัตโนมัติ</p>
+            <div style="position:relative;background:#0f172a;border-radius:10px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center">
+              <video id="h9QrVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+              <div style="position:absolute;inset:18%;border:2px dashed #38bdf8;border-radius:10px;pointer-events:none"></div>
+            </div>
+            <div id="h9QrStatus" style="margin-top:8px;font-size:12.5px;color:#0f766e;font-weight:700;text-align:center">⏳ กำลังเปิดกล้อง...</div>
           </div>
         </div>
       </section>
@@ -17849,16 +17885,132 @@
     row.className = 'h9-rep-bin-row';
     row.innerHTML = `
       <input type="text" class="field h9-bin-loc" placeholder="Storage Bin ต้นทาง เช่น CC-01-14B หรือ Public area" value="${esc(bin)}" style="height:38px;font-size:13.5px;font-weight:700" required>
+      <button type="button" class="btn soft h9-bin-scan-btn" style="height:38px;padding:0 11px;font-size:12.5px;font-weight:800;background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;white-space:nowrap" title="สแกน QR Code ของ Storage Bin ต้นทาง">📷 สแกน QR</button>
       <input type="number" class="field h9-bin-qty" placeholder="จำนวน" min="0.0001" step="any" value="${esc(qty)}" style="height:38px;font-size:13.5px;font-weight:800" required>
       <input type="text" class="field h9-bin-lot" placeholder="Lot (ถ้ามี)" value="${esc(lot)}" style="height:38px;font-size:13px">
       <button type="button" class="btn soft h9-bin-remove" style="height:38px;padding:0 10px;color:#b91c1c" title="ลบแถวนี้">✕</button>
     `;
+    row.querySelector('.h9-bin-scan-btn').addEventListener('click', () => {
+      openH9QrScanner(row.querySelector('.h9-bin-loc'));
+    });
     row.querySelector('.h9-bin-remove').addEventListener('click', () => {
       if (wrap.querySelectorAll('.h9-rep-bin-row').length > 1) row.remove();
       syncH9RepTotalQtyFromBins();
     });
     row.querySelector('.h9-bin-qty').addEventListener('input', syncH9RepTotalQtyFromBins);
     wrap.appendChild(row);
+  }
+
+  let h9QrStream = null;
+  let h9QrRaf = null;
+  let h9QrTargetInput = null;
+
+  function stopH9QrScanner() {
+    if (h9QrRaf) { cancelAnimationFrame(h9QrRaf); h9QrRaf = null; }
+    if (h9QrStream) {
+      h9QrStream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+      h9QrStream = null;
+    }
+    const video = el('h9QrVideo');
+    if (video) video.srcObject = null;
+    el('h9QrScanModal')?.classList.remove('show');
+  }
+
+  function extractBinFromQrText(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return '';
+    try {
+      const parsed = JSON.parse(text);
+      if (parsed && typeof parsed === 'object') {
+        return String(parsed.bin || parsed.location || parsed.loc || parsed.storageBin || text).trim();
+      }
+    } catch (_) {}
+    const m = text.match(/(?:bin|loc|location)\s*[:=]\s*([^\s,;|]+)/i);
+    if (m) return m[1].trim();
+    return text.split(/[\r\n|]+/)[0].trim();
+  }
+
+  async function ensureJsQrLoaded() {
+    if (window.jsQR) return true;
+    return new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+      s.onload = () => resolve(Boolean(window.jsQR));
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+  }
+
+  async function openH9QrScanner(targetInput) {
+    h9QrTargetInput = targetInput;
+    const modal = el('h9QrScanModal');
+    const video = el('h9QrVideo');
+    const statusEl = el('h9QrStatus');
+    if (!modal || !video) return;
+    modal.classList.add('show');
+    if (statusEl) statusEl.textContent = '⏳ กำลังเปิดกล้อง...';
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      if (statusEl) statusEl.textContent = '⚠️ เบราว์เซอร์นี้ไม่รองรับการเปิดกล้อง (กรุณาพิมพ์ชื่อ Bin แทน)';
+      return;
+    }
+    try {
+      h9QrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      video.srcObject = h9QrStream;
+      await video.play();
+    } catch (err) {
+      if (statusEl) statusEl.textContent = `⚠️ เปิดกล้องไม่สำเร็จ: ${err.message || err}`;
+      return;
+    }
+
+    const useNative = typeof window.BarcodeDetector === 'function';
+    let detector = null;
+    if (useNative) {
+      try {
+        detector = new window.BarcodeDetector({ formats: ['qr_code', 'code_128', 'code_39', 'ean_13'] });
+      } catch (_) { detector = null; }
+    }
+    if (!detector) {
+      await ensureJsQrLoaded();
+    }
+    if (statusEl) statusEl.textContent = '📷 ส่อง QR Code / Barcode ที่คลังต้นทางได้เลย';
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    let lastScan = 0;
+
+    const tick = async (ts) => {
+      if (!h9QrStream) return;
+      if (video.readyState >= 2 && ts - lastScan > 180) {
+        lastScan = ts;
+        let detected = '';
+        if (detector) {
+          try {
+            const codes = await detector.detect(video);
+            if (codes?.length && codes[0].rawValue) detected = codes[0].rawValue;
+          } catch (_) {}
+        } else if (window.jsQR && video.videoWidth > 0) {
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const code = window.jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+          if (code?.data) detected = code.data;
+        }
+        if (detected) {
+          const binVal = extractBinFromQrText(detected);
+          if (h9QrTargetInput && binVal) {
+            h9QrTargetInput.value = binVal;
+            h9QrTargetInput.dispatchEvent(new Event('input', { bubbles: true }));
+            toast(`📷 สแกนได้ Bin: ${binVal}`);
+          }
+          stopH9QrScanner();
+          return;
+        }
+      }
+      h9QrRaf = requestAnimationFrame(tick);
+    };
+    h9QrRaf = requestAnimationFrame(tick);
   }
 
   function syncH9RepTotalQtyFromBins() {
@@ -18112,6 +18264,8 @@
     }
 
     el('h9RepAddBinRowBtn')?.addEventListener('click', () => addH9RepBinRow());
+    el('h9QrCloseBtn')?.addEventListener('click', () => stopH9QrScanner());
+    el('h9QrScanModal')?.addEventListener('click', (e) => { if (e.target.id === 'h9QrScanModal') stopH9QrScanner(); });
 
     el('h9RepSuggestedBins')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.h9-suggest-bin-btn');
