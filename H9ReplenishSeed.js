@@ -1,10 +1,37 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T04:15:32.703Z",
+  "updatedAt": "2026-12-09T04:19:36.938Z",
   "items": [
     {
+      "repId": "H9R-20261209-37154",
+      "requestDate": "09/12/2026 11:17:48",
+      "requestedAt": "09/12/2026 11:18:30",
+      "materialCode": "1005QT00716",
+      "materialName": "Plastic with glue size A4",
+      "specification": "75503809AA",
+      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
+      "requestQty": 44,
+      "unit": "EA",
+      "staffName": "นิตยา",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 44,
+          "lot": "2026091001, 2026090908"
+        }
+      ],
+      "locationsSummary": "#1: Public area (44 EA) [Lot: 2026091001, 2026090908]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "09/12/2026 11:18:30"
+    },
+    {
       "repId": "H9R-20261209-24073",
-      "requestDate": "09/12/2026 11:08:03",
-      "requestedAt": "09/12/2026 11:09:43",
+      "requestDate": "09/12/2026​ 11:08:03",
+      "requestedAt": "09/12/2026​ 11:09:43",
       "materialCode": "1005QT00716",
       "materialName": "Plastic with glue size A4",
       "specification": "75503809AA",
@@ -26,7 +53,7 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: Public area (44 EA)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "ยกเลิกแล้ว: จำนวนผิด (เจ้าหน้าที่คลังจ่าย Part (Warehouse))",
-      "updatedAt": "09/12/2026 11:13:38",
+      "updatedAt": "09/12/2026​ 11:13:38",
       "sheetRow": 3,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
@@ -35,13 +62,13 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferredAt": "",
       "deleted": false,
       "cancelledBy": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
-      "cancelledAt": "09/12/2026 11:13:38",
+      "cancelledAt": "09/12/2026​ 11:13:38",
       "cancelReason": "จำนวนผิด"
     },
     {
       "repId": "H9R-20261209-18091",
-      "requestDate": "09/12/2026 10:43:36",
-      "requestedAt": "09/12/2026 10:44:04",
+      "requestDate": "09/12/2026​ 10:43:36",
+      "requestedAt": "09/12/2026​ 10:44:04",
       "materialCode": "1005QT00716",
       "materialName": "Plastic with glue size A4",
       "specification": "75503809AA",
@@ -63,7 +90,7 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: ไม่ระบุ Location (44 EA)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "",
-      "updatedAt": "09/12/2026 10:47:08",
+      "updatedAt": "09/12/2026​ 10:47:08",
       "deleted": false,
       "sheetRow": 2,
       "kingdeeTransferDoc": "",
