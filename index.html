@@ -3175,19 +3175,6 @@
             <!-- ตาราง Lot แสดงที่นี่ -->
           </div>
         </div>
-
-        <!-- QR Scanner Modal for H9 Source Storage Bin -->
-        <div id="h9QrScanModal" class="modal-backdrop">
-          <div class="modal" style="max-width:460px;padding:18px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-              <h2 style="margin:0;font-size:17px">📷 สแกน QR Code คลังต้นทาง</h2>
-              <button type="button" class="btn soft" id="h9QrCloseBtn" style="padding:4px 10px">✕ ปิด</button>
-            </div>
-            <p style="margin:0 0 10px;font-size:13px;color:#475569">ส่องกล้องไปที่ QR Code / Barcode ของ Storage Bin ต้นทาง ระบบจะกรอกให้อัตโนมัติ</p>
-            <div style="position:relative;background:#0f172a;border-radius:10px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center">
-              <video id="h9QrVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
-              <div style="position:absolute;inset:18%;border:2px dashed #38bdf8;border-radius:10px;pointer-events:none"></div>
-        </div>
       </section>
     </div>
   </main>
@@ -3196,6 +3183,21 @@
  <div id="ordersFilterPopup" class="stock-filter-popup hidden" role="dialog" aria-label="ตัวกรองคอลัมน์ Order"><div class="stock-filter-popup-head"><strong id="ordersFilterTitle">ตัวกรอง</strong><button id="ordersFilterClose" class="btn" type="button" aria-label="ปิด">×</button></div><div style="display:flex;gap:6px;flex:0 0 auto"><button id="ordersFilterSortAsc" class="btn" type="button" style="flex:1;padding:6px 8px;font-size:12px;font-weight:700">⬆️ น้อย → มาก</button><button id="ordersFilterSortDesc" class="btn" type="button" style="flex:1;padding:6px 8px;font-size:12px;font-weight:700">⬇️ มาก → น้อย</button></div><input id="ordersFilterSearch" class="stock-filter-search" type="search" placeholder="พิมพ์เพื่อค้นหา..." autocomplete="off"><label class="stock-filter-select-all"><input id="ordersFilterSelectAll" type="checkbox"><span>เลือกทั้งหมดที่ค้นหา</span></label><div id="ordersFilterCount" class="helper"></div><div id="ordersFilterOptions" class="stock-filter-options"></div><div class="stock-filter-actions"><button id="ordersFilterReset" class="btn stock-filter-clear" type="button">ล้างคอลัมน์นี้</button><button id="ordersFilterCancel" class="btn" type="button">ยกเลิก</button><button id="ordersFilterApply" class="btn primary" type="button">ใช้ตัวกรอง</button></div></div>
  <div id="safetyFilterPopup" class="stock-filter-popup hidden" role="dialog" aria-label="ตัวกรองคอลัมน์ Safety Stock"><div class="stock-filter-popup-head"><strong id="safetyFilterTitle">ตัวกรอง</strong><button id="safetyFilterClose" class="btn" type="button" aria-label="ปิด">×</button></div><div style="display:flex;gap:6px;flex:0 0 auto"><button id="safetyFilterSortAsc" class="btn" type="button" style="flex:1;padding:6px 8px;font-size:12px;font-weight:700">⬆️ น้อย → มาก</button><button id="safetyFilterSortDesc" class="btn" type="button" style="flex:1;padding:6px 8px;font-size:12px;font-weight:700">⬇️ มาก → น้อย</button></div><input id="safetyFilterSearch" class="stock-filter-search" type="search" placeholder="พิมพ์เพื่อค้นหา..." autocomplete="off"><label class="stock-filter-select-all"><input id="safetyFilterSelectAll" type="checkbox"><span>เลือกทั้งหมดที่ค้นหา</span></label><div id="safetyFilterCount" class="helper"></div><div id="safetyFilterOptions" class="stock-filter-options"></div><div class="stock-filter-actions"><button id="safetyFilterReset" class="btn stock-filter-clear" type="button">ล้างคอลัมน์นี้</button><button id="safetyFilterCancel" class="btn" type="button">ยกเลิก</button><button id="safetyFilterApply" class="btn primary" type="button">ใช้ตัวกรอง</button></div></div>
  <div id="poTrackingFilterPopup" class="stock-filter-popup hidden" role="dialog" aria-label="ตัวกรองคอลัมน์ ติดตาม Order ผลิต"><div class="stock-filter-popup-head"><strong id="poTrackingFilterTitle">ตัวกรอง</strong><button id="poTrackingFilterClose" class="btn" type="button" aria-label="ปิด">×</button></div><div style="display:flex;gap:6px;flex:0 0 auto"><button id="poTrackingFilterSortAsc" class="btn" type="button" style="flex:1;padding:6px 8px;font-size:12px;font-weight:700">⬆️ น้อย → มาก</button><button id="poTrackingFilterSortDesc" class="btn" type="button" style="flex:1;padding:6px 8px;font-size:12px;font-weight:700">⬇️ มาก → น้อย</button></div><input id="poTrackingFilterSearch" class="stock-filter-search" type="search" placeholder="พิมพ์เพื่อค้นหา..." autocomplete="off"><label class="stock-filter-select-all"><input id="poTrackingFilterSelectAll" type="checkbox"><span>เลือกทั้งหมดที่ค้นหา</span></label><div id="poTrackingFilterCount" class="helper"></div><div id="poTrackingFilterOptions" class="stock-filter-options"></div><div class="stock-filter-actions"><button id="poTrackingFilterReset" class="btn stock-filter-clear" type="button">ล้างคอลัมน์นี้</button><button id="poTrackingFilterCancel" class="btn" type="button">ยกเลิก</button><button id="poTrackingFilterApply" class="btn primary" type="button">ใช้ตัวกรอง</button></div></div>
+ <!-- QR Scanner Modal for H9 Source Storage Bin -->
+ <div id="h9QrScanModal" class="modal-backdrop">
+   <div class="modal" style="max-width:460px;padding:18px">
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+       <h2 style="margin:0;font-size:17px">📷 สแกน QR Code คลังต้นทาง</h2>
+       <button type="button" class="btn soft" id="h9QrCloseBtn" style="padding:4px 10px">✕ ปิด</button>
+     </div>
+     <p style="margin:0 0 10px;font-size:13px;color:#475569">ส่องกล้องไปที่ QR Code / Barcode ของ Storage Bin ต้นทาง ระบบจะกรอกให้อัตโนมัติ</p>
+     <div style="position:relative;background:#0f172a;border-radius:10px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center">
+       <video id="h9QrVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+       <div style="position:absolute;inset:18%;border:2px dashed #38bdf8;border-radius:10px;pointer-events:none"></div>
+     </div>
+     <div id="h9QrStatus" style="margin-top:8px;font-size:12.5px;color:#0f766e;font-weight:700;text-align:center">⏳ กำลังเปิดกล้อง...</div>
+   </div>
+ </div>
  <div class="toast" id="toast" role="status"></div>
 <style>
   .pick-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:#fff}
