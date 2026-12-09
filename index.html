@@ -17742,20 +17742,22 @@
     const c = String(code || '').trim().toUpperCase();
     const s = String(spec || '').trim().toUpperCase();
     const n = String(name || '').trim().toUpperCase();
-    const matches = [];
-    const seen = new Set();
+    const byCode = [];
+    const bySpecOrName = [];
+    const seenCode = new Set();
+    const seenSpec = new Set();
     for (const p of h9PartLocList) {
+      if (!p.loc) continue;
       const pc = p.code.toUpperCase();
       const ps = p.spec.toUpperCase();
       const pn = p.name.toUpperCase();
-      if ((c && pc === c) || (s && ps === s) || (n && (pn === n || (n.length >= 4 && pn.includes(n))))) {
-        if (!seen.has(p.loc)) {
-          seen.add(p.loc);
-          matches.push(p);
-        }
+      if (c && pc === c) {
+        if (!seenCode.has(p.loc)) { seenCode.add(p.loc); byCode.push(p); }
+      } else if ((s && ps === s) || (n && (pn === n || (n.length >= 4 && pn.includes(n))))) {
+        if (!seenSpec.has(p.loc)) { seenSpec.add(p.loc); bySpecOrName.push(p); }
       }
     }
-    return matches;
+    return byCode.length ? byCode : bySpecOrName;
   }
 
   function populateH9RepStaffOptions(tryFetchIfEmpty = true) {
@@ -17802,7 +17804,7 @@
 
   function formatH9LocLabel(matches) {
     if (!Array.isArray(matches) || !matches.length) return '';
-    return matches.map(m => m.loc).join(', ');
+    return matches.map(m => (m.lv && m.col) ? `${m.loc} (ชั้น ${m.lv} · ช่อง ${m.col})` : m.loc).join(', ');
   }
 
   function loadH9RepLocal() {
@@ -18183,8 +18185,11 @@
             ${displayH9Loc ? `<div style="margin-top:4px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800">📍 โลเคชั่น H9: ${esc(displayH9Loc)}</span></div>` : ''}
             <div style="margin-top:6px;font-size:12.5px;color:#334155">
               <div><b>จำนวน:</b> <strong style="color:#166534">${fmtQty(r.requestQty)} ${esc(unitLabel)}</strong></div>
-              <div><b>Bin ต้นทาง ➔ CK032:</b> ${locsText}</div>
-              <div><b>ผู้ทำรายการ:</b> ${esc(r.staffName || '—')} (กะ ${esc(r.shift || 'A')})${r.note ? ` · ${esc(r.note)}` : ''}</div>
+              <div><b>Bin ต้นทาง:</b> ${locsText}</div>
+              <div style="margin-top:5px;padding:6px 10px;border-radius:8px;background:#eff6ff;border:1.5px solid #93c5fd;color:#1e3a8a;font-weight:800">
+                📍 ปลายทาง H9 (CK032): ${displayH9Loc ? `<span style="font-size:14px;color:#1d4ed8">${esc(displayH9Loc)}</span>${r.specification ? ` <span style="font-weight:700;color:#475569">(${esc(r.specification)})</span>` : ''}` : '<span style="color:#64748b">ยังไม่ระบุช่องวางใน H9</span>'}
+              </div>
+              <div style="margin-top:4px"><b>ผู้ทำรายการ:</b> ${esc(r.staffName || '—')} (กะ ${esc(r.shift || 'A')})${r.note ? ` · ${esc(r.note)}` : ''}</div>
             </div>
             ${badge.canTransfer ? `<button type="button" class="btn primary h9-rep-send-transfer-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:8px;height:40px;background:#0f766e;border-color:#0d9488;font-weight:800">🚀 กด Transfer เข้า CK032</button>` : ''}
             ${badge.canRetry ? `<button type="button" class="btn primary h9-rep-retry-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:8px;height:38px;background:#d97706;border-color:#b45309;font-weight:800">🔄 ลอง Transfer เข้า CK032 ใหม่</button>` : ''}
@@ -18215,7 +18220,12 @@
               ${displayH9Loc ? `<div style="margin-top:3px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:800;padding:2px 7px">📍 H9: ${esc(displayH9Loc)}</span></div>` : ''}
             </td>
             <td style="padding:9px 8px;text-align:right;font-weight:800;color:#166534;font-size:14px">${fmtQty(r.requestQty)} <span class="badge teal" style="font-size:10.5px">${esc(unitLabel)}</span></td>
-            <td style="padding:9px 8px;font-size:12px">${locsText}<div style="font-size:11px;color:#0f766e;font-weight:700;margin-top:2px">➔ ปลายทาง: CK032</div></td>
+            <td style="padding:9px 8px;font-size:12px">
+              ${locsText}
+              <div style="margin-top:4px;padding:4px 8px;border-radius:7px;background:#eff6ff;border:1px solid #93c5fd;color:#1e40af;font-weight:800;display:inline-block">
+                📍 ปลายทาง CK032: ${displayH9Loc ? `${esc(displayH9Loc)}${r.specification ? ` = ${esc(r.specification)}` : ''}` : 'ยังไม่ระบุช่องวางใน H9'}
+              </div>
+            </td>
             <td style="padding:9px 8px;font-size:12px">
               <div><strong>${esc(r.staffName || '—')}</strong> <span class="badge gray" style="font-size:10.5px">กะ ${esc(r.shift || 'A')}</span></div>
               ${r.note ? `<div style="color:#475569;font-size:11.5px;margin-top:2px">💬 ${esc(r.note)}</div>` : ''}
