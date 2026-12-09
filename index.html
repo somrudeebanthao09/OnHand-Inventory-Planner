@@ -17903,11 +17903,12 @@
   }
 
   async function saveH9ReplenishRecord(record) {
-    const localList = [record, ...h9RepItems.filter(x => x.repId !== record.repId)];
+    const localRec = { ...record, _sheetSyncPending: true };
+    const localList = [localRec, ...h9RepItems.filter(x => x.repId !== record.repId)];
     saveH9RepLocal(localList);
     renderH9ReplenishTable();
     updateH9RepBadges();
-    try { h9RepBroadcast?.postMessage({ record }); } catch (_) {}
+    try { h9RepBroadcast?.postMessage({ record: localRec }); } catch (_) {}
 
     const relayPromise = fetchWithTimeout(`https://ntfy.sh/${H9_REP_CLOUD_TOPIC}`, {
       method: 'POST',
@@ -17926,7 +17927,7 @@
         const data = await resp.json();
         if (data?.ok) {
           if (Array.isArray(data.items)) {
-            saveH9RepLocal(data.items);
+            saveH9RepLocal(data.items.map(x => ({ ...x, _sheetSyncPending: false })));
             renderH9ReplenishTable();
             updateH9RepBadges();
           }
@@ -17944,7 +17945,15 @@
       } catch (_) { return false; }
     })();
 
-    // Wait at most 700ms for the fastest channel so Save feels instant, while all 3 finish in background
+    const markSynced = () => {
+      const idx = h9RepItems.findIndex(x => x.repId === record.repId);
+      if (idx >= 0 && h9RepItems[idx]._sheetSyncPending) {
+        h9RepItems[idx] = { ...h9RepItems[idx], _sheetSyncPending: false };
+        saveH9RepLocal(h9RepItems);
+        renderH9ReplenishTable();
+      }
+    };
+
     const fastOk = await Promise.race([
       relayPromise.then(ok => ok || new Promise(() => {})),
       helperPromise.then(ok => ok || new Promise(() => {})),
@@ -17952,9 +17961,12 @@
       new Promise(r => setTimeout(() => r(null), 700))
     ]);
 
-    if (fastOk !== true) {
+    if (fastOk === true) {
+      markSynced();
+    } else {
       Promise.all([relayPromise, helperPromise, gasPromise]).then(([rOk, hOk, gOk]) => {
         if (rOk || hOk || gOk) {
+          markSynced();
           toast(`✅ ซิงค์ ${record.materialCode} ลง Google Sheet แล้ว`);
         }
       }).catch(() => {});
@@ -18256,6 +18268,7 @@
               <span class="badge ${badge.cls === 'red' ? '' : badge.cls}" style="${badge.cls === 'red' ? 'background:#fee2e2;color:#991b1b;' : ''}font-size:12px;font-weight:800;padding:4px 10px">${badge.html}</span>
               <span style="font-size:11.5px;color:#475569;font-family:ui-monospace,Consolas,monospace">${esc(r.requestedAt || r.requestDate)}</span>
             </div>
+            <div style="margin-bottom:5px;font-size:11px;font-weight:700">${r._sheetSyncPending ? '<span style="color:#b45309">🟡 รอบันทึกเข้า Google Sheet...</span>' : '<span style="color:#15803d">🟢 บันทึกเข้า Google Sheet แล้ว</span>'}</div>
             <div style="font-size:13.5px;font-weight:800;color:#0f766e">${esc(r.materialCode)} · <span style="color:#0f172a">${esc(r.materialName || '—')}</span></div>
             ${r.specification ? `<div style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:14px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
             <div style="margin-top:6px;font-size:12.5px;color:#334155">
@@ -18287,6 +18300,7 @@
             <td style="padding:9px 8px;font-size:12px">
               <div style="font-weight:800;font-family:ui-monospace,Consolas,monospace">${esc(r.requestedAt || r.requestDate)}</div>
               <div style="font-size:11px;color:#0f766e;font-family:ui-monospace,Consolas,monospace">${esc(r.repId)}</div>
+              <div style="margin-top:2px;font-size:10.5px;font-weight:700">${r._sheetSyncPending ? '<span style="color:#b45309">🟡 รอบันทึกเข้า Sheet...</span>' : '<span style="color:#15803d">🟢 เข้า Sheet แล้ว</span>'}</div>
             </td>
             <td style="padding:9px 8px">
               <strong style="color:#087e78;font-family:ui-monospace,Consolas,monospace">${esc(r.materialCode)}</strong>
