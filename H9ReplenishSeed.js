@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T07:07:53.110Z",
+  "updatedAt": "2026-12-09T07:51:21.211Z",
   "items": [
+    {
+      "repId": "H9R-20261209-51881",
+      "requestDate": "09/12/2026 14:50:33",
+      "requestedAt": "09/12/2026 14:51:20",
+      "materialCode": "1005QT00798",
+      "materialName": "SQUARE D LOGO PLATE",
+      "specification": "75503796AA",
+      "h9Location": "H9-L1-19 (ชั้น 1 · ช่อง 19)",
+      "requestQty": 420,
+      "unit": "EA",
+      "staffName": "นิตยา",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CI-02-07B",
+          "qty": 420,
+          "lot": "2026120501"
+        }
+      ],
+      "locationsSummary": "#1: CI-02-07B (420 EA) [Lot: 2026120501]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "09/12/2026 14:51:20"
+    },
     {
       "repId": "H9R-20261209-57895",
       "requestDate": "09/12/2026 14:02:42",
