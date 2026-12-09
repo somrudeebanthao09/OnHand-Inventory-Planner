@@ -3082,6 +3082,7 @@
               <button type="button" class="btn soft" data-h9tab="pending">⏳ รอ Transfer</button>
               <button type="button" class="btn soft" data-h9tab="done">✅ Transfer เรียบร้อย</button>
               <button type="button" class="btn soft" data-h9tab="failed">⚠️ โอนไม่สำเร็จ</button>
+              <button type="button" class="btn soft" data-h9tab="cancelled">🚫 ยกเลิกแล้ว</button>
             </div>
             <input type="text" id="h9RepSearchInput" class="field" placeholder="🔍 ค้นหารหัส Part / Spec / Bin / เลข ZJDB..." style="min-width:240px;height:36px">
           </div>
@@ -18060,9 +18061,11 @@
       if (r.deleted) return false;
       const done = isH9RepDone(r);
       const fail = isH9RepFailed(r);
+      if (activeH9RepTab === 'all' && r.status === 'cancelled') return false;
       if (activeH9RepTab === 'pending' && (done || fail || r.status === 'cancelled')) return false;
       if (activeH9RepTab === 'done' && !done) return false;
       if (activeH9RepTab === 'failed' && !fail) return false;
+      if (activeH9RepTab === 'cancelled' && r.status !== 'cancelled') return false;
       if (q) {
         const hay = [
           r.repId, r.materialCode, r.materialName, r.specification,
@@ -18329,12 +18332,11 @@
           `ยืนยันยกเลิกรายการนี้ใช่หรือไม่?\n\nPart: ${item.materialCode}${item.specification ? ` (${item.specification})` : ''}\nจำนวน: ${item.requestQty} ${item.unit || 'PCS'}`
         );
         if (!okConfirm) return;
-        const cancelled = { ...item, status: 'cancelled', deleted: true, updatedAt: formatPartReqDateTime(new Date()) };
+        const cancelled = { ...item, status: 'cancelled', deleted: false, updatedAt: formatPartReqDateTime(new Date()) };
         await saveH9ReplenishRecord(cancelled);
-        saveH9RepLocal(h9RepItems.filter(x => x.repId !== repId));
         renderH9ReplenishTable();
         updateH9RepBadges();
-        toast('🚫 ยกเลิกรายการเรียบร้อยแล้ว');
+        toast('🚫 ยกเลิกรายการเรียบร้อยแล้ว (ดูประวัติได้ที่แท็บ 🚫 ยกเลิกแล้ว)');
         return;
       }
       const sendTransferBtn = e.target.closest('.h9-rep-send-transfer-btn');
