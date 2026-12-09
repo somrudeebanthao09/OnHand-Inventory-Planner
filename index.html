@@ -3202,6 +3202,15 @@
      <div id="h9QrStatus" style="margin-top:8px;font-size:12.5px;color:#0f766e;font-weight:700;text-align:center">⏳ กำลังเปิดกล้อง...</div>
    </div>
  </div>
+ <!-- Status Result Popup Modal for H9 Replenish -->
+ <div id="h9ResultModal" class="modal-backdrop" style="z-index:60">
+   <div class="modal" style="max-width:420px;padding:22px;text-align:center">
+     <div id="h9ResultIcon" style="font-size:44px;line-height:1;margin-bottom:10px">✅</div>
+     <h2 id="h9ResultTitle" style="margin:0 0 8px;font-size:19px;color:#0f172a">บันทึกเรียบร้อยแล้ว</h2>
+     <p id="h9ResultBody" style="margin:0 0 18px;font-size:14px;color:#334155;line-height:1.5;white-space:pre-line"></p>
+     <button type="button" class="btn primary" id="h9ResultOkBtn" style="width:100%;height:42px;font-size:15px;font-weight:800;justify-content:center">ตกลง</button>
+   </div>
+ </div>
  <div class="toast" id="toast" role="status"></div>
 <style>
   .pick-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:#fff}
@@ -18253,6 +18262,13 @@
     }
   }
 
+  function showH9ResultPopup(icon, title, body) {
+    if (el('h9ResultIcon')) el('h9ResultIcon').textContent = icon || '✅';
+    if (el('h9ResultTitle')) el('h9ResultTitle').textContent = title || 'สำเร็จ';
+    if (el('h9ResultBody')) el('h9ResultBody').textContent = body || '';
+    el('h9ResultModal')?.classList.add('show');
+  }
+
   function renderH9ReplenishPage() {
     if (el('h9RepDateInput') && !el('h9RepDateInput').value) {
       el('h9RepDateInput').value = formatPartReqDateTime(new Date());
@@ -18362,6 +18378,8 @@
     el('h9RepAddBinRowBtn')?.addEventListener('click', () => addH9RepBinRow());
     el('h9QrCloseBtn')?.addEventListener('click', () => stopH9QrScanner());
     el('h9QrScanModal')?.addEventListener('click', (e) => { if (e.target.id === 'h9QrScanModal') stopH9QrScanner(); });
+    el('h9ResultOkBtn')?.addEventListener('click', () => el('h9ResultModal')?.classList.remove('show'));
+    el('h9ResultModal')?.addEventListener('click', (e) => { if (e.target.id === 'h9ResultModal') el('h9ResultModal')?.classList.remove('show'); });
 
     el('h9RepSuggestedBins')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.h9-suggest-bin-btn');
@@ -18447,7 +18465,7 @@
         await saveH9ReplenishRecord(cancelled);
         renderH9ReplenishTable();
         updateH9RepBadges();
-        toast(`🚫 ยกเลิกรายการแล้ว (${cancelReason})`);
+        showH9ResultPopup('🚫', 'ยกเลิกรายการเรียบร้อยแล้ว', `${item.materialCode}${item.specification ? ` (${item.specification})` : ''}\nจำนวน: ${item.requestQty} ${item.unit || 'PCS'}\nเหตุผล: ${cancelReason}`);
         return;
       }
       const sendTransferBtn = e.target.closest('.h9-rep-send-transfer-btn');
@@ -18481,7 +18499,7 @@
         } catch (_) {}
         renderH9ReplenishTable();
         updateH9RepBadges();
-        toast('🚀 ส่งรายการเข้าคิว Direct Transfer ไป CK032 แล้ว');
+        showH9ResultPopup('🚀', 'ส่งคำสั่ง Transfer เรียบร้อยแล้ว!', `${item.materialCode}${item.specification ? ` (${item.specification})` : ''}\nจำนวน: ${item.requestQty} ${item.unit || 'PCS'}\nปลายทาง: CK032\n\nระบบกำลังดำเนินการโอนใน Kingdee อัตโนมัติ`);
         return;
       }
       const retryBtn = e.target.closest('.h9-rep-retry-btn');
@@ -18584,11 +18602,13 @@
       const btn = el('h9RepSubmitBtn');
       if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังบันทึกรายการ...'; }
       try {
-        const ok = await saveH9ReplenishRecord(record);
+        saveH9ReplenishRecord(record).catch(() => {});
         el('h9RepResetFormBtn')?.click();
-        toast(ok
-          ? `✅ บันทึก ${matCode} ลง Google Sheet แล้ว (ตรวจสอบแล้วกด 🚀 กด Transfer เข้า CK032)`
-          : `⏳ บันทึก ${matCode} แล้ว กำลังซิงค์ลง Google Sheet...`);
+        showH9ResultPopup(
+          '✅',
+          'บันทึกรายการเรียบร้อยแล้ว!',
+          `Part: ${matCode}${spec ? ` (${spec})` : ''}${h9Location ? `\nโลเคชั่น H9: ${h9Location}` : ''}\nจำนวน: ${totalQty} ${unit}\nBin ต้นทาง: ${locsTextConfirm}\n\nกำลังซิงค์ลง Google Sheet (H9Replenish)\nเมื่อตรวจสอบถูกต้องแล้ว กดปุ่ม "🚀 กด Transfer เข้า CK032" ได้เลย`
+        );
       } finally {
         if (btn) { btn.disabled = false; btn.textContent = '💾 บันทึกรายการ (ตรวจสอบก่อนกด Transfer)'; }
       }
