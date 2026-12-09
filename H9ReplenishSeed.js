@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T08:48:03.458Z",
+  "updatedAt": "2026-12-09T08:52:25.761Z",
   "items": [
     {
       "repId": "H9R-20261209-63352",
@@ -47,7 +47,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "Public area",
@@ -62,8 +62,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (3 EA) [Lot: 2026090902] | #2: CH-02-08B (24 EA) [Lot: 2026120301]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "09/12/2026 15:45:08",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CH-02-08B สำหรับ Spec 75170130AA (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้",
+      "updatedAt": "2026-12-09T08:52:25.756Z",
       "_sheetSyncPending": false
     },
     {
