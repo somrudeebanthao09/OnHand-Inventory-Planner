@@ -18096,6 +18096,7 @@
               <div><b>ผู้ทำรายการ:</b> ${esc(r.staffName || '—')} (กะ ${esc(r.shift || 'A')})${r.note ? ` · ${esc(r.note)}` : ''}</div>
             </div>
             ${badge.canRetry ? `<button type="button" class="btn primary h9-rep-retry-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:8px;height:38px;background:#d97706;border-color:#b45309;font-weight:800">🔄 ลอง Transfer เข้า CK032 ใหม่</button>` : ''}
+            ${!isH9RepDone(r) && r.status !== 'cancelled' ? `<button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:6px;height:36px;border-color:#fca5a5;color:#b91c1c;background:#fff5f5;font-weight:700">🚫 ยกเลิกรายการนี้</button>` : ''}
           </div>
         `;
       }).join('');
@@ -18129,6 +18130,7 @@
             <td style="padding:9px 8px;text-align:center">
               <span class="badge ${badge.cls === 'red' ? '' : badge.cls}" style="${badge.cls === 'red' ? 'background:#fee2e2;color:#991b1b;' : ''}font-size:11.5px;font-weight:800;padding:4px 10px;display:inline-block">${badge.html}</span>
               ${badge.canRetry ? `<div style="margin-top:6px"><button type="button" class="btn soft h9-rep-retry-btn" data-id="${esc(r.repId)}" style="font-size:11.5px;padding:3px 9px;font-weight:700;border-color:#f59e0b;color:#b45309">🔄 ลองโอนใหม่</button></div>` : ''}
+              ${!isH9RepDone(r) && r.status !== 'cancelled' ? `<div style="margin-top:5px"><button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#fca5a5;color:#b91c1c;background:#fff5f5">🚫 ยกเลิก</button></div>` : ''}
             </td>
           </tr>
         `;
@@ -18294,6 +18296,20 @@
     el('h9RepCardFailed')?.addEventListener('click', () => setTabAndFilter('failed'));
 
     document.addEventListener('click', async (e) => {
+      const cancelBtn = e.target.closest('.h9-rep-cancel-btn');
+      if (cancelBtn) {
+        const repId = cancelBtn.dataset.id;
+        if (!repId) return;
+        const item = h9RepItems.find(x => x.repId === repId);
+        if (!item) return;
+        const cancelled = { ...item, status: 'cancelled', deleted: true, updatedAt: formatPartReqDateTime(new Date()) };
+        await saveH9ReplenishRecord(cancelled);
+        saveH9RepLocal(h9RepItems.filter(x => x.repId !== repId));
+        renderH9ReplenishTable();
+        updateH9RepBadges();
+        toast('🚫 ยกเลิกรายการเรียบร้อยแล้ว');
+        return;
+      }
       const retryBtn = e.target.closest('.h9-rep-retry-btn');
       if (!retryBtn) return;
       const repId = retryBtn.dataset.id;
