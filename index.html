@@ -3053,6 +3053,7 @@
               </div>
               <div id="h9RepSuggestedBins" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
               <div id="h9RepBinRows" style="display:flex;flex-direction:column;gap:8px"></div>
+              <div id="h9RepBinSumStatus" style="margin-top:8px;font-size:12.5px;font-weight:800"></div>
             </div>
 
             <div class="h9-rep-meta-grid">
@@ -17987,29 +17988,59 @@
     }
   }
 
+  function updateH9RepBinSumStatus() {
+    const statusEl = el('h9RepBinSumStatus');
+    if (!statusEl) return;
+    const topQty = Number(el('h9RepQtyInput')?.value) || 0;
+    const unit = String(el('h9RepUnitInput')?.value || 'PCS').trim() || 'PCS';
+    const rows = Array.from(document.querySelectorAll('#h9RepBinRows .h9-rep-bin-row'));
+    const sum = rows.reduce((s, r) => s + (Number(r.querySelector('.h9-bin-qty')?.value) || 0), 0);
+    if (!topQty && !sum) { statusEl.innerHTML = ''; return; }
+    if (topQty > 0 && Math.abs(sum - topQty) <= 1e-6) {
+      statusEl.innerHTML = `<span style="color:#15803d">✅ รวมที่เลือกจากทุกโลเคชั่น: ${fmtQty(sum)} / ${fmtQty(topQty)} ${esc(unit)} (ครบตามยอดที่จะจ่าย)</span>`;
+    } else if (topQty > 0 && sum < topQty) {
+      statusEl.innerHTML = `<span style="color:#b45309">⚠️ รวมที่เลือกจากทุกโลเคชั่น: ${fmtQty(sum)} / ${fmtQty(topQty)} ${esc(unit)} (ยังขาดอีก ${fmtQty(topQty - sum)} ${esc(unit)})</span>`;
+    } else if (topQty > 0 && sum > topQty) {
+      statusEl.innerHTML = `<span style="color:#b91c1c">⚠️ รวมที่เลือกจากทุกโลเคชั่น: ${fmtQty(sum)} / ${fmtQty(topQty)} ${esc(unit)} (เกินมา ${fmtQty(sum - topQty)} ${esc(unit)})</span>`;
+    } else {
+      statusEl.innerHTML = `<span style="color:#0369a1">รวมที่เลือก: ${fmtQty(sum)} ${esc(unit)}</span>`;
+    }
+  }
+
   function addH9RepBinRow(bin = '', qty = '', lot = '', kingdeeStock = '') {
     const wrap = el('h9RepBinRows');
     if (!wrap) return;
     const row = document.createElement('div');
     row.className = 'h9-rep-bin-row';
     const stockNum = Number(kingdeeStock);
-    const placeholderQty = stockNum > 0 ? `ตัดจากกองนี้ (มี ${fmtQty(stockNum)})` : 'จำนวน (เว้นว่าง = ใช้ยอดด้านบน)';
+    if (stockNum > 0) row.dataset.stock = String(stockNum);
+    const placeholderQty = stockNum > 0 ? `ไม่เกิน ${fmtQty(stockNum)} (ในระบบ)` : 'จำนวน (ปรับน้อยกว่าได้)';
     row.innerHTML = `
       <input type="text" class="field h9-bin-loc" placeholder="Storage Bin ต้นทาง เช่น CC-01-14B หรือ Public area" value="${esc(bin)}" style="height:38px;font-size:13.5px;font-weight:700" required>
       <button type="button" class="btn soft h9-bin-scan-btn" style="height:38px;padding:0 11px;font-size:12.5px;font-weight:800;background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;white-space:nowrap" title="สแกน QR Code ของ Storage Bin ต้นทาง">📷 สแกน QR</button>
-      <input type="number" class="field h9-bin-qty" placeholder="${esc(placeholderQty)}" min="0.0001" step="any" value="${esc(qty)}" style="height:38px;font-size:13.5px;font-weight:800">
+      <input type="number" class="field h9-bin-qty" placeholder="${esc(placeholderQty)}" min="0.0001" ${stockNum > 0 ? `max="${stockNum}"` : ''} step="any" value="${esc(qty)}" style="height:38px;font-size:13.5px;font-weight:800">
       <input type="text" class="field h9-bin-lot" placeholder="Lot (ถ้ามี)" value="${esc(lot)}" style="height:38px;font-size:13px">
       <button type="button" class="btn soft h9-bin-remove" style="height:38px;padding:0 10px;color:#b91c1c" title="ลบแถวนี้">✕</button>
     `;
+    const qtyInput = row.querySelector('.h9-bin-qty');
     row.querySelector('.h9-bin-scan-btn').addEventListener('click', () => {
       openH9QrScanner(row.querySelector('.h9-bin-loc'));
     });
     row.querySelector('.h9-bin-remove').addEventListener('click', () => {
       if (wrap.querySelectorAll('.h9-rep-bin-row').length > 1) row.remove();
-      syncH9RepTotalQtyFromBins();
+      updateH9RepBinSumStatus();
     });
-    row.querySelector('.h9-bin-qty').addEventListener('input', syncH9RepTotalQtyFromBins);
+    qtyInput.addEventListener('input', () => {
+      const maxStock = Number(row.dataset.stock || 0);
+      const val = Number(qtyInput.value);
+      if (maxStock > 0 && val > maxStock) {
+        qtyInput.value = maxStock;
+        toast(`⚠️ ใส่ได้ไม่เกินยอดในระบบ Kingdee (${fmtQty(maxStock)})`);
+      }
+      updateH9RepBinSumStatus();
+    });
     wrap.appendChild(row);
+    updateH9RepBinSumStatus();
   }
 
   let h9QrStream = null;
@@ -18399,6 +18430,7 @@
     }
 
     el('h9RepAddBinRowBtn')?.addEventListener('click', () => addH9RepBinRow());
+    el('h9RepQtyInput')?.addEventListener('input', () => updateH9RepBinSumStatus());
     el('h9QrCloseBtn')?.addEventListener('click', () => stopH9QrScanner());
     el('h9QrScanModal')?.addEventListener('click', (e) => { if (e.target.id === 'h9QrScanModal') stopH9QrScanner(); });
     el('h9ResultOkBtn')?.addEventListener('click', () => el('h9ResultModal')?.classList.remove('show'));
@@ -18411,21 +18443,25 @@
       const topQty = Number(el('h9RepQtyInput')?.value) || 0;
       const rows = Array.from(document.querySelectorAll('#h9RepBinRows .h9-rep-bin-row'));
       const alreadyAllocated = rows.reduce((s, r) => s + (Number(r.querySelector('.h9-bin-qty')?.value) || 0), 0);
-      const fillQty = topQty > 0 ? Math.max(0, topQty - alreadyAllocated) || topQty : '';
+      const remainingNeed = topQty > 0 ? Math.max(0, topQty - alreadyAllocated) : 0;
+      const fillQty = remainingNeed > 0 ? Math.min(remainingNeed, stockQty) : (topQty > 0 ? Math.min(topQty, stockQty) : '');
       const emptyRow = rows.find(r => !String(r.querySelector('.h9-bin-loc')?.value || '').trim());
       if (emptyRow) {
         emptyRow.querySelector('.h9-bin-loc').value = btn.dataset.bin || '';
+        if (stockQty > 0) emptyRow.dataset.stock = String(stockQty);
         const qtyEl = emptyRow.querySelector('.h9-bin-qty');
         if (qtyEl) {
-          qtyEl.placeholder = stockQty > 0 ? `ในคลังมี ${fmtQty(stockQty)}` : 'จำนวน';
+          qtyEl.placeholder = stockQty > 0 ? `ไม่เกิน ${fmtQty(stockQty)} (ในระบบ)` : 'จำนวน (ปรับน้อยกว่าได้)';
+          if (stockQty > 0) qtyEl.max = String(stockQty);
           if (!qtyEl.value && fillQty !== '') qtyEl.value = fillQty;
         }
         if (!emptyRow.querySelector('.h9-bin-lot').value) emptyRow.querySelector('.h9-bin-lot').value = btn.dataset.lot || '';
       } else {
         addH9RepBinRow(btn.dataset.bin || '', fillQty, btn.dataset.lot || '', stockQty);
       }
-      if (topQty > 0 && stockQty < (fillQty || topQty)) {
-        toast(`⚠️ Bin ${btn.dataset.bin} มีใน Kingdee ${fmtQty(stockQty)} น้อยกว่ายอดที่ต้องการ (${fmtQty(fillQty || topQty)})`);
+      updateH9RepBinSumStatus();
+      if (topQty > 0 && stockQty < (remainingNeed || topQty)) {
+        toast(`ℹ️ Bin ${btn.dataset.bin} มีในระบบ ${fmtQty(stockQty)} (ยังไม่พอ กดเลือก Bin เพิ่มอีกได้)`);
       }
     });
 
@@ -18435,6 +18471,7 @@
       if (el('h9RepDateInput')) el('h9RepDateInput').value = formatPartReqDateTime(new Date());
       if (el('h9RepSelectedPartInfo')) el('h9RepSelectedPartInfo').classList.add('hidden');
       if (el('h9RepSuggestedBins')) el('h9RepSuggestedBins').innerHTML = '';
+      if (el('h9RepBinSumStatus')) el('h9RepBinSumStatus').innerHTML = '';
       if (el('h9RepBinRows')) { el('h9RepBinRows').innerHTML = ''; addH9RepBinRow(); }
     });
 
@@ -18574,21 +18611,36 @@
         .map(row => ({
           location: String(row.querySelector('.h9-bin-loc')?.value || '').trim(),
           qty: Number(row.querySelector('.h9-bin-qty')?.value) || 0,
-          lot: String(row.querySelector('.h9-bin-lot')?.value || '').trim()
+          lot: String(row.querySelector('.h9-bin-lot')?.value || '').trim(),
+          maxStock: Number(row.dataset.stock || 0)
         }))
         .filter(l => l.location);
-      // If there is 1 Bin row and its qty was left blank, automatically use the top quantity
+      // If there is 1 Bin row and its qty was left blank, automatically use the top quantity (capped if needed)
       if (rawBinRows.length === 1 && rawBinRows[0].qty <= 0 && topQtyVal > 0) {
         rawBinRows[0].qty = topQtyVal;
       }
-      const locs = rawBinRows.filter(l => l.location && l.qty > 0);
+      const overStockRow = rawBinRows.find(l => l.maxStock > 0 && l.qty > l.maxStock);
+      if (overStockRow) {
+        showH9ResultPopup(
+          '⚠️',
+          'จำนวนเกินสต็อกในระบบ!',
+          `Bin: ${overStockRow.location}\nใส่ยอด: ${fmtQty(overStockRow.qty)} ${unit}\nมีในระบบ Kingdee เพียง: ${fmtQty(overStockRow.maxStock)} ${unit}\n\nกรุณาปรับลดยอดไม่ให้เกินสต็อกในระบบ หรือเลือก Bin เพิ่ม`
+        );
+        return;
+      }
+      const locs = rawBinRows.filter(l => l.location && l.qty > 0).map(({ location, qty, lot }) => ({ location, qty, lot }));
       if (!matCode || !locs.length) {
-        toast('⚠️ กรุณาระบุรหัส Part และ Storage Bin ต้นทางพร้อมจำนวน');
+        showH9ResultPopup('⚠️', 'ข้อมูลไม่ครบ', 'กรุณาระบุรหัส Part และ Storage Bin ต้นทางพร้อมจำนวนก่อนบันทึก');
         return;
       }
       const sumBinsQty = locs.reduce((s, l) => s + l.qty, 0);
       if (topQtyVal > 0 && Math.abs(sumBinsQty - topQtyVal) > 1e-6) {
-        toast(`⚠️ ยอดที่ตัดจากแต่ละ Bin รวมกัน (${fmtQty(sumBinsQty)}) ไม่ตรงกับ จำนวนรวมด้านบน (${fmtQty(topQtyVal)})`);
+        const diff = topQtyVal - sumBinsQty;
+        showH9ResultPopup(
+          '⚠️',
+          diff > 0 ? 'จำนวนไม่ครบตามยอดที่จะจ่าย!' : 'จำนวนรวมเกินยอดที่จะจ่าย!',
+          `ยอดที่ต้องการจ่าย: ${fmtQty(topQtyVal)} ${unit}\nยอดรวมจากแต่ละโลเคชั่น: ${fmtQty(sumBinsQty)} ${unit}\n${diff > 0 ? `ยังขาดอีก: ${fmtQty(diff)} ${unit}` : `เกินมา: ${fmtQty(Math.abs(diff))} ${unit}`}\n\nไม่สามารถบันทึกได้ กรุณาปรับยอดแต่ละโลเคชั่นให้ครบพอดีก่อนกด Save`
+        );
         return;
       }
       const totalQty = topQtyVal || sumBinsQty;
