@@ -3057,7 +3057,9 @@
             <div class="h9-rep-meta-grid">
               <div>
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">ผู้ทำรายการ (Warehouse) <span style="color:#dc2626">*</span></label>
-                <input type="text" id="h9RepStaffInput" class="field" placeholder="ชื่อพนักงานคลัง" style="width:100%;height:40px;font-size:14px;font-weight:700" required>
+                <select id="h9RepStaffInput" class="field" style="width:100%;height:40px;font-size:14px;font-weight:700" required>
+                  <option value="">-- เลือกชื่อพนักงานคลัง --</option>
+                </select>
               </div>
               <div>
                 <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px">หมายเหตุ (Note)</label>
@@ -3067,7 +3069,7 @@
 
             <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
               <button type="submit" id="h9RepSubmitBtn" class="btn primary" style="height:44px;padding:0 22px;font-size:14.5px;font-weight:800;background:#0f766e;border-color:#0d9488">
-                💾 บันทึกและส่งคำสั่ง Transfer เข้า CK032
+                💾 บันทึกรายการ (ตรวจสอบก่อนกด Transfer)
               </button>
             </div>
           </form>
@@ -17732,7 +17734,7 @@
       const pc = p.code.toUpperCase();
       const ps = p.spec.toUpperCase();
       const pn = p.name.toUpperCase();
-      if ((c && pc === c) || (s && ps === s) || (!c && !s && n && pn === n)) {
+      if ((c && pc === c) || (s && ps === s) || (n && (pn === n || (n.length >= 4 && pn.includes(n))))) {
         if (!seen.has(p.loc)) {
           seen.add(p.loc);
           matches.push(p);
@@ -17740,6 +17742,20 @@
       }
     }
     return matches;
+  }
+
+  function populateH9RepStaffOptions() {
+    const sel = el('h9RepStaffInput');
+    if (!sel) return;
+    const prev = sel.value;
+    const roster = typeof loadPartStaffRoster === 'function' ? loadPartStaffRoster() : { issuers: [] };
+    const issuers = Array.isArray(roster?.issuers) ? roster.issuers.filter(Boolean) : [];
+    const cu = getCurrentUser();
+    const cuName = cu?.name && !/ผู้ดูแลระบบ|Admin/i.test(cu.name) ? cu.name : '';
+    sel.innerHTML = `<option value="">-- เลือกชื่อพนักงานคลัง (${issuers.length} คน) --</option>` +
+      issuers.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+    if (prev && issuers.includes(prev)) sel.value = prev;
+    else if (cuName && issuers.includes(cuName)) sel.value = cuName;
   }
 
   function formatH9LocLabel(matches) {
@@ -18056,16 +18072,19 @@
     });
 
     const getTransferBadge = (r) => {
-      if (r.status === 'cancelled') return { cls: 'gray', html: '🚫 ยกเลิกแล้ว', canRetry: false };
+      if (r.status === 'cancelled') return { cls: 'gray', html: '🚫 ยกเลิกแล้ว', canTransfer: false, canRetry: false, canCancel: false };
       if (isH9RepDone(r)) {
         const doc = r.kingdeeTransferDoc ? ` (${esc(r.kingdeeTransferDoc)})` : '';
         const at = r.kingdeeTransferredAt ? `<div style="font-size:11px;color:#166534;margin-top:2px">🕒 ${esc(r.kingdeeTransferredAt)}</div>` : '';
-        return { cls: 'green', html: `✅ Transfer เรียบร้อย${doc}${at}`, canRetry: false };
+        return { cls: 'green', html: `✅ Transfer เรียบร้อย${doc}${at}`, canTransfer: false, canRetry: false, canCancel: false };
       }
       if (isH9RepFailed(r)) {
-        return { cls: 'red', html: `⚠️ ${esc(r.kingdeeTransferStatus || 'โอนไม่สำเร็จ')}`, canRetry: true };
+        return { cls: 'red', html: `⚠️ ${esc(r.kingdeeTransferStatus || 'โอนไม่สำเร็จ')}`, canTransfer: false, canRetry: true, canCancel: true };
       }
-      return { cls: 'amber', html: '⏳ รอระบบ Transfer เข้า CK032', canRetry: false };
+      if (r.status === 'saved') {
+        return { cls: 'amber', html: '📝 บันทึกแล้ว (รอตรวจสอบ/กด Transfer)', canTransfer: true, canRetry: false, canCancel: true };
+      }
+      return { cls: 'amber', html: '⏳ กำลังรอระบบ Transfer เข้า CK032', canTransfer: false, canRetry: false, canCancel: true };
     };
 
     if (!filtered.length) {
@@ -18078,6 +18097,7 @@
       mobileList.innerHTML = filtered.map(r => {
         const badge = getTransferBadge(r);
         const unitLabel = r.unit || 'PCS';
+        const displayH9Loc = r.h9Location || formatH9LocLabel(lookupH9PartLocations(r.materialCode, r.specification, r.materialName));
         const locsText = Array.isArray(r.locations) && r.locations.length
           ? r.locations.map((l, i) => `#${i + 1}: ${esc(l.location)} (${fmtQty(l.qty)} ${esc(unitLabel)})`).join(' · ')
           : esc(r.locationsSummary || '—');
@@ -18089,14 +18109,15 @@
             </div>
             <div style="font-size:13.5px;font-weight:800;color:#0f766e">${esc(r.materialCode)} · <span style="color:#0f172a">${esc(r.materialName || '—')}</span></div>
             ${r.specification ? `<div style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:14px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
-            ${r.h9Location ? `<div style="margin-top:4px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800">📍 โลเคชั่น H9: ${esc(r.h9Location)}</span></div>` : ''}
+            ${displayH9Loc ? `<div style="margin-top:4px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800">📍 โลเคชั่น H9: ${esc(displayH9Loc)}</span></div>` : ''}
             <div style="margin-top:6px;font-size:12.5px;color:#334155">
               <div><b>จำนวน:</b> <strong style="color:#166534">${fmtQty(r.requestQty)} ${esc(unitLabel)}</strong></div>
               <div><b>Bin ต้นทาง ➔ CK032:</b> ${locsText}</div>
               <div><b>ผู้ทำรายการ:</b> ${esc(r.staffName || '—')} (กะ ${esc(r.shift || 'A')})${r.note ? ` · ${esc(r.note)}` : ''}</div>
             </div>
+            ${badge.canTransfer ? `<button type="button" class="btn primary h9-rep-send-transfer-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:8px;height:40px;background:#0f766e;border-color:#0d9488;font-weight:800">🚀 กด Transfer เข้า CK032</button>` : ''}
             ${badge.canRetry ? `<button type="button" class="btn primary h9-rep-retry-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:8px;height:38px;background:#d97706;border-color:#b45309;font-weight:800">🔄 ลอง Transfer เข้า CK032 ใหม่</button>` : ''}
-            ${!isH9RepDone(r) && r.status !== 'cancelled' ? `<button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:6px;height:36px;border-color:#fca5a5;color:#b91c1c;background:#fff5f5;font-weight:700">🚫 ยกเลิกรายการนี้</button>` : ''}
+            ${badge.canCancel ? `<button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:6px;height:36px;border-color:#fca5a5;color:#b91c1c;background:#fff5f5;font-weight:700">🚫 ยกเลิกรายการนี้</button>` : ''}
           </div>
         `;
       }).join('');
@@ -18106,6 +18127,7 @@
       tbody.innerHTML = filtered.map(r => {
         const badge = getTransferBadge(r);
         const unitLabel = r.unit || 'PCS';
+        const displayH9Loc = r.h9Location || formatH9LocLabel(lookupH9PartLocations(r.materialCode, r.specification, r.materialName));
         const locsText = Array.isArray(r.locations) && r.locations.length
           ? r.locations.map((l, i) => `<div><b>#${i + 1}:</b> ${esc(l.location)} (<b>${fmtQty(l.qty)}</b> ${esc(unitLabel)})</div>`).join('')
           : esc(r.locationsSummary || '—');
@@ -18119,7 +18141,7 @@
               <strong style="color:#087e78;font-family:ui-monospace,Consolas,monospace">${esc(r.materialCode)}</strong>
               <div style="font-weight:800;color:#0f172a">${esc(r.materialName || '—')}</div>
               ${r.specification ? `<div style="display:inline-block;margin-top:2px;padding:2px 7px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:13px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
-              ${r.h9Location ? `<div style="margin-top:3px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:800;padding:2px 7px">📍 H9: ${esc(r.h9Location)}</span></div>` : ''}
+              ${displayH9Loc ? `<div style="margin-top:3px"><span class="badge" style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:800;padding:2px 7px">📍 H9: ${esc(displayH9Loc)}</span></div>` : ''}
             </td>
             <td style="padding:9px 8px;text-align:right;font-weight:800;color:#166534;font-size:14px">${fmtQty(r.requestQty)} <span class="badge teal" style="font-size:10.5px">${esc(unitLabel)}</span></td>
             <td style="padding:9px 8px;font-size:12px">${locsText}<div style="font-size:11px;color:#0f766e;font-weight:700;margin-top:2px">➔ ปลายทาง: CK032</div></td>
@@ -18129,8 +18151,9 @@
             </td>
             <td style="padding:9px 8px;text-align:center">
               <span class="badge ${badge.cls === 'red' ? '' : badge.cls}" style="${badge.cls === 'red' ? 'background:#fee2e2;color:#991b1b;' : ''}font-size:11.5px;font-weight:800;padding:4px 10px;display:inline-block">${badge.html}</span>
+              ${badge.canTransfer ? `<div style="margin-top:6px"><button type="button" class="btn primary h9-rep-send-transfer-btn" data-id="${esc(r.repId)}" style="font-size:11.5px;padding:4px 11px;font-weight:800;background:#0f766e;border-color:#0d9488">🚀 กด Transfer เข้า CK032</button></div>` : ''}
               ${badge.canRetry ? `<div style="margin-top:6px"><button type="button" class="btn soft h9-rep-retry-btn" data-id="${esc(r.repId)}" style="font-size:11.5px;padding:3px 9px;font-weight:700;border-color:#f59e0b;color:#b45309">🔄 ลองโอนใหม่</button></div>` : ''}
-              ${!isH9RepDone(r) && r.status !== 'cancelled' ? `<div style="margin-top:5px"><button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#fca5a5;color:#b91c1c;background:#fff5f5">🚫 ยกเลิก</button></div>` : ''}
+              ${badge.canCancel ? `<div style="margin-top:5px"><button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#fca5a5;color:#b91c1c;background:#fff5f5">🚫 ยกเลิก</button></div>` : ''}
             </td>
           </tr>
         `;
@@ -18142,10 +18165,7 @@
     if (el('h9RepDateInput') && !el('h9RepDateInput').value) {
       el('h9RepDateInput').value = formatPartReqDateTime(new Date());
     }
-    if (el('h9RepStaffInput') && !el('h9RepStaffInput').value) {
-      const cu = getCurrentUser();
-      el('h9RepStaffInput').value = cu?.name || cu?.username || '';
-    }
+    populateH9RepStaffOptions();
     if (el('h9RepBinRows') && !el('h9RepBinRows').children.length) {
       addH9RepBinRow();
     }
@@ -18156,6 +18176,7 @@
         const h9LocStr = formatH9LocLabel(locs);
         if (h9LocStr) h9RepSelectedPart.h9Location = h9LocStr;
       }
+      renderH9ReplenishTable();
     });
     renderH9ReplenishTable();
     updateH9RepBadges();
@@ -18310,6 +18331,31 @@
         toast('🚫 ยกเลิกรายการเรียบร้อยแล้ว');
         return;
       }
+      const sendTransferBtn = e.target.closest('.h9-rep-send-transfer-btn');
+      if (sendTransferBtn) {
+        const repId = sendTransferBtn.dataset.id;
+        if (!repId) return;
+        const item = h9RepItems.find(x => x.repId === repId);
+        if (!item) return;
+        sendTransferBtn.disabled = true;
+        sendTransferBtn.textContent = '⏳ กำลังส่งเข้าคิว Transfer...';
+        const updatedItem = { ...item, status: 'pending', updatedAt: formatPartReqDateTime(new Date()) };
+        await saveH9ReplenishRecord(updatedItem);
+        try {
+          const base = (typeof getActiveHelperBaseUrl === 'function' ? getActiveHelperBaseUrl() : activeHelperBaseUrl) || 'http://127.0.0.1:49371';
+          const resp = await fetch(`${base}/h9-replenish`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'transfer', repId })
+          });
+          const data = await resp.json();
+          if (data?.ok && Array.isArray(data.items)) saveH9RepLocal(data.items);
+        } catch (_) {}
+        renderH9ReplenishTable();
+        updateH9RepBadges();
+        toast('🚀 ส่งรายการเข้าคิว Direct Transfer ไป CK032 แล้ว');
+        return;
+      }
       const retryBtn = e.target.closest('.h9-rep-retry-btn');
       if (!retryBtn) return;
       const repId = retryBtn.dataset.id;
@@ -18375,7 +18421,7 @@
         staffUsername: cu?.username || 'wh',
         shift: el('h9RepShiftSelect')?.value || 'A',
         note: String(el('h9RepNoteInput')?.value || '').trim(),
-        status: 'pending',
+        status: 'saved',
         locations: locs,
         locationsSummary: locs.map((l, i) => `#${i + 1}: ${l.location} (${l.qty} ${unit})${l.lot ? ` [Lot: ${l.lot}]` : ''}`).join(' | '),
         kingdeeTransferToWh: 'CK032',
@@ -18383,13 +18429,13 @@
         updatedAt: nowStr
       };
       const btn = el('h9RepSubmitBtn');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังบันทึกและส่งคิว Transfer CK032...'; }
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังบันทึกรายการ...'; }
       try {
         await saveH9ReplenishRecord(record);
         el('h9RepResetFormBtn')?.click();
-        toast(`✅ บันทึก ${matCode} เข้าคิว Transfer ไป CK032 แล้ว`);
+        toast(`✅ บันทึก ${matCode} แล้ว (ตรวจสอบความถูกต้องแล้วกดปุ่ม 🚀 กด Transfer เข้า CK032)`);
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '💾 บันทึกและส่งคำสั่ง Transfer เข้า CK032'; }
+        if (btn) { btn.disabled = false; btn.textContent = '💾 บันทึกรายการ (ตรวจสอบก่อนกด Transfer)'; }
       }
     });
   }
