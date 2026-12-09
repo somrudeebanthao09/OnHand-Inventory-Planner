@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T04:56:59.941Z",
+  "updatedAt": "2026-12-09T05:03:20.321Z",
   "items": [
     {
       "repId": "H9R-20261209-51918",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-01-16A",
@@ -25,7 +25,7 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-16A (2000 EA) [Lot: 2026090905]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "updatedAt": "2026-12-09T04:54:58.041Z"
     },
     {
@@ -69,7 +69,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-03B",
@@ -79,7 +79,7 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-03B (100 EA) [Lot: 2026100299]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "updatedAt": "2026-12-09T04:56:59.940Z"
     },
     {
@@ -96,7 +96,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CO-02-04A",
@@ -106,7 +106,7 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CO-02-04A (27 EA) [Lot: 2026110701]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "updatedAt": "2026-12-09T04:49:46.141Z"
     },
     {
@@ -148,8 +148,8 @@ window.H9_REPLENISH_SEED = {
     },
     {
       "repId": "H9R-20261209-24073",
-      "requestDate": "09/12/2026​ 11:08:03",
-      "requestedAt": "09/12/2026​ 11:09:43",
+      "requestDate": "09/12/2026 11:08:03",
+      "requestedAt": "09/12/2026 11:09:43",
       "materialCode": "1005QT00716",
       "materialName": "Plastic with glue size A4",
       "specification": "75503809AA",
@@ -171,7 +171,7 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: Public area (44 EA)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "ยกเลิกแล้ว: จำนวนผิด (เจ้าหน้าที่คลังจ่าย Part (Warehouse))",
-      "updatedAt": "09/12/2026​ 11:13:38",
+      "updatedAt": "09/12/2026 11:13:38",
       "sheetRow": 3,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
@@ -180,13 +180,13 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferredAt": "",
       "deleted": false,
       "cancelledBy": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
-      "cancelledAt": "09/12/2026​ 11:13:38",
+      "cancelledAt": "09/12/2026 11:13:38",
       "cancelReason": "จำนวนผิด"
     },
     {
       "repId": "H9R-20261209-18091",
-      "requestDate": "09/12/2026​ 10:43:36",
-      "requestedAt": "09/12/2026​ 10:44:04",
+      "requestDate": "09/12/2026 10:43:36",
+      "requestedAt": "09/12/2026 10:44:04",
       "materialCode": "1005QT00716",
       "materialName": "Plastic with glue size A4",
       "specification": "75503809AA",
@@ -208,7 +208,7 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: ไม่ระบุ Location (44 EA)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "",
-      "updatedAt": "09/12/2026​ 10:47:08",
+      "updatedAt": "09/12/2026 10:47:08",
       "deleted": false,
       "sheetRow": 2,
       "kingdeeTransferDoc": "",
