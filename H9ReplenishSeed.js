@@ -1,6 +1,34 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T10:53:07.652Z",
+  "updatedAt": "2026-12-10T10:55:50.172Z",
   "items": [
+    {
+      "repId": "H9R-20261210-82812",
+      "requestDate": "10/12/2026 17:53:01",
+      "requestedAt": "10/12/2026 17:54:38",
+      "materialCode": "1005QT00198",
+      "materialName": "Way label cover 12way",
+      "specification": "BRU53759",
+      "h9Location": "H9-L7-05 (ชั้น 7 · ช่อง 5)",
+      "requestQty": 1000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 1000,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: Public area (1000 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "10/12/2026 17:54:45",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261210-36976",
       "requestDate": "10/12/2026 17:51:28",
