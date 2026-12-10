@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T06:40:31.773Z",
+  "updatedAt": "2026-12-10T06:48:23.672Z",
   "items": [
+    {
+      "repId": "H9R-20261210-92784",
+      "requestDate": "10/12/2026 13:47:34",
+      "requestedAt": "10/12/2026 13:48:23",
+      "materialCode": "1005QT00157",
+      "materialName": "BUSBAR 24 with CLINCHING NUT",
+      "specification": "75170122AA",
+      "h9Location": "H9-L3-04 (ชั้น 3 · ช่อง 4)",
+      "requestQty": 480,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-07-10B",
+          "qty": 480,
+          "lot": "2026101701"
+        }
+      ],
+      "locationsSummary": "#1: CC-07-10B (480 EA) [Lot: 2026101701]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "10/12/2026 13:48:23"
+    },
     {
       "repId": "H9R-20261210-95247",
       "requestDate": "10/12/2026​ 11:05:30",
