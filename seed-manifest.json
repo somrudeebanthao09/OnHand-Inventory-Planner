@@ -1,0 +1,38 @@
+{
+ "v": 1,
+ "datasets": {
+  "onhand": {
+   "file": "OnHandSeed.js",
+   "global": "ONHAND_SEED",
+   "snapshotAt": "2026-12-10T06:44:47.960Z",
+   "commit": "15f671b9deec0ed4946814d28719b05f413d345c",
+   "fullBytes": 5371356,
+   "chain": []
+  },
+  "orders": {
+   "file": "ProductionOrdersSeed.js",
+   "global": "PRODUCTION_ORDERS_SEED",
+   "snapshotAt": "2026-12-10T06:44:48.002Z",
+   "commit": "15f671b9deec0ed4946814d28719b05f413d345c",
+   "fullBytes": 21312038,
+   "chain": []
+  },
+  "materialIssue": {
+   "file": "ProductionMaterialIssueSeed.js",
+   "global": "PRODUCTION_MATERIAL_ISSUE_SEED",
+   "snapshotAt": "2026-12-10T06:44:48.002Z",
+   "commit": "15f671b9deec0ed4946814d28719b05f413d345c",
+   "fullBytes": 6824155,
+   "chain": []
+  },
+  "execution": {
+   "file": "ProductionExecutionSeed.js",
+   "global": "PRODUCTION_EXECUTION_SEED",
+   "snapshotAt": "2026-12-10T06:44:48.002Z",
+   "commit": "15f671b9deec0ed4946814d28719b05f413d345c",
+   "fullBytes": 9453734,
+   "chain": []
+  }
+ },
+ "generatedAt": "2026-12-10T06:51:38.827Z"
+}
