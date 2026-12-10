@@ -4032,6 +4032,7 @@
       firstPageLoad=false;
       const lotMatch=(window.location.hash||'').match(/lot=([^&]+)/);
       if(lotMatch){openLotDetailPage(decodeURIComponent(lotMatch[1]));}
+      else if(/[#&]h9rep=/.test(window.location.hash||'')){setTimeout(()=>window.applyH9RepDeepLink?.(),0);}
       else if(!hasGoogle()&&db.inventory.length){goto('stock');}
     }
     renderAll();
@@ -12211,6 +12212,7 @@
       goto(safeUser.role === 'admin' && activePage === 'users' ? 'users' : 'overview');
     }
     toast(`เข้าสู่ระบบสำเร็จ ยินดีต้อนรับ ${safeUser.name || safeUser.username}`);
+    setTimeout(() => window.applyH9RepDeepLink?.(), 300);   // เปิดมาจากลิงก์ H9 (#h9rep=…) ก่อนล็อกอิน
     initializePartReqSharedApi().catch(err => console.warn('[PartReqAPI] login sync failed:', err?.message || err));
     syncMembersFromGoogleSheet().catch(() => {});
   }
@@ -18957,6 +18959,41 @@
 
   initH9ReplenishListeners();
   initPartRequisitionListeners();
+
+  // ลิงก์จากแอป H9 Part Location (Dashboard เติมพาร์ท): #h9rep=<รหัส Part>&qty=<จำนวน>[&spec=..&loc=..]
+  // → เปิดหน้า "เติมสต็อค H9 (CK032)" แล้วกรอก Part + จำนวนให้ · ผู้ใช้ยังเลือก Bin ต้นทาง/ผู้ทำรายการ แล้วกดบันทึกเอง
+  function applyH9RepDeepLink() {
+    const h = String(window.location.hash || '');
+    if (!/[#&]h9rep=/.test(h)) return false;
+    const cu = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+    if (!cu) return false;   // ยังไม่ได้ล็อกอิน → เก็บลิงก์ไว้ ทำต่อหลังล็อกอิน
+    if (cu.role === 'requester') return false;
+    const get = k => { const x = h.match(new RegExp('[#&]' + k + '=([^&]*)')); return x ? decodeURIComponent(x[1]).trim() : ''; };
+    const code = get('h9rep'), qty = get('qty');
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+    goto('h9-replenish');
+    const partInput = el('h9RepPartInput');
+    if (partInput && code) {
+      partInput.value = code;
+      partInput.dispatchEvent(new Event('input'));
+      const opt = Array.from(document.querySelectorAll('#h9RepPartDropdown .h9-part-opt'))
+        .find(o => String(o.dataset.code || '').toUpperCase() === code.toUpperCase());
+      if (opt) opt.click();
+      else if (typeof ensureH9PartLocationsLoaded === 'function') ensureH9PartLocationsLoaded().then(() => {   // รายการ Part ยังโหลดไม่ครบ → ลองอีกครั้ง
+        if (h9RepSelectedPart && h9RepSelectedPart.materialCode) return;
+        partInput.dispatchEvent(new Event('input'));
+        const o2 = Array.from(document.querySelectorAll('#h9RepPartDropdown .h9-part-opt')).find(o => String(o.dataset.code || '').toUpperCase() === code.toUpperCase());
+        if (o2) o2.click();
+      }).catch(() => {});
+    }
+    const qIn = el('h9RepQtyInput');
+    if (qIn && qty) { qIn.value = qty; qIn.dispatchEvent(new Event('input')); }
+    el('h9ReplenishForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (typeof toast === 'function') toast(`📥 จาก H9 Part Location: ${code}${qty ? ` × ${qty}` : ''} — เลือก Bin ต้นทาง แล้วกดบันทึก`);
+    return true;
+  }
+  window.applyH9RepDeepLink = applyH9RepDeepLink;
+  window.addEventListener('hashchange', () => { applyH9RepDeepLink(); });
 
   window.loadData = loadData;
   window.fetchLatestSharedSeeds = fetchLatestSharedSeeds;
