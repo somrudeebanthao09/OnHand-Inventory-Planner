@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T09:22:29.521Z",
+  "updatedAt": "2026-12-10T09:23:37.255Z",
   "items": [
+    {
+      "repId": "H9R-20261210-81082",
+      "requestDate": "10/12/2026 16:22:29",
+      "requestedAt": "10/12/2026 16:23:37",
+      "materialCode": "1005QT00387",
+      "materialName": "CENTER CONNECTOR",
+      "specification": "75170118AA",
+      "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
+      "requestQty": 3000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-11A",
+          "qty": 3000,
+          "lot": "2026083001, 2026112103"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-11A (3000 EA) [Lot: 2026083001, 2026112103]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "10/12/2026 16:23:37"
+    },
     {
       "repId": "H9R-20261210-67894",
       "requestDate": "10/12/2026 16:19:53",
@@ -15,7 +42,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "saved",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-08A",
@@ -25,8 +52,9 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-08A (2100 EA) [Lot: 2026083001, 2026112501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
-      "updatedAt": "10/12/2026 16:22:29"
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "10/12/2026 16:22:35",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261210-56563",
