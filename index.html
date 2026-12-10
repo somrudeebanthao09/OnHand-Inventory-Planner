@@ -16217,8 +16217,9 @@
                   ${(() => {
                     const kt = String(r.kingdeeTransferStatus || '').trim();
                     if (kt.includes('ตัดจ่ายในระบบแล้ว')) return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-weight:800;font-size:11.5px">✅ Kingdee Direct Transfer: ${esc(kt)}</div>`;
-                    if (kt.startsWith('ข้าม')) return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;font-weight:700;font-size:11.5px">⚠️ Kingdee: ${esc(kt)}</div>`;
-                    return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-weight:700;font-size:11.5px">⏳ Kingdee Direct Transfer: รอดำเนินการ</div>`;
+                    const manualBtnM = isWarehouseIssueView ? `<button type="button" class="btn soft btn-part-manual-transfer" data-id="${esc(r.reqId)}" style="width:100%;margin-top:5px;height:34px;border-color:#86efac;color:#15803d;background:#f0fdf4;font-weight:700;font-size:12px">✅ โอนเองแล้ว (Manual)</button>` : '';
+                    if (kt.startsWith('ข้าม')) return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;font-weight:700;font-size:11.5px">⚠️ Kingdee: ${esc(kt)}</div>${manualBtnM}`;
+                    return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-weight:700;font-size:11.5px">⏳ Kingdee Direct Transfer: รอดำเนินการ</div>${manualBtnM}`;
                   })()}
                 </div>
               ` : ''}
@@ -16328,8 +16329,9 @@
                    ${(() => {
                      const kt = String(r.kingdeeTransferStatus || '').trim();
                      if (kt.includes('ตัดจ่ายในระบบแล้ว')) return `<div style="margin-top:4px"><span class="badge green" style="font-size:10.5px;padding:2px 7px">✅ ${esc(kt)}</span></div>`;
-                     if (kt.startsWith('ข้าม')) return `<div style="margin-top:4px"><span class="badge" style="background:#fee2e2;color:#991b1b;font-size:10.5px;padding:2px 7px">⚠️ ${esc(kt)}</span></div>`;
-                     return `<div style="margin-top:4px"><span class="badge amber" style="font-size:10.5px;padding:2px 7px">⏳ รอ Direct Transfer</span></div>`;
+                     const manualBtnD = isWarehouseIssueView ? `<div style="margin-top:4px"><button type="button" class="btn soft btn-part-manual-transfer" data-id="${esc(r.reqId)}" style="font-size:10.5px;padding:2px 8px;border-color:#86efac;color:#15803d;background:#f0fdf4;font-weight:700">✅ โอนเองแล้ว (Manual)</button></div>` : '';
+                     if (kt.startsWith('ข้าม')) return `<div style="margin-top:4px"><span class="badge" style="background:#fee2e2;color:#991b1b;font-size:10.5px;padding:2px 7px">⚠️ ${esc(kt)}</span></div>${manualBtnD}`;
+                     return `<div style="margin-top:4px"><span class="badge amber" style="font-size:10.5px;padding:2px 7px">⏳ รอ Direct Transfer</span></div>${manualBtnD}`;
                    })()}`
                 : `<span style="color:#94a3b8;font-size:11.5px">รอคลังบันทึกจ่ายและประทับเวลา</span>`)}
           </td>
@@ -17494,6 +17496,32 @@
         openPartReqDeleteModal(delBtn.dataset.id);
         return;
       }
+      const manualPartBtn = e.target.closest('.btn-part-manual-transfer');
+      if (manualPartBtn) {
+        const reqId = manualPartBtn.dataset.id;
+        const item = getPartRequisitions().find(x => x.reqId === reqId);
+        if (!item) return;
+        const docInput = window.prompt(
+          `ยืนยันว่าโอนจ่ายใน Kingdee ด้วยตนเอง (Manual) แล้ว?\nPart: ${item.materialCode} (${item.specification || '-'})\n\nกรอกเลขเอกสาร ZJDB-... (ถ้ามี หรือเว้นว่างแล้วกด OK):`,
+          item.kingdeeTransferDoc || ''
+        );
+        if (docInput === null) return;
+        const docNo = String(docInput || '').trim();
+        const nowStr = formatPartReqDateTime(new Date());
+        const statusText = docNo ? `ตัดจ่ายในระบบแล้ว (Manual: ${docNo})` : 'ตัดจ่ายในระบบแล้ว (Manual)';
+        const updated = {
+          ...item,
+          kingdeeTransferDoc: docNo || item.kingdeeTransferDoc || '',
+          kingdeeTransferToWh: item.kingdeeTransferToWh || 'CK028',
+          kingdeeTransferredAt: item.kingdeeTransferredAt || nowStr,
+          kingdeeTransferStatus: statusText,
+          updatedAt: nowStr
+        };
+        await savePartRequisitionEverywhere(updated);
+        renderPartRequisitionPage();
+        toast('✅ บันทึกสถานะโอนเอง (Manual) เรียบร้อยแล้ว ระบบจะไม่โอนซ้ำ');
+        return;
+      }
       const addIssueBtn = e.target.closest('.btn-open-wh-add-issue');
       if (addIssueBtn) {
         openWhConfirmModal(addIssueBtn.dataset.id, true);
@@ -18309,6 +18337,7 @@
             </div>
             ${badge.canTransfer ? `<button type="button" class="btn primary h9-rep-send-transfer-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:8px;height:40px;background:#0f766e;border-color:#0d9488;font-weight:800">🚀 กด Transfer เข้า CK032</button>` : ''}
             ${badge.canRetry ? `<button type="button" class="btn primary h9-rep-retry-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:8px;height:38px;background:#d97706;border-color:#b45309;font-weight:800">🔄 ลอง Transfer เข้า CK032 ใหม่</button>` : ''}
+            ${!isH9RepDone(r) && r.status !== 'cancelled' ? `<button type="button" class="btn soft h9-rep-manual-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:6px;height:36px;border-color:#86efac;color:#15803d;background:#f0fdf4;font-weight:700">✅ โอนเองแล้ว (Manual)</button>` : ''}
             ${badge.canCancel ? `<button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:6px;height:36px;border-color:#fca5a5;color:#b91c1c;background:#fff5f5;font-weight:700">🚫 ยกเลิกรายการนี้</button>` : ''}
           </div>
         `;
@@ -18350,6 +18379,7 @@
               <span class="badge ${badge.cls === 'red' ? '' : badge.cls}" style="${badge.cls === 'red' ? 'background:#fee2e2;color:#991b1b;' : ''}font-size:11.5px;font-weight:800;padding:4px 10px;display:inline-block">${badge.html}</span>
               ${badge.canTransfer ? `<div style="margin-top:6px"><button type="button" class="btn primary h9-rep-send-transfer-btn" data-id="${esc(r.repId)}" style="font-size:11.5px;padding:4px 11px;font-weight:800;background:#0f766e;border-color:#0d9488">🚀 กด Transfer เข้า CK032</button></div>` : ''}
               ${badge.canRetry ? `<div style="margin-top:6px"><button type="button" class="btn soft h9-rep-retry-btn" data-id="${esc(r.repId)}" style="font-size:11.5px;padding:3px 9px;font-weight:700;border-color:#f59e0b;color:#b45309">🔄 ลองโอนใหม่</button></div>` : ''}
+              ${!isH9RepDone(r) && r.status !== 'cancelled' ? `<div style="margin-top:5px"><button type="button" class="btn soft h9-rep-manual-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#86efac;color:#15803d;background:#f0fdf4">✅ โอนเองแล้ว (Manual)</button></div>` : ''}
               ${badge.canCancel ? `<div style="margin-top:5px"><button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#fca5a5;color:#b91c1c;background:#fff5f5">🚫 ยกเลิก</button></div>` : ''}
             </td>
           </tr>
@@ -18632,6 +18662,35 @@
         renderH9ReplenishTable();
         updateH9RepBadges();
         showH9ResultPopup('🚀', 'ส่งคำสั่ง Transfer เรียบร้อยแล้ว!', `${item.materialCode}${item.specification ? ` (${item.specification})` : ''}\nจำนวน: ${item.requestQty} ${item.unit || 'PCS'}\nปลายทาง: CK032\n\nระบบกำลังดำเนินการโอนใน Kingdee อัตโนมัติ`);
+        return;
+      }
+      const manualBtn = e.target.closest('.h9-rep-manual-btn');
+      if (manualBtn) {
+        const repId = manualBtn.dataset.id;
+        const item = h9RepItems.find(x => x.repId === repId);
+        if (!item) return;
+        const docInput = window.prompt(
+          `ยืนยันว่าโอนเข้าคลัง CK032 ใน Kingdee ด้วยตนเอง (Manual) แล้ว?\nPart: ${item.materialCode}${item.specification ? ` (${item.specification})` : ''}\nจำนวน: ${item.requestQty} ${item.unit || 'PCS'}\n\nกรอกเลขเอกสาร ZJDB-... (ถ้ามี หรือเว้นว่างแล้วกด OK):`,
+          item.kingdeeTransferDoc || ''
+        );
+        if (docInput === null) return;
+        const docNo = String(docInput || '').trim();
+        const nowStr = formatPartReqDateTime(new Date());
+        const statusText = docNo ? `โอนเข้า CK032 แล้ว (Manual: ${docNo})` : 'โอนเข้า CK032 แล้ว (Manual)';
+        const updatedItem = {
+          ...item,
+          status: 'transferred',
+          kingdeeTransferDoc: docNo || item.kingdeeTransferDoc || '',
+          kingdeeTransferToWh: 'CK032',
+          kingdeeTransferQty: `${item.requestQty || 0} ${item.unit || 'PCS'}`,
+          kingdeeTransferredAt: nowStr,
+          kingdeeTransferStatus: statusText,
+          updatedAt: nowStr
+        };
+        await saveH9ReplenishRecord(updatedItem);
+        renderH9ReplenishTable();
+        updateH9RepBadges();
+        showH9ResultPopup('✅', 'บันทึกโอนเอง (Manual) แล้ว!', `${item.materialCode}${item.specification ? ` (${item.specification})` : ''}\nสถานะ: ${statusText}\n\nระบบจะไม่โอนรายการนี้ซ้ำ`);
         return;
       }
       const retryBtn = e.target.closest('.h9-rep-retry-btn');
