@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T10:35:47.402Z",
+  "updatedAt": "2026-12-10T10:53:01.228Z",
   "items": [
+    {
+      "repId": "H9R-20261210-36976",
+      "requestDate": "10/12/2026 17:51:28",
+      "requestedAt": "10/12/2026 17:53:01",
+      "materialCode": "1005QT00842",
+      "materialName": "WAY LABEL 18 (INTERIOR)",
+      "specification": "75503647BA",
+      "h9Location": "H9-L8-16 (ชั้น 8 · ช่อง 16)",
+      "requestQty": 15000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 15000,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: Public area (15000 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "10/12/2026 17:53:01"
+    },
     {
       "repId": "H9R-20261210-84021",
       "requestDate": "10/12/2026 16:31:25",
