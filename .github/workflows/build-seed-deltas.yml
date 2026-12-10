@@ -1,0 +1,74 @@
+# สร้างไฟล์ "เฉพาะส่วนที่เปลี่ยน" (delta) ของ Seed ข้อมูล Kingdee ทุกครั้งที่ Seed บน main เปลี่ยน
+# แอพจะอ่าน seed-manifest.json (ไม่กี่ KB) แล้วโหลดเฉพาะ delta แทนการโหลดไฟล์ Seed เต็ม ~43 MB
+#
+# ผลลัพธ์ถูก push ไปที่ branch แยกชื่อ `seed-deltas` เท่านั้น ไม่ commit เข้า main
+# จึงไม่ชนกับการ push อัตโนมัติจากเครื่อง Admin (KingdeeSync)
+name: Build Seed Deltas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - OnHandSeed.js
+      - ProductionOrdersSeed.js
+      - ProductionMaterialIssueSeed.js
+      - ProductionExecutionSeed.js
+      - scripts/build_seed_deltas.mjs
+      - .github/workflows/build-seed-deltas.yml
+  # commit ที่ทำด้วย GITHUB_TOKEN ไม่ปลุก workflow แบบ push จึงต่อท้าย Kingdee Auto-Sync บน Cloud ด้วย
+  workflow_run:
+    workflows: ['Kingdee Auto-Sync (Cloud 24/7)']
+    types: [completed]
+  workflow_dispatch:
+
+# ทำทีละรอบ: แต่ละรอบต่อ chain จากรอบก่อน (รอบที่ค้างคิวจะถูกแทนด้วยรอบล่าสุด ซึ่งอ่าน main ล่าสุดอยู่แล้ว)
+concurrency:
+  group: seed-deltas
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          path: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Checkout seed-deltas branch
+        run: |
+          cd main
+          if git fetch --depth=1 origin +refs/heads/seed-deltas:refs/remotes/origin/seed-deltas 2>/dev/null; then
+            git worktree add -B seed-deltas ../out origin/seed-deltas
+          else
+            echo "seed-deltas branch not found; creating it"
+            git worktree add --detach ../out HEAD
+            git -C ../out checkout -q --orphan seed-deltas
+            git -C ../out rm -rfq .
+          fi
+
+      - name: Build deltas
+        run: node main/scripts/build_seed_deltas.mjs --seed-dir main --out-dir out --commit "$(git -C main rev-parse HEAD)"
+
+      - name: Push to seed-deltas
+        run: |
+          cd out
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No delta changes."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Seed deltas for main@$(git -C ../main rev-parse --short HEAD)"
+          git push origin seed-deltas
