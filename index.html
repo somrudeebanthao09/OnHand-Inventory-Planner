@@ -17485,7 +17485,7 @@
     el('exportPartReqExcelBtn')?.addEventListener('click', exportPartRequisitionsCsv);
 
     // Open Warehouse Confirm Modal or Photo Viewer from Table
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', async (e) => {
       const cancelBtn = e.target.closest('.btn-req-cancel');
       if (cancelBtn) {
         openPartReqCancelModal(cancelBtn.dataset.id);
