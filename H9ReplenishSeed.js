@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T08:35:22.910Z",
+  "updatedAt": "2026-12-10T08:35:30.109Z",
   "items": [
     {
       "repId": "H9R-20261210-56563",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "saved",
+      "status": "pending",
       "locations": [
         {
           "location": "CO-04-12B",
@@ -25,8 +25,9 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CO-04-12B (4000 EA) [Lot: 2026120101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
-      "updatedAt": "10/12/2026 15:35:23"
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "10/12/2026 15:35:30",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261210-40929",
@@ -351,7 +352,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-03-04A",
@@ -361,8 +362,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-03-04A (79 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "10/12/2026 14:47:34",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-03-04A สำหรับ Spec 75170030AA (พบ Bin: Public area, CJ-01-08A, CO-04-04A, L5-32) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "updatedAt": "2026-12-10T08:35:29.735Z",
       "_sheetSyncPending": false,
       "sheetRow": 22,
       "kingdeeTransferDoc": "",
