@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T22:56:21.274Z",
+  "updatedAt": "2026-12-10T23:28:00.923Z",
   "items": [
+    {
+      "repId": "H9R-20261210-44954",
+      "requestDate": "11/12/2026 06:27:02",
+      "requestedAt": "11/12/2026 06:28:01",
+      "materialCode": "1005QT00605",
+      "materialName": "IP2 COVER 4 WAY ADD ON",
+      "specification": "75170034AA",
+      "h9Location": "H9-L2-31 (ชั้น 2 · ช่อง 31)",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "อุทิศ",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CO-03-12B",
+          "qty": 2000,
+          "lot": "2026111801, 2026100601"
+        }
+      ],
+      "locationsSummary": "#1: CO-03-12B (2000 EA) [Lot: 2026111801, 2026100601]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 06:28:01"
+    },
     {
       "repId": "H9R-20261210-81408",
       "requestDate": "11/12/2026 05:54:28",
