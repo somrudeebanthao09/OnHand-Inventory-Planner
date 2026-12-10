@@ -3092,15 +3092,15 @@
 
           <div id="h9RepMobileList" class="part-req-mobile-list"></div>
           <div class="part-req-desktop-table-wrap" style="overflow:auto">
-            <table style="width:100%;border-collapse:collapse;min-width:980px;font-size:13px">
+            <table style="width:100%;border-collapse:collapse;min-width:920px;font-size:13px">
               <thead>
                 <tr style="background:#f1f5f9;border-bottom:2px solid #cbd5e1;text-align:left">
-                  <th style="padding:10px 8px">วัน-เวลา / เลขที่</th>
+                  <th style="padding:10px 8px;width:130px">วัน-เวลา / เลขที่</th>
                   <th style="padding:10px 8px">รหัส Part / ชื่อ / Spec</th>
-                  <th style="padding:10px 8px;text-align:right">จำนวน</th>
+                  <th style="padding:10px 8px;text-align:right;width:95px">จำนวน</th>
                   <th style="padding:10px 8px">Bin ต้นทาง ➔ CK032</th>
-                  <th style="padding:10px 8px">ผู้ทำรายการ / หมายเหตุ</th>
-                  <th style="padding:10px 8px;text-align:center">สถานะ Transfer (Kingdee CK032)</th>
+                  <th style="padding:10px 8px;width:130px">ผู้ทำรายการ / หมายเหตุ</th>
+                  <th style="padding:10px 8px;text-align:center;width:265px">สถานะ Transfer (Kingdee CK032)</th>
                 </tr>
               </thead>
               <tbody id="h9RepTableBody"></tbody>
@@ -18375,12 +18375,16 @@
               <div><strong>${esc(r.staffName || '—')}</strong> <span class="badge gray" style="font-size:10.5px">กะ ${esc(r.shift || 'A')}</span></div>
               ${r.note ? `<div style="color:#475569;font-size:11.5px;margin-top:2px">💬 ${esc(r.note)}</div>` : ''}
             </td>
-            <td style="padding:9px 8px;text-align:center">
-              <span class="badge ${badge.cls === 'red' ? '' : badge.cls}" style="${badge.cls === 'red' ? 'background:#fee2e2;color:#991b1b;' : ''}font-size:11.5px;font-weight:800;padding:4px 10px;display:inline-block">${badge.html}</span>
-              ${badge.canTransfer ? `<div style="margin-top:6px"><button type="button" class="btn primary h9-rep-send-transfer-btn" data-id="${esc(r.repId)}" style="font-size:11.5px;padding:4px 11px;font-weight:800;background:#0f766e;border-color:#0d9488">🚀 กด Transfer เข้า CK032</button></div>` : ''}
-              ${badge.canRetry ? `<div style="margin-top:6px"><button type="button" class="btn soft h9-rep-retry-btn" data-id="${esc(r.repId)}" style="font-size:11.5px;padding:3px 9px;font-weight:700;border-color:#f59e0b;color:#b45309">🔄 ลองโอนใหม่</button></div>` : ''}
-              ${!isH9RepDone(r) && r.status !== 'cancelled' ? `<div style="margin-top:5px"><button type="button" class="btn soft h9-rep-manual-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#86efac;color:#15803d;background:#f0fdf4">✅ โอนเองแล้ว (Manual)</button></div>` : ''}
-              ${badge.canCancel ? `<div style="margin-top:5px"><button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#fca5a5;color:#b91c1c;background:#fff5f5">🚫 ยกเลิก</button></div>` : ''}
+            <td style="padding:9px 8px;text-align:center;max-width:270px;vertical-align:middle">
+              <span class="badge ${badge.cls === 'red' ? '' : badge.cls}" style="${badge.cls === 'red' ? 'background:#fee2e2;color:#991b1b;' : ''}font-size:11px;font-weight:800;padding:4px 10px;display:inline-block;white-space:normal;word-break:break-word;line-height:1.35;text-align:center;max-width:100%">${badge.html}</span>
+              ${(badge.canTransfer || badge.canRetry || (!isH9RepDone(r) && r.status !== 'cancelled') || badge.canCancel) ? `
+                <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:6px">
+                  ${badge.canTransfer ? `<button type="button" class="btn primary h9-rep-send-transfer-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:4px 10px;font-weight:800;background:#0f766e;border-color:#0d9488">🚀 กด Transfer</button>` : ''}
+                  ${badge.canRetry ? `<button type="button" class="btn soft h9-rep-retry-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#f59e0b;color:#b45309">🔄 ลองใหม่</button>` : ''}
+                  ${!isH9RepDone(r) && r.status !== 'cancelled' ? `<button type="button" class="btn soft h9-rep-manual-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#86efac;color:#15803d;background:#f0fdf4">✅ โอนเองแล้ว</button>` : ''}
+                  ${badge.canCancel ? `<button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="font-size:11px;padding:3px 9px;font-weight:700;border-color:#fca5a5;color:#b91c1c;background:#fff5f5">🚫 ยกเลิก</button>` : ''}
+                </div>
+              ` : ''}
             </td>
           </tr>
         `;
