@@ -12031,6 +12031,20 @@
       } catch (_) {}
     }
     if (!found) {
+      try {
+        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+        const hResp = await fetchWithTimeout(`${base}/member-login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        }, 5000);
+        if (hResp.ok) {
+          const hData = await hResp.json();
+          if (hData?.ok && hData.user) found = hData.user;
+        }
+      } catch (_) {}
+    }
+    if (!found) {
       const localMatch = (db.users || []).find(u => u.username.toLowerCase() === username.toLowerCase() && u.password && u.password !== '••••••••' && u.password === password);
       if (localMatch) found = localMatch;
     }
@@ -12601,7 +12615,8 @@
   }
 
   function initUserManagementListeners(){
-    el('refreshUsersBtn')?.addEventListener('click', () => {
+    el('refreshUsersBtn')?.addEventListener('click', async () => {
+      await syncMembersFromGoogleSheet().catch(() => {});
       renderUsersPage();
       toast('รีเฟรชรายชื่อสมาชิกเรียบร้อยแล้ว');
     });
@@ -13494,6 +13509,7 @@
     candidates.push('http://127.0.0.1:49372');
     if (window.location.protocol !== 'https:') {
       candidates.push('http://10.10.50.151:49371');
+      candidates.push('http://10.10.30.92:49371');
       candidates.push('http://10.10.50.151:49372');
     }
 
