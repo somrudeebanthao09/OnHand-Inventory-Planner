@@ -1,6 +1,123 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-09T18:39:32.347Z",
+  "updatedAt": "2026-12-10T00:31:52.746Z",
   "items": [
+    {
+      "repId": "H9R-20261210-54798",
+      "requestDate": "10/12/2026 07:06:08",
+      "requestedAt": "10/12/2026 07:18:05",
+      "materialCode": "1005QT00437",
+      "materialName": "Cover screw",
+      "specification": "75504066AA",
+      "h9Location": "H9-L4-29 (ชั้น 4 · ช่อง 29)",
+      "requestQty": 18000,
+      "unit": "EA",
+      "staffName": "อุทิศ",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CD-01-02B",
+          "qty": 18000,
+          "lot": "2026091901, 2026111402"
+        }
+      ],
+      "locationsSummary": "#1: CD-01-02B (18000 EA) [Lot: 2026091901, 2026111402]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "10/12/2026 07:18:15",
+      "_sheetSyncPending": false
+    },
+    {
+      "repId": "H9R-20261210-53961",
+      "requestDate": "10/12/2026 07:03:10",
+      "requestedAt": "10/12/2026 07:06:08",
+      "materialCode": "1005QT00552",
+      "materialName": "FILLER PLATE FOR LOAD CENTER BLACK COLOR",
+      "specification": "75022-900-01",
+      "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
+      "requestQty": 407,
+      "unit": "EA",
+      "staffName": "อุทิศ",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CF-01-03A",
+          "qty": 407,
+          "lot": "2026092301"
+        }
+      ],
+      "locationsSummary": "#1: CF-01-03A (407 EA) [Lot: 2026092301]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "10/12/2026 07:06:14",
+      "_sheetSyncPending": false
+    },
+    {
+      "repId": "H9R-20261210-82440",
+      "requestDate": "10/12/2026 06:55:33",
+      "requestedAt": "10/12/2026 07:03:10",
+      "materialCode": "1005QT00552",
+      "materialName": "FILLER PLATE FOR LOAD CENTER BLACK COLOR",
+      "specification": "75022-900-01",
+      "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
+      "requestQty": 3217,
+      "unit": "EA",
+      "staffName": "อุทิศ",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CO-02-04B",
+          "qty": 3217,
+          "lot": "2026112601"
+        }
+      ],
+      "locationsSummary": "#1: CO-02-04B (3217 EA) [Lot: 2026112601]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "10/12/2026 07:03:20",
+      "_sheetSyncPending": false
+    },
+    {
+      "repId": "H9R-20261209-91684",
+      "requestDate": "10/12/2026 06:54:16",
+      "requestedAt": "10/12/2026 06:55:33",
+      "materialCode": "1005QT00511",
+      "materialName": "DOLLY COVER HINGE",
+      "specification": "NVE96547",
+      "h9Location": "H9-L5-20 (ชั้น 5 · ช่อง 20)",
+      "requestQty": 2800,
+      "unit": "EA",
+      "staffName": "อุทิศ",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "transferred",
+      "locations": [
+        {
+          "location": "CC-04-01B",
+          "qty": 2800,
+          "lot": "2026102701, 2026111801"
+        }
+      ],
+      "locationsSummary": "#1: CC-04-01B (2800 EA) [Lot: 2026102701, 2026111801]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261210-000003)",
+      "updatedAt": "2026-12-10T00:31:52.743Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261210-000003",
+      "kingdeeTransferItem": "1005QT00511 | Spec: NVE96547",
+      "kingdeeTransferFromBin": "CC-04-01B (2800)",
+      "kingdeeTransferQty": "2800 EA",
+      "kingdeeTransferredAt": "10/12/2026 07:31:52"
+    },
     {
       "repId": "H9R-20261209-20218",
       "requestDate": "10/12/2026 01:20:11",
