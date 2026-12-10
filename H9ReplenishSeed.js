@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T16:46:56.150Z",
+  "updatedAt": "2026-12-10T18:32:41.555Z",
   "items": [
+    {
+      "repId": "H9R-20261210-97793",
+      "requestDate": "10/12/2026 21:36:24",
+      "requestedAt": "11/12/2026 01:32:42",
+      "materialCode": "1005CY00018",
+      "materialName": "BUSWAY COVER 2 + 4 WAY",
+      "specification": "BRU30902",
+      "h9Location": "H9-L5-28 (ชั้น 5 · ช่อง 28)",
+      "requestQty": 719,
+      "unit": "EA",
+      "staffName": "อุทิศ",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CO-06-05A",
+          "qty": 719,
+          "lot": "2026102801, 2026100999"
+        }
+      ],
+      "locationsSummary": "#1: CO-06-05A (719 EA) [Lot: 2026102801, 2026100999]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 01:32:42"
+    },
     {
       "repId": "H9R-20261210-77976",
       "requestDate": "10/12/2026 18:03:47",
