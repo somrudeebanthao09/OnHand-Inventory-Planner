@@ -4062,6 +4062,124 @@
     return false;
   }
 
+  /* SEED_DELTA_APPLY_BEGIN — ใช้ร่วมกับ scripts/build_seed_deltas.mjs (สคริปต์ตัดฟังก์ชันนี้ไปตรวจ delta ก่อนเผยแพร่) */
+  function applySeedDelta(base, delta) {
+    if (!base || typeof base !== 'object' || !delta || delta.v !== 1) throw new Error('delta format');
+    if (String(base.snapshotAt || '') !== String(delta.from || '')) throw new Error('delta base mismatch');
+    const sizeOf = val => Array.isArray(val) ? val.length : (val && typeof val === 'object' ? Object.keys(val).length : -1);
+    for (const [key, n] of Object.entries(delta.fromCounts || {})) {
+      if (sizeOf(base[key]) !== n) throw new Error(`delta base count mismatch: ${key}`);
+    }
+    const out = { ...base };
+    for (const key of (delta.drop || [])) delete out[key];
+    for (const [key, op] of Object.entries(delta.fields || {})) {
+      if (op.t === 'set') {
+        out[key] = op.value;
+      } else if (op.t === 'arr') {
+        const old = Array.isArray(base[key]) ? base[key] : [];
+        const del = new Set(op.del || []);
+        const kept = [];
+        for (let i = 0; i < old.length; i++) if (!del.has(i)) kept.push(old[i]);
+        const ins = op.ins || [];
+        const total = kept.length + ins.length;
+        const arr = new Array(total);
+        let k = 0, j = 0;
+        for (let pos = 0; pos < total; pos++) {
+          if (j < ins.length && ins[j][0] === pos) { arr[pos] = ins[j][1]; j++; }
+          else { if (k >= kept.length) throw new Error(`delta array overflow: ${key}`); arr[pos] = kept[k++]; }
+        }
+        if (k !== kept.length || j !== ins.length) throw new Error(`delta array mismatch: ${key}`);
+        out[key] = arr;
+      } else if (op.t === 'perm') {
+        // ลำดับแถวเปลี่ยน: runs = [[ตำแหน่งเดิม, จำนวน]] หรือ [-1, จำนวน] = เอาแถวใหม่จาก op.rows
+        const old = Array.isArray(base[key]) ? base[key] : [];
+        const rows = op.rows || [];
+        const arr = [];
+        let r = 0;
+        for (const [start, len] of (op.runs || [])) {
+          if (start < 0) { for (let i = 0; i < len; i++) { if (r >= rows.length) throw new Error(`delta rows overflow: ${key}`); arr.push(rows[r++]); } }
+          else { if (start + len > old.length) throw new Error(`delta run overflow: ${key}`); for (let i = 0; i < len; i++) arr.push(old[start + i]); }
+        }
+        if (r !== rows.length) throw new Error(`delta rows mismatch: ${key}`);
+        out[key] = arr;
+      } else if (op.t === 'map') {
+        const map = { ...(base[key] && typeof base[key] === 'object' ? base[key] : {}) };
+        for (const k of (op.del || [])) delete map[k];
+        for (const [k, v] of Object.entries(op.set || {})) map[k] = v;
+        out[key] = map;
+      } else {
+        throw new Error(`delta op: ${op.t}`);
+      }
+    }
+    for (const [key, n] of Object.entries(delta.toCounts || {})) {
+      if (sizeOf(out[key]) !== n) throw new Error(`delta result count mismatch: ${key}`);
+    }
+    out.snapshotAt = delta.to;
+    return out;
+  }
+  /* SEED_DELTA_APPLY_END */
+
+  // โหลดเฉพาะส่วนที่เปลี่ยน: อ่าน seed-manifest.json (ไม่กี่ KB) แล้วดึง delta ต่อจากเวอร์ชันที่มีอยู่
+  // ถ้าทำ delta ไม่ได้ (ไม่มี manifest, เวอร์ชันเก่าเกิน, ตรวจไม่ผ่าน) จะกลับไปโหลดไฟล์เต็มแบบเดิม
+  const SEED_DELTA_BASE = 'https://raw.githubusercontent.com/somrudeebanthao09/OnHand-Inventory-Planner/seed-deltas/';
+  const SHARED_SEED_FILES = [
+    ['OnHandSeed.js', 'ONHAND_SEED'],
+    ['ProductionOrdersSeed.js', 'PRODUCTION_ORDERS_SEED'],
+    ['ProductionMaterialIssueSeed.js', 'PRODUCTION_MATERIAL_ISSUE_SEED'],
+    ['ProductionExecutionSeed.js', 'PRODUCTION_EXECUTION_SEED']
+  ];
+  async function refreshSharedSeedsSmart() {
+    let manifest = null;
+    try {
+      const resp = await fetch(`${SEED_DELTA_BASE}seed-manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (resp.ok) manifest = await resp.json();
+    } catch (_) {}
+    const byFile = {};
+    for (const d of Object.values(manifest?.datasets || {})) if (d && d.file) byFile[d.file] = d;
+    const stats = { changed: false, usedManifest: Boolean(manifest), deltaBytes: 0, fullFiles: [] };
+    const fullFetch = async file => {
+      stats.fullFiles.push(file);
+      if (await fetchSeedScriptEval(file)) stats.changed = true;
+    };
+    await Promise.all(SHARED_SEED_FILES.map(async ([file, globalName]) => {
+      const info = byFile[file];
+      if (!info) return fullFetch(file);
+      const cur = window[globalName];
+      const curStamp = String(cur?.snapshotAt || '');
+      if (curStamp === info.snapshotAt) return;
+      const curMs = Date.parse(curStamp), infoMs = Date.parse(info.snapshotAt);
+      if (Number.isFinite(curMs) && Number.isFinite(infoMs) && curMs > infoMs) return; // ข้อมูลในเครื่องใหม่กว่า manifest (manifest ยังสร้างไม่เสร็จ)
+      try {
+        const chain = Array.isArray(info.chain) ? info.chain : [];
+        const steps = [];
+        let stamp = curStamp, bytes = 0;
+        while (stamp !== info.snapshotAt) {
+          const step = chain.find(c => c.from === stamp);
+          if (!step || steps.length >= chain.length) throw new Error('no delta path');
+          steps.push(step);
+          bytes += Number(step.bytes) || 0;
+          stamp = step.to;
+        }
+        if (bytes > (Number(info.fullBytes) || 0) * 0.5) throw new Error('delta chain too large');
+        let seed = cur;
+        for (const step of steps) {
+          const resp = await fetch(SEED_DELTA_BASE + step.path, { cache: 'force-cache' });
+          if (!resp.ok) throw new Error(`delta HTTP ${resp.status}`);
+          seed = applySeedDelta(seed, await resp.json());
+        }
+        if (Array.isArray(seed.rows) && 'normalizedRows' in seed) delete seed.normalizedRows; // ให้สร้างใหม่จาก rows ล่าสุด
+        window[globalName] = seed;
+        stats.changed = true;
+        stats.deltaBytes += bytes;
+      } catch (err) {
+        console.info(`[SharedSync] ${file}: โหลดไฟล์เต็มแทน delta (${err.message})`);
+        await fullFetch(file);
+      }
+    }));
+    if (stats.changed) console.info('[SharedSync] อัปเดตข้อมูลกลาง', stats);
+    return stats;
+  }
+
   async function fetchLatestSharedSeeds(options = {}) {
     const forceRemote = Boolean(options.forceRemote);
     try {
@@ -4129,15 +4247,27 @@
       }
 
       // Remote / GitHub Pages / Mobile fallback: dynamically fetch fresh Seed scripts with cache-buster
+      let smart = null;
       if (forceRemote || !helperBase) {
-        await Promise.all([
-          fetchSeedScriptEval('OnHandSeed.js'),
-          fetchSeedScriptEval('ProductionOrdersSeed.js'),
-          fetchSeedScriptEval('ProductionMaterialIssueSeed.js'),
-          fetchSeedScriptEval('ProductionExecutionSeed.js')
-        ]);
+        smart = await refreshSharedSeedsSmart();
       }
       const seed = window.ONHAND_SEED;
+      // รอบตรวจอัตโนมัติที่ไม่มีอะไรเปลี่ยน: ไม่ต้อง clone ข้อมูลและเขียน localStorage ซ้ำ
+      if (smart && smart.usedManifest && !smart.changed && !forceRemote && db.inventory?.length && db.settings?.lastInventoryAt === seed?.snapshotAt) {
+        return {
+          ok: true,
+          source: 'shared-seed',
+          unchanged: true,
+          filename: seed?.filename || 'Kingdee Shared Snapshot',
+          snapshotAt: db.settings.lastInventoryAt,
+          rows: db.inventory,
+          actualRows: db.inventory.length,
+          productionOrders: window.PRODUCTION_ORDERS_SEED?.orders || null,
+          productionMaterialIssues: window.PRODUCTION_MATERIAL_ISSUE_SEED?.normalizedRows || null,
+          executionByMo: window.PRODUCTION_EXECUTION_SEED?.executionByMo || null,
+          barcodeByMo: window.PRODUCTION_EXECUTION_SEED?.barcodeByMo || null
+        };
+      }
       if (Array.isArray(seed?.inventory) && seed.inventory.length) {
         const seedStamp = seed.snapshotAt || new Date().toISOString();
         const curStamp = db.settings?.lastInventoryAt || '';
