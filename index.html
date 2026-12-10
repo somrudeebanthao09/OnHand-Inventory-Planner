@@ -2972,6 +2972,7 @@
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
               <span class="badge" style="background:#0f766e;color:#fff;font-size:12.5px">🔄 เติมสต็อค H9 (ปลายทาง: CK032)</span>
               <span class="badge green" id="h9RepSyncStatusBadge" style="font-size:12px">🔗 เชื่อมต่อ Google Sheet (H9Replenish) &amp; Direct Transfer CK032</span>
+              <span class="badge gray" id="nunthakarnWorkerStatusBadge" style="font-size:12px">🖥️ เครื่อง Nunthakarn: กำลังตรวจสอบ...</span>
             </div>
             <h1 style="margin:0 0 4px">🔄 เติมสต็อค H9 (ย้ายเข้าคลัง CK032)</h1>
             <p style="margin:0">สำหรับคลัง Warehouse บันทึกรายการย้าย Part จาก Bin ต้นทางไปคลัง H9 (CK032) พร้อมสั่ง Direct Transfer ใน Kingdee และติดตามสถานะเรียบร้อย/ไม่สำเร็จแบบเรียลไทม์</p>
@@ -18516,7 +18517,37 @@
       if (el('h9RepBinRows')) { el('h9RepBinRows').innerHTML = ''; addH9RepBinRow(); }
     });
 
-    el('refreshH9RepBtn')?.addEventListener('click', () => fetchH9ReplenishList(true));
+    async function refreshNunthakarnWorkerBadge() {
+      const badge = el('nunthakarnWorkerStatusBadge');
+      if (!badge) return;
+      try {
+        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+        const resp = await fetchWithTimeout(`${base}/transfer-worker-status`, { cache: 'no-store' }, 4000);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const h = await resp.json();
+        if (h.workerOnline) {
+          badge.className = 'badge green';
+          badge.textContent = h.pendingTransfersCount > 0
+            ? `🟢 เครื่อง Nunthakarn ออนไลน์ (คิวรอ ${h.pendingTransfersCount} รายการ)`
+            : '🟢 เครื่อง Nunthakarn ออนไลน์พร้อม Transfer';
+        } else if (h.workerSeen) {
+          badge.className = 'badge red';
+          badge.textContent = `🔴 เครื่อง Nunthakarn ออฟไลน์ (${h.offlineMinutes ?? '?'} นาทีแล้ว)`;
+        } else {
+          badge.className = h.oldestPendingMinutes >= 5 ? 'badge amber' : 'badge gray';
+          badge.textContent = h.oldestPendingMinutes >= 5
+            ? `⚠️ ยังไม่พบเครื่อง Nunthakarn (ค้าง ${h.oldestPendingMinutes} นาที)`
+            : '⏳ รอเชื่อมต่อเครื่อง Nunthakarn';
+        }
+      } catch (_) {
+        badge.className = 'badge gray';
+        badge.textContent = '🖥️ เครื่อง Nunthakarn: ไม่ทราบสถานะ';
+      }
+    }
+    refreshNunthakarnWorkerBadge();
+    setInterval(refreshNunthakarnWorkerBadge, 30000);
+
+    el('refreshH9RepBtn')?.addEventListener('click', () => { fetchH9ReplenishList(true); refreshNunthakarnWorkerBadge(); });
     el('h9RepSearchInput')?.addEventListener('input', () => renderH9ReplenishTable());
 
     el('h9RepStatusTabs')?.addEventListener('click', (e) => {
