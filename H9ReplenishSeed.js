@@ -1,6 +1,34 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T09:32:09.459Z",
+  "updatedAt": "2026-12-10T10:35:47.402Z",
   "items": [
+    {
+      "repId": "H9R-20261210-84021",
+      "requestDate": "10/12/2026 16:31:25",
+      "requestedAt": "10/12/2026 17:34:58",
+      "materialCode": "1005QT00153",
+      "materialName": "Pad Lock",
+      "specification": "BRU53687",
+      "h9Location": "H9-L6-11 (ชั้น 6 · ช่อง 11)",
+      "requestQty": 3270,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CO-03-13A",
+          "qty": 3270,
+          "lot": "2026120101"
+        }
+      ],
+      "locationsSummary": "#1: CO-03-13A (3270 EA) [Lot: 2026120101]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "10/12/2026 17:35:04",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261210-68828",
       "requestDate": "10/12/2026 16:25:08",
