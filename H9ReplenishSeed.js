@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T08:34:50.033Z",
+  "updatedAt": "2026-12-10T08:35:22.910Z",
   "items": [
+    {
+      "repId": "H9R-20261210-56563",
+      "requestDate": "10/12/2026 15:29:18",
+      "requestedAt": "10/12/2026 15:35:23",
+      "materialCode": "1005QT00552",
+      "materialName": "FILLER PLATE FOR LOAD CENTER BLACK COLOR",
+      "specification": "75022-900-01",
+      "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
+      "requestQty": 4000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CO-04-12B",
+          "qty": 4000,
+          "lot": "2026120101"
+        }
+      ],
+      "locationsSummary": "#1: CO-04-12B (4000 EA) [Lot: 2026120101]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "10/12/2026 15:35:23"
+    },
     {
       "repId": "H9R-20261210-40929",
       "requestDate": "10/12/2026 15:23:28",
