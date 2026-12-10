@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-10T10:59:22.838Z",
+  "updatedAt": "2026-12-10T11:01:45.362Z",
   "items": [
+    {
+      "repId": "H9R-20261210-50047",
+      "requestDate": "10/12/2026 17:59:19",
+      "requestedAt": "10/12/2026 18:01:45",
+      "materialCode": "1005QT00636",
+      "materialName": "Main breaker label 250A",
+      "specification": "75503715AA",
+      "h9Location": "H9-L8-03 (ชั้น 8 · ช่อง 3)",
+      "requestQty": 5000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 5000,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: Public area (5000 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "10/12/2026 18:01:45"
+    },
     {
       "repId": "H9R-20261210-98534",
       "requestDate": "10/12/2026 17:56:51",
