@@ -4024,9 +4024,18 @@
       if(el('syncStateWrap')) el('syncStateWrap').title=db.inventory.length?`On-Hand snapshot ล่าสุด (${fmt(db.inventory.length)} แถว) · ข้อมูลตรงกันทุกคน`:'โหมดทดลองใน browser';
       el('reloadBtn').textContent='↻ โหลดซ้ำ';
     }
-    try {
-      await fetchLatestSharedSeeds({ forceRemote: false });
-    } catch (_) {}
+    const hasInitialInv = Array.isArray(db?.inventory) && db.inventory.length > 0;
+    if (hasInitialInv) {
+      setTimeout(() => {
+        fetchLatestSharedSeeds({ forceRemote: false })
+          .then(res => { if (res?.ok && !res?.unchanged) renderAll(); })
+          .catch(() => {});
+      }, 50);
+    } else {
+      try {
+        await fetchLatestSharedSeeds({ forceRemote: false });
+      } catch (_) {}
+    }
     updateConnectionNotice();
     if(firstPageLoad){
       firstPageLoad=false;
