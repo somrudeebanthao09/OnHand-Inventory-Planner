@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T20:41:09.360Z",
+  "updatedAt": "2026-12-11T20:42:03.970Z",
   "items": [
     {
       "repId": "H9R-20261211-32353",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "saved",
+      "status": "transferred",
       "locations": [
         {
           "location": "CC-01-11A",
@@ -25,10 +25,16 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-11A (4000 EA) [Lot: 2026112103, 2026083001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000022)",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 03:41:02",
-      "updatedAt": "12/12/2026 03:41:08"
+      "updatedAt": "2026-12-11T20:42:03.966Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261212-000022",
+      "kingdeeTransferItem": "1005QT00387 | Spec: 75170118AA",
+      "kingdeeTransferFromBin": "CC-01-11A (4000)",
+      "kingdeeTransferQty": "4000 EA",
+      "kingdeeTransferredAt": "12/12/2026 03:42:03"
     },
     {
       "repId": "H9R-20261211-48458",
