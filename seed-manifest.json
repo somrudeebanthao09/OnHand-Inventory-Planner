@@ -97,8 +97,8 @@
   "orders": {
    "file": "ProductionOrdersSeed.js",
    "global": "PRODUCTION_ORDERS_SEED",
-   "snapshotAt": "2026-12-11T03:04:41.393Z",
-   "commit": "08abe73f8e753a6c8907d21379c1b42eaf638ce4",
+   "snapshotAt": "2026-12-11T03:06:59.921Z",
+   "commit": "b10ab046d74708e605278359af62c5ac7481798b",
    "fullBytes": 21829967,
    "chain": [
     {
@@ -256,14 +256,20 @@
      "to": "2026-12-11T03:04:41.393Z",
      "path": "seed-deltas/orders/20261211T030041435Z-20261211T030441393Z.json",
      "bytes": 172
+    },
+    {
+     "from": "2026-12-11T03:04:41.393Z",
+     "to": "2026-12-11T03:06:59.921Z",
+     "path": "seed-deltas/orders/20261211T030441393Z-20261211T030659921Z.json",
+     "bytes": 172
     }
    ]
   },
   "materialIssue": {
    "file": "ProductionMaterialIssueSeed.js",
    "global": "PRODUCTION_MATERIAL_ISSUE_SEED",
-   "snapshotAt": "2026-12-11T03:04:41.393Z",
-   "commit": "08abe73f8e753a6c8907d21379c1b42eaf638ce4",
+   "snapshotAt": "2026-12-11T03:06:59.921Z",
+   "commit": "b10ab046d74708e605278359af62c5ac7481798b",
    "fullBytes": 6974318,
    "chain": [
     {
@@ -421,17 +427,30 @@
      "to": "2026-12-11T03:04:41.393Z",
      "path": "seed-deltas/materialIssue/20261211T030041435Z-20261211T030441393Z.json",
      "bytes": 199
+    },
+    {
+     "from": "2026-12-11T03:04:41.393Z",
+     "to": "2026-12-11T03:06:59.921Z",
+     "path": "seed-deltas/materialIssue/20261211T030441393Z-20261211T030659921Z.json",
+     "bytes": 199
     }
    ]
   },
   "execution": {
    "file": "ProductionExecutionSeed.js",
    "global": "PRODUCTION_EXECUTION_SEED",
-   "snapshotAt": "2026-12-11T03:04:41.393Z",
-   "commit": "08abe73f8e753a6c8907d21379c1b42eaf638ce4",
+   "snapshotAt": "2026-12-11T03:06:59.921Z",
+   "commit": "b10ab046d74708e605278359af62c5ac7481798b",
    "fullBytes": 9544746,
-   "chain": []
+   "chain": [
+    {
+     "from": "2026-12-11T03:04:41.393Z",
+     "to": "2026-12-11T03:06:59.921Z",
+     "path": "seed-deltas/execution/20261211T030441393Z-20261211T030659921Z.json",
+     "bytes": 323
+    }
+   ]
   }
  },
- "generatedAt": "2026-12-11T03:09:57.885Z"
+ "generatedAt": "2026-12-11T03:12:18.375Z"
 }
