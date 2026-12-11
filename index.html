@@ -2638,6 +2638,8 @@
                 <button type="button" class="safety-pill" data-req-tab="pending" id="partReqTabPendingBtn" style="border-color:#f59e0b;color:#b45309">⏳ รอจ่าย (<span id="partReqTabPendingCount">0</span>)</button>
                 <button type="button" class="safety-pill" data-req-tab="partial" id="partReqTabPartialBtn" style="border-color:#f97316;color:#c2410c">⚠️ จ่ายแล้วแต่ไม่ครบ (<span id="partReqTabPartialCount">0</span>)</button>
                 <button type="button" class="safety-pill" data-req-tab="issued" id="partReqTabIssuedBtn" style="border-color:#22c55e;color:#15803d">✅ จ่ายแล้ว (<span id="partReqTabIssuedCount">0</span>)</button>
+                <button type="button" class="safety-pill" data-req-tab="tx-wait" id="partReqTabTxWaitBtn" style="border-color:#3b82f6;color:#1d4ed8">⏳ รอตัดจ่ายในระบบ (<span id="partReqTabTxWaitCount">0</span>)</button>
+                <button type="button" class="safety-pill" data-req-tab="tx-fail" id="partReqTabTxFailBtn" style="border-color:#ef4444;color:#b91c1c">⚠️ ตัดจ่ายไม่สำเร็จ (<span id="partReqTabTxFailCount">0</span>)</button>
                 <button type="button" class="safety-pill" data-req-tab="cancelled" id="partReqTabCancelledBtn" style="border-color:#94a3b8;color:#475569">🚫 ยกเลิกแล้ว (<span id="partReqTabCancelledCount">0</span>)</button>
               </div>
               <div class="part-req-filter-inputs" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -2951,19 +2953,19 @@
             0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); border-color: #2563eb; }
             50% { box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.14); border-color: #60a5fa; }
           }
-          #page-h9-replenish .transfer-active-pill {
+          #page-h9-replenish .transfer-active-pill, #page-part-requisition .transfer-active-pill {
             background: #dbeafe !important;
             color: #1d4ed8 !important;
             border: 2px solid #2563eb !important;
             animation: transferPulseBlue 1.3s ease-in-out infinite;
           }
-          #page-h9-replenish tr.transfer-active-row {
+          #page-h9-replenish tr.transfer-active-row, #page-part-requisition tr.transfer-active-row {
             background: #eff6ff !important;
             outline: 2px solid #2563eb;
             outline-offset: -2px;
             animation: transferPulseBlue 1.3s ease-in-out infinite;
           }
-          #page-h9-replenish .transfer-active-card {
+          #page-h9-replenish .transfer-active-card, #page-part-requisition .transfer-active-card {
             border: 2px solid #2563eb !important;
             background: #eff6ff !important;
             animation: transferPulseBlue 1.3s ease-in-out infinite;
@@ -16095,10 +16097,17 @@
 
     const partialIssuedList = issuedList.filter(r => getPartReqIssueProgress(r).isPartial);
     const completeIssuedList = issuedList.filter(r => !getPartReqIssueProgress(r).isPartial);
+    const txFailList = issuedList.filter(r => String(r.kingdeeTransferStatus || '').trim().startsWith('ข้าม'));
+    const txWaitList = issuedList.filter(r => {
+      const kt = String(r.kingdeeTransferStatus || '').trim();
+      return !kt.includes('ตัดจ่ายในระบบแล้ว') && !kt.startsWith('ข้าม');
+    });
     if (el('partReqTabAllCount')) el('partReqTabAllCount').textContent = fmt(activeReqs.length);
     if (el('partReqTabPendingCount')) el('partReqTabPendingCount').textContent = fmt(pendingCount);
     if (el('partReqTabPartialCount')) el('partReqTabPartialCount').textContent = fmt(partialIssuedList.length);
     if (el('partReqTabIssuedCount')) el('partReqTabIssuedCount').textContent = fmt(completeIssuedList.length);
+    if (el('partReqTabTxWaitCount')) el('partReqTabTxWaitCount').textContent = fmt(txWaitList.length);
+    if (el('partReqTabTxFailCount')) el('partReqTabTxFailCount').textContent = fmt(txFailList.length);
     if (el('partReqTabCancelledCount')) el('partReqTabCancelledCount').textContent = fmt(cancelledList.length);
   }
 
@@ -16609,10 +16618,13 @@
     const dateFilter = el('partReqDateFilter')?.value || '';
 
     const filtered = getVisiblePartReqs().filter(r => {
+      const kt = String(r.kingdeeTransferStatus || '').trim();
       if (activePartReqTab === 'all' && r.status === 'cancelled') return false;
       if (activePartReqTab === 'pending' && (r.status === 'issued' || r.status === 'cancelled')) return false;
       if (activePartReqTab === 'partial' && !getPartReqIssueProgress(r).isPartial) return false;
       if (activePartReqTab === 'issued' && (r.status !== 'issued' || getPartReqIssueProgress(r).isPartial)) return false;
+      if (activePartReqTab === 'tx-wait' && (r.status !== 'issued' || kt.includes('ตัดจ่ายในระบบแล้ว') || kt.startsWith('ข้าม'))) return false;
+      if (activePartReqTab === 'tx-fail' && (r.status !== 'issued' || !kt.startsWith('ข้าม'))) return false;
       if (activePartReqTab === 'cancelled' && r.status !== 'cancelled') return false;
       if (shiftFilter && String(r.shift || 'A').toUpperCase() !== shiftFilter) return false;
       if (dateFilter && partReqDateYMD(r.requestDate, r.requestedAt) !== dateFilter) return false;
@@ -16647,6 +16659,17 @@
       }
       return;
     }
+
+    const whHealth = window.__nunthakarnWorkerHealth;
+    const isWaitingTx = (x) => {
+      if (!x || x.deleted || x.status !== 'issued') return false;
+      const kt = String(x.kingdeeTransferStatus || '').trim();
+      return !kt.includes('ตัดจ่ายในระบบแล้ว') && !kt.startsWith('ข้าม');
+    };
+    const firstWaitingTx = getVisiblePartReqs().find(isWaitingTx);
+    const activePartTxId = (whHealth?.workerOnline && whHealth?.activeTransferId && String(whHealth.activeTransferId).startsWith('REQ-'))
+      ? whHealth.activeTransferId
+      : (whHealth?.workerOnline ? firstWaitingTx?.reqId : '');
 
     if (mobileList) {
       mobileList.innerHTML = filtered.map((r) => {
@@ -16713,8 +16736,9 @@
           `;
         }
 
+        const isActiveTx = Boolean(activePartTxId && r.reqId === activePartTxId && isIssued);
         return `
-          <div style="border:1.5px solid ${isCancelled ? '#cbd5e1' : (isPartial ? '#fb923c' : (isIssued ? '#bbf7d0' : '#fcd34d'))};background:${isCancelled ? '#f8fafc' : (isPartial ? '#fffaf5' : (isIssued ? '#ffffff' : '#fffdf5'))};border-radius:12px;padding:12px 13px;box-shadow:0 2px 8px rgba(15,23,42,0.05);${isCancelled ? 'opacity:0.86;' : ''}">
+          <div class="${isActiveTx ? 'transfer-active-card' : ''}" style="border:1.5px solid ${isActiveTx ? '#2563eb' : (isCancelled ? '#cbd5e1' : (isPartial ? '#fb923c' : (isIssued ? '#bbf7d0' : '#fcd34d')))};background:${isActiveTx ? '#eff6ff' : (isCancelled ? '#f8fafc' : (isPartial ? '#fffaf5' : (isIssued ? '#ffffff' : '#fffdf5')))};border-radius:12px;padding:12px 13px;box-shadow:0 2px 8px rgba(15,23,42,0.05);${isCancelled ? 'opacity:0.86;' : ''}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
               <span class="badge ${isCancelled ? 'gray' : (isPartial ? 'amber' : (isIssued ? 'green' : 'amber'))}" style="font-size:12px;font-weight:800;padding:4px 10px">
                 ${isCancelled ? '🚫 สถานะ: ยกเลิกแล้ว' : (isPartial ? `⚠️ จ่ายไม่ครบ (ขาด ${fmtQty(prog.shortageQty)} ${esc(unitLabel)})` : (isIssued ? '✅ สถานะ: จ่าย Part แล้ว' : '⏳ สถานะ: ยังไม่ถูกจ่าย (รอคลังจ่าย)'))}
@@ -16754,6 +16778,7 @@
                   ${(() => {
                     const kt = String(r.kingdeeTransferStatus || '').trim();
                     if (kt.includes('ตัดจ่ายในระบบแล้ว')) return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-weight:800;font-size:11.5px">✅ Kingdee Direct Transfer: ${esc(kt)}</div>`;
+                    if (isActiveTx) return `<div class="transfer-active-pill" style="margin-top:4px;padding:4px 9px;border-radius:7px;font-weight:800;font-size:11.5px">⚡ กำลังตัดจ่ายเข้า Kingdee...</div>`;
                     const manualBtnM = isWarehouseIssueView ? `<button type="button" class="btn soft btn-part-manual-transfer" data-id="${esc(r.reqId)}" style="width:100%;margin-top:5px;height:34px;border-color:#86efac;color:#15803d;background:#f0fdf4;font-weight:700;font-size:12px">✅ โอนเองแล้ว (Manual)</button>` : '';
                     if (kt.startsWith('ข้าม')) return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;font-weight:700;font-size:11.5px">⚠️ Kingdee: ${esc(kt)}</div>${manualBtnM}`;
                     return `<div style="margin-top:4px;padding:3px 8px;border-radius:6px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-weight:700;font-size:11.5px">⏳ Kingdee Direct Transfer: รอดำเนินการ</div>${manualBtnM}`;
@@ -16822,8 +16847,9 @@
       const reqAtStr = formatPartReqDateTime(r.requestedAt || r.requestDate, r.requestDate);
       const issAtStr = r.issuedAt ? formatPartReqDateTime(r.issuedAt) : '';
 
+      const isActiveTx = Boolean(activePartTxId && r.reqId === activePartTxId && isIssued);
       return `
-        <tr style="border-bottom:1px solid #e2e8f0;background:${isCancelled ? '#f8fafc' : (isIssued ? '#ffffff' : '#fffbeb')};${isCancelled ? 'opacity:0.84;' : ''}">
+        <tr class="${isActiveTx ? 'transfer-active-row' : ''}" style="border-bottom:1px solid #e2e8f0;background:${isActiveTx ? '#eff6ff' : (isCancelled ? '#f8fafc' : (isIssued ? '#ffffff' : '#fffbeb'))};${isCancelled ? 'opacity:0.84;' : ''}">
           <td style="padding:9px 8px;font-size:12px">
             <div style="font-weight:800;color:#0f172a;font-family:ui-monospace,Consolas,monospace;font-size:11.5px">${esc(reqDtStr)}</div>
             <div style="font-size:10.5px;color:#0f766e;font-family:ui-monospace,Consolas,monospace;font-weight:700;margin-top:2px">${esc(r.reqId)}</div>
@@ -16866,6 +16892,7 @@
                    ${(() => {
                      const kt = String(r.kingdeeTransferStatus || '').trim();
                      if (kt.includes('ตัดจ่ายในระบบแล้ว')) return `<div style="margin-top:4px"><span class="badge green" style="font-size:10.5px;padding:2px 7px">✅ ${esc(kt)}</span></div>`;
+                     if (isActiveTx) return `<div style="margin-top:4px"><span class="badge transfer-active-pill" style="font-size:10.5px;padding:3px 8px">⚡ กำลังตัดจ่ายเข้า Kingdee...</span></div>`;
                      const manualBtnD = isWarehouseIssueView ? `<div style="margin-top:4px"><button type="button" class="btn soft btn-part-manual-transfer" data-id="${esc(r.reqId)}" style="font-size:10.5px;padding:2px 8px;border-color:#86efac;color:#15803d;background:#f0fdf4;font-weight:700">✅ โอนเองแล้ว (Manual)</button></div>` : '';
                      if (kt.startsWith('ข้าม')) return `<div style="margin-top:4px"><span class="badge" style="background:#fee2e2;color:#991b1b;font-size:10.5px;padding:2px 7px">⚠️ ${esc(kt)}</span></div>${manualBtnD}`;
                      return `<div style="margin-top:4px"><span class="badge amber" style="font-size:10.5px;padding:2px 7px">⏳ รอ Direct Transfer</span></div>${manualBtnD}`;
@@ -19107,6 +19134,9 @@
         if (activePage === 'h9-replenish' && (prevH?.activeTransferId !== h?.activeTransferId || prevH?.workerOnline !== h?.workerOnline || prevH?.pendingTransfersCount !== h?.pendingTransfersCount)) {
           renderH9ReplenishTable();
         }
+        if ((activePage === 'part-issue' || activePage === 'part-requisition') && (prevH?.activeTransferId !== h?.activeTransferId || prevH?.workerOnline !== h?.workerOnline || prevH?.pendingTransfersCount !== h?.pendingTransfersCount)) {
+          renderPartReqHistoryTable();
+        }
         if (h.workerOnline) {
           badge.className = 'badge green';
           badge.textContent = h.pendingTransfersCount > 0
@@ -19127,7 +19157,7 @@
       }
     }
     refreshNunthakarnWorkerBadge();
-    setInterval(() => { if (activePage === 'h9-replenish' || document.visibilityState !== 'hidden') refreshNunthakarnWorkerBadge(); }, 10000);
+    setInterval(() => { if (activePage === 'h9-replenish' || activePage === 'part-issue' || activePage === 'part-requisition' || document.visibilityState !== 'hidden') refreshNunthakarnWorkerBadge(); }, 10000);
 
     el('refreshH9RepBtn')?.addEventListener('click', () => { fetchH9ReplenishList(true); refreshNunthakarnWorkerBadge(); });
     el('h9RepSearchInput')?.addEventListener('input', () => renderH9ReplenishTable());
