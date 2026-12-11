@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T21:42:04.791Z",
+  "updatedAt": "2026-12-11T21:46:19.695Z",
   "items": [
+    {
+      "repId": "H9R-20261211-78687",
+      "requestDate": "12/12/2026 04:41:28",
+      "requestedAt": "12/12/2026 04:46:19",
+      "materialCode": "1005QT00212",
+      "materialName": "Banner for Diffuse",
+      "specification": "BRU53758",
+      "h9Location": "H9-L5-03 (ชั้น 5 · ช่อง 3)",
+      "requestQty": 1000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CQ-02-15B",
+          "qty": 1000,
+          "lot": "2026110901"
+        }
+      ],
+      "locationsSummary": "#1: CQ-02-15B (1000 EA) [Lot: 2026110901]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 04:46:16",
+      "updatedAt": "12/12/2026 04:46:19"
+    },
     {
       "repId": "H9R-20261211-33493",
       "requestDate": "12/12/2026 04:33:00",
