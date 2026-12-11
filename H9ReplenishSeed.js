@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T02:17:00.282Z",
+  "updatedAt": "2026-12-11T02:17:05.719Z",
   "items": [
+    {
+      "repId": "H9R-20261211-15468",
+      "requestDate": "11/12/2026 09:15:59",
+      "requestedAt": "11/12/2026 09:17:05",
+      "materialCode": "1005QT00581",
+      "materialName": "GROUNDING CABLE ASSEMBLY",
+      "specification": "EAV22183",
+      "h9Location": "H9-L5-02 (ชั้น 5 · ช่อง 2)",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 2000,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: Public area (2000 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 09:17:05"
+    },
     {
       "repId": "H9R-20261211-31633",
       "requestDate": "11/12/2026 09:14:48",
