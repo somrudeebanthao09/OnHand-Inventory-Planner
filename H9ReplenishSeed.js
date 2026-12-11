@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T09:43:13.049Z",
+  "updatedAt": "2026-12-11T09:43:19.849Z",
   "items": [
     {
       "sheetRow": 84,
@@ -3167,7 +3167,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "09/12/2026 11:36:09",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CO-06-01B (296 EA) [Lot: 2026110502]",
       "locations": [
         {
@@ -3176,14 +3176,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026110502"
         }
       ],
-      "updatedAt": "2026-12-09T04:55:28.076Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "11/12/2026 16:43:19",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CO-06-01B สำหรับ Spec BRU87274 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferQty": "296 EA",
+      "kingdeeTransferredAt": "11/12/2026 16:43:19",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
       "h9Location": "H9-L4-04 (ชั้น 4 · ช่อง 4)",
       "cancelledBy": "",
