@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T02:38:53.127Z",
+  "updatedAt": "2026-12-11T02:39:17.067Z",
   "items": [
+    {
+      "repId": "H9R-20261211-50279",
+      "requestDate": "11/12/2026 09:38:10",
+      "requestedAt": "11/12/2026 09:39:16",
+      "materialCode": "1005QT00254",
+      "materialName": "100 COPPER LINK MB",
+      "specification": "75170127AA",
+      "h9Location": "H9-L1-01 (ชั้น 1 · ช่อง 1)",
+      "requestQty": 1408,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-02-02A",
+          "qty": 1408,
+          "lot": "2026120301"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-02A (1408 EA) [Lot: 2026120301]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 09:39:16"
+    },
     {
       "repId": "H9R-20261211-50241",
       "requestDate": "11/12/2026 09:33:28",
