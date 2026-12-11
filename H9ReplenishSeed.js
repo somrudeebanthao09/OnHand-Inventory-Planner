@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T04:43:25.558Z",
+  "updatedAt": "2026-12-11T04:53:19.789Z",
   "items": [
+    {
+      "repId": "H9R-20261211-49229",
+      "requestDate": "11/12/2026 11:43:20",
+      "requestedAt": "11/12/2026 11:53:19",
+      "materialCode": "1005QT00771",
+      "materialName": "SCREW #8-32\\*3/8\" (TAPTITE-TORX) (Con.)",
+      "specification": "75503640AA",
+      "h9Location": "H9-L4-12 (ชั้น 4 · ช่อง 12)",
+      "requestQty": 14000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CI-02-01A",
+          "qty": 14000,
+          "lot": "2026120301, 2026083001"
+        }
+      ],
+      "locationsSummary": "#1: CI-02-01A (14000 EA) [Lot: 2026120301, 2026083001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 11:53:19"
+    },
     {
       "repId": "H9R-20261211-56725",
       "requestDate": "11/12/2026 11:42:34",
