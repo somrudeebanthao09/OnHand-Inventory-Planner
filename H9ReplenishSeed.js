@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T09:09:20.982Z",
+  "updatedAt": "2026-12-11T09:23:34.149Z",
   "items": [
     {
       "sheetRow": 84,
@@ -1345,7 +1345,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "11/12/2026 04:01:03",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: Public area (840 EA) [Lot: 2026121001, 2026121002]",
       "locations": [
         {
@@ -1354,14 +1354,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001, 2026121002"
         }
       ],
-      "updatedAt": "2026-12-11T06:45:36.019Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "11/12/2026 16:23:34",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin Public area สำหรับ Spec NVE14524 (พบ Bin: L3-11, CC-02-09A, CI-07-04B, CI-08-04A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferQty": "840 EA",
+      "kingdeeTransferredAt": "11/12/2026 16:23:34",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
       "h9Location": "H9-L3-11 (ชั้น 3 · ช่อง 11)",
       "cancelledBy": "",
