@@ -3170,6 +3170,13 @@
           #page-wh-issues .wh-pills { display:flex; gap:6px; flex-wrap:wrap; }
           #page-wh-issues .wh-mobile-cards { display:none; gap:10px; }
           #page-wh-issues .wh-m-card { border:1px solid var(--line); border-radius:10px; padding:13px; background:#fff; }
+          #page-wh-issues .wh-ac-wrap { position:relative; }
+          #page-wh-issues .wh-ac-list { position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:40; background:#fff; border:1px solid #cbd5e1; border-radius:9px; box-shadow:0 12px 28px rgba(15,23,42,.14); max-height:240px; overflow:auto; }
+          #page-wh-issues .wh-ac-item { padding:8px 11px; font-size:13px; border-bottom:1px solid #f1f5f9; cursor:pointer; display:flex; flex-direction:column; gap:2px; }
+          #page-wh-issues .wh-ac-item:last-child { border-bottom:0; }
+          #page-wh-issues .wh-ac-item:hover { background:#eff6ff; }
+          #page-wh-issues .wh-ac-item b { color:#0f766e; font-size:13.5px; }
+          #page-wh-issues .wh-ac-item small { color:#64748b; font-size:12px; }
           @media(max-width:960px){
             #page-wh-issues .wh-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
             #page-wh-issues .wh-summary-grid, #page-wh-issues .wh-grid-3, #page-wh-issues .wh-grid-2 { grid-template-columns:1fr; }
@@ -3300,15 +3307,17 @@
             </div>
 
             <!-- 3. Reference Data -->
-            <div class="wh-sec-title">3. รายละเอียดอ้างอิง (Reference Data — ไม่บังคับถ้าไม่มี)</div>
+            <div class="wh-sec-title">3. รายละเอียดอ้างอิง (พิมพ์ค้นหาจากข้อมูลระบบ — ไม่บังคับถ้าไม่มี)</div>
             <div class="wh-grid-3">
-              <div class="wh-field-grp">
+              <div class="wh-field-grp wh-ac-wrap">
                 <label>เลขที่เอกสาร / Lot (Doc No.)</label>
-                <input id="whF_docNo" class="field" placeholder="เช่น PO / SO / DO / ZJDB / Lot">
+                <input id="whF_docNo" class="field" autocomplete="off" placeholder="พิมพ์ค้นหา เช่น ZJDB / MO / Lot...">
+                <div id="whDocSuggestions" class="wh-ac-list hidden"></div>
               </div>
-              <div class="wh-field-grp">
-                <label>รหัสสินค้า (Item Code / SKU / Part No.)</label>
-                <input id="whF_itemCode" class="field" placeholder="เช่น 1005QT00716 / 75503809AA">
+              <div class="wh-field-grp wh-ac-wrap">
+                <label>รหัสสินค้า (Item Code / SKU / Spec)</label>
+                <input id="whF_itemCode" class="field" autocomplete="off" placeholder="พิมพ์ 3 ตัวท้าย / Spec เช่น 156...">
+                <div id="whItemSuggestions" class="wh-ac-list hidden"></div>
               </div>
               <div class="wh-field-grp">
                 <label>จำนวนที่พบปัญหา (Qty)</label>
@@ -3316,13 +3325,15 @@
               </div>
             </div>
             <div class="wh-grid-2 hidden" id="whLocationRefWrap" style="margin-top:10px">
-              <div class="wh-field-grp">
+              <div class="wh-field-grp wh-ac-wrap">
                 <label>Location ต้นทาง (From Location)</label>
-                <input id="whF_fromLoc" class="field" placeholder="เช่น CC-01-05B / Public area">
+                <input id="whF_fromLoc" class="field" autocomplete="off" placeholder="พิมพ์ค้นหา Bin เช่น CC-01 / Public...">
+                <div id="whFromLocSuggestions" class="wh-ac-list hidden"></div>
               </div>
-              <div class="wh-field-grp">
+              <div class="wh-field-grp wh-ac-wrap">
                 <label>Location ปลายทาง (To Location)</label>
-                <input id="whF_toLoc" class="field" placeholder="เช่น CK032 / H9-L2-13">
+                <input id="whF_toLoc" class="field" autocomplete="off" placeholder="พิมพ์ค้นหา เช่น CK032 / H9-L2...">
+                <div id="whToLocSuggestions" class="wh-ac-list hidden"></div>
               </div>
             </div>
 
@@ -3341,10 +3352,10 @@
               <textarea id="whF_desc" class="field" rows="3" placeholder="อธิบายสั้นๆ ว่าทำขั้นตอนไหนอยู่ แล้วเจอ Error หรือปัญหาอะไร..." required style="resize:vertical"></textarea>
             </div>
             <div class="wh-field-grp">
-              <label>แนบรูปภาพ / วิดีโอ (รองรับเปิดกล้องมือถือถ่ายทันที)</label>
+              <label>แนบรูปภาพหลักฐาน (บังคับอย่างน้อย 1 รูป — รูปภาพเท่านั้น) <span style="color:var(--red)">*</span></label>
               <div class="wh-attach-drop">
-                <span class="helper">ถ่ายรูปหน้าจอ Error, ป้าย Tag สินค้า หรือวิดีโอสั้นๆ (สูงสุด 4 ไฟล์)</span>
-                <input id="whF_files" type="file" accept="image/*,video/*" capture="environment" multiple style="max-width:250px;font-size:13px">
+                <span class="helper">ถ่ายรูปหน้าจอ Error หรือป้าย Tag สินค้า (รับเฉพาะไฟล์รูปภาพ สูงสุด 4 รูป)</span>
+                <input id="whF_files" type="file" accept="image/*" capture="environment" multiple style="max-width:250px;font-size:13px">
               </div>
               <div id="whAttachPreviews" class="wh-attach-previews"></div>
             </div>
@@ -19693,11 +19704,113 @@
       });
       el('whIssueCloseFormBtn')?.addEventListener('click', () => el('whIssueFormPanel')?.classList.add('hidden'));
       el('whIssueRefreshBtn')?.addEventListener('click', () => { whFetchIssues(); toast('รีเฟรชรายการปัญหาแล้ว'); });
+      // Autocomplete for Item Code / Doc No / From-To Location (from OnHand / Seed / Google Sheet data)
+      const bindWhAc = (inputId, listId, getMatches, onPick) => {
+        const inp = el(inputId), listEl = el(listId);
+        if (!inp || !listEl) return;
+        const render = () => {
+          const q = String(inp.value || '').trim().toLowerCase();
+          const hits = getMatches(q).slice(0, 20);
+          if (!hits.length) { listEl.classList.add('hidden'); listEl.innerHTML = ''; return; }
+          listEl.innerHTML = hits.map((h, i) => `
+            <div class="wh-ac-item" data-idx="${i}">
+              <b>${esc(h.value)}</b>
+              ${h.sub ? `<small>${esc(h.sub)}</small>` : ''}
+            </div>
+          `).join('');
+          listEl.classList.remove('hidden');
+          listEl.querySelectorAll('.wh-ac-item').forEach(row => {
+            row.addEventListener('mousedown', (ev) => {
+              ev.preventDefault();
+              const picked = hits[Number(row.dataset.idx)];
+              if (!picked) return;
+              inp.value = picked.value;
+              listEl.classList.add('hidden');
+              if (onPick) onPick(picked);
+            });
+          });
+        };
+        inp.addEventListener('input', render);
+        inp.addEventListener('focus', render);
+        inp.addEventListener('blur', () => setTimeout(() => listEl.classList.add('hidden'), 180));
+      };
+
+      let whSelectedPartBins = [];
+      bindWhAc('whF_itemCode', 'whItemSuggestions', (q) => {
+        const map = new Map();
+        const add = (code, spec, name, bin) => {
+          const c = String(code || '').trim();
+          if (!c) return;
+          if (!map.has(c)) map.set(c, { value: c, spec: String(spec || '').trim(), name: String(name || '').trim(), bins: new Set() });
+          const rec = map.get(c);
+          if (!rec.spec && spec) rec.spec = String(spec).trim();
+          if (!rec.name && name) rec.name = String(name).trim();
+          if (bin) rec.bins.add(String(bin).trim());
+        };
+        (db.inventory || []).forEach(r => add(r.materialCode, r.specification, r.materialName, r.storageLocation));
+        (window.H9_PART_LOCATIONS_SEED?.items || []).forEach(r => add(r.code || r.materialCode, r.spec || r.specification, r.name || r.materialName, r.loc ? `H9-${r.loc}` : ''));
+        (db.bom || []).forEach(r => add(r.materialCode, r.specification, r.materialName, ''));
+        const all = Array.from(map.values());
+        const hits = q ? all.filter(x => x.value.toLowerCase().includes(q) || x.spec.toLowerCase().includes(q) || x.name.toLowerCase().includes(q)) : all.slice(0, 20);
+        return hits.map(x => ({ value: x.value, bins: Array.from(x.bins), sub: [x.spec, x.name].filter(Boolean).join(' · ') }));
+      }, (picked) => {
+        whSelectedPartBins = picked.bins || [];
+      });
+
+      bindWhAc('whF_docNo', 'whDocSuggestions', (q) => {
+        const map = new Map();
+        const add = (doc, sub) => {
+          const d = String(doc || '').trim();
+          if (!d || map.has(d)) return;
+          map.set(d, { value: d, sub: String(sub || '').trim() });
+        };
+        (window.H9_REPLENISH_SEED?.items || []).slice(0, 200).forEach(r => {
+          if (r.kingdeeTransferDoc) add(r.kingdeeTransferDoc, `Transfer CK032 · ${r.materialCode || ''}`);
+          if (r.repId) add(r.repId, `เติม H9 · ${r.materialCode || ''}`);
+        });
+        (window.PART_REQUISITIONS_SEED?.items || []).slice(0, 200).forEach(r => {
+          if (r.kingdeeTransferDoc) add(r.kingdeeTransferDoc, `ใบเบิก · ${r.materialCode || ''}`);
+          if (r.reqId) add(r.reqId, `ใบขอเบิก · ${r.materialCode || ''}`);
+        });
+        (db.productionOrders || []).slice(0, 400).forEach(o => {
+          const mo = o.billNo || o.moNumber || o.orderNo;
+          if (mo) add(mo, `MO · ${o.productName || o.materialCode || ''}`);
+        });
+        (db.inventory || []).forEach(r => {
+          if (r.lotNumber) add(r.lotNumber, `Lot · ${r.materialCode || ''} (${r.storageLocation || ''})`);
+        });
+        const all = Array.from(map.values());
+        return q ? all.filter(x => x.value.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q)) : all.slice(0, 20);
+      });
+
+      const getLocMatches = (q) => {
+        const set = new Map();
+        const add = (loc, sub) => {
+          const l = String(loc || '').trim();
+          if (!l || set.has(l)) return;
+          set.set(l, { value: l, sub });
+        };
+        whSelectedPartBins.forEach(b => add(b, 'ตำแหน่งของ Part ที่เลือก'));
+        add('CK032', 'คลัง H9 (H9组装-线边库)');
+        add('CK028', 'คลัง Production');
+        add('Public area', 'Storage Bin ทั่วไป');
+        (window.H9_PART_LOCATIONS_SEED?.items || []).forEach(r => { if (r.loc) add(`H9-${r.loc}`, `ชั้น H9 · ${r.code || ''}`); });
+        (db.inventory || []).forEach(r => { if (r.storageLocation) add(r.storageLocation, r.warehouse || 'Storage Bin'); });
+        const all = Array.from(set.values());
+        return q ? all.filter(x => x.value.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q)) : all.slice(0, 20);
+      };
+      bindWhAc('whF_fromLoc', 'whFromLocSuggestions', getLocMatches);
+      bindWhAc('whF_toLoc', 'whToLocSuggestions', getLocMatches);
+
       el('whF_mainCat')?.addEventListener('change', whUpdateSubCats);
       el('whF_files')?.addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files || []).slice(0, 4);
+        const files = Array.from(e.target.files || []);
         for (const f of files) {
           if (whPendingAttachments.length >= 4) break;
+          if (!String(f.type || '').startsWith('image/')) {
+            toast(`⚠️ กรุณาแนบเฉพาะไฟล์รูปภาพเท่านั้น (${f.name})`);
+            continue;
+          }
           whPendingAttachments.push(await whCompressFile(f));
         }
         whRenderAttachmentPreviews();
@@ -19717,6 +19830,12 @@
       });
       el('whIssueForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const imgAtts = whPendingAttachments.filter(a => a.type.startsWith('image/') && a.dataUrl);
+        if (!imgAtts.length) {
+          toast('⚠️ กรุณาแนบรูปภาพหลักฐานอย่างน้อย 1 รูปก่อนส่งรายงาน');
+          el('whF_files')?.focus();
+          return;
+        }
         const btn = el('whIssueSubmitBtn');
         if (btn) btn.disabled = true;
         try {
