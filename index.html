@@ -17740,7 +17740,7 @@
 
   function setPartReqFilterTab(tab) {
     activePartReqTab = tab;
-    ['partReqTabAllBtn', 'partReqTabPendingBtn', 'partReqTabPartialBtn', 'partReqTabIssuedBtn', 'partReqTabCancelledBtn'].forEach(id => {
+    ['partReqTabAllBtn', 'partReqTabPendingBtn', 'partReqTabPartialBtn', 'partReqTabIssuedBtn', 'partReqTabTxWaitBtn', 'partReqTabTxFailBtn', 'partReqTabCancelledBtn'].forEach(id => {
       const b = el(id);
       if (b) b.classList.toggle('active', b.dataset.reqTab === tab);
     });
@@ -18117,6 +18117,8 @@
     el('partReqTabPendingBtn')?.addEventListener('click', () => setPartReqFilterTab('pending'));
     el('partReqTabPartialBtn')?.addEventListener('click', () => setPartReqFilterTab('partial'));
     el('partReqTabIssuedBtn')?.addEventListener('click', () => setPartReqFilterTab('issued'));
+    el('partReqTabTxWaitBtn')?.addEventListener('click', () => setPartReqFilterTab('tx-wait'));
+    el('partReqTabTxFailBtn')?.addEventListener('click', () => setPartReqFilterTab('tx-fail'));
     el('partReqTabCancelledBtn')?.addEventListener('click', () => setPartReqFilterTab('cancelled'));
     el('partReqCardAll')?.addEventListener('click', () => setPartReqFilterTab('all'));
     el('partReqCardPending')?.addEventListener('click', () => setPartReqFilterTab('pending'));
