@@ -18799,7 +18799,7 @@
         return { cls: 'amber', html: '📝 บันทึกแล้ว (รอตรวจสอบ/กด Transfer)', canTransfer: true, canRetry: false, canCancel: true };
       }
       const wh = window.__nunthakarnWorkerHealth;
-      const pendingFirst = (h9ReplenishItems || []).find(x => !x.deleted && x.status === 'pending' && !isH9RepDone(x) && !isH9RepFailed(x));
+      const pendingFirst = (h9RepItems || []).find(x => !x.deleted && x.status === 'pending' && !isH9RepDone(x) && !isH9RepFailed(x));
       const activeId = (wh?.workerOnline && wh?.activeTransferId) ? wh.activeTransferId : (wh?.workerOnline ? pendingFirst?.repId : '');
       if (activeId && r.repId === activeId) {
         return { cls: 'blue-active', html: '⚡ กำลัง Transfer เข้า Kingdee...', canTransfer: false, canRetry: false, canCancel: false, isActive: true };
