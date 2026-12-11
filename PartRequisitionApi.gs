@@ -374,7 +374,7 @@ function getOrCreateDriveSubFolder_(parentFolder, name) {
 }
 
 // บันทึกรูปถ่ายยืนยันการจ่ายขึ้น Google Drive แบ่งโฟลเดอร์: วันที่ (YYYY-MM-DD) -> กะ (กะ A/B) -> <รหัสPart>_<reqId>.jpg
-function savePartPhotoToDrive_(record) {
+function savePartPhotoToDrive_(record, rootFolderName) {
   try {
     const dataUrl = String(record.issuePhotoDataUrl || '');
     const m = /^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/i.exec(dataUrl);
@@ -409,7 +409,7 @@ function savePartPhotoToDrive_(record) {
       if (parents.hasNext()) baseParent = parents.next();
     } catch (_) {}
 
-    const rootFolder = getOrCreateDriveSubFolder_(baseParent, 'Part_Requisitions_Photos');
+    const rootFolder = getOrCreateDriveSubFolder_(baseParent, rootFolderName || 'Part_Requisitions_Photos');
     const dateFolder = getOrCreateDriveSubFolder_(rootFolder, dateFolderName);
     const shiftFolder = getOrCreateDriveSubFolder_(dateFolder, shiftFolderName);
 
@@ -1298,7 +1298,7 @@ const H9_REPLENISH_HEADERS = [
   'locationsSummary', 'locationsJson', 'updatedAt',
   'kingdeeTransferDoc', 'kingdeeTransferItem', 'kingdeeTransferFromBin', 'kingdeeTransferToWh',
   'kingdeeTransferQty', 'kingdeeTransferredAt', 'kingdeeTransferStatus', 'deleted', 'h9Location',
-  'cancelledBy', 'cancelledAt', 'cancelReason'
+  'cancelledBy', 'cancelledAt', 'cancelReason', 'hasPhoto', 'photoTakenAt', 'photoUrl'
 ];
 
 function h9ReplenishGetSheet_() {
@@ -1308,6 +1308,12 @@ function h9ReplenishGetSheet_() {
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, H9_REPLENISH_HEADERS.length).setValues([H9_REPLENISH_HEADERS]);
     sheet.setFrozenRows(1);
+  } else {
+    // ชีตเดิมที่สร้างก่อนมีคอลัมน์ใหม่ (เช่น photoUrl): เติมหัวคอลัมน์ที่ขาดต่อท้าย
+    const lastCol = Math.max(sheet.getLastColumn(), 1);
+    const current = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(h => String(h || '').trim());
+    const missing = H9_REPLENISH_HEADERS.filter(h => current.indexOf(h) < 0);
+    if (missing.length) sheet.getRange(1, lastCol + 1, 1, missing.length).setValues([missing]);
   }
   return sheet;
 }
@@ -1354,7 +1360,10 @@ function h9ReplenishList_() {
     h9Location: String(row.h9Location || '').trim(),
     cancelledBy: String(row.cancelledBy || '').trim(),
     cancelledAt: String(row.cancelledAt || '').trim(),
-    cancelReason: String(row.cancelReason || '').trim()
+    cancelReason: String(row.cancelReason || '').trim(),
+    hasPhoto: ['yes', 'true', '1'].includes(String(row.hasPhoto || '').trim().toLowerCase()) || Boolean(String(row.photoUrl || '').trim()),
+    photoTakenAt: String(row.photoTakenAt || '').trim(),
+    photoUrl: String(row.photoUrl || '').trim()
   })).filter(r => r.repId && !r.deleted);
 }
 
@@ -1368,6 +1377,26 @@ function h9ReplenishSave_(session, record) {
   const existingIdx = rows.findIndex(r => String(r.repId || '').trim() === repId);
   const existing = existingIdx >= 0 ? rows[existingIdx] : {};
   const nowStr = formatPartReqDateTime_(new Date(), '');
+  // รูปถ่ายยืนยัน: เก็บไฟล์ลง Drive (H9_Replenish_Photos/วันที่/กะ) แล้วเก็บแค่ลิงก์ในชีต
+  const photoUrl = record.photoDataUrl ? savePartPhotoToDrive_({
+    issuePhotoDataUrl: record.photoDataUrl,
+    reqId: repId,
+    materialCode: record.materialCode || existing.materialCode,
+    shift: record.shift || existing.shift,
+    requestDate: record.requestDate || existing.requestDate,
+    photoTakenAt: record.photoTakenAt
+  }, 'H9_Replenish_Photos') : '';
+  if (record.photoOnly) {
+    // ส่งรูปซ้ำภายหลัง: อัปเดตเฉพาะคอลัมน์รูปของแถวที่มีอยู่แล้ว
+    if (existingIdx < 0) throw new Error('H9_REPLENISH_NOT_FOUND');
+    if (!photoUrl) throw new Error('PHOTO_SAVE_FAILED');
+    const hdrs = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(h => String(h || '').trim());
+    const setCell = (name, val) => { const c = hdrs.indexOf(name); if (c >= 0) sheet.getRange(existingIdx + 2, c + 1).setValue(val); };
+    setCell('photoUrl', photoUrl);
+    setCell('hasPhoto', 'Yes');
+    if (record.photoTakenAt && !existing.photoTakenAt) setCell('photoTakenAt', String(record.photoTakenAt));
+    return { ok: true, item: { repId, photoUrl, hasPhoto: true } };
+  }
   const locs = h9ReplenishParseLocations_(record.locations || record.locationsJson);
   const locsSummary = String(record.locationsSummary || '').trim() || locs.map((l, i) => `#${i + 1}: ${l.location} (${l.qty})${l.lot ? ` [Lot: ${l.lot}]` : ''}`).join(' | ');
   const rowObj = {
@@ -1398,7 +1427,10 @@ function h9ReplenishSave_(session, record) {
     h9Location: String(record.h9Location !== undefined ? record.h9Location : (existing.h9Location || '')).trim(),
     cancelledBy: String(record.cancelledBy !== undefined ? record.cancelledBy : (existing.cancelledBy || '')).trim(),
     cancelledAt: String(record.cancelledAt !== undefined ? record.cancelledAt : (existing.cancelledAt || '')).trim(),
-    cancelReason: String(record.cancelReason !== undefined ? record.cancelReason : (existing.cancelReason || '')).trim()
+    cancelReason: String(record.cancelReason !== undefined ? record.cancelReason : (existing.cancelReason || '')).trim(),
+    photoUrl: String(photoUrl || record.photoUrl || existing.photoUrl || '').trim(),
+    photoTakenAt: String(record.photoTakenAt || existing.photoTakenAt || '').trim(),
+    hasPhoto: (photoUrl || record.photoUrl || existing.photoUrl || record.hasPhoto === true || String(existing.hasPhoto || '').toLowerCase() === 'yes') ? 'Yes' : 'No'
   };
   const width = Math.max(sheet.getLastColumn(), H9_REPLENISH_HEADERS.length);
   const headers = sheet.getRange(1, 1, 1, width).getValues()[0].map(h => String(h || '').trim());
