@@ -3105,12 +3105,12 @@
               </div>
             </div>
 
-            <!-- บังคับถ่ายรูปสดยืนยันการย้าย Part (ห้ามเลือกรูปเก่าจากเครื่อง) -->
+            <!-- ถ่ายรูปยืนยันการย้าย Part (ไม่บังคับ — ถ่ายจากกล้องสดเท่านั้น) -->
             <div id="h9RepPhotoBox" style="margin-top:14px;padding:12px 14px;border:2px dashed #0f766e;background:#f0fdfa;border-radius:11px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                 <div>
-                  <strong style="font-size:14px;color:#0f766e;display:block">📸 ถ่ายรูปยืนยัน Part ที่ย้ายเข้า CK032 <span style="color:#dc2626">*</span></strong>
-                  <small style="color:#115e59;font-size:12px">ต้องถ่ายจากกล้องสดเท่านั้น (เลือกรูปเก่าจากเครื่องไม่ได้) ระบบจะประทับวัน-เวลา, Part, จำนวน และ Bin ลงในรูป</small>
+                  <strong style="font-size:14px;color:#0f766e;display:block">📸 ถ่ายรูปยืนยัน Part ที่ย้ายเข้า CK032 <span style="color:#64748b;font-weight:600;font-size:12px">(ไม่บังคับ)</span></strong>
+                  <small style="color:#115e59;font-size:12px">ถ่ายหรือไม่ถ่ายก็บันทึกได้ · ถ้าถ่าย ต้องถ่ายจากกล้องสดเท่านั้น (เลือกรูปเก่าจากเครื่องไม่ได้) ระบบจะประทับวัน-เวลา, Part, จำนวน และ Bin ลงในรูป</small>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                   <button type="button" class="btn primary" id="h9RepStartCameraBtn" style="padding:7px 14px;font-size:13px;background:#0f766e;border-color:#0d9488">📷 เปิดกล้องถ่ายรูป</button>
@@ -3129,8 +3129,8 @@
                 <img id="h9RepPhotoPreviewImg" alt="รูปถ่ายยืนยันการเติมสต็อค H9" style="max-width:100%;max-height:280px;border-radius:9px;border:2px solid #16a34a;box-shadow:0 4px 12px rgba(0,0,0,0.12)">
                 <div id="h9RepPhotoBadge" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#15803d"></div>
               </div>
-              <div id="h9RepPhotoWarning" style="margin-top:8px;padding:7px 10px;border-radius:7px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12.5px;font-weight:700">
-                ⚠️ ยังไม่ได้ถ่ายรูป — ต้องถ่ายรูปก่อนจึงจะบันทึกรายการได้
+              <div id="h9RepPhotoWarning" style="margin-top:8px;padding:7px 10px;border-radius:7px;background:#f8fafc;border:1px solid #e2e8f0;color:#475569;font-size:12.5px;font-weight:600">
+                ℹ️ ยังไม่ได้ถ่ายรูป — บันทึกรายการได้เลย หรือกดเปิดกล้องเพื่อแนบรูปประกอบ
               </div>
             </div>
 
@@ -18419,7 +18419,7 @@
     };
   }
   let h9RepItems = [];
-  // ---- รูปถ่ายยืนยันการเติมสต็อค H9 (บังคับ) ----
+  // ---- รูปถ่ายยืนยันการเติมสต็อค H9 (ไม่บังคับ) ----
   const H9_REP_PHOTO_OUTBOX_KEY = 'h9_replenish_photo_outbox_v1';
   let h9RepCameraStream = null;
   let h9RepCameraFacing = 'environment';
@@ -18458,7 +18458,7 @@
   async function startH9RepCamera() {
     stopH9RepCamera();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showH9ResultPopup('📷', 'เปิดกล้องไม่ได้', 'เบราว์เซอร์นี้ไม่รองรับการเปิดกล้อง\nกรุณาใช้มือถือหรือแท็บเล็ตที่มีกล้อง และเปิดเว็บผ่าน https');
+      showH9ResultPopup('📷', 'เปิดกล้องไม่ได้', 'เบราว์เซอร์นี้ไม่รองรับการเปิดกล้อง\nถ้าต้องการแนบรูป กรุณาเปิดเว็บผ่าน https บนมือถือหรือแท็บเล็ต\n(บันทึกรายการโดยไม่แนบรูปได้)');
       return;
     }
     try {
@@ -18475,8 +18475,8 @@
       stopH9RepCamera();
       const denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
       showH9ResultPopup('📷', 'เปิดกล้องไม่ได้', denied
-        ? 'ยังไม่ได้อนุญาตให้เว็บใช้กล้อง\nกรุณากดอนุญาต (Allow) การใช้กล้องในเบราว์เซอร์ แล้วลองใหม่'
-        : 'ไม่พบกล้องบนเครื่องนี้ หรือกล้องถูกใช้งานโดยแอปอื่นอยู่\nกรุณาใช้มือถือหรือแท็บเล็ตที่มีกล้องเพื่อบันทึกรายการ');
+        ? 'ยังไม่ได้อนุญาตให้เว็บใช้กล้อง\nกรุณากดอนุญาต (Allow) การใช้กล้องในเบราว์เซอร์ แล้วลองใหม่\n(บันทึกรายการโดยไม่แนบรูปได้)'
+        : 'ไม่พบกล้องบนเครื่องนี้ หรือกล้องถูกใช้งานโดยแอปอื่นอยู่\nยังบันทึกรายการโดยไม่แนบรูปได้');
     }
   }
 
@@ -19669,15 +19669,11 @@
         );
         return;
       }
-      if (!h9RepPhotoDataUrl) {
-        showH9ResultPopup('📸', 'ยังไม่ได้ถ่ายรูป', 'กรุณากด "📷 เปิดกล้องถ่ายรูป" ถ่ายรูป Part ที่ย้ายเข้า CK032 ก่อนบันทึกรายการ');
-        el('h9RepPhotoBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
       const totalQty = topQtyVal || sumBinsQty;
       const locsTextConfirm = locs.map(l => `${l.location} (${l.qty})`).join(', ');
+      const photoDataUrl = h9RepPhotoDataUrl;
       const okSave = window.confirm(
-        `ยืนยันบันทึกรายการเติมสต็อค H9 (CK032)?\n\nPart: ${matCode}${spec ? ` (${spec})` : ''}${h9Location ? `\nโลเคชั่น H9: ${h9Location}` : ''}\nจำนวน: ${totalQty} ${unit}\nBin ต้นทาง: ${locsTextConfirm}`
+        `ยืนยันบันทึกรายการเติมสต็อค H9 (CK032)?\n\nPart: ${matCode}${spec ? ` (${spec})` : ''}${h9Location ? `\nโลเคชั่น H9: ${h9Location}` : ''}\nจำนวน: ${totalQty} ${unit}\nBin ต้นทาง: ${locsTextConfirm}\nรูปยืนยัน: ${photoDataUrl ? 'แนบแล้ว' : 'ไม่ได้แนบ'}`
       );
       if (!okSave) return;
       const cu = getCurrentUser();
@@ -19703,15 +19699,14 @@
         locationsSummary: locs.map((l, i) => `#${i + 1}: ${l.location} (${l.qty} ${unit})${l.lot ? ` [Lot: ${l.lot}]` : ''}`).join(' | '),
         kingdeeTransferToWh: 'CK032',
         kingdeeTransferStatus: 'บันทึกแล้ว (ยังไม่กด Transfer)',
-        hasPhoto: true,
-        photoTakenAt: h9RepPhotoTakenAt || nowStr,
+        hasPhoto: Boolean(photoDataUrl),
+        photoTakenAt: photoDataUrl ? (h9RepPhotoTakenAt || nowStr) : '',
         updatedAt: nowStr
       };
-      const photoDataUrl = h9RepPhotoDataUrl;
       const btn = el('h9RepSubmitBtn');
       if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังบันทึกรายการ...'; }
       try {
-        saveH9RepPhotoOutbox([...loadH9RepPhotoOutbox().filter(p => p.repId !== repId), { repId, record, photoDataUrl, queuedAt: Date.now() }]);
+        if (photoDataUrl) saveH9RepPhotoOutbox([...loadH9RepPhotoOutbox().filter(p => p.repId !== repId), { repId, record, photoDataUrl, queuedAt: Date.now() }]);
         saveH9ReplenishRecord(record, photoDataUrl).catch(() => {});
         el('h9RepResetFormBtn')?.click();
         showH9ResultPopup(
