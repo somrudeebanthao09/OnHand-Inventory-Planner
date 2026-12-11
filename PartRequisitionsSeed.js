@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-11T15:42:22.252Z",
+  "updatedAt": "2026-12-11T16:33:11.952Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261211-91634",
+      "requestDate": "11/12/2026 23:33:11",
+      "requestedAt": "11/12/2026 23:33:11",
+      "moNumber": "MO-20261210-004842",
+      "ppbomNumber": "PPBOM-20261210-005228",
+      "directTransferDocs": "ZJDB-261210-000053, ZJDB-261210-000052",
+      "materialCode": "1005QT00182",
+      "materialName": "Busway neutral cover 18way",
+      "specification": "BRU53696",
+      "requestQty": 173,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Semi-finished Product Warehouse-Waiting Bending) | Public area (Semi-finished Product Warehouse-Waiting Assembly) | CC-05-03B (Customer Supplied Material Warehouse) | CC-07-04B (Customer Supplied Material Warehouse) | CF-01-02A (Customer Supplied Material Warehouse) | Public area (Defective Warehouse) | CF-06-03A (Customer Supplied Material Warehouse) | CO-07-06B (Customer Supplied Material Warehouse) | Public area (Customer Supplied Material Warehouse) | L5-17 (H9组装-线边库)",
+      "lotSummary": "2026090501, 2026090701, 2026090702, 2026090703, 2026090704, 2026090705, 2026090706, 2026090707, 2026090801, 2026090901, 2026102101, 2026120201, 2026120203, 2026090902, 2026090903, 2026090904, 2026090905, 2026090906, 2026091001, 2026091002, 2026110401, 2026120202",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "11/12/2026 23:33:11",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261209-49127",
       "requestDate": "09/12/2026 10:59:08",
