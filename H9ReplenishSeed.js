@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:05:48.905Z",
+  "updatedAt": "2026-12-11T06:06:53.995Z",
   "items": [
+    {
+      "repId": "H9R-20261211-63363",
+      "requestDate": "11/12/2026 13:05:45",
+      "requestedAt": "11/12/2026 13:06:53",
+      "materialCode": "1005QT00529",
+      "materialName": "EARTH PAD TERMINAL SCREW",
+      "specification": "75503645AA",
+      "h9Location": "H9-L4-01 (ชั้น 4 · ช่อง 1)",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CF-01-03A",
+          "qty": 2000,
+          "lot": "2026120101"
+        }
+      ],
+      "locationsSummary": "#1: CF-01-03A (2000 EA) [Lot: 2026120101]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 13:06:53"
+    },
     {
       "repId": "H9R-20261211-27757",
       "requestDate": "11/12/2026 13:04:35",
