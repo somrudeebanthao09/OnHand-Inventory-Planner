@@ -26,6 +26,7 @@
   <script src="./PartRequisitionsSeed.js?v=20261107v3"></script>
   <script src="./H9ReplenishSeed.js?v=20261209v1"></script>
   <script src="./H9PartLocationsSeed.js?v=20261209v1"></script>
+<script src="./WHIssuesSeed.js?v=20261211v1"></script>
   <script src="./BomSeed.js?v=20261107v3"></script>
   <style>
     :root{--ink:#17252d;--muted:#718087;--line:#e4e9ea;--paper:#fff;--canvas:#f4f6f8;--teal:#087e78;--teal2:#e6f5f3;--red:#c94848;--redbg:#fff0ef;--amber:#a66b08;--amberbg:#fff6df;--green:#287a55;--greenbg:#eaf6ef;--purple:#6d28d9;--purplebg:#f5f3ff;--nav:#18333a;--shadow:0 6px 24px #23363b0c}
@@ -1801,6 +1802,7 @@
       <button data-page="part-requisition" id="sidebarPartReqBtn" style="display:flex;align-items:center"><span class="ico">📝</span><span class="nav-label">เบิก Part เพิ่มเติม</span></button>
       <button data-page="part-issue" id="sidebarPartIssueBtn" style="display:flex;align-items:center"><span class="ico">📦</span><span class="nav-label">จ่าย Part (Warehouse)</span><span id="sidebarPartReqPendingBadge" class="badge amber hidden" style="margin-left:auto;padding:2px 7px;font-size:11px">0</span></button>
       <button data-page="h9-replenish" id="sidebarH9ReplenishBtn" class="hidden" style="display:flex;align-items:center"><span class="ico">🔄</span><span class="nav-label">เติมสต็อค H9 (CK032)</span><span id="sidebarH9RepPendingBadge" class="badge amber hidden" style="margin-left:auto;padding:2px 7px;font-size:11px">0</span></button>
+      <button data-page="wh-issues" id="sidebarWhIssuesBtn" style="display:flex;align-items:center"><span class="ico">🛠️</span><span class="nav-label">รายงานปัญหา WH</span><span id="sidebarWhIssuesOpenBadge" class="badge red hidden" style="margin-left:auto;padding:2px 7px;font-size:11px">0</span></button>
       <button data-page="stock"><span class="ico">▤</span><span class="nav-label">คลังทั้งหมด</span></button>
       <button data-page="safety"><span class="ico">◇</span><span class="nav-label">Safety stock</span></button>
       <button data-page="imports" id="sidebarImportsBtn"><span class="ico">⇧</span><span class="nav-label">นำเข้าข้อมูล</span></button>
@@ -3108,6 +3110,332 @@
           </div>
         </div>
       </section>
+      <section class="page" id="page-wh-issues">
+        <style>
+          #page-wh-issues * { box-sizing: border-box; }
+          #page-wh-issues .wh-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:4px 0 18px; }
+          #page-wh-issues .wh-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+          #page-wh-issues .wh-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 18px; box-shadow:0 2px 10px rgba(24,51,58,.03); }
+          #page-wh-issues .wh-card-label { font-size:13px; color:var(--muted); display:flex; justify-content:space-between; align-items:center; }
+          #page-wh-issues .wh-card-val { font-size:28px; font-weight:750; letter-spacing:-.5px; margin:6px 0 2px; color:var(--ink); }
+          #page-wh-issues .wh-card-sub { font-size:12.5px; color:var(--muted); }
+          #page-wh-issues .wh-summary-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+          #page-wh-issues .wh-sum-box { background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 18px; }
+          #page-wh-issues .wh-sum-title { font-size:14px; font-weight:700; color:var(--ink); margin:0 0 10px; display:flex; justify-content:space-between; align-items:center; }
+          #page-wh-issues .wh-bar-row { display:grid; grid-template-columns:minmax(110px,1fr) 1fr 44px; gap:10px; align-items:center; font-size:13px; margin-bottom:7px; }
+          #page-wh-issues .wh-bar-row:last-child { margin-bottom:0; }
+          #page-wh-issues .wh-bar-track { height:7px; background:#edf2f3; border-radius:99px; overflow:hidden; }
+          #page-wh-issues .wh-bar-fill { height:100%; background:var(--teal); border-radius:99px; transition:width .25s ease; }
+          #page-wh-issues .wh-form-panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; box-shadow:0 6px 24px rgba(24,51,58,.05); }
+          #page-wh-issues .wh-sec-title { font-size:13px; font-weight:750; color:var(--teal); letter-spacing:.2px; margin:16px 0 10px; padding-bottom:5px; border-bottom:1px solid #eef2f3; display:flex; align-items:center; gap:6px; }
+          #page-wh-issues .wh-sec-title:first-child { margin-top:0; }
+          #page-wh-issues .wh-grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+          #page-wh-issues .wh-grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+          #page-wh-issues .wh-field-grp { display:flex; flex-direction:column; gap:5px; min-width:0; }
+          #page-wh-issues .wh-field-grp label { font-size:12.5px; font-weight:650; color:#475569; }
+          #page-wh-issues .wh-field-grp .field { width:100%; min-width:0; }
+          #page-wh-issues .wh-radio-pills { display:flex; gap:8px; flex-wrap:wrap; }
+          #page-wh-issues .wh-radio-pill { position:relative; display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border:1px solid var(--line); border-radius:8px; background:#fafcfc; font-size:13.5px; font-weight:600; cursor:pointer; transition:.15s; user-select:none; }
+          #page-wh-issues .wh-radio-pill input { margin:0; accent-color:var(--teal); }
+          #page-wh-issues .wh-radio-pill:has(input:checked) { border-color:var(--teal); background:#e8f6f4; color:#075e5b; }
+          #page-wh-issues .wh-radio-pill.crit:has(input:checked) { border-color:#ef4444; background:#fef2f2; color:#b91c1c; }
+          #page-wh-issues .wh-radio-pill.med:has(input:checked) { border-color:#f59e0b; background:#fffbeb; color:#92400e; }
+          #page-wh-issues .wh-attach-drop { border:1.5px dashed #cbd5e1; border-radius:10px; padding:12px 14px; background:#fafcfd; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+          #page-wh-issues .wh-attach-previews { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+          #page-wh-issues .wh-thumb { position:relative; width:74px; height:74px; border-radius:8px; overflow:hidden; border:1px solid var(--line); background:#f1f5f9; display:grid; place-items:center; }
+          #page-wh-issues .wh-thumb img, #page-wh-issues .wh-thumb video { width:100%; height:100%; object-fit:cover; }
+          #page-wh-issues .wh-thumb-del { position:absolute; top:2px; right:2px; width:20px; height:20px; border-radius:50%; border:0; background:rgba(15,23,42,.72); color:#fff; font-size:11px; line-height:1; cursor:pointer; }
+          #page-wh-issues .wh-filter-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+          #page-wh-issues .wh-pills { display:flex; gap:6px; flex-wrap:wrap; }
+          #page-wh-issues .wh-mobile-cards { display:none; gap:10px; }
+          #page-wh-issues .wh-m-card { border:1px solid var(--line); border-radius:10px; padding:13px; background:#fff; }
+          @media(max-width:960px){
+            #page-wh-issues .wh-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            #page-wh-issues .wh-summary-grid, #page-wh-issues .wh-grid-3, #page-wh-issues .wh-grid-2 { grid-template-columns:1fr; }
+            #page-wh-issues .wh-table-wrap { display:none; }
+            #page-wh-issues .wh-mobile-cards { display:grid; }
+          }
+        </style>
+
+        <div class="wh-head">
+          <div>
+            <h1 style="margin:0 0 4px;font-size:24px">🛠️ รายงานปัญหาคลังสินค้า (WH Issue Report)</h1>
+            <p style="margin:0;color:var(--muted);font-size:14px">แจ้งปัญหาหน้างานคลัง ERP / เว็บ / สต็อก / อุปกรณ์ พร้อมสรุปสถิติและติดตามสถานะแก้ไข</p>
+          </div>
+          <div class="row-actions" style="align-items:center">
+            <span id="whIssueSyncBadge" class="badge green" style="font-size:12px">🔗 เชื่อมต่อระบบ &amp; Google Sheet (WHIssues)</span>
+            <button type="button" class="btn" id="whIssueRefreshBtn">↻ รีเฟรช</button>
+            <button type="button" class="btn primary" id="whIssueToggleFormBtn">+ แจ้งปัญหาใหม่</button>
+          </div>
+        </div>
+
+        <!-- 4 Minimal KPI Summary Cards -->
+        <div class="wh-cards">
+          <div class="wh-card">
+            <div class="wh-card-label"><span>ปัญหาทั้งหมด</span><span>📋</span></div>
+            <div class="wh-card-val" id="whKpiTotal">0</div>
+            <div class="wh-card-sub" id="whKpiTotalSub">กะเช้า 0 · กะดึก 0</div>
+          </div>
+          <div class="wh-card">
+            <div class="wh-card-label"><span>รอแก้ไข / กำลังดำเนินการ</span><span>⏳</span></div>
+            <div class="wh-card-val" id="whKpiOpen" style="color:var(--amber)">0</div>
+            <div class="wh-card-sub" id="whKpiOpenSub">Open 0 · In Progress 0 · Pending 0</div>
+          </div>
+          <div class="wh-card">
+            <div class="wh-card-label"><span>ด่วนมาก (Critical ค้าง)</span><span>🔴</span></div>
+            <div class="wh-card-val" id="whKpiCritical" style="color:var(--red)">0</div>
+            <div class="wh-card-sub">กระทบหน้างาน / ไลน์ผลิตหยุด</div>
+          </div>
+          <div class="wh-card">
+            <div class="wh-card-label"><span>แก้ไขแล้ว &amp; SLA เฉลี่ย</span><span>✅</span></div>
+            <div class="wh-card-val" id="whKpiResolved" style="color:var(--green)">0</div>
+            <div class="wh-card-sub" id="whKpiSlaSub">เวลาแก้ไขเฉลี่ย: —</div>
+          </div>
+        </div>
+
+        <!-- Minimal Summary Breakdown -->
+        <div class="wh-summary-grid">
+          <div class="wh-sum-box">
+            <div class="wh-sum-title"><span>📊 สรุปตามหมวดหมู่หลัก (Top Categories)</span><span class="helper" id="whSumCatNote">ทั้งหมด</span></div>
+            <div id="whSummaryCategories"><div class="helper">ยังไม่มีข้อมูลรายงานปัญหา</div></div>
+          </div>
+          <div class="wh-sum-box">
+            <div class="wh-sum-title"><span>📍 สรุปตามจุดปฏิบัติงาน &amp; ระดับความเร่งด่วน</span><span class="helper" id="whSumZoneNote">—</span></div>
+            <div id="whSummaryZones"><div class="helper">ยังไม่มีข้อมูลรายงานปัญหา</div></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Minimal Report Form -->
+        <div class="wh-form-panel hidden" id="whIssueFormPanel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h2 style="margin:0;font-size:17px">📝 บันทึกรายงานปัญหาใหม่</h2>
+            <button type="button" class="btn" id="whIssueCloseFormBtn" style="padding:5px 11px;font-size:13px">ซ่อนฟอร์ม</button>
+          </div>
+          <form id="whIssueForm">
+            <!-- 1. System & Reporter Info -->
+            <div class="wh-sec-title">1. ข้อมูลพื้นฐานและผู้แจ้ง (System &amp; Reporter Info)</div>
+            <div class="wh-grid-3">
+              <div class="wh-field-grp">
+                <label>Issue ID / Ticket No. (อัตโนมัติ)</label>
+                <input id="whF_issueId" class="field" readonly style="background:#f8fafc;font-weight:700;color:var(--teal)">
+              </div>
+              <div class="wh-field-grp">
+                <label>เวลาส่งข้อมูล (Timestamp อัตโนมัติ)</label>
+                <input id="whF_timestamp" class="field" readonly style="background:#f8fafc;color:var(--muted)">
+              </div>
+              <div class="wh-field-grp">
+                <label>วันที่ / เวลาที่เกิดเหตุ <span style="color:var(--red)">*</span></label>
+                <input id="whF_incidentAt" type="datetime-local" class="field" required>
+              </div>
+              <div class="wh-field-grp">
+                <label>ผู้แจ้งปัญหา (Reporter) <span style="color:var(--red)">*</span></label>
+                <input id="whF_reporter" class="field" list="whReporterSuggestions" placeholder="เลือกหรือพิมพ์ชื่อผู้แจ้ง" required>
+                <datalist id="whReporterSuggestions">
+                  <option value="สาวิตรี"></option>
+                  <option value="นิตยา"></option>
+                  <option value="อุทิศ"></option>
+                  <option value="Nunthakarn"></option>
+                  <option value="Somrudee"></option>
+                </datalist>
+              </div>
+              <div class="wh-field-grp">
+                <label>แผนก / จุดปฏิบัติงาน (Zone/Station) <span style="color:var(--red)">*</span></label>
+                <select id="whF_zone" class="field" required>
+                  <option value="จุดรับเข้า (Inbound)">จุดรับเข้า (Inbound)</option>
+                  <option value="จุดจัดเก็บ (Put-away)">จุดจัดเก็บ (Put-away)</option>
+                  <option value="จุดเบิกจ่าย (Picking)" selected>จุดเบิกจ่าย (Picking)</option>
+                  <option value="จุดแพ็ค/ส่งออก (Outbound)">จุดแพ็ค/ส่งออก (Outbound)</option>
+                  <option value="คลัง H9 (CK032)">คลัง H9 (CK032)</option>
+                  <option value="คลังวัตถุดิบ / ส่วนกลาง WH">คลังวัตถุดิบ / ส่วนกลาง WH</option>
+                </select>
+              </div>
+              <div class="wh-field-grp">
+                <label>กะการทำงาน (Shift) <span style="color:var(--red)">*</span></label>
+                <div class="wh-radio-pills">
+                  <label class="wh-radio-pill"><input type="radio" name="whShift" value="กะเช้า (Day)" checked> ☀️ กะเช้า (Day)</label>
+                  <label class="wh-radio-pill"><input type="radio" name="whShift" value="กะดึก (Night)"> 🌙 กะดึก (Night)</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Issue Categorization -->
+            <div class="wh-sec-title">2. การจัดหมวดหมู่ปัญหา (Issue Categorization)</div>
+            <div class="wh-grid-2">
+              <div class="wh-field-grp">
+                <label>หมวดหมู่หลัก (Main Category) <span style="color:var(--red)">*</span></label>
+                <select id="whF_mainCat" class="field" required>
+                  <option value="">-- เลือกหมวดหมู่หลัก --</option>
+                  <option value="ระบบ ERP (ERP System)">ระบบ ERP (ERP System)</option>
+                  <option value="เว็บ Material / Portal">เว็บ Material / Portal</option>
+                  <option value="ข้อมูล Master Data / BOM">ข้อมูล Master Data / BOM</option>
+                  <option value="สต็อกและคลัง (Inventory &amp; Location)">สต็อกและคลัง (Inventory &amp; Location)</option>
+                  <option value="งานรับเข้า (Inbound)">งานรับเข้า (Inbound)</option>
+                  <option value="งานเบิกจ่าย / งานขาย (Outbound &amp; Sales)">งานเบิกจ่าย / งานขาย (Outbound &amp; Sales)</option>
+                  <option value="อุปกรณ์หน้างาน (Hardware)">อุปกรณ์หน้างาน (Hardware)</option>
+                  <option value="อื่นๆ (Others)">อื่นๆ (Others)</option>
+                </select>
+              </div>
+              <div class="wh-field-grp">
+                <label>หมวดหมู่ย่อย (Sub-Category) <span style="color:var(--red)">*</span></label>
+                <select id="whF_subCat" class="field" required>
+                  <option value="">-- เลือกหมวดหมู่หลักก่อน --</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 3. Reference Data -->
+            <div class="wh-sec-title">3. รายละเอียดอ้างอิง (Reference Data — ไม่บังคับถ้าไม่มี)</div>
+            <div class="wh-grid-3">
+              <div class="wh-field-grp">
+                <label>เลขที่เอกสาร / Lot (Doc No.)</label>
+                <input id="whF_docNo" class="field" placeholder="เช่น PO / SO / DO / ZJDB / Lot">
+              </div>
+              <div class="wh-field-grp">
+                <label>รหัสสินค้า (Item Code / SKU / Part No.)</label>
+                <input id="whF_itemCode" class="field" placeholder="เช่น 1005QT00716 / 75503809AA">
+              </div>
+              <div class="wh-field-grp">
+                <label>จำนวนที่พบปัญหา (Qty)</label>
+                <input id="whF_qty" class="field" placeholder="เช่น ขาด 50 EA / ต่าง 120 PCS">
+              </div>
+            </div>
+            <div class="wh-grid-2 hidden" id="whLocationRefWrap" style="margin-top:10px">
+              <div class="wh-field-grp">
+                <label>Location ต้นทาง (From Location)</label>
+                <input id="whF_fromLoc" class="field" placeholder="เช่น CC-01-05B / Public area">
+              </div>
+              <div class="wh-field-grp">
+                <label>Location ปลายทาง (To Location)</label>
+                <input id="whF_toLoc" class="field" placeholder="เช่น CK032 / H9-L2-13">
+              </div>
+            </div>
+
+            <!-- 4. Description & Evidence -->
+            <div class="wh-sec-title">4. คำอธิบายและหลักฐาน (Description &amp; Evidence)</div>
+            <div class="wh-field-grp" style="margin-bottom:10px">
+              <label>ระดับความเร่งด่วน (Severity / Priority) <span style="color:var(--red)">*</span></label>
+              <div class="wh-radio-pills">
+                <label class="wh-radio-pill crit"><input type="radio" name="whPriority" value="Critical"> 🔴 ด่วนมาก (Critical) — ทำงานต่อไม่ได้ / รถรอ / ไลน์หยุด</label>
+                <label class="wh-radio-pill med"><input type="radio" name="whPriority" value="Medium" checked> 🟡 ปานกลาง (Medium) — แก้ขัดไปก่อนได้</label>
+                <label class="wh-radio-pill"><input type="radio" name="whPriority" value="Low"> 🟢 ทั่วไป (Low) — แจ้งแก้ไขภายหลัง</label>
+              </div>
+            </div>
+            <div class="wh-field-grp" style="margin-bottom:10px">
+              <label>รายละเอียดปัญหา (Description) <span style="color:var(--red)">*</span></label>
+              <textarea id="whF_desc" class="field" rows="3" placeholder="อธิบายสั้นๆ ว่าทำขั้นตอนไหนอยู่ แล้วเจอ Error หรือปัญหาอะไร..." required style="resize:vertical"></textarea>
+            </div>
+            <div class="wh-field-grp">
+              <label>แนบรูปภาพ / วิดีโอ (รองรับเปิดกล้องมือถือถ่ายทันที)</label>
+              <div class="wh-attach-drop">
+                <span class="helper">ถ่ายรูปหน้าจอ Error, ป้าย Tag สินค้า หรือวิดีโอสั้นๆ (สูงสุด 4 ไฟล์)</span>
+                <input id="whF_files" type="file" accept="image/*,video/*" capture="environment" multiple style="max-width:250px;font-size:13px">
+              </div>
+              <div id="whAttachPreviews" class="wh-attach-previews"></div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+              <button type="button" class="btn" id="whIssueResetFormBtn">ล้างค่า</button>
+              <button type="submit" class="btn primary" id="whIssueSubmitBtn">📤 ส่งรายงานปัญหา</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 5. Status Tracking Table & Dashboard -->
+        <div class="panel">
+          <div class="wh-filter-row">
+            <div class="wh-pills" id="whStatusPills">
+              <button type="button" class="safety-pill active" data-wh-status="ALL">ทั้งหมด</button>
+              <button type="button" class="safety-pill" data-wh-status="Open">🟡 รอดำเนินการ (Open)</button>
+              <button type="button" class="safety-pill" data-wh-status="In Progress">🔵 กำลังแก้ไข</button>
+              <button type="button" class="safety-pill" data-wh-status="Pending">🟠 รอข้อมูลเพิ่ม</button>
+              <button type="button" class="safety-pill" data-wh-status="Resolved">✅ แก้ไขแล้ว</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <select id="whFilterPriority" class="field" style="min-height:36px;padding:6px 10px;font-size:13.5px">
+                <option value="">ทุกระดับความเร่งด่วน</option>
+                <option value="Critical">🔴 ด่วนมาก (Critical)</option>
+                <option value="Medium">🟡 ปานกลาง (Medium)</option>
+                <option value="Low">🟢 ทั่วไป (Low)</option>
+              </select>
+              <input id="whFilterSearch" class="field" type="search" placeholder="ค้นหา Ticket, รหัสสินค้า, เอกสาร, ผู้แจ้ง..." style="min-width:230px;min-height:36px;padding:6px 11px;font-size:13.5px">
+            </div>
+          </div>
+
+          <div class="table-wrap wh-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticket ID / เวลา</th>
+                  <th>ผู้แจ้ง / จุดงาน / กะ</th>
+                  <th>หมวดหมู่ปัญหา</th>
+                  <th>อ้างอิง (Doc / Part / Qty)</th>
+                  <th>ความเร่งด่วน</th>
+                  <th>รายละเอียด &amp; หลักฐาน</th>
+                  <th>สถานะ &amp; การแก้ไข (Admin)</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="whIssueTableBody">
+                <tr><td colspan="8" class="empty">กำลังโหลดรายการ...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="wh-mobile-cards" id="whIssueMobileList"></div>
+        </div>
+      </section>
+
+      <!-- Modal: Admin / Supervisor Update Issue Status -->
+      <div class="modal-backdrop" id="whIssueEditModal" aria-hidden="true">
+        <div class="modal" style="max-width:520px">
+          <h2 id="whEditModalTitle">🛠️ อัปเดตสถานะปัญหา</h2>
+          <p id="whEditModalSub" style="margin-bottom:12px">—</p>
+          <form id="whEditModalForm">
+            <input type="hidden" id="whEdit_issueId">
+            <div style="display:grid;gap:11px">
+              <div class="wh-field-grp" style="display:flex;flex-direction:column;gap:5px">
+                <label style="font-size:13px;font-weight:650">สถานะ (Status)</label>
+                <select id="whEdit_status" class="field">
+                  <option value="Open">รอดำเนินการ (Open)</option>
+                  <option value="In Progress">กำลังแก้ไข (In Progress)</option>
+                  <option value="Pending">รอข้อมูลเพิ่มเติม (Pending)</option>
+                  <option value="Resolved">แก้ไขแล้ว (Resolved)</option>
+                </select>
+              </div>
+              <div class="wh-field-grp" style="display:flex;flex-direction:column;gap:5px">
+                <label style="font-size:13px;font-weight:650">ผู้รับผิดชอบ (Assigned To)</label>
+                <input id="whEdit_assignedTo" class="field" list="whAssigneeList" placeholder="เช่น IT Support / Somrudee / หัวหน้างาน WH">
+                <datalist id="whAssigneeList">
+                  <option value="IT Support"></option>
+                  <option value="Somrudee"></option>
+                  <option value="Nunthakarn"></option>
+                  <option value="หัวหน้างาน WH"></option>
+                </datalist>
+              </div>
+              <div class="wh-field-grp" style="display:flex;flex-direction:column;gap:5px">
+                <label style="font-size:13px;font-weight:650">สาเหตุที่แท้จริง (Root Cause)</label>
+                <textarea id="whEdit_rootCause" class="field" rows="3" placeholder="สรุปสั้นๆ หลังแก้เสร็จ (เช่น User กดผิดขั้นตอน, Database ค้าง, Master Data ผิด)"></textarea>
+              </div>
+              <div id="whEdit_resolvedNote" class="helper"></div>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn" id="whEditCancelBtn">ยกเลิก</button>
+              <button type="submit" class="btn primary">💾 บันทึกการอัปเดต</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal: Attachment Lightbox -->
+      <div class="modal-backdrop" id="whMediaModal" aria-hidden="true">
+        <div class="modal" style="max-width:760px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h2 id="whMediaTitle" style="margin:0;font-size:17px">📎 หลักฐานประกอบ</h2>
+            <button type="button" class="btn" id="whMediaCloseBtn" style="padding:5px 11px">ปิด</button>
+          </div>
+          <div id="whMediaBody" style="max-height:72vh;overflow:auto;display:grid;gap:10px;justify-items:center"></div>
+        </div>
+      </div>
+
       <section class="page" id="page-lot">
         <div class="title-row" style="align-items:flex-start;margin-bottom:14px">
           <div>
@@ -6255,12 +6583,13 @@
     if(page==='picking'&&typeof renderPickingPage==='function'){renderPickingPage();window.pickRefresh?.(true);}
     if((page==='part-requisition'||page==='part-issue')&&typeof renderPartRequisitionPage==='function')renderPartRequisitionPage();
     if(page==='h9-replenish'&&typeof renderH9ReplenishPage==='function')renderH9ReplenishPage();
+    if(page==='wh-issues'&&typeof renderWhIssuesPage==='function')renderWhIssuesPage();
     if(page==='users')renderUsersPage();
     if(page==='imports')renderImports();
     updateStockHScroll();
     updateSafetyHScroll();
   }
-  function updatePageTitle(){const labels={overview:'ภาพรวม',compare:'จำลองแผนผลิต',orders:'วิเคราะห์รุ่นที่ขึ้นได้ (ไม่รวมคลัง H9)','po-tracking':'ติดตาม Order ผลิต (Direct Transfer / Report / QC / Barcode)',picking:'จัดออร์เดอร์ (ใบเบิก ZJDB + โลเคชั่น)','part-requisition':'การเบิก Part & รายการเบิก','part-issue':'รายการเบิก Part รอจ่าย (Warehouse)','h9-replenish':'เติมสต็อค H9 (ย้ายเข้าคลัง CK032)',stock:'คลังทั้งหมด',safety:'Safety stock',imports:'นำเข้าข้อมูล',settings:'ตั้งค่า',lot:'รายละเอียด Lot',users:'จัดการสมาชิกและอนุมัติ'};el('pageTitle').textContent=labels[activePage]||''}
+  function updatePageTitle(){const labels={overview:'ภาพรวม',compare:'จำลองแผนผลิต',orders:'วิเคราะห์รุ่นที่ขึ้นได้ (ไม่รวมคลัง H9)','po-tracking':'ติดตาม Order ผลิต (Direct Transfer / Report / QC / Barcode)',picking:'จัดออร์เดอร์ (ใบเบิก ZJDB + โลเคชั่น)','part-requisition':'การเบิก Part & รายการเบิก','part-issue':'รายการเบิก Part รอจ่าย (Warehouse)','h9-replenish':'เติมสต็อค H9 (ย้ายเข้าคลัง CK032)','wh-issues':'รายงานปัญหาคลังสินค้า (WH Issue Report)',stock:'คลังทั้งหมด',safety:'Safety stock',imports:'นำเข้าข้อมูล',settings:'ตั้งค่า',lot:'รายละเอียด Lot',users:'จัดการสมาชิกและอนุมัติ'};el('pageTitle').textContent=labels[activePage]||''}
   let currentLotMaterial='',lotReturnPage='stock',currentLotWarehouse='';
   function openLotDetailPage(materialCode,warehouse='',fromPage=activePage){if(!materialCode)return;if(fromPage!=='lot')lotReturnPage=fromPage;currentLotMaterial=String(materialCode).trim();currentLotWarehouse=String(warehouse||'').trim();renderLotDetailPage(currentLotMaterial,currentLotWarehouse);goto('lot');window.scrollTo({top:0,behavior:'smooth'})}
   window.openLotDetailPage = openLotDetailPage;
@@ -12337,7 +12666,7 @@
       if (u?.role === 'requester') {
         btn.classList.toggle('hidden', p !== 'part-requisition' && p !== 'picking');
       } else if (u?.role === 'warehouse') {
-        btn.classList.toggle('hidden', p !== 'part-issue' && p !== 'h9-replenish' && p !== 'stock' && p !== 'picking');
+        btn.classList.toggle('hidden', p !== 'part-issue' && p !== 'h9-replenish' && p !== 'stock' && p !== 'picking' && p !== 'wh-issues');
       } else if (p === 'h9-replenish') {
         btn.classList.toggle('hidden', !isAdmin);
       } else if (p === 'users') {
@@ -19003,6 +19332,426 @@
   }
   window.applyH9RepDeepLink = applyH9RepDeepLink;
   window.addEventListener('hashchange', () => { applyH9RepDeepLink(); });
+
+  // ================= WH ISSUE REPORT MODULE =================
+  (function initWhIssuesModule(){
+    const WH_SUBCATS = {
+      'ระบบ ERP (ERP System)': ['ระบบล่ม / เข้าไม่ได้', 'ระบบค้าง / โหลดช้า', 'Error หน้าจอ', 'บันทึก / อนุมัติเอกสารไม่ได้', 'Session เด้งออก'],
+      'เว็บ Material / Portal': ['เว็บเข้าไม่ได้ / ค้าง', 'ข้อมูลไม่อัปเดต', 'ค้นหา Part / Order ไม่เจอ', 'ส่งคำขอ / Transfer ไม่ไป'],
+      'ข้อมูล Master Data / BOM': ['งานไม่มีใน BOM', 'รหัสสินค้า / Spec ผิด', 'หน่วยนับ (Unit) ผิด', 'Location หลักไม่ตรง'],
+      'สต็อกและคลัง (Inventory & Location)': ['ย้าย Location ไม่ได้', 'คลังผิด (Warehouse ไม่ตรง)', 'ยอดในระบบไม่ตรงกับของจริง', 'สต็อกติดลบ / ไม่พอ', 'หาของหน้างานไม่เจอ'],
+      'งานรับเข้า (Inbound)': ['PO ไม่ขึ้นในระบบ', 'รับเกิน / รับขาด', 'เอกสารไม่ตรงกับสินค้า', 'ติด Lot / Inspection'],
+      'งานเบิกจ่าย / งานขาย (Outbound & Sales)': ['SO / DO / ใบเบิกไม่ออก', 'ตัดสต็อกไม่ได้', 'จัดของผิดรายการ / ผิดจำนวน', 'รถจอดรอ / ส่งออกล่าช้า'],
+      'อุปกรณ์หน้างาน (Hardware)': ['เครื่องสแกนบาร์โค้ดพัง / ไม่อ่าน', 'ปริ้นเตอร์ไม่ออก / สติกเกอร์เพี้ยน', 'Wi-Fi / อินเทอร์เน็ตหลุด', 'คอมพิวเตอร์ / แท็บเล็ตมีปัญหา'],
+      'อื่นๆ (Others)': ['ปัญหาทั่วไป / ประสานงาน', 'ข้อเสนอแนะปรับปรุง']
+    };
+    let whIssues = Array.isArray(window.WH_ISSUES_SEED?.items) ? structuredClone(window.WH_ISSUES_SEED.items) : [];
+    let whStatusFilter = 'ALL';
+    let whPendingAttachments = [];
+
+    function whFmtDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString('th-TH', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    }
+    function whCalcSla(item) {
+      if (item.status !== 'Resolved' || !item.resolvedAt) return '';
+      const startMs = Date.parse(item.createdAt || item.incidentAt || '');
+      const endMs = Date.parse(item.resolvedAt || '');
+      if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs < startMs) return '';
+      const mins = Math.round((endMs - startMs) / 60000);
+      if (mins < 60) return `${mins} นาที`;
+      const h = Math.floor(mins / 60), m = mins % 60;
+      return m ? `${h} ชม. ${m} นาที` : `${h} ชม.`;
+    }
+    function whNextPreviewId() {
+      const now = new Date();
+      const ym = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const prefix = `WH-${ym}-`;
+      let maxSeq = 0;
+      whIssues.forEach(it => {
+        const m = String(it.issueId || '').match(new RegExp(`^${prefix}(\\d+)$`));
+        if (m) maxSeq = Math.max(maxSeq, Number(m[1]) || 0);
+      });
+      return `${prefix}${String(maxSeq + 1).padStart(3, '0')}`;
+    }
+    function whToLocalInput(d = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+    function whUpdateSubCats() {
+      const mainSel = el('whF_mainCat');
+      const subSel = el('whF_subCat');
+      if (!mainSel || !subSel) return;
+      const mainVal = mainSel.value;
+      const opts = WH_SUBCATS[mainVal] || [];
+      subSel.innerHTML = opts.length
+        ? opts.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('')
+        : '<option value="">-- เลือกหมวดหมู่หลักก่อน --</option>';
+      const showLoc = mainVal.includes('Inventory & Location') || mainVal.includes('สต็อกและคลัง');
+      el('whLocationRefWrap')?.classList.toggle('hidden', !showLoc);
+    }
+    function whInitFormDefaults() {
+      if (el('whF_issueId')) el('whF_issueId').value = whNextPreviewId();
+      if (el('whF_timestamp')) el('whF_timestamp').value = whFmtDate(new Date().toISOString());
+      if (el('whF_incidentAt')) el('whF_incidentAt').value = whToLocalInput(new Date());
+      const u = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+      if (el('whF_reporter') && !el('whF_reporter').value) {
+        el('whF_reporter').value = u?.name || u?.username || '';
+      }
+      whUpdateSubCats();
+    }
+    async function whCompressFile(file) {
+      if (file.type.startsWith('image/')) {
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 960;
+              let w = img.width, h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
+                else { w = Math.round(w * maxSide / h); h = maxSide; }
+              }
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve({ name: file.name, type: 'image/jpeg', dataUrl: c.toDataURL('image/jpeg', 0.72) });
+            };
+            img.onerror = () => resolve({ name: file.name, type: file.type, dataUrl: String(reader.result || '') });
+            img.src = String(reader.result || '');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      if (file.size <= 1.5 * 1024 * 1024) {
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve({ name: file.name, type: file.type || 'video/mp4', dataUrl: String(reader.result || '') });
+          reader.readAsDataURL(file);
+        });
+      }
+      return { name: `${file.name} (${(file.size / 1048576).toFixed(1)} MB — ใหญ่เกินแนบ)`, type: 'note', dataUrl: '' };
+    }
+    function whRenderAttachmentPreviews() {
+      const host = el('whAttachPreviews');
+      if (!host) return;
+      host.innerHTML = whPendingAttachments.map((a, idx) => `
+        <div class="wh-thumb" title="${esc(a.name)}">
+          ${a.type.startsWith('image/') && a.dataUrl ? `<img src="${a.dataUrl}" alt="">`
+            : a.type.startsWith('video/') && a.dataUrl ? `<video src="${a.dataUrl}" muted></video>`
+            : `<span style="font-size:11px;padding:4px;text-align:center">${esc(a.name.slice(0,18))}</span>`}
+          <button type="button" class="wh-thumb-del" data-idx="${idx}">✕</button>
+        </div>
+      `).join('');
+    }
+    async function whFetchIssues() {
+      try {
+        const base = typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null;
+        if (base) {
+          const resp = await fetch(`${base}/wh-issues`, { cache: 'no-store' });
+          const data = await resp.json().catch(() => null);
+          if (data?.ok && Array.isArray(data.items)) {
+            whIssues = data.items;
+            localStorage.setItem('whIssuesCache', JSON.stringify(whIssues));
+            if (el('whIssueSyncBadge')) el('whIssueSyncBadge').textContent = '🟢 เชื่อมต่อ Helper & Google Sheet (WHIssues)';
+            renderWhIssuesDashboard();
+            return;
+          }
+        }
+      } catch (_) {}
+      try {
+        const cached = JSON.parse(localStorage.getItem('whIssuesCache') || '[]');
+        if (Array.isArray(cached) && cached.length && !whIssues.length) whIssues = cached;
+      } catch (_) {}
+      renderWhIssuesDashboard();
+    }
+    async function whPostIssue(payload) {
+      const base = typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null;
+      if (!base) throw new Error('ไม่พบเครื่องแม่ Helper (49371) — กรุณาเชื่อมต่อ LAN เดียวกับเครื่องแม่');
+      const resp = await fetch(`${base}/wh-issues`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data?.ok) throw new Error(data?.message || 'บันทึกไม่สำเร็จ');
+      whIssues = data.items || whIssues;
+      localStorage.setItem('whIssuesCache', JSON.stringify(whIssues));
+      return data;
+    }
+    function renderWhIssuesDashboard() {
+      const list = whIssues.filter(r => !r.deleted);
+      const total = list.length;
+      const dayCnt = list.filter(r => String(r.shift || '').includes('เช้า') || r.shift === 'Day').length;
+      const nightCnt = total - dayCnt;
+      const openCnt = list.filter(r => r.status === 'Open').length;
+      const progCnt = list.filter(r => r.status === 'In Progress').length;
+      const pendCnt = list.filter(r => r.status === 'Pending').length;
+      const activeCnt = openCnt + progCnt + pendCnt;
+      const critOpen = list.filter(r => r.priority === 'Critical' && r.status !== 'Resolved').length;
+      const resolved = list.filter(r => r.status === 'Resolved');
+      const slas = resolved.map(r => {
+        const s = Date.parse(r.createdAt || r.incidentAt || ''), e = Date.parse(r.resolvedAt || '');
+        return (Number.isFinite(s) && Number.isFinite(e) && e >= s) ? (e - s) / 60000 : null;
+      }).filter(v => v !== null);
+      const avgMin = slas.length ? Math.round(slas.reduce((a, b) => a + b, 0) / slas.length) : null;
+      const avgTxt = avgMin === null ? '—' : (avgMin < 60 ? `${avgMin} นาที` : `${Math.floor(avgMin/60)} ชม. ${avgMin%60} นาที`);
+
+      if (el('whKpiTotal')) el('whKpiTotal').textContent = String(total);
+      if (el('whKpiTotalSub')) el('whKpiTotalSub').textContent = `กะเช้า ${dayCnt} · กะดึก ${nightCnt}`;
+      if (el('whKpiOpen')) el('whKpiOpen').textContent = String(activeCnt);
+      if (el('whKpiOpenSub')) el('whKpiOpenSub').textContent = `Open ${openCnt} · กำลังแก้ ${progCnt} · รอข้อมูล ${pendCnt}`;
+      if (el('whKpiCritical')) el('whKpiCritical').textContent = String(critOpen);
+      if (el('whKpiResolved')) el('whKpiResolved').textContent = String(resolved.length);
+      if (el('whKpiSlaSub')) el('whKpiSlaSub').textContent = `เวลาแก้ไขเฉลี่ย: ${avgTxt}`;
+
+      const badge = el('sidebarWhIssuesOpenBadge');
+      if (badge) {
+        badge.textContent = String(activeCnt);
+        badge.classList.toggle('hidden', activeCnt === 0);
+      }
+
+      // Summary Bars
+      const renderBars = (hostId, countsObj, color = 'var(--teal)') => {
+        const host = el(hostId);
+        if (!host) return;
+        const entries = Object.entries(countsObj).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        if (!entries.length) { host.innerHTML = '<div class="helper">ยังไม่มีข้อมูลรายงานปัญหา</div>'; return; }
+        const max = entries[0][1] || 1;
+        host.innerHTML = entries.map(([k, v]) => `
+          <div class="wh-bar-row">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(k)}">${esc(k)}</span>
+            <div class="wh-bar-track"><div class="wh-bar-fill" style="width:${Math.round((v / max) * 100)}%;background:${color}"></div></div>
+            <span style="text-align:right;font-weight:700">${v}</span>
+          </div>
+        `).join('');
+      };
+      const catCounts = {}, zoneCounts = {};
+      list.forEach(r => {
+        const c = r.mainCategory || 'อื่นๆ'; catCounts[c] = (catCounts[c] || 0) + 1;
+        const z = r.zone || 'ไม่ระบุ'; zoneCounts[z] = (zoneCounts[z] || 0) + 1;
+      });
+      renderBars('whSummaryCategories', catCounts, '#087e78');
+      renderBars('whSummaryZones', zoneCounts, '#3b82f6');
+      if (el('whSumZoneNote')) {
+        const cAll = list.filter(r => r.priority === 'Critical').length;
+        const mAll = list.filter(r => r.priority === 'Medium').length;
+        const lAll = list.filter(r => r.priority === 'Low').length;
+        el('whSumZoneNote').textContent = `🔴 ${cAll} · 🟡 ${mAll} · 🟢 ${lAll}`;
+      }
+
+      // Filter Table
+      const q = String(el('whFilterSearch')?.value || '').trim().toLowerCase();
+      const prioF = String(el('whFilterPriority')?.value || '');
+      const filtered = list.filter(r => {
+        if (whStatusFilter !== 'ALL' && r.status !== whStatusFilter) return false;
+        if (prioF && r.priority !== prioF) return false;
+        if (q) {
+          const hay = [r.issueId, r.reporter, r.zone, r.mainCategory, r.subCategory, r.docNo, r.itemCode, r.description, r.assignedTo, r.rootCause].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const prioBadge = p => p === 'Critical' ? '<span class="badge red">🔴 Critical</span>' : (p === 'Medium' ? '<span class="badge amber">🟡 Medium</span>' : '<span class="badge green">🟢 Low</span>');
+      const statusBadge = s => s === 'Resolved' ? '<span class="badge green">✅ Resolved</span>'
+        : s === 'In Progress' ? '<span class="badge purple">🔵 In Progress</span>'
+        : s === 'Pending' ? '<span class="badge amber">🟠 Pending</span>'
+        : '<span class="badge gray">🟡 Open</span>';
+
+      const tbody = el('whIssueTableBody');
+      if (tbody) {
+        tbody.innerHTML = filtered.length ? filtered.map(r => {
+          const atts = Array.isArray(r.attachments) ? r.attachments.filter(a => a.dataUrl) : [];
+          const sla = whCalcSla(r);
+          return `
+            <tr>
+              <td><div class="code">${esc(r.issueId)}</div><div class="sub">เกิดเหตุ: ${esc(whFmtDate(r.incidentAt))}</div><div class="sub">แจ้ง: ${esc(whFmtDate(r.createdAt))}</div></td>
+              <td><b>${esc(r.reporter || '—')}</b><div class="sub">${esc(r.zone || '—')}</div><div class="sub">${esc(r.shift || '')}</div></td>
+              <td><b>${esc(r.mainCategory || '—')}</b><div class="sub">${esc(r.subCategory || '—')}</div></td>
+              <td style="white-space:normal;max-width:190px">
+                ${r.docNo ? `<div>Doc: <b>${esc(r.docNo)}</b></div>` : ''}
+                ${r.itemCode ? `<div>Part: <b>${esc(r.itemCode)}</b></div>` : ''}
+                ${(r.fromLocation || r.toLocation) ? `<div class="sub">${esc(r.fromLocation || '—')} ➔ ${esc(r.toLocation || '—')}</div>` : ''}
+                ${r.qty ? `<div class="sub">Qty: ${esc(r.qty)}</div>` : (!r.docNo && !r.itemCode ? '<span class="helper">—</span>' : '')}
+              </td>
+              <td>${prioBadge(r.priority)}</td>
+              <td style="white-space:normal;min-width:210px;max-width:280px">
+                <div>${esc(r.description || '—')}</div>
+                ${atts.length ? `<button type="button" class="btn soft wh-view-media" data-id="${esc(r.issueId)}" style="margin-top:6px;padding:3px 9px;font-size:12px">📎 ดูหลักฐาน (${atts.length})</button>` : ''}
+              </td>
+              <td style="white-space:normal;min-width:190px">
+                ${statusBadge(r.status)}
+                ${r.assignedTo ? `<div class="sub">ผู้รับผิดชอบ: <b>${esc(r.assignedTo)}</b></div>` : ''}
+                ${r.rootCause ? `<div class="sub">สาเหตุ: ${esc(r.rootCause)}</div>` : ''}
+                ${r.resolvedAt ? `<div class="sub" style="color:var(--green)">เสร็จ: ${esc(whFmtDate(r.resolvedAt))}${sla ? ` (${sla})` : ''}</div>` : ''}
+              </td>
+              <td><button type="button" class="btn wh-edit-btn" data-id="${esc(r.issueId)}" style="padding:6px 10px;font-size:12.5px">อัปเดตสถานะ</button></td>
+            </tr>`;
+        }).join('') : '<tr><td colspan="8" class="empty"><b>ไม่พบรายการปัญหา</b>ลองเปลี่ยนตัวกรองหรือกด "+ แจ้งปัญหาใหม่"</td></tr>';
+      }
+
+      const mHost = el('whIssueMobileList');
+      if (mHost) {
+        mHost.innerHTML = filtered.length ? filtered.map(r => {
+          const atts = Array.isArray(r.attachments) ? r.attachments.filter(a => a.dataUrl) : [];
+          return `
+            <div class="wh-m-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                <span class="code">${esc(r.issueId)}</span>${statusBadge(r.status)}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${prioBadge(r.priority)} <span class="badge gray">${esc(r.zone || '—')}</span></div>
+              <div style="font-weight:700;font-size:14px">${esc(r.mainCategory)} · ${esc(r.subCategory)}</div>
+              <div style="font-size:13.5px;margin:5px 0">${esc(r.description)}</div>
+              <div class="sub">แจ้งโดย ${esc(r.reporter)} (${esc(r.shift)}) · ${esc(whFmtDate(r.incidentAt))}</div>
+              ${(r.docNo || r.itemCode) ? `<div class="sub">อ้างอิง: ${esc(r.docNo || '')} ${esc(r.itemCode || '')} ${esc(r.qty || '')}</div>` : ''}
+              ${r.rootCause ? `<div class="sub">สาเหตุ: ${esc(r.rootCause)}</div>` : ''}
+              <div style="display:flex;gap:8px;margin-top:8px">
+                ${atts.length ? `<button type="button" class="btn soft wh-view-media" data-id="${esc(r.issueId)}" style="padding:5px 10px;font-size:12.5px">📎 หลักฐาน (${atts.length})</button>` : ''}
+                <button type="button" class="btn wh-edit-btn" data-id="${esc(r.issueId)}" style="padding:5px 10px;font-size:12.5px;margin-left:auto">อัปเดตสถานะ</button>
+              </div>
+            </div>`;
+        }).join('') : '<div class="empty">ไม่พบรายการปัญหา</div>';
+      }
+    }
+
+    function bindWhEvents() {
+      el('whIssueToggleFormBtn')?.addEventListener('click', () => {
+        const panel = el('whIssueFormPanel');
+        const willShow = panel?.classList.contains('hidden');
+        panel?.classList.toggle('hidden');
+        if (willShow) whInitFormDefaults();
+      });
+      el('whIssueCloseFormBtn')?.addEventListener('click', () => el('whIssueFormPanel')?.classList.add('hidden'));
+      el('whIssueRefreshBtn')?.addEventListener('click', () => { whFetchIssues(); toast('รีเฟรชรายการปัญหาแล้ว'); });
+      el('whF_mainCat')?.addEventListener('change', whUpdateSubCats);
+      el('whF_files')?.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []).slice(0, 4);
+        for (const f of files) {
+          if (whPendingAttachments.length >= 4) break;
+          whPendingAttachments.push(await whCompressFile(f));
+        }
+        whRenderAttachmentPreviews();
+        e.target.value = '';
+      });
+      el('whAttachPreviews')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.wh-thumb-del');
+        if (!btn) return;
+        whPendingAttachments.splice(Number(btn.dataset.idx), 1);
+        whRenderAttachmentPreviews();
+      });
+      el('whIssueResetFormBtn')?.addEventListener('click', () => {
+        el('whIssueForm')?.reset();
+        whPendingAttachments = [];
+        whRenderAttachmentPreviews();
+        whInitFormDefaults();
+      });
+      el('whIssueForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = el('whIssueSubmitBtn');
+        if (btn) btn.disabled = true;
+        try {
+          const shift = document.querySelector('input[name="whShift"]:checked')?.value || 'กะเช้า (Day)';
+          const priority = document.querySelector('input[name="whPriority"]:checked')?.value || 'Medium';
+          const record = {
+            createdAt: new Date().toISOString(),
+            incidentAt: el('whF_incidentAt')?.value ? new Date(el('whF_incidentAt').value).toISOString() : new Date().toISOString(),
+            reporter: el('whF_reporter')?.value.trim(),
+            zone: el('whF_zone')?.value,
+            shift,
+            mainCategory: el('whF_mainCat')?.value,
+            subCategory: el('whF_subCat')?.value,
+            docNo: el('whF_docNo')?.value.trim(),
+            itemCode: el('whF_itemCode')?.value.trim(),
+            fromLocation: el('whF_fromLoc')?.value.trim(),
+            toLocation: el('whF_toLoc')?.value.trim(),
+            qty: el('whF_qty')?.value.trim(),
+            priority,
+            description: el('whF_desc')?.value.trim(),
+            attachments: whPendingAttachments.slice(),
+            status: 'Open'
+          };
+          const res = await whPostIssue({ record });
+          toast(`✅ บันทึกปัญหา ${res.createdId || ''} เรียบร้อยแล้ว`);
+          el('whIssueForm')?.reset();
+          whPendingAttachments = [];
+          whRenderAttachmentPreviews();
+          el('whIssueFormPanel')?.classList.add('hidden');
+          renderWhIssuesDashboard();
+        } catch (err) {
+          toast(`⚠️ ${err.message}`);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      });
+      el('whStatusPills')?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-wh-status]');
+        if (!b) return;
+        whStatusFilter = b.dataset.whStatus;
+        el('whStatusPills')?.querySelectorAll('[data-wh-status]').forEach(x => x.classList.toggle('active', x === b));
+        renderWhIssuesDashboard();
+      });
+      el('whFilterPriority')?.addEventListener('change', renderWhIssuesDashboard);
+      el('whFilterSearch')?.addEventListener('input', renderWhIssuesDashboard);
+
+      document.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('.wh-edit-btn');
+        if (editBtn) {
+          const item = whIssues.find(x => x.issueId === editBtn.dataset.id);
+          if (!item) return;
+          el('whEdit_issueId').value = item.issueId;
+          el('whEditModalTitle').textContent = `🛠️ อัปเดตสถานะ ${item.issueId}`;
+          el('whEditModalSub').textContent = `${item.mainCategory} (${item.subCategory}) · แจ้งโดย ${item.reporter}`;
+          el('whEdit_status').value = item.status || 'Open';
+          el('whEdit_assignedTo').value = item.assignedTo || '';
+          el('whEdit_rootCause').value = item.rootCause || '';
+          el('whEdit_resolvedNote').textContent = item.resolvedAt ? `แก้ไขเสร็จเมื่อ: ${whFmtDate(item.resolvedAt)}` : 'เมื่อเปลี่ยนเป็น "แก้ไขแล้ว (Resolved)" ระบบจะบันทึกเวลาเสร็จให้อัตโนมัติ';
+          el('whIssueEditModal')?.classList.add('show');
+        }
+        const mediaBtn = e.target.closest('.wh-view-media');
+        if (mediaBtn) {
+          const item = whIssues.find(x => x.issueId === mediaBtn.dataset.id);
+          if (!item) return;
+          el('whMediaTitle').textContent = `📎 หลักฐาน ${item.issueId}`;
+          const atts = (item.attachments || []).filter(a => a.dataUrl);
+          el('whMediaBody').innerHTML = atts.map(a => a.type.startsWith('video/')
+            ? `<video src="${a.dataUrl}" controls style="max-width:100%;border-radius:8px"></video>`
+            : `<img src="${a.dataUrl}" style="max-width:100%;border-radius:8px;border:1px solid var(--line)" alt="">`
+          ).join('') || '<div class="helper">ไม่มีไฟล์แนบ</div>';
+          el('whMediaModal')?.classList.add('show');
+        }
+      });
+      el('whEditCancelBtn')?.addEventListener('click', () => el('whIssueEditModal')?.classList.remove('show'));
+      el('whMediaCloseBtn')?.addEventListener('click', () => el('whMediaModal')?.classList.remove('show'));
+      el('whEditModalForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await whPostIssue({
+            action: 'updateStatus',
+            issueId: el('whEdit_issueId').value,
+            status: el('whEdit_status').value,
+            assignedTo: el('whEdit_assignedTo').value.trim(),
+            rootCause: el('whEdit_rootCause').value.trim()
+          });
+          el('whIssueEditModal')?.classList.remove('show');
+          renderWhIssuesDashboard();
+          toast('✅ อัปเดตสถานะปัญหาเรียบร้อยแล้ว');
+        } catch (err) {
+          toast(`⚠️ ${err.message}`);
+        }
+      });
+    }
+
+    bindWhEvents();
+    window.renderWhIssuesPage = () => {
+      whInitFormDefaults();
+      renderWhIssuesDashboard();
+      whFetchIssues();
+    };
+  })();
 
   window.loadData = loadData;
   window.fetchLatestSharedSeeds = fetchLatestSharedSeeds;
