@@ -6611,7 +6611,7 @@
     if((page==='part-requisition'||page==='part-issue')&&typeof renderPartRequisitionPage==='function')renderPartRequisitionPage();
     if(page==='h9-replenish'&&typeof renderH9ReplenishPage==='function')renderH9ReplenishPage();
     if(page==='wh-issues'&&typeof renderWhIssuesPage==='function')renderWhIssuesPage();
-    if(page==='users')renderUsersPage();
+    if(page==='users'){renderUsersPage();if(typeof syncMembersFromGoogleSheet==='function')syncMembersFromGoogleSheet();}
     if(page==='imports')renderImports();
     updateStockHScroll();
     updateSafetyHScroll();
@@ -12636,6 +12636,16 @@
         body: new URLSearchParams({ action: 'member_register', user: JSON.stringify(newUser) }).toString()
       }).catch(() => {});
     }
+    (async () => {
+      try {
+        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+        await fetchWithTimeout(`${base}/member-register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user: newUser })
+        }, 6000);
+      } catch (_) {}
+    })();
 
     uInput.value = ''; nameInput.value = ''; pInput.value = ''; cpInput.value = '';
     switchAuthTab('login');
@@ -12882,18 +12892,16 @@
   async function syncMembersFromGoogleSheet() {
     try {
       let res = null;
-      if (isPartReqSharedApiConfigured()) {
+      try {
+        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+        const hResp = await fetchWithTimeout(`${base}/members`, { cache: 'no-store' }, 5000);
+        if (hResp.ok) res = await hResp.json();
+      } catch (_) {}
+      if ((!res?.ok || !Array.isArray(res.users) || !res.users.length) && isPartReqSharedApiConfigured()) {
         try {
           const token = await ensurePartReqSharedApiSession().catch(() => '');
           res = await postPartReqSharedApiForm({ action: 'members_list', token });
         } catch (_) { res = null; }
-      }
-      if (!res?.ok || !Array.isArray(res.users) || !res.users.length) {
-        try {
-          const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
-          const hResp = await fetchWithTimeout(`${base}/members`, { cache: 'no-store' }, 5000);
-          if (hResp.ok) res = await hResp.json();
-        } catch (_) {}
       }
       if (res?.ok && Array.isArray(res.users) && res.users.length) {
         const byName = new Map();
@@ -12932,6 +12940,14 @@
   }
 
   async function saveMembersToGoogleSheet() {
+    try {
+      const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+      fetchWithTimeout(`${base}/member-save`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ users: db.users || [] })
+      }, 8000).catch(() => {});
+    } catch (_) {}
     if (!isPartReqSharedApiConfigured()) return false;
     try {
       const token = await ensurePartReqSharedApiSession().catch(() => '');
@@ -13010,6 +13026,14 @@
     const newPass = prompt(`กรุณากรอกรหัสผ่านใหม่สำหรับ "${u.name || u.username}":`, '');
     if(newPass && newPass.trim().length >= 4){
       const pwd = newPass.trim();
+      try {
+        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+        fetchWithTimeout(`${base}/member-save`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'resetPassword', username: u.username, newPassword: pwd })
+        }, 8000).catch(() => {});
+      } catch (_) {}
       if (isPartReqSharedApiConfigured()) {
         const token = await ensurePartReqSharedApiSession().catch(() => '');
         if (token) {
