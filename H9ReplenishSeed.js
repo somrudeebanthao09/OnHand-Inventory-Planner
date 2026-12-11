@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T01:40:39.711Z",
+  "updatedAt": "2026-12-11T01:58:12.676Z",
   "items": [
     {
       "repId": "H9R-20261211-43221",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CI-02-01A",
@@ -25,8 +25,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-01A (9000 EA) [Lot: 2026120301]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:40:39.950Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -44,7 +44,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CQ-04-16B",
@@ -54,8 +54,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CQ-04-16B (1000 EA) [Lot: 2026111801]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบปุ่ม New ในหน้า Direct Transfers",
-      "updatedAt": "2026-12-11T01:31:57.502Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -73,7 +73,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CO-03-12B",
@@ -83,8 +83,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CO-03-12B (2000 EA) [Lot: 2026111801, 2026100601]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:32:20.674Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -102,7 +102,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-04-01B",
@@ -112,8 +112,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-04-01B (4421 EA) [Lot: 2026100299, 2026111801]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:32:45.661Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -131,7 +131,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "Public area",
@@ -141,8 +141,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (840 EA) [Lot: 2026121001, 2026121002]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:33:28.184Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -160,7 +160,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CO-06-05A",
@@ -170,8 +170,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CO-06-05A (719 EA) [Lot: 2026102801, 2026100999]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:33:51.158Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -189,7 +189,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-12B",
@@ -199,8 +199,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-12B (900 EA) [Lot: 2026112501, 2026112503]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:34:10.718Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -218,7 +218,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CQ-01-01A",
@@ -228,8 +228,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CQ-01-01A (810 EA) [Lot: 2026120801]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Navigating frame was detached",
-      "updatedAt": "2026-12-10T16:38:35.145Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -247,7 +247,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-09A",
@@ -257,8 +257,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-09A (901 EA) [Lot: 2026112501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:34:30.393Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -276,7 +276,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CI-02-01A",
@@ -286,8 +286,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-01A (5000 EA) [Lot: 2026120301]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:34:50.514Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -305,7 +305,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "Public area",
@@ -315,8 +315,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (1600 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:35:08.452Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -334,7 +334,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "Public area",
@@ -344,8 +344,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (5000 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:35:29.394Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -363,7 +363,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "Public area",
@@ -373,8 +373,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (40000 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:35:47.468Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -392,7 +392,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "Public area",
@@ -402,8 +402,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (800 EA) [Lot: 2026121001, 2026121002]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:36:06.434Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -421,7 +421,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "Public area",
@@ -431,8 +431,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (1000 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:36:28.256Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -450,7 +450,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "Public area",
@@ -460,8 +460,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (15000 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:36:55.577Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -479,7 +479,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CO-03-13A",
@@ -489,8 +489,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CO-03-13A (3270 EA) [Lot: 2026120101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
-      "updatedAt": "2026-12-11T01:38:44.695Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -603,7 +603,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-08A",
@@ -613,8 +613,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-08A (2100 EA) [Lot: 2026083001, 2026112501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
-      "updatedAt": "2026-12-10T09:25:45.019Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -660,7 +660,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-13B",
@@ -675,8 +675,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-13B (292 EA) [Lot: 2026102201, 2026112103] | #2: CH-03-12B (829 EA) [Lot: 2026100901]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Cannot read properties of null (reading 'children')",
-      "updatedAt": "2026-12-10T08:28:06.360Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -727,7 +727,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-03-10B",
@@ -737,8 +737,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-03-10B (1680 EA) [Lot: 2026120201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบคอลัมน์ Specification ใน Query Inventory",
-      "updatedAt": "2026-12-10T08:29:34.785Z",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "2026-12-11T01:58:12.5784332Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
