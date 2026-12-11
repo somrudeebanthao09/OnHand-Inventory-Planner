@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T20:05:57.568Z",
+  "updatedAt": "2026-12-11T20:06:05.354Z",
   "items": [
     {
       "repId": "H9R-20261211-33805",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "Public area",
@@ -25,11 +25,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (24 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Execution context was destroyed, most likely because of a navigation.",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 02:51:00",
-      "updatedAt": "12/12/2026 02:51:07",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-11T20:06:05.347Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": ""
     },
     {
       "repId": "H9R-20261211-66658",
