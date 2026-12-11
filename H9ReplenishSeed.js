@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T02:19:15.186Z",
+  "updatedAt": "2026-12-11T02:23:34.060Z",
   "items": [
+    {
+      "repId": "H9R-20261211-98988",
+      "requestDate": "11/12/2026 09:19:10",
+      "requestedAt": "11/12/2026 09:23:33",
+      "materialCode": "1005QT00390",
+      "materialName": "CIRCUIT IDENTIFICATION LABEL SPLIT",
+      "specification": "QGH32910",
+      "h9Location": "H9-L8-26 (ชั้น 8 · ช่อง 26)",
+      "requestQty": 6000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 6000,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: Public area (6000 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 09:23:33"
+    },
     {
       "repId": "H9R-20261211-71683",
       "requestDate": "11/12/2026 09:17:05",
@@ -15,7 +42,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "Public area",
@@ -25,9 +52,14 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (10000 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026 09:19:14",
-      "_sheetSyncPending": false
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000017)",
+      "updatedAt": "2026-12-11T02:20:05.673Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261211-000017",
+      "kingdeeTransferItem": "1005QT00797 | Spec: 23701-00200",
+      "kingdeeTransferFromBin": "Public area (10000)",
+      "kingdeeTransferQty": "10000 EA",
+      "kingdeeTransferredAt": "11/12/2026 09:20:05"
     },
     {
       "repId": "H9R-20261211-15468",
