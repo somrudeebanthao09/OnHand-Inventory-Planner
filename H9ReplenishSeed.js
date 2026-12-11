@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T02:14:01.330Z",
+  "updatedAt": "2026-12-11T02:14:48.448Z",
   "items": [
+    {
+      "repId": "H9R-20261211-94616",
+      "requestDate": "11/12/2026 09:13:56",
+      "requestedAt": "11/12/2026 09:14:48",
+      "materialCode": "1005QT00204",
+      "materialName": "MCCB warning label",
+      "specification": "JPS93566",
+      "h9Location": "H9-L8-06 (ชั้น 8 · ช่อง 6)",
+      "requestQty": 5000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 5000,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: Public area (5000 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 09:14:48"
+    },
     {
       "repId": "H9R-20261211-44622",
       "requestDate": "11/12/2026 09:12:45",
