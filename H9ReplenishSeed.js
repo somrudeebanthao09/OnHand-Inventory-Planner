@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T15:43:16.014Z",
+  "updatedAt": "2026-12-11T15:52:03.627Z",
   "items": [
+    {
+      "repId": "H9R-20261211-11959",
+      "requestDate": "11/12/2026 22:43:11",
+      "requestedAt": "11/12/2026 22:52:03",
+      "materialCode": "1005QT00523",
+      "materialName": "DOOR BRACE",
+      "specification": "75170171AA",
+      "h9Location": "H9-L5-05 (ชั้น 5 · ช่อง 5)",
+      "requestQty": 200,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-06B",
+          "qty": 200,
+          "lot": "20260904001"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-06B (200 EA) [Lot: 20260904001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "11/12/2026 22:52:01",
+      "updatedAt": "11/12/2026 22:52:03"
+    },
     {
       "repId": "H9R-20261211-28995",
       "requestDate": "11/12/2026 22:36:53",
