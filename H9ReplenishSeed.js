@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T08:55:15.225Z",
+  "updatedAt": "2026-12-11T09:09:20.982Z",
   "items": [
     {
       "sheetRow": 84,
@@ -813,7 +813,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "11/12/2026 09:39:16",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CC-02-02A (1408 EA) [Lot: 2026120301]",
       "locations": [
         {
@@ -822,14 +822,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120301"
         }
       ],
-      "updatedAt": "2026-12-11T02:40:02.836Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "11/12/2026 16:08:34",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-02-02A สำหรับ Spec 75170127AA (พบ Bin: CO-02-16B, L5-14) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferQty": "1408 EA",
+      "kingdeeTransferredAt": "11/12/2026 16:08:34",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
       "h9Location": "H9-L1-01 (ชั้น 1 · ช่อง 1)",
       "cancelledBy": "",
@@ -851,7 +851,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "11/12/2026 09:38:10",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CC-02-02A (1500 EA) [Lot: 2026120301]",
       "locations": [
         {
@@ -860,14 +860,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120301"
         }
       ],
-      "updatedAt": "2026-12-11T02:38:53.606Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "11/12/2026 16:08:41",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-02-02A สำหรับ Spec 75170127AA (พบ Bin: CO-02-16B, L5-14) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferQty": "1500 EA",
+      "kingdeeTransferredAt": "11/12/2026 16:08:41",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
       "h9Location": "H9-L5-14 (ชั้น 5 · ช่อง 14)",
       "cancelledBy": "",
