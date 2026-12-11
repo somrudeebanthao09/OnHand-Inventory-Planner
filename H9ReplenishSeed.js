@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T15:21:06.950Z",
+  "updatedAt": "2026-12-11T15:36:53.262Z",
   "items": [
+    {
+      "repId": "H9R-20261211-37693",
+      "requestDate": "11/12/2026 22:21:02",
+      "requestedAt": "11/12/2026 22:36:53",
+      "materialCode": "1005QT00602",
+      "materialName": "IP2 COVER 2 + 2",
+      "specification": "75170032AA",
+      "h9Location": "H9-L5-29 (ชั้น 5 · ช่อง 29)",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-03-15A",
+          "qty": 2000,
+          "lot": "2026120201"
+        }
+      ],
+      "locationsSummary": "#1: CC-03-15A (2000 EA) [Lot: 2026120201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "11/12/2026 22:34:39",
+      "updatedAt": "11/12/2026 22:36:53"
+    },
     {
       "repId": "H9R-20261211-66969",
       "requestDate": "11/12/2026 21:56:36",
