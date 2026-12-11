@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-11T20:05:58.932Z",
+  "updatedAt": "2026-12-11T21:10:38.101Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -35,6 +35,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-11-14T04:55:20.785Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261212-37545",
+      "requestDate": "12/12/2026 04:10:36",
+      "requestedAt": "12/12/2026 04:10:36",
+      "moNumber": "MO-20261210-004842",
+      "ppbomNumber": "PPBOM-20261210-005228",
+      "directTransferDocs": "ZJDB-261210-000052",
+      "materialCode": "1005QT00197",
+      "materialName": "Carton 900",
+      "specification": "BRU53770",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "งานเสีย/NG ในไลน์ผลิต",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "CC-01-16A (Customer Supplied Material Warehouse) | CE-02-05A (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CE-04-10A (Customer Supplied Material Warehouse) | Public area (Defective Warehouse) | Public area (Scrap Warehouse)",
+      "lotSummary": "2026083001, 2026090201",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "12/12/2026 04:10:37",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261211-91634",
       "requestDate": "11/12/2026 23:33:11",
