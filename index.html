@@ -2650,6 +2650,7 @@
                 </select>
                 <input type="date" id="partReqDateFilter" class="field" style="min-height:36px;padding:5px 10px;font-size:13px" title="กรองตามวันที่เบิก">
                 <input type="text" id="partReqSearchInput" class="field search" placeholder="ค้นหา MO, รหัส Part, ชื่อผู้เบิก/ผู้จ่าย..." style="min-height:36px;min-width:220px;font-size:13px">
+                <button type="button" id="partReqExportExcelBtn" class="btn soft" style="min-height:36px;padding:6px 12px;font-size:13px;font-weight:700;border-color:#86efac;color:#15803d;background:#f0fdf4">📥 Export Excel</button>
               </div>
             </div>
           </div>
@@ -3116,7 +3117,10 @@
               <button type="button" class="btn soft" data-h9tab="failed">⚠️ โอนไม่สำเร็จ</button>
               <button type="button" class="btn soft" data-h9tab="cancelled">🚫 ยกเลิกแล้ว</button>
             </div>
-            <input type="text" id="h9RepSearchInput" class="field" placeholder="🔍 ค้นหารหัส Part / Spec / Bin / เลข ZJDB..." style="min-width:240px;height:36px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <input type="text" id="h9RepSearchInput" class="field" placeholder="🔍 ค้นหารหัส Part / Spec / Bin / เลข ZJDB..." style="min-width:240px;height:36px">
+              <button type="button" id="h9RepExportExcelBtn" class="btn soft" style="height:36px;padding:6px 12px;font-size:13px;font-weight:700;border-color:#86efac;color:#15803d;background:#f0fdf4">📥 Export Excel</button>
+            </div>
           </div>
 
           <div id="h9RepMobileList" class="part-req-mobile-list"></div>
@@ -3400,6 +3404,7 @@
                 <option value="Low">🟢 ทั่วไป (Low)</option>
               </select>
               <input id="whFilterSearch" class="field" type="search" placeholder="ค้นหา Ticket, รหัสสินค้า, เอกสาร, ผู้แจ้ง..." style="min-width:230px;min-height:36px;padding:6px 11px;font-size:13.5px">
+              <button type="button" id="whIssueExportExcelBtn" class="btn soft" style="min-height:36px;padding:6px 12px;font-size:13px;font-weight:700;border-color:#86efac;color:#15803d;background:#f0fdf4">📥 Export Excel</button>
             </div>
           </div>
 
@@ -16597,27 +16602,43 @@
     if (countText) countText.textContent = fmt(pending.length);
   }
 
-  function renderPartReqHistoryTable() {
-    const tbody = el('partReqTableBody');
-    const mobileList = el('partReqMobileList');
-    if (!tbody && !mobileList) return;
+  function exportRowsToExcel(rows, sheetName, fileName) {
+    if (!Array.isArray(rows) || !rows.length) {
+      toast('⚠️ ไม่มีข้อมูลในหน้าปัจจุบันสำหรับ Export');
+      return;
+    }
+    try {
+      if (window.XLSX && XLSX.utils) {
+        const ws = XLSX.utils.json_to_sheet(rows);
+        const keys = Object.keys(rows[0] || {});
+        ws['!cols'] = keys.map(k => ({
+          wch: Math.min(48, Math.max(k.length + 2, ...rows.slice(0, 100).map(r => String(r[k] ?? '').length + 2)))
+        }));
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, String(sheetName || 'Data').slice(0, 31));
+        XLSX.writeFile(wb, fileName || `Export-${Date.now()}.xlsx`);
+        toast(`✅ Export Excel สำเร็จ (${rows.length} รายการ)`);
+        return;
+      }
+    } catch (e) {
+      console.warn('XLSX export failed, falling back to CSV:', e);
+    }
+    const keys = Object.keys(rows[0] || {});
+    const escCsv = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = '\uFEFF' + [keys.map(escCsv).join(','), ...rows.map(r => keys.map(k => escCsv(r[k])).join(','))].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = String(fileName || 'Export.xlsx').replace(/\.xlsx$/i, '.csv');
+    a.click();
+    toast(`✅ Export สำเร็จ (${rows.length} รายการ)`);
+  }
 
-    const u = getCurrentUser();
-    const role = u?.role || 'user';
-    // Strictly allow issuing ONLY when on the Warehouse Issue view (`part-issue`) AND role is warehouse/admin.
-    // On `part-requisition` (หน้าคนเบิก Part), `canIssuePart` is ALWAYS false!
-    const isWarehouseIssueView = (activePage === 'part-issue' || role === 'warehouse') && role !== 'requester';
-    const canIssuePart = isWarehouseIssueView && (role === 'warehouse' || role === 'admin');
-    const canCancelPart = !isWarehouseIssueView || role === 'warehouse' || role === 'admin' || role === 'requester';
-    const cancelBtnTextMobile = isWarehouseIssueView ? '🚫 ยกเลิกใบเบิก (กรณีไม่มีงาน)' : '🚫 ยกเลิกใบเบิก (กรณีเบิกผิด)';
-    const cancelBtnTextDesktop = isWarehouseIssueView ? '🚫 ยกเลิก (ไม่มีงาน)' : '🚫 ยกเลิกใบเบิก';
-    const canDeletePart = role === 'admin'; // เฉพาะ Admin ลบได้ (มีป๊อปอัพยืนยันก่อนลบทุกครั้ง)
-
+  function getFilteredPartReqRows() {
     const q = String(el('partReqSearchInput')?.value || '').trim().toLowerCase();
     const shiftFilter = el('partReqShiftFilter')?.value || '';
     const dateFilter = el('partReqDateFilter')?.value || '';
 
-    const filtered = getVisiblePartReqs().filter(r => {
+    return getVisiblePartReqs().filter(r => {
       const kt = String(r.kingdeeTransferStatus || '').trim();
       if (activePartReqTab === 'all' && r.status === 'cancelled') return false;
       if (activePartReqTab === 'pending' && (r.status === 'issued' || r.status === 'cancelled')) return false;
@@ -16639,6 +16660,25 @@
       }
       return true;
     });
+  }
+
+  function renderPartReqHistoryTable() {
+    const tbody = el('partReqTableBody');
+    const mobileList = el('partReqMobileList');
+    if (!tbody && !mobileList) return;
+
+    const u = getCurrentUser();
+    const role = u?.role || 'user';
+    // Strictly allow issuing ONLY when on the Warehouse Issue view (`part-issue`) AND role is warehouse/admin.
+    // On `part-requisition` (หน้าคนเบิก Part), `canIssuePart` is ALWAYS false!
+    const isWarehouseIssueView = (activePage === 'part-issue' || role === 'warehouse') && role !== 'requester';
+    const canIssuePart = isWarehouseIssueView && (role === 'warehouse' || role === 'admin');
+    const canCancelPart = !isWarehouseIssueView || role === 'warehouse' || role === 'admin' || role === 'requester';
+    const cancelBtnTextMobile = isWarehouseIssueView ? '🚫 ยกเลิกใบเบิก (กรณีไม่มีงาน)' : '🚫 ยกเลิกใบเบิก (กรณีเบิกผิด)';
+    const cancelBtnTextDesktop = isWarehouseIssueView ? '🚫 ยกเลิก (ไม่มีงาน)' : '🚫 ยกเลิกใบเบิก';
+    const canDeletePart = role === 'admin'; // เฉพาะ Admin ลบได้ (มีป๊อปอัพยืนยันก่อนลบทุกครั้ง)
+
+    const filtered = getFilteredPartReqRows();
 
     if (!filtered.length) {
       if (tbody) {
@@ -18824,13 +18864,9 @@
     `).join('');
   }
 
-  function renderH9ReplenishTable() {
-    const tbody = el('h9RepTableBody');
-    const mobileList = el('h9RepMobileList');
-    if (!tbody && !mobileList) return;
-
+  function getFilteredH9RepRows() {
     const q = String(el('h9RepSearchInput')?.value || '').trim().toLowerCase();
-    const filtered = h9RepItems.filter(r => {
+    return h9RepItems.filter(r => {
       if (r.deleted) return false;
       const done = isH9RepDone(r);
       const fail = isH9RepFailed(r);
@@ -18848,6 +18884,14 @@
       }
       return true;
     });
+  }
+
+  function renderH9ReplenishTable() {
+    const tbody = el('h9RepTableBody');
+    const mobileList = el('h9RepMobileList');
+    if (!tbody && !mobileList) return;
+
+    const filtered = getFilteredH9RepRows();
 
     const getTransferBadge = (r) => {
       if (r.status === 'cancelled') {
@@ -19160,6 +19204,49 @@
     setInterval(() => { if (activePage === 'h9-replenish' || activePage === 'part-issue' || activePage === 'part-requisition' || document.visibilityState !== 'hidden') refreshNunthakarnWorkerBadge(); }, 10000);
 
     el('refreshH9RepBtn')?.addEventListener('click', () => { fetchH9ReplenishList(true); refreshNunthakarnWorkerBadge(); });
+    el('h9RepExportExcelBtn')?.addEventListener('click', () => {
+      const rows = getFilteredH9RepRows().map(r => ({
+        'เลขที่รายการ': r.repId || '',
+        'วันเวลาที่ทำรายการ': r.requestedAt || r.requestDate || '',
+        'รหัส Part': r.materialCode || '',
+        'ชื่อ Part': r.materialName || '',
+        'Specification': r.specification || '',
+        'จำนวน': r.requestQty ?? '',
+        'หน่วย': r.unit || 'PCS',
+        'Bin ต้นทาง': r.locationsSummary || '',
+        'ปลายทาง H9 (CK032)': r.h9Location || '',
+        'ผู้ทำรายการ': r.staffName || '',
+        'กะ': r.shift || 'A',
+        'หมายเหตุ': r.note || '',
+        'เลขเอกสาร Kingdee': r.kingdeeTransferDoc || '',
+        'เวลา Transfer': r.kingdeeTransferredAt || '',
+        'สถานะ Transfer': r.kingdeeTransferStatus || r.status || ''
+      }));
+      exportRowsToExcel(rows, 'H9Replenish', `H9-Replenish-${activeH9RepTab}-${new Date().toISOString().slice(0,10)}.xlsx`);
+    });
+    el('partReqExportExcelBtn')?.addEventListener('click', () => {
+      const rows = getFilteredPartReqRows().map(r => ({
+        'เลขใบเบิก': r.reqId || '',
+        'วันเวลาที่เบิก': r.requestedAt || r.requestDate || '',
+        'MO Number': r.moNumber || '',
+        'Direct Transfer (ZJDB)': r.directTransferDocs || '',
+        'รหัส Part': r.materialCode || '',
+        'ชื่อ Part': r.materialName || '',
+        'Specification': r.specification || '',
+        'จำนวนขอเบิก': r.requestQty ?? '',
+        'หน่วย': r.unit || 'PCS',
+        'สาเหตุ': r.reason || '',
+        'ผู้เบิก': r.requesterName || '',
+        'กะ': r.shift || 'A',
+        'Location ที่หยิบ': r.locationsSummary || '',
+        'ผู้จ่าย': r.issuerName || '',
+        'วันเวลาที่จ่าย': r.issuedAt ? formatPartReqDateTime(r.issuedAt) : '',
+        'สถานะจ่าย': r.status || '',
+        'เลขตัดจ่าย Kingdee': r.kingdeeTransferDoc || '',
+        'สถานะตัดจ่ายในระบบ': r.kingdeeTransferStatus || ''
+      }));
+      exportRowsToExcel(rows, 'PartRequisitions', `Part-Requisitions-${activePartReqTab}-${new Date().toISOString().slice(0,10)}.xlsx`);
+    });
     el('h9RepSearchInput')?.addEventListener('input', () => renderH9ReplenishTable());
 
     el('h9RepStatusTabs')?.addEventListener('click', (e) => {
@@ -20004,6 +20091,42 @@
       });
       el('whFilterPriority')?.addEventListener('change', renderWhIssuesDashboard);
       el('whFilterSearch')?.addEventListener('input', renderWhIssuesDashboard);
+      el('whIssueExportExcelBtn')?.addEventListener('click', () => {
+        const q = String(el('whFilterSearch')?.value || '').trim().toLowerCase();
+        const prioF = String(el('whFilterPriority')?.value || '');
+        const rows = whIssues.filter(r => {
+          if (r.deleted) return false;
+          if (whStatusFilter !== 'ALL' && r.status !== whStatusFilter) return false;
+          if (prioF && r.priority !== prioF) return false;
+          if (q) {
+            const hay = [r.issueId, r.reporter, r.zone, r.mainCategory, r.subCategory, r.docNo, r.itemCode, r.description, r.assignedTo, r.rootCause].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        }).map(r => ({
+          'Ticket ID': r.issueId || '',
+          'เวลาที่แจ้ง': whFmtDate(r.createdAt),
+          'เวลาเกิดเหตุ': whFmtDate(r.incidentAt),
+          'ผู้แจ้ง': r.reporter || '',
+          'จุดปฏิบัติงาน': r.zone || '',
+          'กะ': r.shift || '',
+          'หมวดหมู่หลัก': r.mainCategory || '',
+          'หมวดหมู่ย่อย': r.subCategory || '',
+          'เลขที่เอกสาร / Lot': r.docNo || '',
+          'รหัสสินค้า': r.itemCode || '',
+          'Location ต้นทาง': r.fromLocation || '',
+          'Location ปลายทาง': r.toLocation || '',
+          'จำนวน': r.qty || '',
+          'ความเร่งด่วน': r.priority || '',
+          'รายละเอียดปัญหา': r.description || '',
+          'สถานะ': r.status || '',
+          'ผู้รับผิดชอบ': r.assignedTo || '',
+          'สาเหตุที่แท้จริง': r.rootCause || '',
+          'เวลาแก้ไขเสร็จ': whFmtDate(r.resolvedAt),
+          'SLA': whCalcSla(r) || ''
+        }));
+        exportRowsToExcel(rows, 'WHIssues', `WH-Issues-${whStatusFilter}-${new Date().toISOString().slice(0,10)}.xlsx`);
+      });
 
       document.addEventListener('click', (e) => {
         const editBtn = e.target.closest('.wh-edit-btn');
