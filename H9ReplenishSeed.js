@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T02:12:02.579Z",
+  "updatedAt": "2026-12-11T02:12:45.395Z",
   "items": [
+    {
+      "repId": "H9R-20261211-43452",
+      "requestDate": "11/12/2026 09:11:00",
+      "requestedAt": "11/12/2026 09:12:45",
+      "materialCode": "1005QT00856",
+      "materialName": "WAY LABEL CLASSIC CU 2 + 4",
+      "specification": "QGH32670",
+      "h9Location": "H9-L6-26 (ชั้น 6 · ช่อง 26)",
+      "requestQty": 5000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 5000,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: Public area (5000 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 09:12:45"
+    },
     {
       "repId": "H9R-20261211-27258",
       "requestDate": "11/12/2026 09:09:51",
