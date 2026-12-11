@@ -43,8 +43,8 @@
   "orders": {
    "file": "ProductionOrdersSeed.js",
    "global": "PRODUCTION_ORDERS_SEED",
-   "snapshotAt": "2026-12-11T01:00:41.386Z",
-   "commit": "807e4da8447f3adac6698742ea1d40f0069e7972",
+   "snapshotAt": "2026-12-11T01:02:57.888Z",
+   "commit": "9c34b43ef05322591b2ea05ffd95046678549adb",
    "fullBytes": 21804897,
    "chain": [
     {
@@ -142,14 +142,20 @@
      "to": "2026-12-11T01:00:41.386Z",
      "path": "seed-deltas/orders/20261211T005841396Z-20261211T010041386Z.json",
      "bytes": 172
+    },
+    {
+     "from": "2026-12-11T01:00:41.386Z",
+     "to": "2026-12-11T01:02:57.888Z",
+     "path": "seed-deltas/orders/20261211T010041386Z-20261211T010257888Z.json",
+     "bytes": 172
     }
    ]
   },
   "materialIssue": {
    "file": "ProductionMaterialIssueSeed.js",
    "global": "PRODUCTION_MATERIAL_ISSUE_SEED",
-   "snapshotAt": "2026-12-11T01:00:41.386Z",
-   "commit": "807e4da8447f3adac6698742ea1d40f0069e7972",
+   "snapshotAt": "2026-12-11T01:02:57.888Z",
+   "commit": "9c34b43ef05322591b2ea05ffd95046678549adb",
    "fullBytes": 6963726,
    "chain": [
     {
@@ -247,14 +253,20 @@
      "to": "2026-12-11T01:00:41.386Z",
      "path": "seed-deltas/materialIssue/20261211T005841396Z-20261211T010041386Z.json",
      "bytes": 199
+    },
+    {
+     "from": "2026-12-11T01:00:41.386Z",
+     "to": "2026-12-11T01:02:57.888Z",
+     "path": "seed-deltas/materialIssue/20261211T010041386Z-20261211T010257888Z.json",
+     "bytes": 199
     }
    ]
   },
   "execution": {
    "file": "ProductionExecutionSeed.js",
    "global": "PRODUCTION_EXECUTION_SEED",
-   "snapshotAt": "2026-12-11T01:00:41.386Z",
-   "commit": "807e4da8447f3adac6698742ea1d40f0069e7972",
+   "snapshotAt": "2026-12-11T01:02:57.888Z",
+   "commit": "9c34b43ef05322591b2ea05ffd95046678549adb",
    "fullBytes": 9522503,
    "chain": [
     {
@@ -352,9 +364,15 @@
      "to": "2026-12-11T01:00:41.386Z",
      "path": "seed-deltas/execution/20261211T005841396Z-20261211T010041386Z.json",
      "bytes": 323
+    },
+    {
+     "from": "2026-12-11T01:00:41.386Z",
+     "to": "2026-12-11T01:02:57.888Z",
+     "path": "seed-deltas/execution/20261211T010041386Z-20261211T010257888Z.json",
+     "bytes": 323
     }
    ]
   }
  },
- "generatedAt": "2026-12-11T01:03:30.841Z"
+ "generatedAt": "2026-12-11T01:04:48.396Z"
 }
