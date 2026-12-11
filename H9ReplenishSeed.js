@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T09:43:19.849Z",
+  "updatedAt": "2026-12-11T09:45:28.862Z",
   "items": [
     {
       "sheetRow": 84,
@@ -1459,7 +1459,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "10/12/2026 21:36:24",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CQ-01-01A (810 EA) [Lot: 2026120801]",
       "locations": [
         {
@@ -1468,14 +1468,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120801"
         }
       ],
-      "updatedAt": "2026-12-11T06:49:30.543Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "11/12/2026 16:44:47",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CQ-01-01A สำหรับ Spec 75022-892-92 (พบ Bin: CO-06-07A, L2-21) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferQty": "810 EA",
+      "kingdeeTransferredAt": "11/12/2026 16:44:47",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
       "h9Location": "H9-L2-21 (ชั้น 2 · ช่อง 21)",
       "cancelledBy": "",
