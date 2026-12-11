@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:34:49.142Z",
+  "updatedAt": "2026-12-11T06:36:04.794Z",
   "items": [
     {
       "repId": "H9R-20261211-37483",
@@ -383,8 +383,8 @@ window.H9_REPLENISH_SEED = {
     },
     {
       "repId": "H9R-20261211-71716",
-      "requestDate": "11/12/2026 10:40:45",
-      "requestedAt": "11/12/2026 10:41:26",
+      "requestDate": "11/12/2026​ 10:40:45",
+      "requestedAt": "11/12/2026​ 10:41:26",
       "materialCode": "1005QT00470",
       "materialName": "DBF15-86 BUSBAR",
       "specification": "827084",
@@ -395,7 +395,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CE-03-08A",
@@ -405,8 +405,8 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CE-03-08A (56 EA) [Lot: 2026091101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026 10:41:31",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): fetch failed",
+      "updatedAt": "2026-12-11T06:36:02.083Z",
       "_sheetSyncPending": false,
       "sheetRow": 69,
       "kingdeeTransferDoc": "",
