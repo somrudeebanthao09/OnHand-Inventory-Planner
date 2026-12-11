@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:38:15.601Z",
+  "updatedAt": "2026-12-11T06:39:17.477Z",
   "items": [
     {
       "repId": "H9R-20261211-37483",
@@ -497,8 +497,8 @@ window.H9_REPLENISH_SEED = {
     },
     {
       "repId": "H9R-20261211-26412",
-      "requestDate": "11/12/2026 10:38:39",
-      "requestedAt": "11/12/2026 10:39:12",
+      "requestDate": "11/12/2026​ 10:38:39",
+      "requestedAt": "11/12/2026​ 10:39:12",
       "materialCode": "1005QT00468",
       "materialName": "DBF15-18 RCD NEUTRAL BUSBAR",
       "specification": "827081",
@@ -509,7 +509,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "CC-02-05A",
@@ -519,15 +519,15 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-05A (168 EA) [Lot: 2026091101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026 10:39:19",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000065)",
+      "updatedAt": "2026-12-11T06:39:17.803Z",
       "_sheetSyncPending": false,
       "sheetRow": 66,
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
+      "kingdeeTransferDoc": "ZJDB-261211-000065",
+      "kingdeeTransferItem": "1005QT00468 | Spec: 827081",
+      "kingdeeTransferFromBin": "CC-02-05A (168)",
+      "kingdeeTransferQty": "168 EA",
+      "kingdeeTransferredAt": "11/12/2026 13:39:17",
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
