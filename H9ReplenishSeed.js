@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T20:51:07.525Z",
+  "updatedAt": "2026-12-11T21:19:53.891Z",
   "items": [
+    {
+      "repId": "H9R-20261211-16630",
+      "requestDate": "12/12/2026 03:49:01",
+      "requestedAt": "12/12/2026 04:19:53",
+      "materialCode": "1005QT00625",
+      "materialName": "LUG ASSY 200 AM",
+      "specification": "48010-083-50",
+      "h9Location": "H9-L6-18 (ชั้น 6 · ช่อง 18)",
+      "requestQty": 1000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-07-05A",
+          "qty": 1000,
+          "lot": "2026112601"
+        }
+      ],
+      "locationsSummary": "#1: CC-07-05A (1000 EA) [Lot: 2026112601]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 04:19:40",
+      "updatedAt": "12/12/2026 04:19:53"
+    },
     {
       "repId": "H9R-20261211-51063",
       "requestDate": "12/12/2026 03:41:08",
