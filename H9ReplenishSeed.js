@@ -1,6 +1,61 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T07:06:56.864Z",
+  "updatedAt": "2026-12-11T07:11:36.512Z",
   "items": [
+    {
+      "repId": "H9R-20261211-37468",
+      "requestDate": "11/12/2026 14:09:44",
+      "requestedAt": "11/12/2026 14:11:32",
+      "materialCode": "1005QT00716",
+      "materialName": "Plastic with glue size A4",
+      "specification": "75503809AA",
+      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
+      "requestQty": 1000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-02-11B",
+          "qty": 1000,
+          "lot": "2026111401, 2026083001"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-11B (1000 EA) [Lot: 2026111401, 2026083001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 14:11:32"
+    },
+    {
+      "repId": "H9R-20261211-70598",
+      "requestDate": "11/12/2026 14:07:05",
+      "requestedAt": "11/12/2026 14:09:44",
+      "materialCode": "1005QT00348",
+      "materialName": "Busbar 24 with clinching nut 100A CCA",
+      "specification": "NVE14524",
+      "h9Location": "H9-L3-11 (ชั้น 3 · ช่อง 11)",
+      "requestQty": 1050,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CI-07-04B",
+          "qty": 1050,
+          "lot": "2026121002"
+        }
+      ],
+      "locationsSummary": "#1: CI-07-04B (1050 EA) [Lot: 2026121002]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "updatedAt": "11/12/2026 14:09:50",
+      "_sheetSyncPending": false
+    },
     {
       "sheetRow": 79,
       "repId": "H9R-20261211-37483",
