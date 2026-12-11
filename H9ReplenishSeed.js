@@ -1,21 +1,22 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T08:25:31.180Z",
+  "updatedAt": "2026-12-11T08:41:24.286Z",
   "items": [
     {
+      "sheetRow": 84,
       "repId": "H9R-20261211-39672",
       "requestDate": "11/12/2026 15:23:05",
-      "requestedAt": "11/12/2026 15:24:15",
       "materialCode": "1005QT00149",
       "materialName": "Panel captive Screw",
       "specification": "BRU53754",
-      "h9Location": "H9-L6-04 (ชั้น 6 · ช่อง 4)",
       "requestQty": 2000,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "11/12/2026 15:24:15",
       "status": "transferred",
+      "locationsSummary": "#1: CC-01-16A (2000 EA) [Lot: 2026090906, 2026090802]",
       "locations": [
         {
           "location": "CC-01-16A",
@@ -23,16 +24,20 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090906, 2026090802"
         }
       ],
-      "locationsSummary": "#1: CC-01-16A (2000 EA) [Lot: 2026090906, 2026090802]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000095)",
       "updatedAt": "2026-12-11T08:25:31.614Z",
-      "_sheetSyncPending": true,
       "kingdeeTransferDoc": "ZJDB-261211-000095",
       "kingdeeTransferItem": "1005QT00149 | Spec: BRU53754",
       "kingdeeTransferFromBin": "CC-01-16A (2000)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "2000 EA",
-      "kingdeeTransferredAt": "11/12/2026 15:25:31"
+      "kingdeeTransferredAt": "11/12/2026 15:25:31",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000095)",
+      "deleted": false,
+      "h9Location": "H9-L6-04 (ชั้น 6 · ช่อง 4)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "_sheetSyncPending": true
     },
     {
       "sheetRow": 83,
@@ -314,7 +319,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "11/12/2026 13:05:44",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CF-01-02B (3000 EA) [Lot: 2026120101]",
       "locations": [
         {
@@ -323,14 +328,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120101"
         }
       ],
-      "updatedAt": "2026-12-11T06:27:51.846Z",
+      "updatedAt": "11/12/2026 15:41:14",
       "kingdeeTransferDoc": "ZJDB-261211-000050",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferQty": "3000 EA",
+      "kingdeeTransferredAt": "11/12/2026 15:41:14",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: ZJDB-261211-000050)",
       "deleted": false,
       "h9Location": "H9-L4-14 (ชั้น 4 · ช่อง 14)",
       "cancelledBy": "",
@@ -455,7 +460,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 72,
       "repId": "H9R-20261211-91251",
-      "requestDate": "11/12/2026 11:53:19",
+      "requestDate": "11/12/2026​ 11:53:19",
       "materialCode": "1005QT00678",
       "materialName": "NEUTRAL BUS BAR",
       "specification": "75170035AA",
@@ -465,7 +470,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "11/12/2026 11:54:33",
+      "requestedAt": "11/12/2026​ 11:54:33",
       "status": "transferred",
       "locationsSummary": "#1: Public area (5000 EA) [Lot: 2026121001]",
       "locations": [
@@ -475,13 +480,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "11/12/2026 15:13:14",
+      "updatedAt": "11/12/2026​ 15:13:14",
       "kingdeeTransferDoc": "ZJDB-261211-000054",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "5000 EA",
-      "kingdeeTransferredAt": "11/12/2026 15:13:14",
+      "kingdeeTransferredAt": "11/12/2026​ 15:13:14",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: ZJDB-261211-000054)",
       "deleted": false,
       "h9Location": "H9-L2-28 (ชั้น 2 · ช่อง 28)",
