@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T09:38:27.248Z",
+  "updatedAt": "2026-12-11T09:43:13.049Z",
   "items": [
     {
       "sheetRow": 84,
@@ -1421,7 +1421,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "10/12/2026 23:46:49",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CC-02-12B (900 EA) [Lot: 2026112501, 2026112503]",
       "locations": [
         {
@@ -1430,14 +1430,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026112501, 2026112503"
         }
       ],
-      "updatedAt": "2026-12-11T06:47:26.208Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "11/12/2026 16:43:13",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-02-12B สำหรับ Spec BRU87274 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferQty": "900 EA",
+      "kingdeeTransferredAt": "11/12/2026 16:43:13",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
       "h9Location": "H9-L4-04 (ชั้น 4 · ช่อง 4)",
       "cancelledBy": "",
