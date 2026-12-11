@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-11T22:44:57.527Z",
+  "updatedAt": "2026-12-11T22:45:07.320Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -81,7 +81,7 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
+      "status": "cancelled",
       "locations": [],
       "locationsSummary": "",
       "onHandLocation": "CC-01-16A (Customer Supplied Material Warehouse) | CE-02-05A (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CE-04-10A (Customer Supplied Material Warehouse) | Public area (Defective Warehouse) | Public area (Scrap Warehouse)",
@@ -90,8 +90,12 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "12/12/2026 04:10:37",
-      "photoTakenAt": ""
+      "updatedAt": "12/12/2026 05:45:06",
+      "photoTakenAt": "",
+      "cancelledAt": "2026-12-11T22:45:06.841Z",
+      "cancelledBy": "ภาคภูมิ",
+      "cancelledByRole": "requester",
+      "cancelReason": "เบิกผิด / ยกเลิกใบเบิก"
     },
     {
       "reqId": "REQ-20261211-91634",
