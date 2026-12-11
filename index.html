@@ -3250,14 +3250,9 @@
               </div>
               <div class="wh-field-grp">
                 <label>ผู้แจ้งปัญหา (Reporter) <span style="color:var(--red)">*</span></label>
-                <input id="whF_reporter" class="field" list="whReporterSuggestions" placeholder="เลือกหรือพิมพ์ชื่อผู้แจ้ง" required>
-                <datalist id="whReporterSuggestions">
-                  <option value="สาวิตรี"></option>
-                  <option value="นิตยา"></option>
-                  <option value="อุทิศ"></option>
-                  <option value="Nunthakarn"></option>
-                  <option value="Somrudee"></option>
-                </datalist>
+                <select id="whF_reporter" class="field" required>
+                  <option value="">-- กำลังโหลดรายชื่อ WH จาก Google Sheet... --</option>
+                </select>
               </div>
               <div class="wh-field-grp">
                 <label>แผนก / จุดปฏิบัติงาน (Zone/Station) <span style="color:var(--red)">*</span></label>
@@ -19424,14 +19419,53 @@
       const showLoc = mainVal.includes('Inventory & Location') || mainVal.includes('สต็อกและคลัง');
       el('whLocationRefWrap')?.classList.toggle('hidden', !showLoc);
     }
+    function whPopulateReporters(tryFetch = true) {
+      const sel = el('whF_reporter');
+      if (!sel) return;
+      const prev = sel.value;
+      const roster = typeof loadPartStaffRoster === 'function' ? loadPartStaffRoster() : { issuers: [] };
+      let issuers = Array.isArray(roster?.issuers) ? roster.issuers.filter(Boolean) : [];
+      if (!issuers.length && Array.isArray(window.PART_REQUISITIONS_SEED?.staffRoster?.issuers)) {
+        issuers = window.PART_REQUISITIONS_SEED.staffRoster.issuers.filter(Boolean);
+      }
+      if (!issuers.length && tryFetch) {
+        (async () => {
+          try {
+            if (typeof callPartReqSharedApi === 'function') {
+              const res = await callPartReqSharedApi('staff_list');
+              if (res?.ok && res.staffRoster?.issuers?.length) {
+                savePartStaffRoster(res.staffRoster, false);
+                whPopulateReporters(false);
+                return;
+              }
+            }
+          } catch (_) {}
+          try {
+            const base = typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null;
+            if (base) {
+              const data = await fetchWithTimeout(`${base}/part-requisitions`, { cache: 'no-store' }, 4000).then(r => r.json()).catch(() => null);
+              if (data?.staffRoster?.issuers?.length) {
+                savePartStaffRoster(data.staffRoster, false);
+                whPopulateReporters(false);
+              }
+            }
+          } catch (_) {}
+        })();
+      }
+      const list = issuers.length ? issuers : ['นันทะกานต์', 'นิตยา', 'ภิญโญ', 'อุทิศ', 'ธนวัฒน์', 'นพพร', 'วุฒิภัทร', 'สาวิตรี', 'อธิเบศ'];
+      const cu = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+      const cuName = cu?.name && !/ผู้ดูแลระบบ|Admin/i.test(cu.name) ? cu.name : '';
+      sel.innerHTML = `<option value="">-- เลือกชื่อพนักงาน WH (${list.length} คน) --</option>` +
+        list.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+      if (prev && list.includes(prev)) sel.value = prev;
+      else if (cuName && list.includes(cuName)) sel.value = cuName;
+    }
+
     function whInitFormDefaults() {
       if (el('whF_issueId')) el('whF_issueId').value = whNextPreviewId();
       if (el('whF_timestamp')) el('whF_timestamp').value = whFmtDate(new Date().toISOString());
       if (el('whF_incidentAt')) el('whF_incidentAt').value = whToLocalInput(new Date());
-      const u = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
-      if (el('whF_reporter') && !el('whF_reporter').value) {
-        el('whF_reporter').value = u?.name || u?.username || '';
-      }
+      whPopulateReporters(true);
       whUpdateSubCats();
     }
     async function whCompressFile(file) {
