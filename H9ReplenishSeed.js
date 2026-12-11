@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T21:35:26.292Z",
+  "updatedAt": "2026-12-11T21:41:28.952Z",
   "items": [
+    {
+      "repId": "H9R-20261211-33493",
+      "requestDate": "12/12/2026 04:33:00",
+      "requestedAt": "12/12/2026 04:41:28",
+      "materialCode": "1005QT00168",
+      "materialName": "Lug WBS 100A",
+      "specification": "48020-043-05",
+      "h9Location": "H9-L5-09 (ชั้น 5 · ช่อง 9)",
+      "requestQty": 5600,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-01A",
+          "qty": 5600,
+          "lot": "2026092501"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-01A (5600 EA) [Lot: 2026092501]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 04:41:25",
+      "updatedAt": "12/12/2026 04:41:28"
+    },
     {
       "repId": "H9R-20261211-40458",
       "requestDate": "12/12/2026 04:19:53",
