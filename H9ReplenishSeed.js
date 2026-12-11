@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:30:51.230Z",
+  "updatedAt": "2026-12-11T06:32:48.064Z",
   "items": [
     {
       "repId": "H9R-20261211-37483",
@@ -243,7 +243,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "CC-02-04A",
@@ -253,15 +253,15 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-04A (1554 EA) [Lot: 2026083001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026 11:55:33",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000053)",
+      "updatedAt": "2026-12-11T06:30:57.618Z",
       "_sheetSyncPending": false,
       "sheetRow": 73,
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
+      "kingdeeTransferDoc": "ZJDB-261211-000053",
+      "kingdeeTransferItem": "1005QT00340 | Spec: 75170039AA",
+      "kingdeeTransferFromBin": "CC-02-04A (1554)",
+      "kingdeeTransferQty": "1554 EA",
+      "kingdeeTransferredAt": "11/12/2026 13:30:57",
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
@@ -281,7 +281,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "Public area",
@@ -291,11 +291,11 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (5000 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026 11:54:40",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "updatedAt": "2026-12-11T06:32:48.407Z",
       "_sheetSyncPending": false,
       "sheetRow": 72,
-      "kingdeeTransferDoc": "",
+      "kingdeeTransferDoc": "ZJDB-261211-000054",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferQty": "",
