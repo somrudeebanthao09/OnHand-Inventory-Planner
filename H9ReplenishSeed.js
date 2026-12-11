@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:07:01.936Z",
+  "updatedAt": "2026-12-11T06:07:59.223Z",
   "items": [
+    {
+      "repId": "H9R-20261211-79158",
+      "requestDate": "11/12/2026 13:06:53",
+      "requestedAt": "11/12/2026 13:07:58",
+      "materialCode": "1005QT00162",
+      "materialName": "Plastite screw M3\\*10 (posidive)",
+      "specification": "75503643AA",
+      "h9Location": "H9-L4-06 (ชั้น 4 · ช่อง 6)",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 2000,
+          "lot": "2026121001, 2026112501"
+        }
+      ],
+      "locationsSummary": "#1: Public area (2000 EA) [Lot: 2026121001, 2026112501]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 13:07:58"
+    },
     {
       "repId": "H9R-20261211-63363",
       "requestDate": "11/12/2026 13:05:45",
