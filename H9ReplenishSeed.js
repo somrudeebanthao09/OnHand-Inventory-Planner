@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T07:01:17.839Z",
+  "updatedAt": "2026-12-11T07:05:46.807Z",
   "items": [
     {
       "sheetRow": 79,
@@ -1839,7 +1839,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "10/12/2026 15:26:46",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CC-02-13B (292 EA) [Lot: 2026102201, 2026112103] | #2: CH-03-12B (829 EA) [Lot: 2026100901]",
       "locations": [
         {
@@ -1853,14 +1853,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100901"
         }
       ],
-      "updatedAt": "2026-12-11T01:58:12.5784332Z",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-11T07:03:01.892Z",
+      "kingdeeTransferDoc": "ZJDB-261211-000085",
+      "kingdeeTransferItem": "1005QT00674 | Spec: 75504067BA",
+      "kingdeeTransferFromBin": "CC-02-13B (292), CH-03-12B (829)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "1121 EA",
+      "kingdeeTransferredAt": "11/12/2026 14:02:49",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000085)",
       "deleted": false,
       "h9Location": "H9-L2-25 (ชั้น 2 · ช่อง 25)",
       "cancelledBy": "",
