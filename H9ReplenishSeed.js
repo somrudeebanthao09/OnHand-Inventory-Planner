@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:28:53.645Z",
+  "updatedAt": "2026-12-11T06:29:56.541Z",
   "items": [
     {
       "sheetRow": 79,
@@ -193,8 +193,8 @@ window.H9_REPLENISH_SEED = {
     },
     {
       "repId": "H9R-20261211-57192",
-      "requestDate": "11/12/2026​ 11:55:28",
-      "requestedAt": "11/12/2026​ 13:03:09",
+      "requestDate": "11/12/2026 11:55:28",
+      "requestedAt": "11/12/2026 13:03:09",
       "materialCode": "1005CY00014",
       "materialName": "HINGE",
       "specification": "BRU30898",
@@ -205,7 +205,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "Public area",
@@ -215,15 +215,15 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (5000 EA) [Lot: 2026121001, 2026120401]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026​ 13:03:17",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000052)",
+      "updatedAt": "2026-12-11T06:29:56.875Z",
       "_sheetSyncPending": false,
       "sheetRow": 74,
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
+      "kingdeeTransferDoc": "ZJDB-261211-000052",
+      "kingdeeTransferItem": "1005CY00014 | Spec: BRU30898",
+      "kingdeeTransferFromBin": "Public area (5000)",
+      "kingdeeTransferQty": "5000 EA",
+      "kingdeeTransferredAt": "11/12/2026 13:29:56",
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
