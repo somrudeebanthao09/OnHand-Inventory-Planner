@@ -3369,7 +3369,7 @@
                 <input id="whCamFallbackInput" type="file" accept="image/*" capture="environment" style="display:none">
               </div>
               <div id="whCamBox" class="hidden" style="margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#0f172a;text-align:center">
-                <video id="whCamVideo" autoplay playsinline muted style="width:100%;max-height:320px;border-radius:8px;background:#000;object-fit:cover"></video>
+                <video id="whCamVideo" autoplay playsinline muted style="width:100%;max-height:380px;border-radius:8px;background:#000;object-fit:contain"></video>
                 <div style="display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap">
                   <button type="button" class="btn primary" id="whSnapCamBtn" style="padding:8px 18px">📸 กดถ่ายรูป</button>
                   <button type="button" class="btn" id="whFlipCamBtn" style="padding:8px 12px">🔄 สลับกล้อง</button>
@@ -19978,7 +19978,21 @@
         }
         stopWhCamera();
         try {
-          whCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: whCamFacing } }, audio: false });
+          try {
+            whCamStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: whCamFacing }, width: { ideal: 1920, min: 1280 }, height: { ideal: 1080, min: 720 }, focusMode: { ideal: 'continuous' } },
+              audio: false
+            });
+          } catch (_) {
+            whCamStream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: whCamFacing }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+              audio: false
+            });
+          }
+          const track = whCamStream?.getVideoTracks?.()[0];
+          if (track?.applyConstraints) {
+            track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+          }
           const v = el('whCamVideo');
           if (v) v.srcObject = whCamStream;
           el('whCamBox')?.classList.remove('hidden');
@@ -20009,7 +20023,7 @@
         const v = el('whCamVideo');
         if (!v || !v.videoWidth) { toast('⚠️ กล้องยังไม่พร้อม'); return; }
         if (whPendingAttachments.length >= 4) { toast('⚠️ ถ่ายรูปได้สูงสุด 4 รูป'); stopWhCamera(); return; }
-        const maxSide = 960;
+        const maxSide = 1600;
         let w = v.videoWidth, h = v.videoHeight;
         if (w > maxSide || h > maxSide) {
           if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
@@ -20018,7 +20032,7 @@
         const c = document.createElement('canvas');
         c.width = w; c.height = h;
         c.getContext('2d').drawImage(v, 0, 0, w, h);
-        whPendingAttachments.push({ name: `photo-${Date.now()}.jpg`, type: 'image/jpeg', dataUrl: c.toDataURL('image/jpeg', 0.78) });
+        whPendingAttachments.push({ name: `photo-${Date.now()}.jpg`, type: 'image/jpeg', dataUrl: c.toDataURL('image/jpeg', 0.90) });
         whRenderAttachmentPreviews();
         toast(`📸 ถ่ายรูปแล้ว (${whPendingAttachments.length}/4)`);
         if (whPendingAttachments.length >= 4) stopWhCamera();
