@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T16:28:28.807Z",
+  "updatedAt": "2026-12-11T16:51:58.455Z",
   "items": [
+    {
+      "repId": "H9R-20261211-32039",
+      "requestDate": "11/12/2026 23:45:44",
+      "requestedAt": "11/12/2026 23:51:58",
+      "materialCode": "1005QT00182",
+      "materialName": "Busway neutral cover 18way",
+      "specification": "BRU53696",
+      "h9Location": "H9-L5-17 (ชั้น 5 · ช่อง 17)",
+      "requestQty": 900,
+      "unit": "PCS",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-05-03B",
+          "qty": 900,
+          "lot": "2026102101"
+        }
+      ],
+      "locationsSummary": "#1: CC-05-03B (900 PCS) [Lot: 2026102101]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "11/12/2026 23:51:47",
+      "updatedAt": "11/12/2026 23:51:58"
+    },
     {
       "repId": "H9R-20261211-69623",
       "requestDate": "11/12/2026 23:02:11",
