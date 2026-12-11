@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T15:36:59.349Z",
+  "updatedAt": "2026-12-11T15:43:11.441Z",
   "items": [
+    {
+      "repId": "H9R-20261211-28995",
+      "requestDate": "11/12/2026 22:36:53",
+      "requestedAt": "11/12/2026 22:43:11",
+      "materialCode": "1005QT00550",
+      "materialName": "EZ250A LINK (connector)",
+      "specification": "75170114AA",
+      "h9Location": "H9-L5-07 (ชั้น 5 · ช่อง 7)",
+      "requestQty": 1000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CG-03-03A",
+          "qty": 1000,
+          "lot": "2026100601"
+        }
+      ],
+      "locationsSummary": "#1: CG-03-03A (1000 EA) [Lot: 2026100601]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "11/12/2026 22:43:08",
+      "updatedAt": "11/12/2026 22:43:11"
+    },
     {
       "repId": "H9R-20261211-37693",
       "requestDate": "11/12/2026 22:21:02",
