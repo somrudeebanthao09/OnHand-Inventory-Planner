@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:28:48.695Z",
+  "updatedAt": "2026-12-11T06:28:53.645Z",
   "items": [
     {
       "sheetRow": 79,
@@ -155,8 +155,8 @@ window.H9_REPLENISH_SEED = {
     },
     {
       "repId": "H9R-20261211-89995",
-      "requestDate": "11/12/2026​ 13:03:09",
-      "requestedAt": "11/12/2026​ 13:04:35",
+      "requestDate": "11/12/2026 13:03:09",
+      "requestedAt": "11/12/2026 13:04:35",
       "materialCode": "1005QT00772",
       "materialName": "Screw 8-32\\*0.750\" Torx head",
       "specification": "75503762AA",
@@ -167,7 +167,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "CI-02-01A",
@@ -177,15 +177,15 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-01A (6000 EA) [Lot: 2026120301]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026​ 13:04:41",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000051)",
+      "updatedAt": "2026-12-11T06:28:53.962Z",
       "_sheetSyncPending": false,
       "sheetRow": 75,
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
+      "kingdeeTransferDoc": "ZJDB-261211-000051",
+      "kingdeeTransferItem": "1005QT00772 | Spec: 75503762AA",
+      "kingdeeTransferFromBin": "CI-02-01A (6000)",
+      "kingdeeTransferQty": "6000 EA",
+      "kingdeeTransferredAt": "11/12/2026 13:28:53",
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
