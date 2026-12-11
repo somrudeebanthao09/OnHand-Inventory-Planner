@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T09:38:02.290Z",
+  "updatedAt": "2026-12-11T09:38:13.392Z",
   "items": [
     {
       "sheetRow": 84,
@@ -3068,7 +3068,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "transferred",
       "locations": [
         {
           "location": "CF-01-03A",
@@ -3078,9 +3078,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CF-01-03A (5000 EA) [Lot: 2026120101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): The browser is already running for C:\\Users\\Admin\\Downloads\\kingdee_puppeteer_profile. Use a different `userDataDir` or ",
-      "updatedAt": "2026-12-09T07:07:02.920Z",
-      "_sheetSyncPending": false
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
+      "updatedAt": "11/12/2026 16:38:13",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "OK",
+      "kingdeeTransferQty": "5000 EA",
+      "kingdeeTransferredAt": "11/12/2026 16:38:13"
     },
     {
       "repId": "H9R-20261209-65655",
