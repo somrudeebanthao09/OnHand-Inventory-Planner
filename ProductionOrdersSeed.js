@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-11T13:20:16.026Z",
+  "snapshotAt": "2026-12-11T13:25:41.539Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 22128,
   "orders": [
@@ -33898,8 +33898,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 2327.0918,
-      "wipQty": 10236.8462,
+      "consumedQty": 2486.6204,
+      "wipQty": 10077.3176,
       "issuingWarehouse": "Raw Material Warehouse",
       "requiredTime": "2026-12-09 16:40:29"
     },
