@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:36:04.794Z",
+  "updatedAt": "2026-12-11T06:37:08.058Z",
   "items": [
     {
       "repId": "H9R-20261211-37483",
@@ -421,8 +421,8 @@ window.H9_REPLENISH_SEED = {
     },
     {
       "repId": "H9R-20261211-20375",
-      "requestDate": "11/12/2026 10:40:06",
-      "requestedAt": "11/12/2026 10:40:45",
+      "requestDate": "11/12/2026​ 10:40:06",
+      "requestedAt": "11/12/2026​ 10:40:45",
       "materialCode": "1005QT00469",
       "materialName": "DBF15-74 BUSBAR",
       "specification": "827083",
@@ -433,7 +433,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "CC-01-12A",
@@ -443,15 +443,15 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-12A (60 EA) [Lot: 2026100299]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026 10:40:51",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000060)",
+      "updatedAt": "2026-12-11T06:37:08.397Z",
       "_sheetSyncPending": false,
       "sheetRow": 68,
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
+      "kingdeeTransferDoc": "ZJDB-261211-000060",
+      "kingdeeTransferItem": "1005QT00469 | Spec: 827083",
+      "kingdeeTransferFromBin": "CC-01-12A (60)",
+      "kingdeeTransferQty": "60 EA",
+      "kingdeeTransferredAt": "11/12/2026 13:37:08",
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
