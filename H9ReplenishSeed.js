@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:37:08.058Z",
+  "updatedAt": "2026-12-11T06:38:15.601Z",
   "items": [
     {
       "repId": "H9R-20261211-37483",
@@ -459,8 +459,8 @@ window.H9_REPLENISH_SEED = {
     },
     {
       "repId": "H9R-20261211-45461",
-      "requestDate": "11/12/2026 10:39:12",
-      "requestedAt": "11/12/2026 10:40:06",
+      "requestDate": "11/12/2026​ 10:39:12",
+      "requestedAt": "11/12/2026​ 10:40:06",
       "materialCode": "1005QT00471",
       "materialName": "DBF20-20 BUSBAR",
       "specification": "827082",
@@ -471,7 +471,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "CD-01-06B",
@@ -481,15 +481,15 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CD-01-06B (28 EA) [Lot: 2026083001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026 10:40:11",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000061)",
+      "updatedAt": "2026-12-11T06:38:15.944Z",
       "_sheetSyncPending": false,
       "sheetRow": 67,
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
+      "kingdeeTransferDoc": "ZJDB-261211-000061",
+      "kingdeeTransferItem": "1005QT00471 | Spec: 827082",
+      "kingdeeTransferFromBin": "CD-01-06B (28)",
+      "kingdeeTransferQty": "28 EA",
+      "kingdeeTransferredAt": "11/12/2026 13:38:15",
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
