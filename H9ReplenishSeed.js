@@ -1,21 +1,22 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T11:48:42.042Z",
+  "updatedAt": "2026-12-11T12:17:34.764Z",
   "items": [
     {
+      "sheetRow": 92,
       "repId": "H9R-20261211-25055",
       "requestDate": "11/12/2026 18:37:55",
-      "requestedAt": "11/12/2026 18:47:15",
       "materialCode": "1005QT00672",
       "materialName": "NEUTRAL bar 2 + 10",
       "specification": "75504067EA",
-      "h9Location": "H9-L2-23 (ชั้น 2 · ช่อง 23)",
       "requestQty": 1440,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "11/12/2026 18:47:15",
       "status": "transferred",
+      "locationsSummary": "#1: CC-01-17A (1440 EA) [Lot: 2026112103, 2026100299]",
       "locations": [
         {
           "location": "CC-01-17A",
@@ -23,18 +24,22 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026112103, 2026100299"
         }
       ],
-      "locationsSummary": "#1: CC-01-17A (1440 EA) [Lot: 2026112103, 2026100299]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000129)",
-      "hasPhoto": true,
-      "photoTakenAt": "11/12/2026 18:47:06",
       "updatedAt": "2026-12-11T11:48:42.804Z",
-      "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261211-000129",
       "kingdeeTransferItem": "1005QT00672 | Spec: 75504067EA",
       "kingdeeTransferFromBin": "CC-01-17A (1440)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1440 EA",
-      "kingdeeTransferredAt": "11/12/2026 18:48:42"
+      "kingdeeTransferredAt": "11/12/2026 18:48:42",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000129)",
+      "deleted": false,
+      "h9Location": "H9-L2-23 (ชั้น 2 · ช่อง 23)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "11/12/2026 18:47:06",
+      "_sheetSyncPending": false
     },
     {
       "sheetRow": 91,
@@ -2051,20 +2056,21 @@ window.H9_REPLENISH_SEED = {
       "_sheetSyncPending": false
     },
     {
+      "sheetRow": 32,
       "repId": "H9R-20261210-56563",
       "requestDate": "10/12/2026​ 15:29:18",
-      "requestedAt": "10/12/2026​ 15:35:23",
       "materialCode": "1005QT00552",
       "materialName": "FILLER PLATE FOR LOAD CENTER BLACK COLOR",
       "specification": "75022-900-01",
-      "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
       "requestQty": 4000,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "10/12/2026​ 15:35:23",
       "status": "transferred",
+      "locationsSummary": "#1: CO-04-12B (4000 EA) [Lot: 2026120101]",
       "locations": [
         {
           "location": "CO-04-12B",
@@ -2072,21 +2078,20 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120101"
         }
       ],
-      "locationsSummary": "#1: CO-04-12B (4000 EA) [Lot: 2026120101]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000126)",
       "updatedAt": "2026-12-11T11:44:43.139Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 32,
       "kingdeeTransferDoc": "ZJDB-261211-000126",
       "kingdeeTransferItem": "1005QT00552 | Spec: 75022-900-01",
       "kingdeeTransferFromBin": "CO-04-12B (4000)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "4000 EA",
       "kingdeeTransferredAt": "11/12/2026 18:44:43",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261211-000126)",
       "deleted": false,
+      "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "_sheetSyncPending": false
     },
     {
       "sheetRow": 31,
