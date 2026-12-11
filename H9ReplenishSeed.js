@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:51:43.256Z",
+  "updatedAt": "2026-12-11T06:52:20.079Z",
   "items": [
     {
       "sheetRow": 79,
@@ -1345,7 +1345,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "10/12/2026 18:35:09",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CI-02-01A (5000 EA) [Lot: 2026120301]",
       "locations": [
         {
@@ -1354,14 +1354,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120301"
         }
       ],
-      "updatedAt": "2026-12-11T01:58:12.5784332Z",
+      "updatedAt": "2026-12-11T06:52:19.731Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): สต็อกใน Bin CI-02-01A มีไม่พอ (3000 < 5000) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L2-29 (ชั้น 2 · ช่อง 29)",
       "cancelledBy": "",
