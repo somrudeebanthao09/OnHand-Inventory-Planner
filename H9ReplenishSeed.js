@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T14:56:39.991Z",
+  "updatedAt": "2026-12-11T15:21:02.743Z",
   "items": [
+    {
+      "repId": "H9R-20261211-66969",
+      "requestDate": "11/12/2026 21:56:36",
+      "requestedAt": "11/12/2026 22:21:02",
+      "materialCode": "1005QT00291",
+      "materialName": "BASE 2 + 4",
+      "specification": "75170030AA",
+      "h9Location": "H9-L5-32 (ชั้น 5 · ช่อง 32)",
+      "requestQty": 48,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-05-04B",
+          "qty": 48,
+          "lot": "2026120903"
+        }
+      ],
+      "locationsSummary": "#1: CC-05-04B (48 EA) [Lot: 2026120903]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "11/12/2026 22:20:54",
+      "updatedAt": "11/12/2026 22:21:02"
+    },
     {
       "repId": "H9R-20261211-55367",
       "requestDate": "11/12/2026 21:43:14",
