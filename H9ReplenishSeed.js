@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T09:37:08.366Z",
+  "updatedAt": "2026-12-11T09:37:22.211Z",
   "items": [
     {
       "sheetRow": 84,
@@ -2376,7 +2376,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "10/12/2026 09:50:24",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CC-03-04A (79 EA)",
       "locations": [
         {
@@ -2385,14 +2385,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-10T08:35:29.735Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "11/12/2026 16:37:21",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-03-04A สำหรับ Spec 75170030AA (พบ Bin: Public area, CJ-01-08A, CO-04-04A, L5-32) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferQty": "79 EA",
+      "kingdeeTransferredAt": "11/12/2026 16:37:21",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
       "h9Location": "H9-L5-32 (ชั้น 5 · ช่อง 32)",
       "cancelledBy": "",
