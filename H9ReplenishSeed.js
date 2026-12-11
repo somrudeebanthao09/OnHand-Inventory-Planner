@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T11:29:46.651Z",
+  "updatedAt": "2026-12-11T11:43:43.836Z",
   "items": [
     {
       "sheetRow": 91,
@@ -2040,7 +2040,7 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: CO-04-12B (4000 EA) [Lot: 2026120101]",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "10/12/2026​ 15:35:30",
+      "updatedAt": "2026-12-11T11:43:43.8127385Z",
       "_sheetSyncPending": false,
       "sheetRow": 32,
       "kingdeeTransferDoc": "",
