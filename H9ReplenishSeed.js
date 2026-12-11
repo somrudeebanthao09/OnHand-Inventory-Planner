@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T06:03:17.539Z",
+  "updatedAt": "2026-12-11T06:04:35.904Z",
   "items": [
+    {
+      "repId": "H9R-20261211-89995",
+      "requestDate": "11/12/2026 13:03:09",
+      "requestedAt": "11/12/2026 13:04:35",
+      "materialCode": "1005QT00772",
+      "materialName": "Screw 8-32\\*0.750\" Torx head",
+      "specification": "75503762AA",
+      "h9Location": "H9-L2-29 (ชั้น 2 · ช่อง 29)",
+      "requestQty": 6000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CI-02-01A",
+          "qty": 6000,
+          "lot": "2026120301"
+        }
+      ],
+      "locationsSummary": "#1: CI-02-01A (6000 EA) [Lot: 2026120301]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 13:04:35"
+    },
     {
       "repId": "H9R-20261211-57192",
       "requestDate": "11/12/2026 11:55:28",
