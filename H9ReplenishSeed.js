@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T09:23:50.986Z",
+  "updatedAt": "2026-12-11T09:37:08.366Z",
   "items": [
     {
       "sheetRow": 84,
@@ -1839,7 +1839,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "10/12/2026 16:31:24",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CC-01-07A (6400 EA) [Lot: 2026120901]",
       "locations": [
         {
@@ -1848,14 +1848,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-10T09:32:09.381Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "11/12/2026 16:37:08",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-01-07A สำหรับ Spec 75170119AA (พบ Bin: CQ-02-12A, CH-02-07B, L5-13, CO-02-03A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferQty": "6400 EA",
+      "kingdeeTransferredAt": "11/12/2026 16:37:08",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
       "h9Location": "H9-L5-13 (ชั้น 5 · ช่อง 13)",
       "cancelledBy": "",
