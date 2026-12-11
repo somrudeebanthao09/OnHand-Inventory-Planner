@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T02:55:50.373Z",
+  "updatedAt": "2026-12-11T03:39:13.175Z",
   "items": [
+    {
+      "repId": "H9R-20261211-26412",
+      "requestDate": "11/12/2026 10:38:39",
+      "requestedAt": "11/12/2026 10:39:12",
+      "materialCode": "1005QT00468",
+      "materialName": "DBF15-18 RCD NEUTRAL BUSBAR",
+      "specification": "827081",
+      "h9Location": "H9-L1-40 (ชั้น 1 · ช่อง 40)",
+      "requestQty": 168,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-02-05A",
+          "qty": 168,
+          "lot": "2026091101"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-05A (168 EA) [Lot: 2026091101]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 10:39:12"
+    },
     {
       "repId": "H9R-20261211-53990",
       "requestDate": "11/12/2026 09:54:18",
