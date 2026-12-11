@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T02:39:23.649Z",
+  "updatedAt": "2026-12-11T02:41:53.722Z",
   "items": [
     {
       "repId": "H9R-20261211-50279",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-02-02A",
@@ -25,9 +25,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-02A (1408 EA) [Lot: 2026120301]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
-      "updatedAt": "11/12/2026 09:39:23",
-      "_sheetSyncPending": false
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-02-02A สำหรับ Spec 75170127AA (พบ Bin: CO-02-16B, L5-14) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "updatedAt": "2026-12-11T02:40:02.836Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": ""
     },
     {
       "repId": "H9R-20261211-50241",
