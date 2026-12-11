@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T02:15:48.902Z",
+  "updatedAt": "2026-12-11T02:16:00.232Z",
   "items": [
+    {
+      "repId": "H9R-20261211-31633",
+      "requestDate": "11/12/2026 09:14:48",
+      "requestedAt": "11/12/2026 09:15:59",
+      "materialCode": "1005CY00034",
+      "materialName": "QR Code database",
+      "specification": "BRU30919",
+      "h9Location": "H9-L6-20 (ชั้น 6 · ช่อง 20)",
+      "requestQty": 2998,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 2998,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: Public area (2998 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 09:15:59"
+    },
     {
       "repId": "H9R-20261211-94616",
       "requestDate": "11/12/2026 09:13:56",
