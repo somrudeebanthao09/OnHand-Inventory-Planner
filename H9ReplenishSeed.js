@@ -1,6 +1,33 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T07:13:59.724Z",
+  "updatedAt": "2026-12-11T07:14:40.600Z",
   "items": [
+    {
+      "repId": "H9R-20261211-30108",
+      "requestDate": "11/12/2026 14:12:51",
+      "requestedAt": "11/12/2026 14:14:40",
+      "materialCode": "1005QT01046",
+      "materialName": "SCREW #8-32\\*5/16\"",
+      "specification": "21594-14100",
+      "h9Location": "H9-L2-19 (ชั้น 2 · ช่อง 19)",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-02-01A",
+          "qty": 2000,
+          "lot": "2026083001"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-01A (2000 EA) [Lot: 2026083001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "updatedAt": "11/12/2026 14:14:40"
+    },
     {
       "repId": "H9R-20261211-35707",
       "requestDate": "11/12/2026 14:11:32",
