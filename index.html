@@ -16753,7 +16753,7 @@
     const firstWaitingTx = getVisiblePartReqs().find(isWaitingTx);
     const activePartTxId = (whHealth?.workerOnline && whHealth?.activeTransferId && String(whHealth.activeTransferId).startsWith('REQ-'))
       ? whHealth.activeTransferId
-      : (whHealth?.workerOnline ? firstWaitingTx?.reqId : '');
+      : ((whHealth?.workerOnline && (whHealth?.pendingTransfersCount || 0) > 0) ? firstWaitingTx?.reqId : '');
 
     if (mobileList) {
       mobileList.innerHTML = filtered.map((r) => {
@@ -19125,11 +19125,13 @@
       }
       const wh = window.__nunthakarnWorkerHealth;
       const pendingFirst = (h9RepItems || []).find(x => !x.deleted && x.status === 'pending' && !isH9RepDone(x) && !isH9RepFailed(x));
-      const activeId = (wh?.workerOnline && wh?.activeTransferId) ? wh.activeTransferId : (wh?.workerOnline ? pendingFirst?.repId : '');
+      const activeId = (wh?.workerOnline && wh?.activeTransferId)
+        ? wh.activeTransferId
+        : ((wh?.workerOnline && (wh?.pendingTransfersCount || 0) > 0) ? pendingFirst?.repId : '');
       if (activeId && r.repId === activeId) {
         return { cls: 'blue-active', html: '⚡ กำลัง Transfer เข้า Kingdee...', canTransfer: false, canRetry: false, canCancel: false, isActive: true };
       }
-      return { cls: 'amber', html: '⏳ กำลังรอระบบ Transfer เข้า CK032', canTransfer: false, canRetry: false, canCancel: false };
+      return { cls: 'amber', html: '⏳ กำลังรอระบบ Transfer เข้า CK032', canTransfer: false, canRetry: true, canCancel: true };
     };
 
     if (!filtered.length) {
