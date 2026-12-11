@@ -1685,6 +1685,11 @@
       <div class="lock-error-msg" id="loginErrorMsg" style="min-height:18px;margin-bottom:12px"></div>
       <button type="submit" class="btn primary" id="loginSubmitBtn" style="width:100%;height:42px;font-size:14.5px;font-weight:700;justify-content:center">เข้าสู่ระบบ</button>
 
+      <div id="loginLanRedirectBox" class="hidden" style="margin-top:10px;padding:9px 11px;border-radius:8px;background:#eff6ff;border:1px solid #93c5fd;font-size:12px;color:#1e3a8a;text-align:center">
+        <div style="font-weight:700;margin-bottom:5px">📶 หากใช้ Wi-Fi โรงงานบนเครื่องอื่น/มือถือ แนะนำเข้าสู่ระบบผ่านลิงก์ภายใน:</div>
+        <a href="http://10.10.30.92:49371/" class="btn soft" style="display:inline-block;padding:5px 12px;font-size:12px;font-weight:700;text-decoration:none;border-color:#60a5fa;color:#1d4ed8">🔗 เปิดลิงก์โรงงาน (10.10.30.92:49371)</a>
+      </div>
+
       <div style="margin-top:14px;text-align:center;font-size:12px;color:#64748b">
         * สมาชิกใหม่สามารถกดแท็บ <b>"ลงทะเบียนขอใช้งาน"</b> ด้านบนเพื่อให้ผู้ดูแลระบบอนุมัติ
       </div>
@@ -12497,6 +12502,9 @@
     el('tabRegisterBtn').classList.toggle('active', !isLogin);
     el('authLoginForm').classList.toggle('hidden', !isLogin);
     el('authRegisterForm').classList.toggle('hidden', isLogin);
+    if (el('loginLanRedirectBox')) {
+      el('loginLanRedirectBox').classList.toggle('hidden', !isLogin || window.location.protocol !== 'https:');
+    }
     if (!isLogin && el('regLanRedirectBox')) {
       el('regLanRedirectBox').classList.toggle('hidden', window.location.protocol !== 'https:');
     }
@@ -12527,9 +12535,24 @@
     }
 
     let found = null;
-    if (isPartReqSharedApiConfigured()) {
+    let helperChecked = false;
+    let gasRejected = false;
+    if (errEl) errEl.textContent = '⏳ กำลังเข้าสู่ระบบ...';
+    try {
+      const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || (window.location.protocol !== 'https:' ? 'http://10.10.30.92:49371' : 'http://127.0.0.1:49371');
+      const hResp = await fetchWithTimeout(`${base}/member-login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      }, 4000);
+      helperChecked = true;
+      if (hResp.ok) {
+        const hData = await hResp.json();
+        if (hData?.ok && hData.user) found = hData.user;
+      }
+    } catch (_) {}
+    if (!found && isPartReqSharedApiConfigured()) {
       try {
-        if (errEl) errEl.textContent = '⏳ กำลังเข้าสู่ระบบ...';
         const res = await postPartReqSharedApiForm({ action: 'member_login', username, password });
         if (res?.ok && res.user) {
           found = res.user;
@@ -12548,21 +12571,7 @@
         } else if (res && res.error === 'INVALID_CREDENTIALS') {
           found = null;
         }
-      } catch (_) {}
-    }
-    if (!found) {
-      try {
-        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
-        const hResp = await fetchWithTimeout(`${base}/member-login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        }, 5000);
-        if (hResp.ok) {
-          const hData = await hResp.json();
-          if (hData?.ok && hData.user) found = hData.user;
-        }
-      } catch (_) {}
+      } catch (_) { gasRejected = true; }
     }
     if (!found) {
       const localMatch = (db.users || []).find(u => u.username.toLowerCase() === username.toLowerCase() && u.password && u.password !== '••••••••' && u.password === password);
@@ -12570,7 +12579,13 @@
     }
 
     if(!found){
-      if(errEl) errEl.textContent = 'ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง';
+      if(errEl) {
+        if (!helperChecked && window.location.protocol === 'https:') {
+          errEl.innerHTML = `⚠️ หน้าเว็บ HTTPS เชื่อมต่อเซิร์ฟเวอร์ล็อกอินไม่ได้ — กรุณากด <a href="http://10.10.30.92:49371/" style="color:#1d4ed8;font-weight:700;text-decoration:underline">เข้าสู่ระบบผ่านลิงก์โรงงาน (10.10.30.92:49371)</a> แทนครับ`;
+        } else {
+          errEl.textContent = 'ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง';
+        }
+      }
       const card = el('authCard');
       if(card){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
       return;
