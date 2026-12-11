@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T19:34:23.926Z",
+  "updatedAt": "2026-12-11T19:46:03.101Z",
   "items": [
+    {
+      "repId": "H9R-20261211-66658",
+      "requestDate": "12/12/2026 02:34:20",
+      "requestedAt": "12/12/2026 02:46:03",
+      "materialCode": "1005QT00677",
+      "materialName": "NEUTRAL BRIDGE WITH CLINCHING NUT",
+      "specification": "75170132AA",
+      "h9Location": "H9-L4-05 (ชั้น 4 · ช่อง 5)",
+      "requestQty": 400,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CE-02-01A",
+          "qty": 400,
+          "lot": "2026120901"
+        }
+      ],
+      "locationsSummary": "#1: CE-02-01A (400 EA) [Lot: 2026120901]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 02:45:59",
+      "updatedAt": "12/12/2026 02:46:03"
+    },
     {
       "repId": "H9R-20261211-24952",
       "requestDate": "12/12/2026 02:23:39",
