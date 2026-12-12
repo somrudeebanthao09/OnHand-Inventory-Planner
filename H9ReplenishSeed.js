@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T07:44:45.117Z",
+  "updatedAt": "2026-12-12T07:46:43.474Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -135,7 +135,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "12/12/2026 11:50:16",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CF-06-06B (537 EA) [Lot: 2026100901]",
       "locations": [
         {
@@ -144,14 +144,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100901"
         }
       ],
-      "updatedAt": "2026-12-12T07:44:45.114Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "2026-12-12T07:46:43.630Z",
+      "kingdeeTransferDoc": "ZJDB-261212-000074",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
       "deleted": false,
       "h9Location": "H9-L3-13 (ชั้น 3 · ช่อง 13)",
       "cancelledBy": "",
