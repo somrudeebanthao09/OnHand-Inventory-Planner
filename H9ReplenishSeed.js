@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T07:14:17.150Z",
+  "updatedAt": "2026-12-12T07:14:53.664Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -183,14 +183,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026112701"
         }
       ],
-      "updatedAt": "2026-12-12T04:57:27.025Z",
+      "updatedAt": "2026-12-12T07:14:54.632Z",
       "kingdeeTransferDoc": "ZJDB-261212-000056",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
       "deleted": false,
       "h9Location": "H9-L4-18 (ชั้น 4 · ช่อง 18)",
       "cancelledBy": "",
