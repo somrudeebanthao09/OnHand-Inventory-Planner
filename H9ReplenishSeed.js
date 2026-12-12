@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T04:23:45.469Z",
+  "updatedAt": "2026-12-12T04:27:21.495Z",
   "items": [
+    {
+      "repId": "H9R-20261212-76264",
+      "requestDate": "12/12/2026 11:23:37",
+      "requestedAt": "12/12/2026 11:27:21",
+      "materialCode": "1005QT00763",
+      "materialName": "Schneider carton label",
+      "specification": "75503737AA",
+      "h9Location": "H9-L4-18 (ชั้น 4 · ช่อง 18)",
+      "requestQty": 6000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CI-01-12B",
+          "qty": 6000,
+          "lot": "2026112701"
+        }
+      ],
+      "locationsSummary": "#1: CI-01-12B (6000 EA) [Lot: 2026112701]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 11:27:15",
+      "updatedAt": "12/12/2026 11:27:21"
+    },
     {
       "repId": "H9R-20261212-48713",
       "requestDate": "12/12/2026 11:19:15",
