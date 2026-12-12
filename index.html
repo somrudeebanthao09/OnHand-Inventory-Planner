@@ -3308,7 +3308,7 @@
             <h2 style="margin:0;font-size:17px">📝 บันทึกรายงานปัญหาใหม่</h2>
             <button type="button" class="btn" id="whIssueCloseFormBtn" style="padding:5px 11px;font-size:13px">ซ่อนฟอร์ม</button>
           </div>
-          <form id="whIssueForm">
+          <form id="whIssueForm" novalidate>
             <!-- 1. System & Reporter Info -->
             <div class="wh-sec-title">1. ข้อมูลพื้นฐานและผู้แจ้ง (System &amp; Reporter Info)</div>
             <div class="wh-grid-3">
@@ -20559,15 +20559,45 @@
       });
       el('whIssueForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const reporterVal = String(el('whF_reporter')?.value || '').trim();
+        const mainCatVal = String(el('whF_mainCat')?.value || '').trim();
+        const subCatVal = String(el('whF_subCat')?.value || '').trim();
+        const descVal = String(el('whF_desc')?.value || '').trim();
+        if (!reporterVal) {
+          toast('⚠️ กรุณาเลือกชื่อผู้แจ้งปัญหา (Reporter)');
+          el('whF_reporter')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el('whF_reporter')?.focus();
+          return;
+        }
+        if (!mainCatVal) {
+          toast('⚠️ กรุณาเลือกหมวดหมู่หลัก (Main Category)');
+          el('whF_mainCat')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el('whF_mainCat')?.focus();
+          return;
+        }
+        if (!subCatVal) {
+          toast('⚠️ กรุณาเลือกหมวดหมู่ย่อย (Sub-Category)');
+          el('whF_subCat')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el('whF_subCat')?.focus();
+          return;
+        }
+        if (!descVal) {
+          toast('⚠️ กรุณากรอกรายละเอียดปัญหา (Description)');
+          el('whF_desc')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el('whF_desc')?.focus();
+          return;
+        }
         const imgAtts = whPendingAttachments.filter(a => a.type.startsWith('image/') && a.dataUrl);
         if (!imgAtts.length) {
           toast('⚠️ กรุณาเปิดกล้องถ่ายรูปหลักฐานอย่างน้อย 1 รูปก่อนส่งรายงาน');
+          el('whOpenCamBtn')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           el('whOpenCamBtn')?.focus();
           return;
         }
         stopWhCamera();
         const btn = el('whIssueSubmitBtn');
-        if (btn) btn.disabled = true;
+        const origBtnHtml = btn ? btn.innerHTML : '📤 ส่งรายงานปัญหา';
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ กำลังส่งรายงาน...'; }
         try {
           const shift = document.querySelector('input[name="whShift"]:checked')?.value || 'กะเช้า (Day)';
           const priority = document.querySelector('input[name="whPriority"]:checked')?.value || 'Medium';
@@ -20599,7 +20629,7 @@
         } catch (err) {
           toast(`⚠️ ${err.message}`);
         } finally {
-          if (btn) btn.disabled = false;
+          if (btn) { btn.disabled = false; btn.innerHTML = origBtnHtml; }
         }
       });
       el('whStatusPills')?.addEventListener('click', (e) => {
