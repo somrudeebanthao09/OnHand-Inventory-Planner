@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T09:11:56.827Z",
+  "updatedAt": "2026-12-12T09:12:57.364Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -814,7 +814,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "12/12/2026 02:46:03",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: CE-02-01A (400 EA) [Lot: 2026120901]",
       "locations": [
         {
@@ -823,14 +823,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-11T20:07:30.368Z",
+      "updatedAt": "2026-12-12T09:12:57.361Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CE-02-01A สำหรับ Spec 75170132AA (พบ Bin: Public area, CC-06-11B, CO-05-12B, CO-03-03B, L4-05, CQ-02-0",
+      "kingdeeTransferStatus": "",
       "deleted": false,
       "h9Location": "H9-L4-05 (ชั้น 4 · ช่อง 5)",
       "cancelledBy": "",
