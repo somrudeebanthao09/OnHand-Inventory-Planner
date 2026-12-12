@@ -6646,6 +6646,12 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ code, entry: db.safetyStock[code] })
               }, 5000);
+            } else {
+              await fetchWithTimeout(`https://ntfy.sh/${PART_REQ_CLOUD_TOPIC}`, {
+                method: 'PUT',
+                headers: { 'Filename': `safety-stock-${Date.now()}.json` },
+                body: JSON.stringify({ relayType: 'safety-stock', code, entry: db.safetyStock[code] })
+              }, 6000);
             }
           } catch (_) {}
         })();
@@ -12902,12 +12908,20 @@
     }
     (async () => {
       try {
-        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
-        await fetchWithTimeout(`${base}/member-register`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ user: newUser })
-        }, 6000);
+        const base = typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null;
+        if (base) {
+          await fetchWithTimeout(`${base}/member-register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user: newUser })
+          }, 6000);
+          return;
+        }
+        await fetchWithTimeout(`https://ntfy.sh/${PART_REQ_CLOUD_TOPIC}`, {
+          method: 'PUT',
+          headers: { 'Filename': `member-reg-${Date.now()}.json` },
+          body: JSON.stringify({ relayType: 'member-register', user: newUser })
+        }, 8000);
       } catch (_) {}
     })();
 
@@ -20138,17 +20152,52 @@
     }
     async function whPostIssue(payload) {
       const base = typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null;
-      if (!base) throw new Error('ไม่พบเครื่องแม่ Helper (49371) — กรุณาเชื่อมต่อ LAN เดียวกับเครื่องแม่');
-      const resp = await fetch(`${base}/wh-issues`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await resp.json().catch(() => null);
-      if (!resp.ok || !data?.ok) throw new Error(data?.message || 'บันทึกไม่สำเร็จ');
-      whIssues = data.items || whIssues;
+      if (base) {
+        const resp = await fetch(`${base}/wh-issues`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json().catch(() => null);
+        if (!resp.ok || !data?.ok) throw new Error(data?.message || 'บันทึกไม่สำเร็จ');
+        whIssues = data.items || whIssues;
+        localStorage.setItem('whIssuesCache', JSON.stringify(whIssues));
+        return data;
+      }
+      // Fallback: Cloud Relay (ntfy.sh) over HTTPS for 5G / Mobile / outside LAN -> syncs to Helper & Google Sheet
+      const nowIso = new Date().toISOString();
+      const relayPayload = structuredClone(payload);
+      let createdId = relayPayload.issueId || '';
+      if (relayPayload.record && typeof relayPayload.record === 'object') {
+        if (!relayPayload.record.issueId) relayPayload.record.issueId = whNextPreviewId();
+        createdId = relayPayload.record.issueId;
+        const savedRec = {
+          ...relayPayload.record,
+          createdAt: relayPayload.record.createdAt || nowIso,
+          status: relayPayload.record.status || 'Open',
+          updatedAt: nowIso
+        };
+        whIssues = [savedRec, ...whIssues.filter(x => x.issueId !== savedRec.issueId)];
+      } else if (relayPayload.action === 'updateStatus' && relayPayload.issueId) {
+        whIssues = whIssues.map(x => x.issueId !== relayPayload.issueId ? x : {
+          ...x,
+          status: relayPayload.status || x.status,
+          assignedTo: relayPayload.assignedTo !== undefined ? relayPayload.assignedTo : x.assignedTo,
+          rootCause: relayPayload.rootCause !== undefined ? relayPayload.rootCause : x.rootCause,
+          resolvedAt: relayPayload.status === 'Resolved' ? (x.resolvedAt || nowIso) : '',
+          updatedAt: nowIso
+        });
+      }
+      const relayBody = JSON.stringify({ relayType: 'wh-issue', ...relayPayload });
+      const putRes = await fetchWithTimeout(`https://ntfy.sh/${PART_REQ_CLOUD_TOPIC}`, {
+        method: 'PUT',
+        headers: { 'Filename': `wh-issue-${Date.now()}.json` },
+        body: relayBody
+      }, 15000);
+      if (!putRes.ok) throw new Error('ส่งข้อมูลผ่าน Cloud Relay ไม่สำเร็จ');
       localStorage.setItem('whIssuesCache', JSON.stringify(whIssues));
-      return data;
+      if (el('whIssueSyncBadge')) el('whIssueSyncBadge').textContent = '📡 ส่งผ่าน Cloud Relay ➔ Google Sheet (WHIssues)';
+      return { ok: true, createdId, items: whIssues };
     }
     function renderWhIssuesDashboard() {
       const list = whIssues.filter(r => !r.deleted);
