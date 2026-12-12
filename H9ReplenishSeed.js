@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T04:57:42.779Z",
+  "updatedAt": "2026-12-12T04:58:02.821Z",
   "items": [
     {
       "sheetRow": 122,
@@ -135,7 +135,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "12/12/2026 11:19:15",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CF-01-05A (1840 EA) [Lot: 2026100202]",
       "locations": [
         {
@@ -144,14 +144,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100202"
         }
       ],
-      "updatedAt": "2026-12-12T04:55:39.583Z",
+      "updatedAt": "2026-12-12T04:58:03.524Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
       "deleted": false,
       "h9Location": "H9-L1-04 (ชั้น 1 · ช่อง 4)",
       "cancelledBy": "",
