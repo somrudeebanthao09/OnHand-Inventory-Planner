@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T09:16:49.881Z",
+  "updatedAt": "2026-12-12T09:17:02.098Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -814,7 +814,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "12/12/2026 02:46:03",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: CE-02-01A (400 EA) [Lot: 2026120901]",
       "locations": [
         {
@@ -823,14 +823,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-12T09:16:50.049Z",
+      "updatedAt": "2026-12-12T09:17:02.093Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบปุ่ม New ในหน้า Direct Transfers",
+      "kingdeeTransferStatus": "",
       "deleted": false,
       "h9Location": "H9-L4-05 (ชั้น 4 · ช่อง 5)",
       "cancelledBy": "",
