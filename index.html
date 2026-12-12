@@ -6020,7 +6020,8 @@
         }
         return selected.includes(row.values[key]);
       });
-      return globalMatch&&columnMatch;
+      const healthUsableMatch = !stockValueFilters['stockHealth']?.length || isUsableWarehouse(item.warehouse);
+      return globalMatch&&columnMatch&&healthUsableMatch;
     });
     if (stockSort.key) {
       rows.sort((a, b) => compareFilterSortValues(a.values[stockSort.key], b.values[stockSort.key], stockSort.dir));
