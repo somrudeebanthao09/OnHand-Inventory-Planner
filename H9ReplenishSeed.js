@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T04:55:19.883Z",
+  "updatedAt": "2026-12-12T04:55:28.782Z",
   "items": [
     {
       "sheetRow": 122,
@@ -55,7 +55,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "12/12/2026 11:27:21",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: CI-01-12B (6000 EA) [Lot: 2026112701]",
       "locations": [
         {
@@ -64,14 +64,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026112701"
         }
       ],
-      "updatedAt": "2026-12-12T04:37:41.296Z",
+      "updatedAt": "2026-12-12T04:55:28.778Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): หมดเวลา Transfer เกิน 120 วินาที",
+      "kingdeeTransferStatus": "",
       "deleted": false,
       "h9Location": "H9-L4-18 (ชั้น 4 · ช่อง 18)",
       "cancelledBy": "",
