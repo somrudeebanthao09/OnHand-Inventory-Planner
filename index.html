@@ -28,6 +28,7 @@
   <script src="./H9PartLocationsSeed.js?v=20261209v1"></script>
 <script src="./WHIssuesSeed.js?v=20261211v1"></script>
 <script src="./MembersSeed.js?v=20261212v1"></script>
+<script src="./SafetyStockSeed.js?v=20261212v1"></script>
   <script src="./BomSeed.js?v=20261107v3"></script>
   <style>
     :root{--ink:#17252d;--muted:#718087;--line:#e4e9ea;--paper:#fff;--canvas:#f4f6f8;--teal:#087e78;--teal2:#e6f5f3;--red:#c94848;--redbg:#fff0ef;--amber:#a66b08;--amberbg:#fff6df;--green:#287a55;--greenbg:#eaf6ef;--purple:#6d28d9;--purplebg:#f5f3ff;--nav:#18333a;--shadow:0 6px 24px #23363b0c}
@@ -4932,6 +4933,19 @@
   function ensureH9LabelSafetyDefaults() {
     if (!db.safetyStock || typeof db.safetyStock !== 'object') db.safetyStock = {};
     let changed = false;
+    const seedMap = window.SAFETY_STOCK_SEED?.safetyStock;
+    if (seedMap && typeof seedMap === 'object') {
+      for (const [code, val] of Object.entries(seedMap)) {
+        if (!code || !val) continue;
+        const cur = db.safetyStock[code];
+        const curTime = Date.parse(cur?.updatedAt || '') || 0;
+        const seedTime = Date.parse(val?.updatedAt || '') || 0;
+        if (!cur || seedTime > curTime) {
+          db.safetyStock[code] = structuredClone(val);
+          changed = true;
+        }
+      }
+    }
     const now = new Date().toISOString();
     for (const m of allMaterials()) {
       if (!isH9LabelPart(m)) continue;
@@ -6623,6 +6637,18 @@
           updatedAt: new Date().toISOString()
         };
         await persist(true);
+        (async () => {
+          try {
+            const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl;
+            if (base) {
+              await fetchWithTimeout(`${base}/safety-stock`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code, entry: db.safetyStock[code] })
+              }, 5000);
+            }
+          } catch (_) {}
+        })();
         stockRowsCacheInventory = null;
         const avail = Number(tr.dataset.available);
         const newHealth = getPartStockHealth(code, avail);
