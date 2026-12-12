@@ -20109,7 +20109,10 @@
         const panel = el('whIssueFormPanel');
         const willShow = panel?.classList.contains('hidden');
         panel?.classList.toggle('hidden');
-        if (willShow) whInitFormDefaults();
+        if (willShow) {
+          whInitFormDefaults();
+          setTimeout(() => panel?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+        }
       });
       el('whIssueCloseFormBtn')?.addEventListener('click', () => el('whIssueFormPanel')?.classList.add('hidden'));
       el('whIssueRefreshBtn')?.addEventListener('click', () => { whFetchIssues(); toast('รีเฟรชรายการปัญหาแล้ว'); });
@@ -20129,14 +20132,16 @@
           `).join('');
           listEl.classList.remove('hidden');
           listEl.querySelectorAll('.wh-ac-item').forEach(row => {
-            row.addEventListener('mousedown', (ev) => {
+            const pickRow = (ev) => {
               ev.preventDefault();
               const picked = hits[Number(row.dataset.idx)];
               if (!picked) return;
               inp.value = picked.value;
               listEl.classList.add('hidden');
               if (onPick) onPick(picked);
-            });
+            };
+            row.addEventListener('mousedown', pickRow);
+            row.addEventListener('click', pickRow);
           });
         };
         inp.addEventListener('input', render);
