@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T09:25:49.574Z",
+  "updatedAt": "2026-12-12T09:27:19.958Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -1583,14 +1583,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090901, 2026091001"
         }
       ],
-      "updatedAt": "2026-12-12T09:25:49.570Z",
+      "updatedAt": "2026-12-12T09:27:20.293Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): สต็อกใน Bin CF-05-06A มีไม่พอ (52 < 267) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): หมดเวลา Transfer เกิน 120 วินาที",
       "deleted": false,
       "h9Location": "H9-L3-14 (ชั้น 3 · ช่อง 14)",
       "cancelledBy": "",
