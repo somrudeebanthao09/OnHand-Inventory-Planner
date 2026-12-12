@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T04:58:22.802Z",
+  "updatedAt": "2026-12-12T04:58:43.041Z",
   "items": [
     {
       "sheetRow": 122,
@@ -215,7 +215,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "12/12/2026 11:15:12",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-08-10A (489 EA) [Lot: 2026083001]",
       "locations": [
         {
@@ -224,14 +224,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001"
         }
       ],
-      "updatedAt": "2026-12-12T04:55:45.255Z",
+      "updatedAt": "2026-12-12T04:58:43.750Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
       "deleted": false,
       "h9Location": "H9-L2-15 (ชั้น 2 · ช่อง 15)",
       "cancelledBy": "",
