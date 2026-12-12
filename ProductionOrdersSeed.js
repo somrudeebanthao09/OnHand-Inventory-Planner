@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-12T06:30:16.431Z",
+  "snapshotAt": "2026-12-12T06:40:32.020Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 22149,
   "orders": [
@@ -28,8 +28,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 2400,
+      "consumedQty": 550,
+      "wipQty": 1850,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Stamping",
       "requiredTime": "2026-12-12 14:04:37"
     },
@@ -88,8 +88,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 1512,
+      "consumedQty": 1,
+      "wipQty": 1511,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Powder Coating",
       "requiredTime": "2026-12-12 12:12:23"
     },
@@ -238,8 +238,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 2445,
+      "consumedQty": 210,
+      "wipQty": 2235,
       "issuingWarehouse": "Aluminum Die Casting Semi-Finished Product Warehouse-Waiting Grinding",
       "requiredTime": "2026-12-12 10:20:58"
     },
@@ -478,8 +478,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 499,
+      "consumedQty": 499,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Powder Coating",
       "requiredTime": "2026-12-12 09:30:39"
     },
@@ -2518,8 +2518,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 200,
+      "consumedQty": 150,
+      "wipQty": 50,
       "issuingWarehouse": "Aluminum Die Casting Semi-Finished Product Warehouse-Waiting Packaging",
       "requiredTime": "2026-12-11 20:22:45"
     },
