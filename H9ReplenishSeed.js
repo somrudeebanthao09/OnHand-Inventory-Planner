@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T07:13:17.291Z",
+  "updatedAt": "2026-12-12T07:13:41.000Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -54,7 +54,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "12/12/2026 13:35:00",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CO-02-11B (480 EA) [Lot: 2026120401]",
       "locations": [
         {
@@ -63,14 +63,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120401"
         }
       ],
-      "updatedAt": "2026-12-12T07:13:17.287Z",
+      "updatedAt": "2026-12-12T07:13:41.975Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
       "deleted": false,
       "h9Location": "H9-L3-14 (ชั้น 3 · ช่อง 14)",
       "cancelledBy": "",
