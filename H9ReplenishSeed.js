@@ -1,6 +1,96 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T09:57:40.794Z",
+  "updatedAt": "2026-12-12T14:36:40.421Z",
   "items": [
+    {
+      "repId": "H9R-20261212-58104",
+      "requestDate": "12/12/2026 20:56:12",
+      "requestedAt": "12/12/2026 21:08:57",
+      "materialCode": "1005QT00154",
+      "materialName": "Recepticle",
+      "specification": "BRU53691",
+      "h9Location": "H9-L7-18 (ชั้น 7 · ช่อง 18)",
+      "requestQty": 1200,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CH-02-02A",
+          "qty": 1200,
+          "lot": "2026120303"
+        }
+      ],
+      "locationsSummary": "#1: CH-02-02A (1200 EA) [Lot: 2026120303]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 21:08:50",
+      "updatedAt": "12/12/2026 21:09:01",
+      "_sheetSyncPending": false
+    },
+    {
+      "repId": "H9R-20261212-50270",
+      "requestDate": "12/12/2026 20:39:57",
+      "requestedAt": "12/12/2026 20:56:12",
+      "materialCode": "1005QT00674",
+      "materialName": "NEUTRAL bar 2 + 4 (75022-892-63)",
+      "specification": "75504067BA",
+      "h9Location": "H9-L2-25 (ชั้น 2 · ช่อง 25)",
+      "requestQty": 437,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CH-03-12B",
+          "qty": 437,
+          "lot": "2026100901"
+        }
+      ],
+      "locationsSummary": "#1: CH-03-12B (437 EA) [Lot: 2026100901]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 20:56:09",
+      "updatedAt": "12/12/2026 20:56:15",
+      "_sheetSyncPending": false
+    },
+    {
+      "repId": "H9R-20261212-28872",
+      "requestDate": "12/12/2026 20:29:05",
+      "requestedAt": "12/12/2026 20:39:57",
+      "materialCode": "1005QT00807",
+      "materialName": "TERM.BAR(GROUND) QO113FT",
+      "specification": "75504-031-55",
+      "h9Location": "H9-L2-22 (ชั้น 2 · ช่อง 22)",
+      "requestQty": 540,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CC-02-04B",
+          "qty": 540,
+          "lot": "2026110901, 2026102201"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-04B (540 EA) [Lot: 2026110901, 2026102201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 20:39:28",
+      "updatedAt": "12/12/2026 20:40:00",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261212-89293",
       "requestDate": "12/12/2026 13:41:48",
@@ -202,20 +292,21 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": ""
     },
     {
+      "sheetRow": 120,
       "repId": "H9R-20261212-48713",
       "requestDate": "12/12/2026 11:19:15",
-      "requestedAt": "12/12/2026 11:23:37",
       "materialCode": "1005QT00550",
       "materialName": "EZ250A LINK (connector)",
       "specification": "75170114AA",
-      "h9Location": "H9-L5-07 (ชั้น 5 · ช่อง 7)",
       "requestQty": 437,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "12/12/2026 11:23:37",
       "status": "transferred",
+      "locationsSummary": "#1: CC-01-04A (437 EA) [Lot: 2026090901, 2026100201]",
       "locations": [
         {
           "location": "CC-01-04A",
@@ -223,23 +314,22 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090901, 2026100201"
         }
       ],
-      "locationsSummary": "#1: CC-01-04A (437 EA) [Lot: 2026090901, 2026100201]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000088)",
-      "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 11:23:22",
       "updatedAt": "2026-12-12T08:59:35.409Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 120,
       "kingdeeTransferDoc": "ZJDB-261212-000088",
       "kingdeeTransferItem": "1005QT00550 | Spec: 75170114AA",
       "kingdeeTransferFromBin": "CC-01-04A (437)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "437 EA",
       "kingdeeTransferredAt": "12/12/2026 15:59:35",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000088)",
       "deleted": false,
+      "h9Location": "H9-L5-07 (ชั้น 5 · ช่อง 7)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 11:23:22",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261212-74218",
