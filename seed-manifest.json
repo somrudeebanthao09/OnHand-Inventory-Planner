@@ -4,16 +4,10 @@
   "onhand": {
    "file": "OnHandSeed.js",
    "global": "ONHAND_SEED",
-   "snapshotAt": "2026-12-12T18:36:13.399Z",
-   "commit": "4cf09b4f47772b8370690da68922d261c847b4cb",
+   "snapshotAt": "2026-12-12T18:58:13.520Z",
+   "commit": "048da6bdc8b71cace4f51f66d846a8a65fc7b155",
    "fullBytes": 5501461,
    "chain": [
-    {
-     "from": "2026-12-11T19:07:46.022Z",
-     "to": "2026-12-11T19:27:45.820Z",
-     "path": "seed-deltas/onhand/20261211T190746022Z-20261211T192745820Z.json",
-     "bytes": 75608
-    },
     {
      "from": "2026-12-11T19:27:45.820Z",
      "to": "2026-12-11T19:47:47.717Z",
@@ -439,22 +433,22 @@
      "to": "2026-12-12T18:36:13.399Z",
      "path": "seed-deltas/onhand/20261212T181913413Z-20261212T183613399Z.json",
      "bytes": 78122
+    },
+    {
+     "from": "2026-12-12T18:36:13.399Z",
+     "to": "2026-12-12T18:58:13.520Z",
+     "path": "seed-deltas/onhand/20261212T183613399Z-20261212T185813520Z.json",
+     "bytes": 77342
     }
    ]
   },
   "orders": {
    "file": "ProductionOrdersSeed.js",
    "global": "PRODUCTION_ORDERS_SEED",
-   "snapshotAt": "2026-12-12T18:19:13.499Z",
-   "commit": "a2aca924c681fd7f1406364b6d6a71b7031e1bc5",
+   "snapshotAt": "2026-12-12T18:36:13.477Z",
+   "commit": "048da6bdc8b71cace4f51f66d846a8a65fc7b155",
    "fullBytes": 22329873,
    "chain": [
-    {
-     "from": "2026-12-12T01:17:34.081Z",
-     "to": "2026-12-12T01:37:24.817Z",
-     "path": "seed-deltas/orders/20261212T011734081Z-20261212T013724817Z.json",
-     "bytes": 13344
-    },
     {
      "from": "2026-12-12T01:37:24.817Z",
      "to": "2026-12-12T01:57:17.268Z",
@@ -880,22 +874,22 @@
      "to": "2026-12-12T18:19:13.499Z",
      "path": "seed-deltas/orders/20261212T175813357Z-20261212T181913499Z.json",
      "bytes": 172
+    },
+    {
+     "from": "2026-12-12T18:19:13.499Z",
+     "to": "2026-12-12T18:36:13.477Z",
+     "path": "seed-deltas/orders/20261212T181913499Z-20261212T183613477Z.json",
+     "bytes": 172
     }
    ]
   },
   "materialIssue": {
    "file": "ProductionMaterialIssueSeed.js",
    "global": "PRODUCTION_MATERIAL_ISSUE_SEED",
-   "snapshotAt": "2026-12-12T18:19:13.499Z",
-   "commit": "a2aca924c681fd7f1406364b6d6a71b7031e1bc5",
+   "snapshotAt": "2026-12-12T18:36:13.477Z",
+   "commit": "048da6bdc8b71cace4f51f66d846a8a65fc7b155",
    "fullBytes": 7115191,
    "chain": [
-    {
-     "from": "2026-12-12T01:17:34.081Z",
-     "to": "2026-12-12T01:37:24.817Z",
-     "path": "seed-deltas/materialIssue/20261212T011734081Z-20261212T013724817Z.json",
-     "bytes": 6111
-    },
     {
      "from": "2026-12-12T01:37:24.817Z",
      "to": "2026-12-12T01:57:17.268Z",
@@ -1321,14 +1315,20 @@
      "to": "2026-12-12T18:19:13.499Z",
      "path": "seed-deltas/materialIssue/20261212T175813357Z-20261212T181913499Z.json",
      "bytes": 199
+    },
+    {
+     "from": "2026-12-12T18:19:13.499Z",
+     "to": "2026-12-12T18:36:13.477Z",
+     "path": "seed-deltas/materialIssue/20261212T181913499Z-20261212T183613477Z.json",
+     "bytes": 199
     }
    ]
   },
   "execution": {
    "file": "ProductionExecutionSeed.js",
    "global": "PRODUCTION_EXECUTION_SEED",
-   "snapshotAt": "2026-12-12T18:19:13.499Z",
-   "commit": "a2aca924c681fd7f1406364b6d6a71b7031e1bc5",
+   "snapshotAt": "2026-12-12T18:36:13.477Z",
+   "commit": "048da6bdc8b71cace4f51f66d846a8a65fc7b155",
    "fullBytes": 9646648,
    "chain": [
     {
@@ -1654,9 +1654,15 @@
      "to": "2026-12-12T18:19:13.499Z",
      "path": "seed-deltas/execution/20261212T175813357Z-20261212T181913499Z.json",
      "bytes": 1189
+    },
+    {
+     "from": "2026-12-12T18:19:13.499Z",
+     "to": "2026-12-12T18:36:13.477Z",
+     "path": "seed-deltas/execution/20261212T181913499Z-20261212T183613477Z.json",
+     "bytes": 1189
     }
    ]
   }
  },
- "generatedAt": "2026-12-12T18:38:11.236Z"
+ "generatedAt": "2026-12-12T19:00:16.595Z"
 }
