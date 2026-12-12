@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T09:04:05.328Z",
+  "updatedAt": "2026-12-12T09:07:30.855Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -535,7 +535,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-01-01A",
@@ -545,10 +545,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-01A (5600 EA) [Lot: 2026092501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-01-01A สำหรับ Spec 48020-043-05 (พบ Bin: L5-09, CQ-02-01A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 04:41:25",
-      "updatedAt": "2026-12-12T09:04:05.325Z",
+      "updatedAt": "2026-12-12T09:04:53.943Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -601,7 +601,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "transferred",
       "locations": [
         {
           "location": "CC-07-05A",
@@ -611,12 +611,14 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-07-05A (1000 EA) [Lot: 2026112601]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-07-05A สำหรับ Spec 48010-083-50 (พบ Bin: Public area, CE-04-03B) (ตรวจทั้ง Standard และ Entrusted P",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: ZJDB-261212-000090)",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 04:19:40",
-      "updatedAt": "2026-12-11T21:20:33.235Z",
+      "updatedAt": "12/12/2026 16:07:30",
       "_sheetSyncPending": false,
-      "kingdeeTransferDoc": ""
+      "kingdeeTransferDoc": "ZJDB-261212-000090",
+      "kingdeeTransferQty": "1000 EA",
+      "kingdeeTransferredAt": "12/12/2026 16:07:30"
     },
     {
       "repId": "H9R-20261211-51063",
