@@ -1,10 +1,10 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T07:24:39.466Z",
+  "updatedAt": "2026-12-12T07:27:06.829Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
-      "requestDate": "12/12/2026​ 13:41:48",
-      "requestedAt": "12/12/2026​ 13:42:44",
+      "requestDate": "12/12/2026 13:41:48",
+      "requestedAt": "12/12/2026 13:42:44",
       "materialCode": "1005QT00552",
       "materialName": "FILLER PLATE FOR LOAD CENTER BLACK COLOR",
       "specification": "75022-900-01",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "saved",
+      "status": "pending",
       "locations": [
         {
           "location": "CO-04-12B",
@@ -25,10 +25,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CO-04-12B (3000 EA) [Lot: 2026120101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 13:42:21",
-      "updatedAt": "12/12/2026​ 13:42:44",
+      "updatedAt": "12/12/2026 14:27:06",
       "sheetRow": 125,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
@@ -38,7 +38,8 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "_sheetSyncPending": false
     },
     {
       "sheetRow": 124,
