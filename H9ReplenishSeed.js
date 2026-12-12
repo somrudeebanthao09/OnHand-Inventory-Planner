@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-11T21:53:21.555Z",
+  "updatedAt": "2026-12-12T02:10:24.613Z",
   "items": [
+    {
+      "repId": "H9R-20261212-21662",
+      "requestDate": "12/12/2026 09:09:24",
+      "requestedAt": "12/12/2026 09:10:24",
+      "materialCode": "1005QT00749",
+      "materialName": "RECEPTICAL (FILLER) BLUE GRAY",
+      "specification": "75170176BA",
+      "h9Location": "H9-L7-16 (ชั้น 7 · ช่อง 16)",
+      "requestQty": 1200,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 1200,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: Public area (1200 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 09:10:19",
+      "updatedAt": "12/12/2026 09:10:24"
+    },
     {
       "repId": "H9R-20261211-78687",
       "requestDate": "12/12/2026 04:41:28",
