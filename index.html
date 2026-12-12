@@ -2250,6 +2250,7 @@
             <p>กำหนดระดับสต็อกขั้นต่ำ (Min / Safety Stock) ป้องกันไลน์ช็อต และเพดานสูงสุด (Max) ควบคุมเงินจม พร้อมระบบตรวจวัดสถานะอัตโนมัติ</p>
           </div>
           <div class="row-actions">
+            <button class="btn soft" id="h9LabelAlertOpenBtn" type="button" style="border-color:#fca5a5;background:#fef2f2;color:#b91c1c;font-weight:700" title="ดูรายการ Label ของ H9 ที่สต็อกต่ำกว่า 1,000">🔔 H9 Label &lt; 1,000 (<span id="h9LabelAlertBtnCount">0</span>)</button>
             <button class="btn" id="safetyInfoToggleBtn" type="button" title="ดูแนวทางและสูตรคำนวณมาตรฐาน">📘 คู่มือเกณฑ์มาตรฐาน</button>
           </div>
         </div>
@@ -2291,6 +2292,8 @@
               <button type="button" class="safety-pill" data-status="ok" style="color:#047857;border-color:#86efac;background:#f0fdf4">🟢 พอดี (<span id="safetyCountOk">0</span>)</button>
               <button type="button" class="safety-pill" data-status="over" style="color:#6d28d9;border-color:#d8b4fe;background:#faf5ff">🟣 เกิน Max (<span id="safetyCountOver">0</span>)</button>
               <button type="button" class="safety-pill" data-status="unset" style="color:#64748b;border-color:#cbd5e1;background:#f8fafc">⚪ ยังไม่ตั้ง (<span id="safetyCountUnset">0</span>)</button>
+              <button type="button" class="safety-pill" data-status="h9-label" style="color:#0f766e;border-color:#5eead4;background:#f0fdfa">🏷️ H9 Label ทั้งหมด (<span id="safetyCountH9Label">0</span>)</button>
+              <button type="button" class="safety-pill" data-status="h9-label-low" style="color:#b91c1c;border-color:#f87171;background:#fff1f2">🔔 H9 Label &lt; 1,000 (<span id="safetyCountH9LabelLow">0</span>)</button>
             </div>
           </div>
 
@@ -2315,6 +2318,25 @@
           </div>
         </div>
       </section>
+
+      <!-- Modal: H9 Label Low Stock (< 1,000) Alert -->
+      <div class="modal-backdrop" id="h9LabelAlertModal" aria-hidden="true">
+        <div class="modal" style="max-width:760px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px">
+            <div>
+              <h2 style="margin:0 0 3px;color:#b91c1c">🔔 แจ้งเตือน H9 Label ต่ำกว่าเกณฑ์ (&lt; 1,000)</h2>
+              <p id="h9LabelAlertSub" style="margin:0">รายการสติกเกอร์ / Label ในคลัง H9 (CK032) ที่ยอดพร้อมใช้ต่ำกว่า 1,000 ชิ้น</p>
+            </div>
+            <button type="button" class="btn" id="h9LabelAlertCloseBtn" style="padding:5px 12px">ปิด</button>
+          </div>
+          <div id="h9LabelAlertBody" style="max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:10px"></div>
+          <div class="modal-actions" style="margin-top:12px">
+            <button type="button" class="btn soft" id="h9LabelAlertGoSafetyBtn">🛡️ ดู Label ทั้งหมดใน Safety Stock</button>
+            <button type="button" class="btn primary" id="h9LabelAlertOkBtn">รับทราบ</button>
+          </div>
+        </div>
+      </div>
+
       <section class="page" id="page-imports">
         <div class="title-row"><div><h1>นำเข้าข้อมูลจาก Kingdee</h1><p>อัปโหลด Excel หรือ CSV ที่ export จากรายงาน ไม่แก้ไขข้อมูลใน Kingdee</p></div></div>
         <div class="notice warn"><strong>รูปแบบ BOM ที่ใช้คำนวณ:</strong> 1 แถวต่อ Model–Part มีจำนวนใช้ต่อ 1 Model, แผนก และรหัส Model/Part ส่วนไฟล์ On-Hand ต้องมีรหัส Part, คลัง และยอดคงเหลือ</div>
@@ -4215,6 +4237,18 @@
         syncMembersFromGoogleSheet().catch(() => {});
       }
       document.documentElement.classList.add('app-ready');
+      ensureH9LabelSafetyDefaults();
+      if (['warehouse', 'admin', 'user'].includes(currentUser.role)) {
+        setTimeout(() => showH9LabelLowAlert(false), 600);
+      }
+      el('h9LabelAlertOpenBtn')?.addEventListener('click', () => showH9LabelLowAlert(true));
+      el('h9LabelAlertCloseBtn')?.addEventListener('click', () => el('h9LabelAlertModal')?.classList.remove('show'));
+      el('h9LabelAlertOkBtn')?.addEventListener('click', () => el('h9LabelAlertModal')?.classList.remove('show'));
+      el('h9LabelAlertGoSafetyBtn')?.addEventListener('click', () => {
+        el('h9LabelAlertModal')?.classList.remove('show');
+        goto('safety');
+        if (typeof setSafetyStatusFilter === 'function') setSafetyStatusFilter('h9-label');
+      });
     }catch(err){
       console.error('Material Planner startup failed',err);
       document.documentElement.classList.add('app-boot-error');
@@ -4867,6 +4901,113 @@
       partAvailableCacheInv = db.inventory;
     }
     return partAvailableCache.get(String(materialCode||'').trim()) || 0;
+  }
+
+  function isH9LabelPart(item) {
+    const code = String(item?.materialCode || item?.code || '').trim();
+    const name = String(item?.materialName || item?.name || '');
+    const spec = String(item?.specification || item?.spec || '');
+    if (!/label|sticker|ลาเบล|สติกเกอร์/i.test(name) && !/label/i.test(spec)) return false;
+    if (!code) return false;
+    const h9Set = window.__h9LocCodeSet || (window.__h9LocCodeSet = new Set(
+      (window.H9_PART_LOCATIONS_SEED?.items || []).map(x => String(x.code || x.materialCode || '').trim()).filter(Boolean)
+    ));
+    if (h9Set.has(code)) return true;
+    const whs = Array.isArray(item?.warehouses) ? item.warehouses : [item?.warehouse || ''];
+    return whs.some(w => /H9|CK032/i.test(String(w || '')));
+  }
+
+  function getH9WarehouseAvailable(materialCode) {
+    const code = String(materialCode || '').trim();
+    let total = 0;
+    for (const r of (db.inventory || [])) {
+      if (String(r.materialCode || '').trim() !== code) continue;
+      if (/H9|CK032/i.test(String(r.warehouse || ''))) {
+        total += n(r.available !== undefined ? r.available : r.onHand);
+      }
+    }
+    return total;
+  }
+
+  function ensureH9LabelSafetyDefaults() {
+    if (!db.safetyStock || typeof db.safetyStock !== 'object') db.safetyStock = {};
+    let changed = false;
+    const now = new Date().toISOString();
+    for (const m of allMaterials()) {
+      if (!isH9LabelPart(m)) continue;
+      const cur = db.safetyStock[m.materialCode];
+      const curMin = cur ? (typeof cur === 'number' ? cur : n(cur.min ?? cur.value)) : 0;
+      if (!cur || curMin <= 0) {
+        db.safetyStock[m.materialCode] = { min: 1000, max: 0, category: 'H9 Label', updatedAt: now, updatedBy: 'Auto-H9-Label' };
+        changed = true;
+      }
+    }
+    if (changed) {
+      try { saveLocalDb(db); } catch (_) {}
+    }
+  }
+
+  function getH9LabelLowList() {
+    return allMaterials()
+      .filter(m => isH9LabelPart(m))
+      .map(m => {
+        const h9Avail = getH9WarehouseAvailable(m.materialCode);
+        const min = Math.max(1000, getSafetyLimits(m.materialCode).min || 1000);
+        return { ...m, h9Avail, min };
+      })
+      .filter(m => m.h9Avail < m.min)
+      .sort((a, b) => a.h9Avail - b.h9Avail);
+  }
+
+  function showH9LabelLowAlert(force = false) {
+    const lowList = getH9LabelLowList();
+    if (el('h9LabelAlertBtnCount')) el('h9LabelAlertBtnCount').textContent = fmt(lowList.length);
+    if (!lowList.length) {
+      if (force) toast('✅ สต็อก H9 Label ทุกรายการ >= 1,000 ชิ้นแล้วครับ');
+      return;
+    }
+    if (!force) {
+      if (sessionStorage.getItem('h9LabelAlertShown') === '1') return;
+      sessionStorage.setItem('h9LabelAlertShown', '1');
+    }
+    const body = el('h9LabelAlertBody');
+    if (body) {
+      body.innerHTML = `
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead>
+            <tr style="background:#fef2f2;color:#991b1b">
+              <th style="padding:8px 10px">รหัส Part</th>
+              <th style="padding:8px 10px">ชื่อ Label / Spec</th>
+              <th style="padding:8px 10px;text-align:right">คลัง H9 (CK032)</th>
+              <th style="padding:8px 10px;text-align:right">รวมทุกคลัง</th>
+              <th style="padding:8px 10px;text-align:center">เติมสต็อค</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${lowList.map(r => `
+              <tr>
+                <td class="code" style="color:#0f766e">${esc(r.materialCode)}</td>
+                <td><b>${esc(r.materialName)}</b><div class="sub">${esc(r.specification || '—')}</div></td>
+                <td class="num" style="color:#dc2626;font-weight:800">${fmtQty(r.h9Avail)} <small style="color:#64748b">/ ${fmtQty(r.min)}</small></td>
+                <td class="num">${fmtQty(r.available)}</td>
+                <td style="text-align:center">
+                  <button type="button" class="btn soft h9-label-replenish-btn" data-code="${esc(r.materialCode)}" style="padding:4px 10px;font-size:12px;font-weight:700">🔄 เติม H9</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+      body.querySelectorAll('.h9-label-replenish-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          el('h9LabelAlertModal')?.classList.remove('show');
+          window.location.hash = `#h9rep=${encodeURIComponent(b.dataset.code || '')}`;
+          goto('h9-replenish');
+          setTimeout(() => window.applyH9RepDeepLink?.(), 60);
+        });
+      });
+    }
+    if (el('h9LabelAlertSub')) el('h9LabelAlertSub').textContent = `พบ ${lowList.length} รายการในคลัง H9 (CK032) ที่ต่ำกว่าเกณฑ์ Safety Stock (1,000 ชิ้น)`;
+    el('h9LabelAlertModal')?.classList.add('show');
   }
 
   function getSafetyLimits(materialCode){
@@ -6168,16 +6309,22 @@
     const host = el('safetyTable');
     if(!host) return;
 
+    ensureH9LabelSafetyDefaults();
     const materials = allMaterials();
     const rowsWithHealth = materials.map(x => {
+      const isH9Label = isH9LabelPart(x);
+      const h9Avail = isH9Label ? getH9WarehouseAvailable(x.materialCode) : null;
+      const evalQty = isH9Label ? h9Avail : x.available;
       const limits = getSafetyLimits(x.materialCode);
-      const health = getPartStockHealth(x.materialCode, x.available);
+      const health = getPartStockHealth(x.materialCode, evalQty);
       const depts = x.departments || [];
       return {
         ...x,
+        isH9Label,
+        h9Avail,
         limits,
         health,
-        searchText: [x.materialCode, x.materialName, x.specification, x.unit, ...depts, ...x.warehouses].join(' ').toLocaleLowerCase()
+        searchText: [x.materialCode, x.materialName, x.specification, x.unit, isH9Label ? 'label ลาเบล h9' : '', ...depts, ...x.warehouses].join(' ').toLocaleLowerCase()
       };
     });
 
@@ -6186,6 +6333,8 @@
     const countOk = rowsWithHealth.filter(r => r.health.status === 'ok').length;
     const countOver = rowsWithHealth.filter(r => r.health.status === 'over').length;
     const countUnset = rowsWithHealth.filter(r => r.health.status === 'unset').length;
+    const countH9Label = rowsWithHealth.filter(r => r.isH9Label).length;
+    const countH9LabelLow = rowsWithHealth.filter(r => r.isH9Label && r.health.status === 'low').length;
     const countSet = countLow + countOk + countOver;
     const coveragePct = countAll ? Math.round((countSet / countAll) * 100) : 0;
 
@@ -6194,6 +6343,9 @@
     if(el('safetyCountOk')) el('safetyCountOk').textContent = fmt(countOk);
     if(el('safetyCountOver')) el('safetyCountOver').textContent = fmt(countOver);
     if(el('safetyCountUnset')) el('safetyCountUnset').textContent = fmt(countUnset);
+    if(el('safetyCountH9Label')) el('safetyCountH9Label').textContent = fmt(countH9Label);
+    if(el('safetyCountH9LabelLow')) el('safetyCountH9LabelLow').textContent = fmt(countH9LabelLow);
+    if(el('h9LabelAlertBtnCount')) el('h9LabelAlertBtnCount').textContent = fmt(countH9LabelLow);
 
     if(el('safetyMetricsWrap')){
       el('safetyMetricsWrap').innerHTML = `
@@ -6233,7 +6385,9 @@
       if(q && !r.searchText.includes(q)) return false;
       if(dept && !deptMatch(r.departments, dept)) return false;
       if(wh && !r.warehouses.some(itemWh => warehouseMatch(itemWh, wh, r.departments))) return false;
-      if(safetyStatus !== 'all' && r.health.status !== safetyStatus) return false;
+      if(safetyStatus === 'h9-label' && !r.isH9Label) return false;
+      if(safetyStatus === 'h9-label-low' && !(r.isH9Label && r.health.status === 'low')) return false;
+      if(safetyStatus !== 'all' && safetyStatus !== 'h9-label' && safetyStatus !== 'h9-label-low' && r.health.status !== safetyStatus) return false;
 
       if(safetyValueFilters.specification && !safetyValueFilters.specification.includes(r.specification || '—')) return false;
       if(safetyValueFilters.department && !r.departments.some(d => safetyValueFilters.department.includes(d) || safetyValueFilters.department.some(f => deptMatch([d], f))) && !(r.departments.length === 0 && safetyValueFilters.department.includes('รอระบุแผนก'))) return false;
@@ -6288,15 +6442,16 @@
       const depts = x.departments.length ? esc(x.departments.join(', ')) : '<span class="stock-missing">รอระบุแผนก</span>';
       const whs = x.warehouses.length ? esc(x.warehouses.join(', ')) : '—';
       const avail = x.available;
-      const availDisplay = avail <= 0 
-        ? `<span style="color:#ef4444;font-weight:700">0</span>` 
-        : `<strong>${fmtQty(avail)}</strong>`;
+      const availDisplay = x.isH9Label
+        ? `<div style="color:${x.h9Avail < (limits.min || 1000) ? '#dc2626' : '#047857'};font-weight:800">H9: ${fmtQty(x.h9Avail)}</div><div style="font-size:11px;color:#64748b">รวม: ${fmtQty(avail)}</div>`
+        : (avail <= 0 ? `<span style="color:#ef4444;font-weight:700">0</span>` : `<strong>${fmtQty(avail)}</strong>`);
 
       return `<tr data-code="${esc(x.materialCode)}" data-available="${avail}">
         <td class="code">
           <button type="button" class="part-lot-link" data-code="${esc(x.materialCode)}" style="background:none;border:none;padding:0;color:var(--teal);font-weight:700;cursor:pointer;text-decoration:underline;font-family:inherit;font-size:14.5px;text-align:left;display:inline-flex;align-items:center;gap:4px" title="คลิกดู Lot ของ Part นี้">
             <span>${esc(x.materialCode)}</span><span style="font-size:11px">🔍</span>
           </button>
+          ${x.isH9Label ? '<div><span class="badge" style="background:#f0fdfa;color:#0f766e;border:1px solid #5eead4;font-size:10.5px;padding:1px 6px;margin-top:2px">🏷️ H9 Label</span></div>' : ''}
         </td>
         <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis" title="${esc(x.materialName)}">${esc(x.materialName || '—')}</td>
         <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;color:var(--muted)" title="${esc(x.specification)}">${esc(x.specification || '—')}</td>
