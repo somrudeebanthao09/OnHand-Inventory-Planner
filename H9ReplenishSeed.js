@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T04:55:11.143Z",
+  "updatedAt": "2026-12-12T04:55:19.883Z",
   "items": [
     {
       "sheetRow": 122,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "12/12/2026 11:50:16",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: CF-06-06B (537 EA) [Lot: 2026100901]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100901"
         }
       ],
-      "updatedAt": "2026-12-12T04:50:44.760Z",
+      "updatedAt": "2026-12-12T04:55:19.877Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปิดช่องกรอง Specification ไม่สำเร็จ",
+      "kingdeeTransferStatus": "",
       "deleted": false,
       "h9Location": "H9-L3-13 (ชั้น 3 · ช่อง 13)",
       "cancelledBy": "",
