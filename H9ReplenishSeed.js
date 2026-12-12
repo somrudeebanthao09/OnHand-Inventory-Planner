@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T08:58:31.008Z",
+  "updatedAt": "2026-12-12T08:58:45.967Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -535,7 +535,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-01-01A",
@@ -545,10 +545,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-01A (5600 EA) [Lot: 2026092501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-01-01A สำหรับ Spec 48020-043-05 (พบ Bin: L5-09, CQ-02-01A) (ตรวจทั้ง Standard และ Entrusted Process",
+      "kingdeeTransferStatus": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 04:41:25",
-      "updatedAt": "2026-12-11T21:42:04.787Z",
+      "updatedAt": "2026-12-12T08:58:45.962Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
