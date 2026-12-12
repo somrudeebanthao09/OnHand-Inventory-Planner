@@ -27,6 +27,7 @@
   <script src="./H9ReplenishSeed.js?v=20261209v1"></script>
   <script src="./H9PartLocationsSeed.js?v=20261209v1"></script>
 <script src="./WHIssuesSeed.js?v=20261211v1"></script>
+<script src="./MembersSeed.js?v=20261212v1"></script>
   <script src="./BomSeed.js?v=20261107v3"></script>
   <style>
     :root{--ink:#17252d;--muted:#718087;--line:#e4e9ea;--paper:#fff;--canvas:#f4f6f8;--teal:#087e78;--teal2:#e6f5f3;--red:#c94848;--redbg:#fff0ef;--amber:#a66b08;--amberbg:#fff6df;--green:#287a55;--greenbg:#eaf6ef;--purple:#6d28d9;--purplebg:#f5f3ff;--nav:#18333a;--shadow:0 6px 24px #23363b0c}
@@ -12602,6 +12603,24 @@
         }
       } catch (_) { gasRejected = true; }
     }
+    if (!found && window.crypto?.subtle) {
+      try {
+        const rawStr = `H9PlannerSalt2026:${username.toLowerCase()}:${password}`;
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(rawStr));
+        const inputHash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        let seedUsers = Array.isArray(window.MEMBERS_SEED?.users) ? window.MEMBERS_SEED.users : [];
+        let seedMatch = seedUsers.find(u => String(u.username || '').toLowerCase() === username.toLowerCase() && u.passHash && u.passHash === inputHash);
+        if (!seedMatch && typeof fetchSeedScriptEval === 'function') {
+          await fetchSeedScriptEval('MembersSeed.js').catch(() => false);
+          seedUsers = Array.isArray(window.MEMBERS_SEED?.users) ? window.MEMBERS_SEED.users : [];
+          seedMatch = seedUsers.find(u => String(u.username || '').toLowerCase() === username.toLowerCase() && u.passHash && u.passHash === inputHash);
+        }
+        if (!seedMatch) {
+          seedMatch = (db.users || []).find(u => String(u.username || '').toLowerCase() === username.toLowerCase() && u.passHash && u.passHash === inputHash);
+        }
+        if (seedMatch) found = seedMatch;
+      } catch (_) {}
+    }
     if (!found) {
       const localMatch = (db.users || []).find(u => u.username.toLowerCase() === username.toLowerCase() && u.password && u.password !== '••••••••' && u.password === password);
       if (localMatch) found = localMatch;
@@ -12609,11 +12628,7 @@
 
     if(!found){
       if(errEl) {
-        if (!helperChecked && window.location.protocol === 'https:') {
-          errEl.innerHTML = `⚠️ หน้าเว็บ HTTPS เชื่อมต่อเซิร์ฟเวอร์ล็อกอินไม่ได้ — กรุณากด <a href="http://10.10.30.92:49371/" style="color:#1d4ed8;font-weight:700;text-decoration:underline">เข้าสู่ระบบผ่านลิงก์โรงงาน (10.10.30.92:49371)</a> แทนครับ`;
-        } else {
-          errEl.textContent = 'ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง';
-        }
+        errEl.textContent = 'ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง';
       }
       const card = el('authCard');
       if(card){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
@@ -12969,6 +12984,9 @@
           const token = await ensurePartReqSharedApiSession().catch(() => '');
           res = await postPartReqSharedApiForm({ action: 'members_list', token });
         } catch (_) { res = null; }
+      }
+      if ((!res?.ok || !Array.isArray(res.users) || !res.users.length) && Array.isArray(window.MEMBERS_SEED?.users) && window.MEMBERS_SEED.users.length) {
+        res = { ok: true, users: window.MEMBERS_SEED.users };
       }
       if (res?.ok && Array.isArray(res.users) && res.users.length) {
         const byName = new Map();
