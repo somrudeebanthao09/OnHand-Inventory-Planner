@@ -1,6 +1,65 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T04:15:17.908Z",
+  "updatedAt": "2026-12-12T04:19:16.131Z",
   "items": [
+    {
+      "repId": "H9R-20261212-74218",
+      "requestDate": "12/12/2026 11:17:16",
+      "requestedAt": "12/12/2026 11:19:15",
+      "materialCode": "1005QT00267",
+      "materialName": "250A LUG SPACER/LINK",
+      "specification": "75170113AA",
+      "h9Location": "H9-L1-04 (ชั้น 1 · ช่อง 4)",
+      "requestQty": 1840,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CF-01-05A",
+          "qty": 1840,
+          "lot": "2026100202"
+        }
+      ],
+      "locationsSummary": "#1: CF-01-05A (1840 EA) [Lot: 2026100202]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 11:19:05",
+      "updatedAt": "12/12/2026 11:19:15"
+    },
+    {
+      "repId": "H9R-20261212-17098",
+      "requestDate": "12/12/2026 11:15:12",
+      "requestedAt": "12/12/2026 11:17:16",
+      "materialCode": "1005QT00158",
+      "materialName": "BUSBAR 30 with CLINCHING NUT",
+      "specification": "75170123AA",
+      "h9Location": "H9-L3-12 (ชั้น 3 · ช่อง 12)",
+      "requestQty": 35,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CC-02-13A",
+          "qty": 35,
+          "lot": "2026100299"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-13A (35 EA) [Lot: 2026100299]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 11:16:58",
+      "updatedAt": "12/12/2026 11:17:21",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261212-29743",
       "requestDate": "12/12/2026 11:13:22",
