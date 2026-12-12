@@ -15520,7 +15520,9 @@
     } else if (evt.message) {
       try { rec = JSON.parse(evt.message); } catch (_) {}
     }
-    if (!rec || !rec.reqId) return null;
+    if (!rec) return null;
+    if (rec.relayType === 'wh-issue') return rec;
+    if (!rec.reqId) return null;
     if (rec.photoAttachmentUrl && (!rec.issuePhotoDataUrl || !rec.issuePhotoDataUrl.startsWith('data:image'))) {
       try {
         const pRes = await fetch(rec.photoAttachmentUrl, { cache: 'no-store' });
@@ -15540,6 +15542,10 @@
     if (partReqRelaySeenEvents.size > 4000) partReqRelaySeenEvents.clear();
     const rec = await parseCloudRelayEvent(evt);
     if (rec) {
+      if (rec.relayType === 'wh-issue') {
+        if (typeof window.onWhIssueRealtimeEvent === 'function') window.onWhIssueRealtimeEvent(rec);
+        return;
+      }
       partReqInitialSyncDone = true;
       mergeIncomingPartRequisitions([rec]);
     }
@@ -20146,6 +20152,17 @@
         }
       } catch (_) {}
       try {
+        if (typeof fetchSeedScriptEval === 'function') {
+          await fetchSeedScriptEval('WHIssuesSeed.js').catch(() => false);
+          if (Array.isArray(window.WH_ISSUES_SEED?.items) && window.WH_ISSUES_SEED.items.length) {
+            const byId = new Map(window.WH_ISSUES_SEED.items.map(x => [x.issueId, x]));
+            whIssues.forEach(x => {
+              const prev = byId.get(x.issueId);
+              if (!prev || (Date.parse(x.updatedAt || 0) || 0) > (Date.parse(prev.updatedAt || 0) || 0)) byId.set(x.issueId, x);
+            });
+            whIssues = Array.from(byId.values()).sort((a, b) => (Date.parse(b.createdAt || b.incidentAt || 0) || 0) - (Date.parse(a.createdAt || a.incidentAt || 0) || 0));
+          }
+        }
         const cached = JSON.parse(localStorage.getItem('whIssuesCache') || '[]');
         if (Array.isArray(cached) && cached.length && !whIssues.length) whIssues = cached;
       } catch (_) {}
@@ -20680,6 +20697,44 @@
     }
 
     bindWhEvents();
+    window.onWhIssueRealtimeEvent = (rec) => {
+      if (!rec) return;
+      const nowIso = new Date().toISOString();
+      let isNew = false;
+      let target = null;
+      if (rec.record && rec.record.issueId) {
+        const idx = whIssues.findIndex(x => x.issueId === rec.record.issueId);
+        if (idx < 0) {
+          isNew = true;
+          target = { ...rec.record, createdAt: rec.record.createdAt || nowIso, status: rec.record.status || 'Open', updatedAt: rec.record.updatedAt || nowIso };
+          whIssues = [target, ...whIssues];
+        } else {
+          const prevMs = Date.parse(whIssues[idx]?.updatedAt || 0) || 0;
+          const nextMs = Date.parse(rec.record?.updatedAt || 0) || 0;
+          if (nextMs >= prevMs) {
+            whIssues[idx] = { ...whIssues[idx], ...rec.record };
+          }
+          target = whIssues[idx];
+        }
+      } else if (rec.action === 'updateStatus' && rec.issueId) {
+        whIssues = whIssues.map(x => x.issueId !== rec.issueId ? x : {
+          ...x,
+          status: rec.status || x.status,
+          assignedTo: rec.assignedTo !== undefined ? rec.assignedTo : x.assignedTo,
+          rootCause: rec.rootCause !== undefined ? rec.rootCause : x.rootCause,
+          resolvedAt: rec.status === 'Resolved' ? (x.resolvedAt || nowIso) : '',
+          updatedAt: nowIso
+        });
+      }
+      localStorage.setItem('whIssuesCache', JSON.stringify(whIssues));
+      renderWhIssuesDashboard();
+      if (isNew && target && typeof toast === 'function') {
+        toast(`🛠️ มีรายงานปัญหา WH ใหม่: ${target.issueId} (${target.mainCategory || ''})`);
+      }
+    };
+    setInterval(() => {
+      if (activePage === 'wh-issues' && document.visibilityState !== 'hidden') whFetchIssues();
+    }, 10000);
     window.renderWhIssuesPage = () => {
       whInitFormDefaults();
       renderWhIssuesDashboard();
