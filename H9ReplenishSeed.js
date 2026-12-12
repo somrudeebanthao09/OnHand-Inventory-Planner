@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T09:31:37.284Z",
+  "updatedAt": "2026-12-12T09:34:10.074Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -1583,14 +1583,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090901, 2026091001"
         }
       ],
-      "updatedAt": "2026-12-12T09:31:37.279Z",
+      "updatedAt": "2026-12-12T09:34:10.355Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): สต็อกใน Bin CF-05-06A มีไม่พอ (52 < 267) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
       "deleted": false,
       "h9Location": "H9-L3-14 (ชั้น 3 · ช่อง 14)",
       "cancelledBy": "",
