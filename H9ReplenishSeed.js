@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T09:35:12.040Z",
+  "updatedAt": "2026-12-12T09:35:46.833Z",
   "items": [
     {
       "repId": "H9R-20261212-89293",
@@ -1174,7 +1174,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "11/12/2026 23:02:11",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-06-08A (660 EA) [Lot: 2026120901]",
       "locations": [
         {
@@ -1183,14 +1183,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-12T09:35:12.036Z",
+      "updatedAt": "2026-12-12T09:35:46.829Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-06-08A สำหรับ Spec 75170109AA (พบ Bin: CO-04-05A, CO-07-15A, CF-01-03A, CC-01-02A) (ตรวจทั้ง Standa",
       "deleted": false,
       "h9Location": "H9-L6-03 (ชั้น 6 · ช่อง 3)",
       "cancelledBy": "",
