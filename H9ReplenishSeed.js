@@ -1,6 +1,36 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-12T14:36:40.421Z",
+  "updatedAt": "2026-12-12T14:37:21.150Z",
   "items": [
+    {
+      "repId": "H9R-20261212-72661",
+      "requestDate": "12/12/2026 21:08:57",
+      "requestedAt": "12/12/2026 21:18:50",
+      "materialCode": "1005QT00603",
+      "materialName": "IP2 COVER 2 + 4",
+      "specification": "75170033AA",
+      "h9Location": "H9-L5-30 (ชั้น 5 · ช่อง 30)",
+      "requestQty": 1280,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CC-03-05B",
+          "qty": 1280,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: CC-03-05B (1280 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "12/12/2026 21:18:43",
+      "updatedAt": "12/12/2026 21:18:53",
+      "_sheetSyncPending": true
+    },
     {
       "repId": "H9R-20261212-58104",
       "requestDate": "12/12/2026 20:56:12",
@@ -75,7 +105,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-02-04B",
@@ -85,11 +115,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-04B (540 EA) [Lot: 2026110901, 2026102201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบปุ่ม New ในหน้า Direct Transfers",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 20:39:28",
-      "updatedAt": "12/12/2026 20:40:00",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-12T14:37:21.137Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": ""
     },
     {
       "repId": "H9R-20261212-89293",
