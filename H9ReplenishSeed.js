@@ -1,6 +1,41 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-13T03:42:24.244Z",
+  "updatedAt": "2026-12-13T04:19:35.237Z",
   "items": [
+    {
+      "repId": "H9R-20261213-70845",
+      "requestDate": "13/12/2026 10:39:17",
+      "requestedAt": "13/12/2026 11:18:33",
+      "materialCode": "1005QT00353",
+      "materialName": "Busbar 36 with clinching nut 100A CCA",
+      "specification": "NVE14526",
+      "h9Location": "H9-L3-07 (ชั้น 3 · ช่อง 7)",
+      "requestQty": 1167,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "transferred",
+      "locations": [
+        {
+          "location": "CO-05-12A",
+          "qty": 1167,
+          "lot": "2026103001"
+        }
+      ],
+      "locationsSummary": "#1: CO-05-12A (1167 EA) [Lot: 2026103001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261213-000008)",
+      "hasPhoto": true,
+      "photoTakenAt": "13/12/2026 11:18:20",
+      "updatedAt": "2026-12-13T04:19:35.229Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261213-000008",
+      "kingdeeTransferItem": "1005QT00353 | Spec: NVE14526",
+      "kingdeeTransferFromBin": "CO-05-12A (1167)",
+      "kingdeeTransferQty": "1167 EA",
+      "kingdeeTransferredAt": "13/12/2026 11:19:35"
+    },
     {
       "repId": "H9R-20261213-20383",
       "requestDate": "13/12/2026 10:36:17",
