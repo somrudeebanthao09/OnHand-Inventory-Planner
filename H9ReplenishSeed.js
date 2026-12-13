@@ -1,6 +1,41 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-13T07:11:11.717Z",
+  "updatedAt": "2026-12-13T07:21:35.433Z",
   "items": [
+    {
+      "repId": "H9R-20261213-74012",
+      "requestDate": "13/12/2026 14:10:16",
+      "requestedAt": "13/12/2026 14:19:32",
+      "materialCode": "1005QT00343",
+      "materialName": "Busbar 2 + 18",
+      "specification": "75504112AA",
+      "h9Location": "H9-L1-24 (ชั้น 1 · ช่อง 24)",
+      "requestQty": 455,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "transferred",
+      "locations": [
+        {
+          "location": "CC-01-12B",
+          "qty": 455,
+          "lot": "2026103001"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-12B (455 EA) [Lot: 2026103001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261213-000014)",
+      "hasPhoto": true,
+      "photoTakenAt": "13/12/2026 14:19:02",
+      "updatedAt": "2026-12-13T07:21:35.425Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261213-000014",
+      "kingdeeTransferItem": "1005QT00343 | Spec: 75504112AA",
+      "kingdeeTransferFromBin": "CC-01-12B (455)",
+      "kingdeeTransferQty": "455 EA",
+      "kingdeeTransferredAt": "13/12/2026 14:21:35"
+    },
     {
       "repId": "H9R-20261213-50960",
       "requestDate": "13/12/2026 14:00:58",
