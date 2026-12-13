@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-13T14:31:55.553Z",
+  "updatedAt": "2026-12-13T15:44:45.269Z",
   "items": [
+    {
+      "repId": "H9R-20261213-27127",
+      "requestDate": "13/12/2026 21:31:55",
+      "requestedAt": "13/12/2026 22:44:45",
+      "materialCode": "1005QT00511",
+      "materialName": "DOLLY COVER HINGE",
+      "specification": "NVE96547",
+      "h9Location": "H9-L5-20 (ชั้น 5 · ช่อง 20)",
+      "requestQty": 2800,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CO-06-14A",
+          "qty": 2800,
+          "lot": "2026120301"
+        }
+      ],
+      "locationsSummary": "#1: CO-06-14A (2800 EA) [Lot: 2026120301]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "13/12/2026 22:44:43",
+      "updatedAt": "13/12/2026 22:44:45"
+    },
     {
       "repId": "H9R-20261213-78248",
       "requestDate": "13/12/2026 20:39:04",
