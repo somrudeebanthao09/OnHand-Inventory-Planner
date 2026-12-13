@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-13T13:42:17.767Z",
+  "updatedAt": "2026-12-13T14:31:55.553Z",
   "items": [
+    {
+      "repId": "H9R-20261213-78248",
+      "requestDate": "13/12/2026 20:39:04",
+      "requestedAt": "13/12/2026 21:31:55",
+      "materialCode": "1005QT00133",
+      "materialName": "New Lug 100A",
+      "specification": "NAT20545",
+      "h9Location": "H9-L6-16 (ชั้น 6 · ช่อง 16)",
+      "requestQty": 1400,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-02-08A",
+          "qty": 1400,
+          "lot": "2026100299, 2026112501"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-08A (1400 EA) [Lot: 2026100299, 2026112501]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "13/12/2026 21:31:45",
+      "updatedAt": "13/12/2026 21:31:55"
+    },
     {
       "repId": "H9R-20261213-29620",
       "requestDate": "13/12/2026 10:13:15",
