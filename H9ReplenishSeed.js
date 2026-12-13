@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-13T00:00:34.249Z",
+  "updatedAt": "2026-12-13T02:01:02.507Z",
   "items": [
+    {
+      "repId": "H9R-20261213-81025",
+      "requestDate": "13/12/2026 08:58:02",
+      "requestedAt": "13/12/2026 09:01:02",
+      "materialCode": "1005QT00265",
+      "materialName": "250 LUG LINK (PH1&3)",
+      "specification": "75170116AA",
+      "h9Location": "H9-L1-02 (ชั้น 1 · ช่อง 2)",
+      "requestQty": 1400,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CF-01-04A",
+          "qty": 1400,
+          "lot": "2026100201"
+        }
+      ],
+      "locationsSummary": "#1: CF-01-04A (1400 EA) [Lot: 2026100201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "13/12/2026 09:00:42",
+      "updatedAt": "13/12/2026 09:01:02"
+    },
     {
       "repId": "H9R-20261212-79321",
       "requestDate": "13/12/2026 06:44:02",
