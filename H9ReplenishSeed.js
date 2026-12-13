@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-13T02:27:36.798Z",
+  "updatedAt": "2026-12-13T02:44:20.100Z",
   "items": [
+    {
+      "repId": "H9R-20261213-86896",
+      "requestDate": "13/12/2026 09:25:50",
+      "requestedAt": "13/12/2026 09:44:19",
+      "materialCode": "1005QT00299",
+      "materialName": "BLANK RATING LABEL",
+      "specification": "75503587AA",
+      "h9Location": "H9-L8-23 (ชั้น 8 · ช่อง 23)",
+      "requestQty": 37500,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 37500,
+          "lot": "2026121201"
+        }
+      ],
+      "locationsSummary": "#1: Public area (37500 EA) [Lot: 2026121201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "13/12/2026 09:43:47",
+      "updatedAt": "13/12/2026 09:44:19"
+    },
     {
       "repId": "H9R-20261213-11598",
       "requestDate": "13/12/2026 09:21:38",
