@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-13T06:21:45.845Z",
+  "updatedAt": "2026-12-13T06:31:23.853Z",
   "items": [
+    {
+      "repId": "H9R-20261213-35911",
+      "requestDate": "13/12/2026 13:20:47",
+      "requestedAt": "13/12/2026 13:31:23",
+      "materialCode": "1005QT00344",
+      "materialName": "BUSBAR 2 + 4",
+      "specification": "75170037AA",
+      "h9Location": "H9-L1-25 (ชั้น 1 · ช่อง 25)",
+      "requestQty": 3500,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-06-17A",
+          "qty": 3500,
+          "lot": "2026100601, 2026102601"
+        }
+      ],
+      "locationsSummary": "#1: CC-06-17A (3500 EA) [Lot: 2026100601, 2026102601]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "13/12/2026 13:31:14",
+      "updatedAt": "13/12/2026 13:31:23"
+    },
     {
       "repId": "H9R-20261213-19154",
       "requestDate": "13/12/2026 13:14:49",
