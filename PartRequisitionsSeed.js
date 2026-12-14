@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-14T17:43:24.692Z",
+  "updatedAt": "2026-12-14T17:49:35.258Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -14607,7 +14607,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "18/11/2026 02:47:14",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "18/11/2026 02:47:14",
+      "updatedAt": "15/12/2026 00:49:34",
       "photoTakenAt": "18/11/2026 02:47:14",
       "locationsJson": "[{\"location\":\"CI-01-14A\",\"qty\":5,\"lot\":\"2026102101, 2026083001\"}]",
       "issuerUsername": "wh",
@@ -14616,7 +14616,10 @@ window.PART_REQUISITIONS_SEED = {
       "leadTimeSummary": "17 นาที 11 วินาที",
       "deleted": false,
       "deletedAt": "",
-      "photoAttachmentUrl": ""
+      "photoAttachmentUrl": "",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferToWh": "CK028",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
     },
     {
       "reqId": "REQ-20261118-68924",
@@ -14650,7 +14653,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "18/11/2026 02:26:47",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "18/11/2026 02:26:47",
+      "updatedAt": "15/12/2026 00:49:35",
       "photoTakenAt": "18/11/2026 02:26:47",
       "locationsJson": "[{\"location\":\"CC-03-04A\",\"qty\":2,\"lot\":\"\"}]",
       "issuerUsername": "wh",
@@ -14659,7 +14662,10 @@ window.PART_REQUISITIONS_SEED = {
       "leadTimeSummary": "37 นาที 19 วินาที",
       "deleted": false,
       "deletedAt": "",
-      "photoAttachmentUrl": ""
+      "photoAttachmentUrl": "",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferToWh": "CK028",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่มีรหัส Specification (คอลัมน์ H)"
     },
     {
       "reqId": "REQ-20261118-91469",
