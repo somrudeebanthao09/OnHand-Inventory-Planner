@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-14T13:54:02.253Z",
+  "updatedAt": "2026-12-14T13:59:47.943Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -36,6 +36,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-12-14T03:03:48.311Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261214-88933",
+      "requestDate": "14/12/2026 20:59:48",
+      "requestedAt": "14/12/2026 20:59:48",
+      "moNumber": "MO-20261213-004997",
+      "ppbomNumber": "",
+      "directTransferDocs": "",
+      "materialCode": "1005CY00033",
+      "materialName": "CARTON BOX 14 WAY",
+      "specification": "BRU30918",
+      "requestQty": 4,
+      "unit": "PCS",
+      "reason": "งานเสีย/NG ในไลน์ผลิต",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "Public area (Defective Warehouse) | Public area (Scrap Warehouse) | CO-07-08B (Customer Supplied Material Warehouse) | CD-01-03A (Customer Supplied Material Warehouse) | CO-07-04B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | Public area (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026101301, 2026101601, 2026111301, 2026090501, 2026111901, 2026100999, 2026111101, 2026111103",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "14/12/2026 20:59:48",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261212-97043",
       "requestDate": "12/12/2026 05:44:56",
