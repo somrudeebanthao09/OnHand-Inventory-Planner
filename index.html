@@ -19777,7 +19777,14 @@
             body: JSON.stringify({ action: 'transfer', repId })
           }, 6000);
           const data = await resp.json();
-          if (data?.ok && Array.isArray(data.items)) saveH9RepLocal(data.items);
+          if (data?.ok && Array.isArray(data.items)) {
+          saveH9RepLocal(data.items);
+          if (window.__nunthakarnWorkerHealth?.workerOnline) {
+            window.__nunthakarnWorkerHealth.activeTransferId = repId;
+          }
+          setTimeout(refreshNunthakarnWorkerBadge, 1500);
+          setTimeout(refreshNunthakarnWorkerBadge, 3500);
+        }
         } catch (_) {}
         renderH9ReplenishTable();
         updateH9RepBadges();
@@ -19832,7 +19839,14 @@
           body: JSON.stringify({ action: 'retry', repId })
         }, 6000);
         const data = await resp.json();
-        if (data?.ok && Array.isArray(data.items)) saveH9RepLocal(data.items);
+        if (data?.ok && Array.isArray(data.items)) {
+          saveH9RepLocal(data.items);
+          if (window.__nunthakarnWorkerHealth?.workerOnline) {
+            window.__nunthakarnWorkerHealth.activeTransferId = repId;
+          }
+          setTimeout(refreshNunthakarnWorkerBadge, 1500);
+          setTimeout(refreshNunthakarnWorkerBadge, 3500);
+        }
         toast('🔄 ส่งรายการเข้าคิว Transfer CK032 ใหม่แล้ว');
       } catch (_) {
         toast('⚠️ ไม่สามารถเชื่อมต่อเครื่องเซิร์ฟเวอร์ Transfer ได้');
