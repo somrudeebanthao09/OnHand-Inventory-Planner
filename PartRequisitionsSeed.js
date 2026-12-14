@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-14T22:22:48.433Z",
+  "updatedAt": "2026-12-14T22:28:58.586Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -16704,7 +16704,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "16/11/2026 21:43:29",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "16/11/2026 21:43:29",
+      "updatedAt": "15/12/2026 05:28:58",
       "photoTakenAt": "16/11/2026 21:43:29",
       "locationsJson": "[{\"location\":\"CI-01-10F\",\"qty\":52,\"lot\":\"2026102101, 2026111001\"}]",
       "issuerUsername": "wh",
@@ -16713,7 +16713,10 @@ window.PART_REQUISITIONS_SEED = {
       "leadTimeSummary": "9 นาที 23 วินาที",
       "deleted": false,
       "deletedAt": "",
-      "photoAttachmentUrl": ""
+      "photoAttachmentUrl": "",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferToWh": "CK028",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
     },
     {
       "reqId": "REQ-20261116-61964",
