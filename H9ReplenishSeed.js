@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T23:47:06.835Z",
+  "updatedAt": "2026-12-14T23:51:14.651Z",
   "items": [
+    {
+      "repId": "H9R-20261214-13936",
+      "requestDate": "13/12/2026 06:57:21",
+      "requestedAt": "15/12/2026 06:51:14",
+      "materialCode": "1005QT00751",
+      "materialName": "RECEPTICAL (FLAT)",
+      "specification": "75170174AA",
+      "h9Location": "H9-L7-17 (ชั้น 7 · ช่อง 17)",
+      "requestQty": 200,
+      "unit": "EA",
+      "staffName": "อุทิศ",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CF-01-05B",
+          "qty": 200,
+          "lot": "2026112601, 2026120301"
+        }
+      ],
+      "locationsSummary": "#1: CF-01-05B (200 EA) [Lot: 2026112601, 2026120301]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 06:51:10",
+      "updatedAt": "15/12/2026 06:51:14"
+    },
     {
       "repId": "H9R-20261214-35786",
       "requestDate": "15/12/2026 06:41:20",
