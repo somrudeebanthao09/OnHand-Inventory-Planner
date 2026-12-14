@@ -18866,7 +18866,8 @@
     if (!issuers.length && Array.isArray(window.PART_REQUISITIONS_SEED?.staffRoster?.issuers)) {
       issuers = window.PART_REQUISITIONS_SEED.staffRoster.issuers.filter(Boolean);
     }
-    if (!issuers.length && tryFetchIfEmpty) {
+    if (tryFetchIfEmpty && (!window.__lastPartStaffFetchAt || Date.now() - window.__lastPartStaffFetchAt > 30000)) {
+      window.__lastPartStaffFetchAt = Date.now();
       (async () => {
         try {
           if (typeof callPartReqSharedApi === 'function') {
@@ -18874,6 +18875,7 @@
             if (res?.ok && res.staffRoster?.issuers?.length) {
               savePartStaffRoster(res.staffRoster, false);
               populateH9RepStaffOptions(false);
+              if (typeof whPopulateReporters === 'function') whPopulateReporters(false);
               return;
             }
           }
@@ -18890,7 +18892,7 @@
         } catch (_) {}
       })();
     }
-    const finalIssuers = issuers.length ? issuers : ['นันทะกานต์', 'นิตยา', 'ภิญโญ', 'อุทิศ', 'ธนวัฒน์', 'นพพร', 'วุฒิภัทร', 'สาวิตรี', 'อธิเบศ'];
+    const finalIssuers = issuers.length ? issuers : ['นันทะกานต์', 'นิตยา', 'ภิญโญ', 'อุทิศ', 'ธนวัฒน์', 'นพพร', 'วุฒิภัทร', 'สาวิตรี', 'อธิเบศ', 'นที'];
     const cu = getCurrentUser();
     const cuName = cu?.name && !/ผู้ดูแลระบบ|Admin/i.test(cu.name) ? cu.name : '';
     sel.innerHTML = `<option value="">-- เลือกชื่อคนจ่าย Part (${finalIssuers.length} คน) --</option>` +
@@ -20065,7 +20067,8 @@
       if (!issuers.length && Array.isArray(window.PART_REQUISITIONS_SEED?.staffRoster?.issuers)) {
         issuers = window.PART_REQUISITIONS_SEED.staffRoster.issuers.filter(Boolean);
       }
-      if (!issuers.length && tryFetch) {
+      if (tryFetch && (!window.__lastPartStaffFetchAt || Date.now() - window.__lastPartStaffFetchAt > 30000)) {
+        window.__lastPartStaffFetchAt = Date.now();
         (async () => {
           try {
             if (typeof callPartReqSharedApi === 'function') {
@@ -20073,6 +20076,7 @@
               if (res?.ok && res.staffRoster?.issuers?.length) {
                 savePartStaffRoster(res.staffRoster, false);
                 whPopulateReporters(false);
+                if (typeof populateH9RepStaffOptions === 'function') populateH9RepStaffOptions(false);
                 return;
               }
             }
@@ -20089,7 +20093,7 @@
           } catch (_) {}
         })();
       }
-      const list = issuers.length ? issuers : ['นันทะกานต์', 'นิตยา', 'ภิญโญ', 'อุทิศ', 'ธนวัฒน์', 'นพพร', 'วุฒิภัทร', 'สาวิตรี', 'อธิเบศ'];
+      const list = issuers.length ? issuers : ['นันทะกานต์', 'นิตยา', 'ภิญโญ', 'อุทิศ', 'ธนวัฒน์', 'นพพร', 'วุฒิภัทร', 'สาวิตรี', 'อธิเบศ', 'นที'];
       const cu = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
       const cuName = cu?.name && !/ผู้ดูแลระบบ|Admin/i.test(cu.name) ? cu.name : '';
       sel.innerHTML = `<option value="">-- เลือกชื่อพนักงาน WH (${list.length} คน) --</option>` +
