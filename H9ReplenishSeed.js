@@ -1,6 +1,36 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T08:44:52.851Z",
+  "updatedAt": "2026-12-14T08:58:01.094Z",
   "items": [
+    {
+      "repId": "H9R-20261214-89985",
+      "requestDate": "14/12/2026 15:44:48",
+      "requestedAt": "14/12/2026 15:56:49",
+      "materialCode": "1005QT00387",
+      "materialName": "CENTER CONNECTOR",
+      "specification": "75170118AA",
+      "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
+      "requestQty": 1157,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CH-03-07A",
+          "qty": 1157,
+          "lot": "2026083001"
+        }
+      ],
+      "locationsSummary": "#1: CH-03-07A (1157 EA) [Lot: 2026083001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 15:56:45",
+      "updatedAt": "14/12/2026 15:56:54",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261214-32724",
       "requestDate": "14/12/2026 15:25:16",
