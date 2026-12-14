@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T04:28:34.602Z",
+  "updatedAt": "2026-12-14T04:32:35.997Z",
   "items": [
+    {
+      "repId": "H9R-20261214-64212",
+      "requestDate": "14/12/2026 11:28:28",
+      "requestedAt": "14/12/2026 11:32:36",
+      "materialCode": "1005QT00163",
+      "materialName": "Link EZ100",
+      "specification": "75170127AA",
+      "h9Location": "H9-L5-14 (ชั้น 5 · ช่อง 14)",
+      "requestQty": 527,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CD-06-01A",
+          "qty": 527,
+          "lot": "2026120301"
+        }
+      ],
+      "locationsSummary": "#1: CD-06-01A (527 EA) [Lot: 2026120301]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 11:32:33",
+      "updatedAt": "14/12/2026 11:32:36"
+    },
     {
       "repId": "H9R-20261214-17979",
       "requestDate": "14/12/2026 11:27:35",
