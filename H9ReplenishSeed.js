@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T22:51:31.697Z",
+  "updatedAt": "2026-12-14T23:05:20.882Z",
   "items": [
+    {
+      "repId": "H9R-20261214-54640",
+      "requestDate": "15/12/2026 05:55:33",
+      "requestedAt": "15/12/2026 06:05:22",
+      "materialCode": "1005QT00688",
+      "materialName": "NEUTRAL TERMINAL 8H; 6SCR",
+      "specification": "75503580AA",
+      "h9Location": "H9-L3-17 (ชั้น 3 · ช่อง 17)",
+      "requestQty": 864,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CI-02-12B",
+          "qty": 864,
+          "lot": "2026120501"
+        }
+      ],
+      "locationsSummary": "#1: CI-02-12B (864 EA) [Lot: 2026120501]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 06:05:19",
+      "updatedAt": "15/12/2026 06:05:22"
+    },
     {
       "repId": "H9R-20261214-37180",
       "requestDate": "14/12/2026 18:28:23",
