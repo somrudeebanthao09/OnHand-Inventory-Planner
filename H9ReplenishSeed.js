@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T06:52:49.173Z",
+  "updatedAt": "2026-12-14T07:21:56.610Z",
   "items": [
+    {
+      "repId": "H9R-20261214-50642",
+      "requestDate": "14/12/2026 14:20:30",
+      "requestedAt": "14/12/2026 14:21:56",
+      "materialCode": "1005QT00716",
+      "materialName": "Plastic with glue size A4",
+      "specification": "75503809AA",
+      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
+      "requestQty": 1000,
+      "unit": "EA",
+      "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-02-11B",
+          "qty": 1000,
+          "lot": "2026083001, 2026111401"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-11B (1000 EA) [Lot: 2026083001, 2026111401]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 14:21:53",
+      "updatedAt": "14/12/2026 14:21:56"
+    },
     {
       "repId": "H9R-20261214-56138",
       "requestDate": "14/12/2026 13:47:52",
