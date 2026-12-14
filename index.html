@@ -10528,6 +10528,11 @@
       mo.barcodeCompleteDate = barcodeCompleteDate;
       mo.barcodeLastScanAt = barcodeLastScanAt;
       mo.barcodeEndDate = barcodeEndDate;
+      // เวลาอ้างอิงสำหรับ Order ที่ยังไม่มีเวลาสแกนจาก Log (Plan มีแค่ยอดรวม)
+      mo.barcodePlanDate = formatScanDateText(bc?.dateStr || '');
+      mo.lastReportAt = (Array.isArray(ex?.reportLots) ? ex.reportLots : [])
+        .map(l => String(l?.createdAt || '').trim()).filter(Boolean).sort().pop() || '';
+      mo.lastReportAtText = mo.lastReportAt ? formatScanDateText(mo.lastReportAt) || mo.lastReportAt : '';
 
       mo.taskStatus = taskStatus;
       mo.reportQty = reportQty;
@@ -11427,6 +11432,23 @@
   window.renderPickingPage = renderPickingPage;
   window.pickRefresh = pickRefresh;
 
+  // วันที่/เวลาที่ใช้อ้างอิงเมื่อ H9-barcode-record ไม่มีเวลาสแกนตัวล่าสุด (มีแค่ยอดรวมใน Plan)
+  function formatSyncAtText(iso) {
+    const d = new Date(iso || '');
+    if (!Number.isFinite(d.getTime())) return '';
+    const p = (x) => String(x).padStart(2, '0');
+    return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function poBarcodeTimeRefHtml(mo) {
+    const lines = [];
+    const syncAt = formatSyncAtText(window.PRODUCTION_EXECUTION_SEED?.snapshotAt);
+    if (syncAt) lines.push(`<span title="เวลาที่ดึงยอดสแกนจาก H9-barcode-record ล่าสุด (ยอด ${fmt(mo.actualBarcodeQty)} ตัว ณ เวลานี้)">🔄 ยอด ณ ${esc(syncAt)}</span>`);
+    if (mo.lastReportAtText) lines.push(`<span title="เวลากด Production Report ใน ERP ครั้งล่าสุด">🧾 Report ล่าสุด ${esc(mo.lastReportAtText)}</span>`);
+    if (mo.barcodePlanDate) lines.push(`<span title="วันที่ของ Job ในชีต Plan (H9-barcode-record)">📅 แผน ${esc(mo.barcodePlanDate)}</span>`);
+    if (!lines.length) return '';
+    return `<div style="font-size:9.5px;color:#64748b;font-weight:600;line-height:1.3;margin-top:2px;display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap">${lines.join('')}</div>`;
+  }
+
   function renderPoTrackingPage() {
     if (!el('poTrackingTableWrap')) return;
     const data = computePoTracking();
@@ -11549,9 +11571,9 @@
             dateBadgeHtml = `<div style="font-size:10.5px;color:#0369a1;font-weight:700;line-height:1.25;margin-top:2px;white-space:nowrap" title="วัน-เวลาที่สแกนตัวล่าสุด (ยังไม่ครบ Order)">🕒 ล่าสุด ${esc(mo.barcodeEndDate)}</div>`;
           }
         } else if (mo.actualBarcodeQty > 0) {
-          dateBadgeHtml = `<div style="font-size:10px;color:#d97706;font-weight:700;line-height:1.25;margin-top:2px;white-space:nowrap">⏳ กำลังผลิต (ยังไม่จบ)</div>`;
+          dateBadgeHtml = `<div style="font-size:10px;color:#d97706;font-weight:700;line-height:1.25;margin-top:2px;white-space:nowrap">⏳ กำลังผลิต (ยังไม่จบ)</div>${poBarcodeTimeRefHtml(mo)}`;
         } else {
-          dateBadgeHtml = `<div style="font-size:10px;color:#94a3b8;font-weight:600;line-height:1.25;margin-top:2px;white-space:nowrap">⏳ รอสแกน</div>`;
+          dateBadgeHtml = `<div style="font-size:10px;color:#94a3b8;font-weight:600;line-height:1.25;margin-top:2px;white-space:nowrap">⏳ รอสแกน</div>${poBarcodeTimeRefHtml(mo)}`;
         }
         barcodeCell = `
           <div style="font-size:15px;font-weight:900;color:${isDone ? '#15803d' : (mo.actualBarcodeQty > 0 ? '#0284c7' : '#64748b')}">${fmt(mo.actualBarcodeQty)} <span style="font-size:11px;font-weight:600">ตัว</span></div>
@@ -11774,6 +11796,9 @@
           : `🕒 สแกนตัวล่าสุด: ${esc(mo.barcodeEndDate)}`)
         : (mo.hasBarcodeRecord
           ? (mo.actualBarcodeQty > 0 ? '⏳ กำลังสแกนผลิต (ยังไม่จบ Order)' : '⏳ รอเริ่มสแกนผลิตจริง')
+            + [formatSyncAtText(window.PRODUCTION_EXECUTION_SEED?.snapshotAt) ? ` · 🔄 ยอด ณ ${formatSyncAtText(window.PRODUCTION_EXECUTION_SEED?.snapshotAt)}` : '',
+               mo.lastReportAtText ? ` · 🧾 Report ล่าสุด ${esc(mo.lastReportAtText)}` : '',
+               mo.barcodePlanDate ? ` · 📅 แผน ${esc(mo.barcodePlanDate)}` : ''].join('')
           : 'ไม่อยู่ในชีต H9 Barcode');
 
       grid.innerHTML = `
