@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T13:50:15.907Z",
+  "updatedAt": "2026-12-14T13:51:20.595Z",
   "items": [
     {
       "repId": "H9R-20261214-69463",
@@ -732,7 +732,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CH-06-14A",
@@ -742,13 +742,13 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CH-06-14A (197 EA) [Lot: 2026120101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 13:43:41",
-      "updatedAt": "14/12/2026 13:43:50",
+      "updatedAt": "2026-12-14T13:50:46.507Z",
       "_sheetSyncPending": false,
       "sheetRow": 131,
-      "kingdeeTransferDoc": "",
+      "kingdeeTransferDoc": "ZJDB-261214-000099",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferQty": "",
@@ -772,7 +772,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "Public area",
@@ -782,10 +782,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (10000 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin Public area สำหรับ Spec 23701-00200 (พบ Bin: L4-16) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 13:41:16",
-      "updatedAt": "14/12/2026 13:41:27",
+      "updatedAt": "2026-12-14T13:51:22.108Z",
       "_sheetSyncPending": false,
       "sheetRow": 130,
       "kingdeeTransferDoc": "",
