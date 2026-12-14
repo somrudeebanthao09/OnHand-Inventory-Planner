@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T06:34:42.218Z",
+  "updatedAt": "2026-12-14T06:41:18.385Z",
   "items": [
+    {
+      "repId": "H9R-20261214-50996",
+      "requestDate": "14/12/2026 13:34:37",
+      "requestedAt": "14/12/2026 13:41:18",
+      "materialCode": "1005QT00797",
+      "materialName": "SPRING WASHER1/4",
+      "specification": "23701-00200",
+      "h9Location": "H9-L4-16 (ชั้น 4 · ช่อง 16)",
+      "requestQty": 10000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 10000,
+          "lot": ""
+        }
+      ],
+      "locationsSummary": "#1: Public area (10000 EA)",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 13:41:16",
+      "updatedAt": "14/12/2026 13:41:18"
+    },
     {
       "repId": "H9R-20261214-61042",
       "requestDate": "14/12/2026 13:10:52",
