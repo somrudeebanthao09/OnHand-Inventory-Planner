@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T02:54:26.760Z",
+  "updatedAt": "2026-12-14T02:56:31.280Z",
   "items": [
     {
       "repId": "H9R-20261214-18169",
@@ -2482,7 +2482,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "12/12/2026 01:41:28",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CH-07-15A (900 EA) [Lot: 2026120103]",
       "locations": [
         {
@@ -2491,14 +2491,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120103"
         }
       ],
-      "updatedAt": "2026-12-11T20:10:56.065Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "2026-12-14T02:56:31.266Z",
+      "kingdeeTransferDoc": "ZJDB-261214-000022",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CH-07-15A สำหรับ Spec BRU53700 (พบ Bin: ไม่มี) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "Transfer เรียบร้อย (ZJDB-261214-000022)",
       "deleted": false,
       "h9Location": "H9-L1-09 (ชั้น 1 · ช่อง 9)",
       "cancelledBy": "",
