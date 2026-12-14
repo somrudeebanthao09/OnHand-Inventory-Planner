@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T03:19:14.219Z",
+  "updatedAt": "2026-12-14T03:20:31.718Z",
   "items": [
     {
       "repId": "H9R-20261214-12252",
@@ -1497,10 +1497,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-04B (540 EA) [Lot: 2026110901, 2026102201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Navigation timeout of 25000 ms exceeded",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): กรอกคลังปลายทาง CK032 ไม่สำเร็จ (ไม่บันทึก Draft)",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 20:39:28",
-      "updatedAt": "2026-12-14T02:48:24.517Z",
+      "updatedAt": "2026-12-14T03:20:31.695Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
