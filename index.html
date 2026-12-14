@@ -3243,7 +3243,7 @@
                   <th style="padding:8px;text-align:right">Order</th>
                   <th style="padding:8px;text-align:right">ยอด Scan</th>
                   <th style="padding:8px;text-align:right">Packing</th>
-                  <th style="padding:8px;text-align:right">Report แล้ว</th>
+                  <th style="padding:8px;text-align:right">ERP Report แล้ว</th>
                   <th style="padding:8px;text-align:right">ค้างรอ</th>
                   <th style="padding:8px;text-align:center">สถานะ / จัดการ</th>
                 </tr>
@@ -20994,7 +20994,7 @@
           const isActive = Boolean(activeMo && o.moNumber === activeMo);
           let badge = '<span class="badge gray">กำลังผลิต</span>';
           if (isActive) badge = '<span class="badge blue">⚡ กำลัง Report ใน Kingdee...</span>';
-          else if (o.uiStatus === 'completed') badge = '<span class="badge green">✅ ครบ Order</span>';
+          else if (o.uiStatus === 'completed') badge = `<span class="badge green">✅ ครบใน ERP (${Number(o.erpReportedQty ?? o.reportedQty ?? 0).toLocaleString()}/${Number(o.orderQty || 0).toLocaleString()})</span>`;
           else if (o.uiStatus === 'ready_pallet') badge = `<span class="badge blue">📦 พร้อม Report (${o.palletsReady} เลท)</span>`;
           else if (o.uiStatus === 'waiting_5h') badge = `<span class="badge amber">⏳ เศษ ${o.unreportedQty} (รออีก ${o.waitRemMinutes} นาที)</span>`;
           else if (o.uiStatus === 'ready_remainder') badge = `<span class="badge amber">⏰ ครบ 5 ชม. พร้อม Report เศษ (${o.unreportedQty})</span>`;
@@ -21006,7 +21006,10 @@
             <td style="padding:8px;text-align:right">${Number(o.orderQty || 0).toLocaleString()}</td>
             <td style="padding:8px;text-align:right;font-weight:700">${Number(o.actualScan || 0).toLocaleString()}</td>
             <td style="padding:8px;text-align:right">${o.packing ? o.packing.toLocaleString() : '<span style="color:#b91c1c">ไม่มี</span>'}</td>
-            <td style="padding:8px;text-align:right;color:#15803d;font-weight:700">${Number(o.reportedQty || 0).toLocaleString()} <span style="font-size:11px;color:var(--muted)">(${o.palletsReported} เลท)</span></td>
+            <td style="padding:8px;text-align:right">
+              <div style="color:#15803d;font-weight:700">${Number(o.erpReportedQty ?? o.reportedQty ?? 0).toLocaleString()} <span style="font-size:11px;color:var(--muted);font-weight:400">/ ${Number(o.orderQty || 0).toLocaleString()}</span></div>
+              <div style="font-size:11px;color:var(--muted)">เว็บ: ${Number(o.reportedQty || 0).toLocaleString()} (${o.palletsReported} เลท)</div>
+            </td>
             <td style="padding:8px;text-align:right;font-weight:700">${Number(o.unreportedQty || 0).toLocaleString()}</td>
             <td style="padding:8px;text-align:center">
               <div style="margin-bottom:5px">${badge}</div>
