@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T10:44:41.740Z",
+  "updatedAt": "2026-12-14T10:54:53.392Z",
   "items": [
+    {
+      "repId": "H9R-20261214-82124",
+      "requestDate": "14/12/2026 17:44:34",
+      "requestedAt": "14/12/2026 17:54:54",
+      "materialCode": "1005QT00149",
+      "materialName": "Panel captive Screw",
+      "specification": "BRU53754",
+      "h9Location": "H9-L6-04 (ชั้น 6 · ช่อง 4)",
+      "requestQty": 12000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-16A",
+          "qty": 12000,
+          "lot": "2026090704, 2026090903"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-16A (12000 EA) [Lot: 2026090704, 2026090903]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 17:54:50",
+      "updatedAt": "14/12/2026 17:54:54"
+    },
     {
       "repId": "H9R-20261214-22960",
       "requestDate": "14/12/2026 16:35:14",
