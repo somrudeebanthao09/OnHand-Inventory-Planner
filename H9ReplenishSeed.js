@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T03:20:31.718Z",
+  "updatedAt": "2026-12-14T03:21:41.836Z",
   "items": [
+    {
+      "repId": "H9R-20261214-51257",
+      "requestDate": "14/12/2026 10:00:33",
+      "requestedAt": "14/12/2026 10:21:42",
+      "materialCode": "1005QT00673",
+      "materialName": "NEUTRAL bar 2 + 14",
+      "specification": "75504067GA",
+      "h9Location": "H9-L2-24 (ชั้น 2 · ช่อง 24)",
+      "requestQty": 1069,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-02-01B",
+          "qty": 1069,
+          "lot": "2026112103"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-01B (1069 EA) [Lot: 2026112103]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 10:20:50",
+      "updatedAt": "14/12/2026 10:21:42"
+    },
     {
       "repId": "H9R-20261214-12252",
       "requestDate": "14/12/2026 09:58:39",
@@ -2038,7 +2067,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "transferred",
       "locations": [
         {
           "location": "CC-01-01A",
@@ -2048,10 +2077,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-01A (5600 EA) [Lot: 2026092501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "Transfer เรียบร้อย (ZJDB-261214-000020)",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 04:41:25",
-      "updatedAt": "2026-12-14T02:50:33.186Z",
+      "updatedAt": "2026-12-14T03:20:35.346Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261214-000020"
     },
