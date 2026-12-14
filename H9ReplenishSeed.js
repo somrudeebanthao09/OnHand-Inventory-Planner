@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T02:37:50.716Z",
+  "updatedAt": "2026-12-14T02:41:48.644Z",
   "items": [
+    {
+      "repId": "H9R-20261214-31567",
+      "requestDate": "14/12/2026 09:40:23",
+      "requestedAt": "14/12/2026 09:41:49",
+      "materialCode": "1005QT00771",
+      "materialName": "SCREW #8-32\\*3/8\" (TAPTITE-TORX) (Con.)",
+      "specification": "75503640AA",
+      "h9Location": "H9-L4-12 (ชั้น 4 · ช่อง 12)",
+      "requestQty": 10000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CI-02-01A",
+          "qty": 10000,
+          "lot": "2026120301, 2026083001"
+        }
+      ],
+      "locationsSummary": "#1: CI-02-01A (10000 EA) [Lot: 2026120301, 2026083001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 09:41:46",
+      "updatedAt": "14/12/2026 09:41:49"
+    },
     {
       "repId": "H9R-20261214-34982",
       "requestDate": "14/12/2026 09:35:38",
@@ -345,7 +374,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "CC-02-12B",
-      "status": "failed",
+      "status": "transferred",
       "locations": [
         {
           "location": "CQ-02-02A",
@@ -355,12 +384,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CQ-02-02A (589 EA) [Lot: 2026102701, 2026102201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CQ-02-02A สำหรับ Spec NVE14523 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "Transfer เรียบร้อย (ZJDB-261214-000015)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 01:24:55",
-      "updatedAt": "2026-12-14T01:58:09.496Z",
+      "updatedAt": "2026-12-14T02:41:41.7202599Z",
       "_sheetSyncPending": false,
-      "kingdeeTransferDoc": ""
+      "kingdeeTransferDoc": "ZJDB-261214-000015"
     },
     {
       "repId": "H9R-20261213-27127",
