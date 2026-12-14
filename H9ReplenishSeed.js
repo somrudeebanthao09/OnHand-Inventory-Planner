@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T01:58:09.505Z",
+  "updatedAt": "2026-12-14T01:59:42.610Z",
   "items": [
     {
       "repId": "H9R-20261213-93134",
@@ -1252,10 +1252,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-04B (540 EA) [Lot: 2026110901, 2026102201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบปุ่ม New ในหน้า Direct Transfers",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-02-04B สำหรับ Spec 75504-031-55 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 20:39:28",
-      "updatedAt": "2026-12-12T14:37:21.137Z",
+      "updatedAt": "2026-12-14T01:59:42.584Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
