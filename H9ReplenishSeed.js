@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T02:48:29.670Z",
+  "updatedAt": "2026-12-14T02:50:33.197Z",
   "items": [
     {
       "repId": "H9R-20261214-18169",
@@ -2003,12 +2003,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-01A (5600 EA) [Lot: 2026092501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-01-01A สำหรับ Spec 48020-043-05 (พบ Bin: L5-09, CQ-02-01A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 04:41:25",
-      "updatedAt": "2026-12-12T09:04:53.943Z",
+      "updatedAt": "2026-12-14T02:50:33.186Z",
       "_sheetSyncPending": false,
-      "kingdeeTransferDoc": ""
+      "kingdeeTransferDoc": "ZJDB-261214-000020"
     },
     {
       "repId": "H9R-20261211-40458",
