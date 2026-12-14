@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T02:56:31.280Z",
+  "updatedAt": "2026-12-14T02:58:36.679Z",
   "items": [
     {
       "repId": "H9R-20261214-18169",
@@ -2642,7 +2642,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "11/12/2026 23:02:11",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CC-06-08A (660 EA) [Lot: 2026120901]",
       "locations": [
         {
@@ -2651,14 +2651,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-14T02:01:13.614Z",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "2026-12-14T02:58:36.666Z",
+      "kingdeeTransferDoc": "ZJDB-261214-000023",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-06-08A สำหรับ Spec 75170109AA (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "Transfer เรียบร้อย (ZJDB-261214-000023)",
       "deleted": false,
       "h9Location": "H9-L6-03 (ชั้น 6 · ช่อง 3)",
       "cancelledBy": "",
