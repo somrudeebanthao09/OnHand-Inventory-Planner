@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T13:11:10.205Z",
+  "updatedAt": "2026-12-14T13:27:35.177Z",
   "items": [
     {
       "repId": "H9R-20261214-70645",
@@ -50,7 +50,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-02-08A",
@@ -60,11 +60,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-08A (1365 EA) [Lot: 2026100299, 2026102201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Attempted to use detached Frame '7AD246FBEB66E21FA1EEDA2626610B57'.",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 18:57:48",
-      "updatedAt": "14/12/2026 18:58:47",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-14T13:27:36.635Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": ""
     },
     {
       "repId": "H9R-20261214-88682",
