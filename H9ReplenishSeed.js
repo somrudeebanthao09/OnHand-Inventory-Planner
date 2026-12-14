@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T02:46:50.197Z",
+  "updatedAt": "2026-12-14T02:48:29.670Z",
   "items": [
     {
       "repId": "H9R-20261214-18169",
@@ -1452,10 +1452,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-04B (540 EA) [Lot: 2026110901, 2026102201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-02-04B สำหรับ Spec 75504-031-55 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Navigation timeout of 25000 ms exceeded",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 20:39:28",
-      "updatedAt": "2026-12-14T01:59:42.584Z",
+      "updatedAt": "2026-12-14T02:48:24.517Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
