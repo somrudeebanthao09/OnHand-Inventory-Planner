@@ -1,6 +1,41 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T03:29:11.014Z",
+  "updatedAt": "2026-12-14T03:44:09.127Z",
   "items": [
+    {
+      "repId": "H9R-20261214-24511",
+      "requestDate": "14/12/2026 10:40:26",
+      "requestedAt": "14/12/2026 10:42:27",
+      "materialCode": "1005QT00527",
+      "materialName": "EARTH PAD 100A",
+      "specification": "75170130AA",
+      "h9Location": "H9-L2-03 (ชั้น 2 · ช่อง 3)",
+      "requestQty": 3500,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "transferred",
+      "locations": [
+        {
+          "location": "CH-02-08B",
+          "qty": 3500,
+          "lot": "2026120301"
+        }
+      ],
+      "locationsSummary": "#1: CH-02-08B (3500 EA) [Lot: 2026120301]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000032)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 10:42:23",
+      "updatedAt": "2026-12-14T03:44:09.119Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261214-000032",
+      "kingdeeTransferItem": "1005QT00527 | Spec: 75170130AA",
+      "kingdeeTransferFromBin": "CH-02-08B (3500)",
+      "kingdeeTransferQty": "3500 EA",
+      "kingdeeTransferredAt": "14/12/2026 10:44:09"
+    },
     {
       "repId": "H9R-20261214-51257",
       "requestDate": "14/12/2026 10:00:33",
