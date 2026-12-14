@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T03:44:09.127Z",
+  "updatedAt": "2026-12-14T03:44:20.809Z",
   "items": [
+    {
+      "repId": "H9R-20261214-54002",
+      "requestDate": "14/12/2026 10:42:27",
+      "requestedAt": "14/12/2026 10:44:21",
+      "materialCode": "1005QT00137",
+      "materialName": "Neutral busbar_R 12way",
+      "specification": "BRU53705",
+      "h9Location": "H9-L1-06 (ชั้น 1 · ช่อง 6)",
+      "requestQty": 1400,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-13B",
+          "qty": 1400,
+          "lot": "2026111703"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-13B (1400 EA) [Lot: 2026111703]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 10:44:17",
+      "updatedAt": "14/12/2026 10:44:21"
+    },
     {
       "repId": "H9R-20261214-24511",
       "requestDate": "14/12/2026 10:40:26",
