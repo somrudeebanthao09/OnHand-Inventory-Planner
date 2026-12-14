@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T10:54:57.961Z",
+  "updatedAt": "2026-12-14T11:28:22.379Z",
   "items": [
+    {
+      "repId": "H9R-20261214-29758",
+      "requestDate": "14/12/2026 17:54:54",
+      "requestedAt": "14/12/2026 18:28:23",
+      "materialCode": "1005QT00656",
+      "materialName": "MG15 COMB BUSBAR 15W 1P",
+      "specification": "GEX45212",
+      "h9Location": "H9-L2-38 (ชั้น 2 · ช่อง 38)",
+      "requestQty": 900,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-03-09B",
+          "qty": 900,
+          "lot": "2026091201"
+        }
+      ],
+      "locationsSummary": "#1: CC-03-09B (900 EA) [Lot: 2026091201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 18:28:20",
+      "updatedAt": "14/12/2026 18:28:23"
+    },
     {
       "repId": "H9R-20261214-82124",
       "requestDate": "14/12/2026 17:44:34",
