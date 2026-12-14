@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T23:31:27.326Z",
+  "updatedAt": "2026-12-14T23:41:21.437Z",
   "items": [
+    {
+      "repId": "H9R-20261214-59585",
+      "requestDate": "15/12/2026 06:31:21",
+      "requestedAt": "15/12/2026 06:41:20",
+      "materialCode": "1005QT00584",
+      "materialName": "HIGH AMP LUG",
+      "specification": "48010-036-03",
+      "h9Location": "H9-L5-10 (ชั้น 5 · ช่อง 10)",
+      "requestQty": 3500,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-02-15A",
+          "qty": 3500,
+          "lot": "2026120902"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-15A (3500 EA) [Lot: 2026120902]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 06:41:12",
+      "updatedAt": "15/12/2026 06:41:20"
+    },
     {
       "repId": "H9R-20261214-50788",
       "requestDate": "15/12/2026 06:29:13",
