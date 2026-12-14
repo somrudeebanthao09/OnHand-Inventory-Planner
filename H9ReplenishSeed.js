@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T13:46:59.049Z",
+  "updatedAt": "2026-12-14T13:47:36.556Z",
   "items": [
     {
       "repId": "H9R-20261214-70645",
@@ -622,7 +622,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CI-02-06A",
@@ -632,10 +632,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-06A (3600 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CI-02-06A สำหรับ Spec 75170035AA (พบ Bin: CH-05-02B, CC-01-14B, L2-28) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 13:52:41",
-      "updatedAt": "14/12/2026 13:52:49",
+      "updatedAt": "2026-12-14T13:47:38.058Z",
       "_sheetSyncPending": false,
       "sheetRow": 133,
       "kingdeeTransferDoc": "",
