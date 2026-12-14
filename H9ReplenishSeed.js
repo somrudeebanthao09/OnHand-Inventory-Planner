@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T13:35:35.612Z",
+  "updatedAt": "2026-12-14T13:39:33.583Z",
   "items": [
     {
       "repId": "H9R-20261214-70645",
@@ -377,7 +377,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-07-01B",
@@ -387,13 +387,13 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-07-01B (700 EA) [Lot: 2026102001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 15:25:12",
-      "updatedAt": "14/12/2026 15:25:23",
+      "updatedAt": "2026-12-14T13:37:28.432Z",
       "_sheetSyncPending": false,
       "sheetRow": 139,
-      "kingdeeTransferDoc": "",
+      "kingdeeTransferDoc": "ZJDB-261214-000093",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferQty": "",
@@ -417,7 +417,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CD-01-04B",
@@ -432,10 +432,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CD-01-04B (143 EA) [Lot: 2026083001, 2026100299] | #2: CC-04-05B (160 EA) [Lot: 2026083001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): สต็อกใน Bin CC-04-05B มีไม่พอ (124 < 160) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 15:18:24",
-      "updatedAt": "14/12/2026 15:18:30",
+      "updatedAt": "2026-12-14T13:39:35.064Z",
       "_sheetSyncPending": false,
       "sheetRow": 138,
       "kingdeeTransferDoc": "",
