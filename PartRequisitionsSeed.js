@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-14T23:25:44.670Z",
+  "updatedAt": "2026-12-14T23:31:42.374Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -36,6 +36,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-12-14T03:03:48.311Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261215-01754",
+      "requestDate": "15/12/2026 06:31:41",
+      "requestedAt": "15/12/2026 06:31:41",
+      "moNumber": "MO-20261214-005045",
+      "ppbomNumber": "PPBOM-20261214-005447",
+      "directTransferDocs": "ZJDB-261214-000060",
+      "materialCode": "1005QT00195",
+      "materialName": "Carton 600",
+      "specification": "BRU53768",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "งานเสีย/NG ในไลน์ผลิต",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "Public area (Defective Warehouse) | Public area (Scrap Warehouse) | CO-01-16A (Customer Supplied Material Warehouse) | CQ-08-06A (Customer Supplied Material Warehouse) | CQ-08-05A (Customer Supplied Material Warehouse) | CQ-08-03B (Customer Supplied Material Warehouse) | CQ-08-04A (Customer Supplied Material Warehouse) | CQ-08-03A (Customer Supplied Material Warehouse) | CO-01-14B (Customer Supplied Material Warehouse) | CP-01-11A (Customer Supplied Material Warehouse) | CO-01-14A (Customer Supplied Material Warehouse) | CG-02-01B (Customer Supplied Material Warehouse) | CG-02-02B (Customer Supplied Material Warehouse) | CG-02-02A (Customer Supplied Material Warehouse) | CO-02-03B (Customer Supplied Material Warehouse) | CO-08-10B (Customer Supplied Material Warehouse) | CO-01-16B (Customer Supplied Material Warehouse) | CP-01-16A (Customer Supplied Material Warehouse) | CP-01-11B (Customer Supplied Material Warehouse) | CQ-07-12A (Customer Supplied Material Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | Public area (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026090501, 2026093001, 2026093002, 2026100299, 2026100701, 2026102001, 2026102002, 2026103101, 2026103102, 2026110401, 2026110402, 2026110901, 2026111301, 2026111302, 2026111401, 2026111701, 2026111901, 2026112101, 2026112102, 2026112301, 2026100501, 2026100601, 2026102404, 2026102406, 2026110701, 2026110703, 2026111801, 2026111806, 2026090201, 2026101401, 2026111802, 2026111803, 2026111808, 2026111810, 2026112601, 2026112603, 2026112604, 2026112605, 2026112606",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "15/12/2026 06:31:41",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261215-18196",
       "requestDate": "15/12/2026 04:23:37",
