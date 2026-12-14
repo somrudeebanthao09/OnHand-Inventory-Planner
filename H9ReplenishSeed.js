@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T04:19:41.878Z",
+  "updatedAt": "2026-12-14T04:28:28.132Z",
   "items": [
+    {
+      "repId": "H9R-20261214-17979",
+      "requestDate": "14/12/2026 11:27:35",
+      "requestedAt": "14/12/2026 11:28:28",
+      "materialCode": "1005QT00336",
+      "materialName": "BUSBAR 12 with CLINCHING NUT",
+      "specification": "75170120AA",
+      "h9Location": "H9-L3-01 (ชั้น 3 · ช่อง 1)",
+      "requestQty": 1200,
+      "unit": "EA",
+      "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-07-10A",
+          "qty": 1200,
+          "lot": "2026101701"
+        }
+      ],
+      "locationsSummary": "#1: CC-07-10A (1200 EA) [Lot: 2026101701]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 11:28:24",
+      "updatedAt": "14/12/2026 11:28:28"
+    },
     {
       "repId": "H9R-20261214-46422",
       "requestDate": "14/12/2026 11:03:17",
