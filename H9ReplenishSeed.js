@@ -1,6 +1,36 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T03:50:25.514Z",
+  "updatedAt": "2026-12-14T04:05:39.720Z",
   "items": [
+    {
+      "repId": "H9R-20261214-46422",
+      "requestDate": "14/12/2026 11:03:17",
+      "requestedAt": "14/12/2026 11:05:21",
+      "materialCode": "1005QT00552",
+      "materialName": "FILLER PLATE FOR LOAD CENTER BLACK COLOR",
+      "specification": "75022-900-01",
+      "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
+      "requestQty": 4000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CO-05-05A",
+          "qty": 4000,
+          "lot": "2026120102"
+        }
+      ],
+      "locationsSummary": "#1: CO-05-05A (4000 EA) [Lot: 2026120102]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 11:05:16",
+      "updatedAt": "14/12/2026 11:05:26",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261214-49719",
       "requestDate": "14/12/2026 10:44:21",
@@ -1068,7 +1098,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "transferred",
       "locations": [
         {
           "location": "Public area",
@@ -1078,12 +1108,14 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (37500 EA) [Lot: 2026121201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): กรอกคลังปลายทาง CK032 ไม่สำเร็จ (ไม่บันทึก Draft)",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: ZJDB-261214-000018)",
       "hasPhoto": true,
       "photoTakenAt": "13/12/2026 09:43:47",
-      "updatedAt": "2026-12-14T03:28:22.044Z",
+      "updatedAt": "14/12/2026 11:05:39",
       "_sheetSyncPending": false,
-      "kingdeeTransferDoc": ""
+      "kingdeeTransferDoc": "ZJDB-261214-000018",
+      "kingdeeTransferQty": "37500 EA",
+      "kingdeeTransferredAt": "14/12/2026 11:05:39"
     },
     {
       "repId": "H9R-20261213-11598",
