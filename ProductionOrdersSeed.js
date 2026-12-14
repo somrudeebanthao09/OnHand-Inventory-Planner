@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-14T11:53:33.137Z",
+  "snapshotAt": "2026-12-14T11:54:33.114Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 22341,
   "orders": [
@@ -353,13 +353,13 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 5282,
-      "ppbomIssuedQty": 2398,
-      "ppbomUnissuedQty": 2884,
+      "ppbomIssuedQty": 4198,
+      "ppbomUnissuedQty": 1084,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
       "consumedQty": 0,
-      "wipQty": 2398,
+      "wipQty": 4198,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Welding",
       "requiredTime": "2026-12-14 17:17:43"
     },
@@ -4108,8 +4108,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 711,
+      "consumedQty": 60,
+      "wipQty": 651,
       "issuingWarehouse": "Aluminum Die Casting Semi-Finished Product Warehouse-Waiting CNC",
       "requiredTime": "2026-12-14 14:22:42"
     },
