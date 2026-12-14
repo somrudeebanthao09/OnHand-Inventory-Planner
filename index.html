@@ -20960,19 +20960,22 @@
         el('prToggleAutoBtn').className = cfg.autoReportEnabled ? 'btn primary' : 'btn soft';
       }
 
+      const activeMo = String(st.activeMoNumber || '').trim().toUpperCase();
       const q = String(el('prActiveSearchInput')?.value || '').trim().toLowerCase();
       const rows = (st.activeOrders || []).filter(o => !q || `${o.moNumber} ${o.model} ${o.line}`.toLowerCase().includes(q));
       const tbody = el('prActiveTableBody');
       if (tbody) {
         tbody.innerHTML = rows.length ? rows.map(o => {
+          const isActive = Boolean(activeMo && o.moNumber === activeMo);
           let badge = '<span class="badge gray">กำลังผลิต</span>';
-          if (o.uiStatus === 'completed') badge = '<span class="badge green">✅ ครบ Order</span>';
+          if (isActive) badge = '<span class="badge blue">⚡ กำลัง Report ใน Kingdee...</span>';
+          else if (o.uiStatus === 'completed') badge = '<span class="badge green">✅ ครบ Order</span>';
           else if (o.uiStatus === 'ready_pallet') badge = `<span class="badge blue">📦 พร้อม Report (${o.palletsReady} เลท)</span>`;
           else if (o.uiStatus === 'waiting_5h') badge = `<span class="badge amber">⏳ เศษ ${o.unreportedQty} (รออีก ${o.waitRemMinutes} นาที)</span>`;
           else if (o.uiStatus === 'ready_remainder') badge = `<span class="badge amber">⏰ ครบ 5 ชม. พร้อม Report เศษ (${o.unreportedQty})</span>`;
           else if (o.uiStatus === 'failed') badge = `<span class="badge red" title="${esc(o.lastError || '')}">⚠️ ไม่สำเร็จ: ${esc((o.lastError || '').slice(0, 45))}</span>`;
 
-          return `<tr style="border-bottom:1px solid var(--line)">
+          return `<tr class="${isActive ? 'h9-rep-active-row' : ''}" style="border-bottom:1px solid var(--line)${isActive ? ';background:#eff6ff;outline:2px solid #2563eb' : ''}">
             <td style="padding:8px">${esc(o.date)} ${o.isToday ? '<span class="badge green">วันนี้</span>' : ''}<div style="font-size:11.5px;color:var(--muted)">${esc(o.shift)} · Line ${esc(o.line || '-')}</div></td>
             <td style="padding:8px"><strong>${esc(o.moNumber)}</strong><div style="font-size:12px;color:#0f766e">${esc(o.model)}</div></td>
             <td style="padding:8px;text-align:right">${Number(o.orderQty || 0).toLocaleString()}</td>
@@ -21059,6 +21062,7 @@
         if (!(qty > 0)) return;
         repBtn.disabled = true;
         repBtn.textContent = '⏳ กำลัง Report...';
+        if (prState) { prState.activeMoNumber = mo; renderProdReport(); }
         try {
           const base = await getBase();
           const res = await fetchWithTimeout(`${base}/production-report`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'report_now', moNumber: mo, reportQty: qty }) }, 120000).then(r => r.json());
@@ -21107,6 +21111,9 @@
       }
     });
 
+    setInterval(() => {
+      if (activePage === 'production-report' && document.visibilityState !== 'hidden') fetchProdReport(false);
+    }, 5000);
     window.renderProductionReportPage = () => {
       renderProdReport();
       fetchProdReport(true);
