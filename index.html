@@ -4857,6 +4857,7 @@
     }
   }
   function saveLocalDb(data = db) {
+    if (typeof invalidatePoTrackingCache === 'function') invalidatePoTrackingCache();
     try {
       localStorage.setItem('onhandPlannerData', JSON.stringify(data));
     } catch (err) {
@@ -5326,7 +5327,7 @@
     const all = allProductionDepartments();
     return all.filter(d => active.includes(d) || d === 'H1 Assembly Production Line');
   };
-  function renderAll(){renderSelectors();renderOverview();renderPlanList();renderAnalysis();renderStock();renderSafety();renderImports();syncSwitches();computeOrderShortages();if(activePage==='orders')renderOrdersPage();if(typeof renderPoTrackingPage==='function')renderPoTrackingPage();}
+  function renderAll(){if(typeof invalidatePoTrackingCache==='function')invalidatePoTrackingCache();renderSelectors();renderOverview();renderPlanList();renderAnalysis();renderStock();renderSafety();renderImports();syncSwitches();computeOrderShortages();if(activePage==='orders')renderOrdersPage();if(typeof renderPoTrackingPage==='function')renderPoTrackingPage();}
   function renderSelectors(){
     const options='<option value="">ทุกแผนก</option>'+activeDepts().map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('');
     ['overviewDept'].forEach(id=>{const x=el(id),v=x.value;x.innerHTML=options;if([...x.options].some(o=>o.value===v))x.value=v});
@@ -9467,6 +9468,28 @@
   let currentPoModalMo = '';
   let poModalFilterMode = 'all';
   let poTrackingCache = null;
+  let poTrackingCacheSig = null;
+  // computePoTracking() คำนวณทุก Order (หลายพัน MO × BOM) ใช้เวลาหลายวินาที
+  // จึงเก็บผลไว้ใช้ซ้ำ (เปิด "ดู Part", ค้นหา, เปลี่ยนหน้า, กรอง) และล้างทิ้งเมื่อข้อมูลเปลี่ยน
+  function invalidatePoTrackingCache() { try { poTrackingCache = null; poTrackingCacheSig = null; } catch (_) {} }
+  window.invalidatePoTrackingCache = invalidatePoTrackingCache;
+  function getPoTrackingInputSig() {
+    const ls = (k) => { try { return localStorage.getItem(k) || ''; } catch (_) { return ''; } };
+    const ex = window.PRODUCTION_EXECUTION_SEED;
+    const st = db.settings || {};
+    return [
+      db.productionOrders, db.productionOrders?.length,
+      db.productionMaterialIssues, db.productionMaterialIssues?.length,
+      db.bom, db.bom?.length, db.inventory, db.inventory?.length,
+      db.finishedGoodsReceipts, db.finishedGoodsReceipts?.length,
+      db.departmentMap, db.departmentMap?.length, window.DEPARTMENT_OVERRIDES,
+      window.PRODUCTION_ORDERS_SEED, window.PRODUCTION_ORDERS_SEED?.orders,
+      window.PRODUCTION_MATERIAL_ISSUE_SEED, window.BOM_SEED,
+      ex, ex?.executionByMo, ex?.barcodeByMo,
+      st.lastOrdersAt, st.lastProductionOrdersAt, st.lastMaterialIssueAt, st.lastProductionMaterialIssueAt, st.lastFinishedGoodsReceiptAt,
+      ls('onhandCustomExecSavedAt'), ls('onhandCustomBarcodeByMo').length
+    ];
+  }
   let poTrackingColumnFilters = {};
   let poTrackingFilterKey = '';
   let poTrackingFilterAnchor = null;
@@ -9825,6 +9848,16 @@
   }
 
   function computePoTracking() {
+    const inputSig = getPoTrackingInputSig();
+    if (poTrackingCache && poTrackingCacheSig && poTrackingCacheSig.length === inputSig.length && inputSig.every((v, i) => v === poTrackingCacheSig[i])) {
+      return poTrackingCache;
+    }
+    poTrackingCache = buildPoTracking();
+    poTrackingCacheSig = getPoTrackingInputSig();
+    return poTrackingCache;
+  }
+
+  function buildPoTracking() {
     const seedOrdersAt = Date.parse(window.PRODUCTION_ORDERS_SEED?.snapshotAt || '');
     const dbOrdersAt = Date.parse(db.settings?.lastOrdersAt || db.settings?.lastProductionOrdersAt || '');
     const useDbOrders = db.productionOrders && db.productionOrders.length && db.productionOrders[0]?.onlyZjdbMode === true && (!Number.isFinite(seedOrdersAt) || (Number.isFinite(dbOrdersAt) && dbOrdersAt >= seedOrdersAt));
@@ -10586,7 +10619,7 @@
       return b.moNumber.localeCompare(a.moNumber);
     });
 
-    poTrackingCache = {
+    return {
       moList,
       moMap,
       totalMoCount: moList.length,
@@ -10596,7 +10629,6 @@
       qcOrWhPendingMoCount,
       completedMoCount
     };
-    return poTrackingCache;
   }
 
   // ===== จัดออร์เดอร์ (Picking): ใบเบิก / Direct Transfer (ZJDB) ของ Order ใน ติดตาม Order ผลิต =====
@@ -12033,6 +12065,7 @@
             db.settings.lastMaterialIssueAt = res.snapshotAt || new Date().toISOString();
             db.settings.lastProductionMaterialIssueAt = res.snapshotAt || new Date().toISOString();
           }
+          invalidatePoTrackingCache();
           renderPoTrackingPage();
           if (!silent) toast(`✅ ซิงค์ยอดผลิตจริงและ Production Report ล่าสุดสำเร็จ (${fmt(res.barcodeCount)} Order)`);
           return;
@@ -12091,6 +12124,7 @@
           if (!window.PRODUCTION_EXECUTION_SEED) window.PRODUCTION_EXECUTION_SEED = { executionByMo: {}, barcodeByMo: {} };
           window.PRODUCTION_EXECUTION_SEED.barcodeByMo = updatedBc;
           try { localStorage.setItem('onhandCustomBarcodeByMo', JSON.stringify(updatedBc)); } catch (_) {}
+          invalidatePoTrackingCache();
           renderPoTrackingPage();
           if (!silent) toast(`✅ ดึงยอดผลิตจริงและวันจบ Order จาก H9-barcode-record สำเร็จ (${fmt(count)} รายการ)`);
         }
@@ -12142,6 +12176,7 @@
         localStorage.setItem('onhandCustomExecByMo', JSON.stringify(execState.executionByMo));
         localStorage.setItem('onhandCustomExecSavedAt', new Date().toISOString());
       } catch (_) {}
+      invalidatePoTrackingCache();
       renderPoTrackingPage();
       toast(`✅ นำเข้า Production Order Execution Details สำเร็จ (${fmt(updatedCount)} Order)`);
     } catch (err) {
