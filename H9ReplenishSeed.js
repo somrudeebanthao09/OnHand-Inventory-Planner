@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T01:57:23.619Z",
+  "updatedAt": "2026-12-14T01:58:09.505Z",
   "items": [
     {
       "repId": "H9R-20261213-93134",
@@ -215,10 +215,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CQ-02-02A (589 EA) [Lot: 2026102701, 2026102201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบเอกสารตัวอย่าง Entrusted Processing Direct Transfer ในหน้ารายการ",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CQ-02-02A สำหรับ Spec NVE14523 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 01:24:55",
-      "updatedAt": "2026-12-13T18:25:43.990Z",
+      "updatedAt": "2026-12-14T01:58:09.496Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
