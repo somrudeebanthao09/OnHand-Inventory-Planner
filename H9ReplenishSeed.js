@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T08:18:29.942Z",
+  "updatedAt": "2026-12-14T08:25:15.557Z",
   "items": [
+    {
+      "repId": "H9R-20261214-26315",
+      "requestDate": "14/12/2026 15:18:27",
+      "requestedAt": "14/12/2026 15:25:16",
+      "materialCode": "1005QT00553",
+      "materialName": "Filler Plate with bag (1PC)",
+      "specification": "HRB76070",
+      "h9Location": "H9-L5-22 (ชั้น 5 · ช่อง 22)",
+      "requestQty": 700,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-07-01B",
+          "qty": 700,
+          "lot": "2026102001"
+        }
+      ],
+      "locationsSummary": "#1: CC-07-01B (700 EA) [Lot: 2026102001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 15:25:12",
+      "updatedAt": "14/12/2026 15:25:16"
+    },
     {
       "repId": "H9R-20261214-41461",
       "requestDate": "14/12/2026 15:16:45",
