@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T03:25:36.609Z",
+  "updatedAt": "2026-12-14T03:26:42.457Z",
   "items": [
     {
       "repId": "H9R-20261214-51257",
@@ -1535,7 +1535,7 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): กรอกคลังปลายทาง CK032 ไม่สำเร็จ (ไม่บันทึก Draft)",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 20:39:28",
-      "updatedAt": "2026-12-14T03:20:31.695Z",
+      "updatedAt": "2026-12-14T03:26:42.431Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
