@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T01:59:42.610Z",
+  "updatedAt": "2026-12-14T02:00:25.653Z",
   "items": [
     {
       "repId": "H9R-20261213-93134",
@@ -2081,14 +2081,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-12T09:19:03.871Z",
+      "updatedAt": "2026-12-14T02:00:25.628Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): หมดเวลา Transfer เกิน 120 วินาที",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CE-02-01A สำหรับ Spec 75170132AA (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L4-05 (ชั้น 4 · ช่อง 5)",
       "cancelledBy": "",
