@@ -17292,7 +17292,9 @@
     }
     try {
       const saved = JSON.parse(localStorage.getItem(PART_STAFF_STORAGE_KEY) || '{}');
-      if (saved?.source === 'sheet' && (Array.isArray(saved.requesters) || Array.isArray(saved.issuers))) {
+      const seedRoster = window.PART_REQUISITIONS_SEED?.staffRoster;
+      const seedNewer = seedRoster?.updatedAt && (!saved?.updatedAt || String(seedRoster.updatedAt) > String(saved.updatedAt));
+      if (!seedNewer && saved?.source === 'sheet' && (Array.isArray(saved.requesters) || Array.isArray(saved.issuers))) {
         partStaffRoster = {
           sheetName: 'PartStaff',
           source: 'sheet',
@@ -17300,6 +17302,17 @@
           issuers: dedupeStaffNames(saved.issuers || []),
           updatedAt: saved.updatedAt || ''
         };
+        return partStaffRoster;
+      }
+      if (seedNewer && (Array.isArray(seedRoster.requesters) || Array.isArray(seedRoster.issuers))) {
+        partStaffRoster = {
+          sheetName: 'PartStaff',
+          source: 'sheet',
+          requesters: dedupeStaffNames(seedRoster.requesters || []),
+          issuers: dedupeStaffNames(seedRoster.issuers || []),
+          updatedAt: seedRoster.updatedAt
+        };
+        try { localStorage.setItem(PART_STAFF_STORAGE_KEY, JSON.stringify(partStaffRoster)); } catch (_) {}
         return partStaffRoster;
       }
     } catch (_) {}

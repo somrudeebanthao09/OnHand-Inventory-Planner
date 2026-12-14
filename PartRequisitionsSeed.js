@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-14T02:38:57.116Z",
+  "updatedAt": "2026-12-14T03:03:48.311Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -11,28 +11,29 @@ window.PART_REQUISITIONS_SEED = {
   "staffRoster": {
     "sheetName": "PartStaff",
     "requesters": [
-      "พนักงานเบิก Part (Production)",
-      "สมฤดี บรรเทา (Somrudee)",
-      "A",
       "ภาคภูมิ",
-      "อรรถพร",
       "จักรกฤษ",
+      "อรรถพร",
       "เจนภพ",
-      "สมฤดี"
+      "สมฤดี",
+      "พนักงานเบิก Part (Production)",
+      "A"
     ],
     "issuers": [
-      "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
-      "สมฤดี บรรเทา (Somrudee)",
-      "บี",
-      "นิตยา",
       "นันทะกานต์",
-      "อุทิศ",
+      "นิตยา",
       "ภิญโญ",
-      "อธิเบศ",
+      "อุทิศ",
+      "ธนวัฒน์",
+      "นพพร",
+      "วุฒิภัทร",
       "สาวิตรี",
-      "ธนวัฒน์"
+      "อธิเบศ",
+      "นที",
+      "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "บี"
     ],
-    "updatedAt": "2026-11-14T04:55:20.785Z"
+    "updatedAt": "2026-12-14T03:03:48.311Z"
   },
   "items": [
     {
