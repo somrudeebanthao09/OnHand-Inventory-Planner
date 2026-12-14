@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T07:22:15.083Z",
+  "updatedAt": "2026-12-14T07:26:04.717Z",
   "items": [
+    {
+      "repId": "H9R-20261214-58339",
+      "requestDate": "14/12/2026 14:21:57",
+      "requestedAt": "14/12/2026 14:26:05",
+      "materialCode": "1005QT00531",
+      "materialName": "EARTH TERMINAL 100A 18W",
+      "specification": "75503579BA",
+      "h9Location": "H9-L2-07 (ชั้น 2 · ช่อง 7)",
+      "requestQty": 925,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-10B",
+          "qty": 925,
+          "lot": "2026112001"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-10B (925 EA) [Lot: 2026112001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 14:26:04",
+      "updatedAt": "14/12/2026 14:26:05"
+    },
     {
       "repId": "H9R-20261214-50642",
       "requestDate": "14/12/2026 14:20:30",
