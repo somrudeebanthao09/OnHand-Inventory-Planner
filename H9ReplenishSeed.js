@@ -1,6 +1,40 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T07:36:10.059Z",
+  "updatedAt": "2026-12-14T08:18:26.240Z",
   "items": [
+    {
+      "repId": "H9R-20261214-41461",
+      "requestDate": "14/12/2026 15:16:45",
+      "requestedAt": "14/12/2026 15:18:26",
+      "materialCode": "1005QT00620",
+      "materialName": "Live cable ASM for 4 + 4 Split way -Torc",
+      "specification": "EAV68969",
+      "h9Location": "H9-L2-32 (ชั้น 2 · ช่อง 32)",
+      "requestQty": 303,
+      "unit": "EA",
+      "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CD-01-04B",
+          "qty": 143,
+          "lot": "2026083001, 2026100299"
+        },
+        {
+          "location": "CC-04-05B",
+          "qty": 160,
+          "lot": "2026083001"
+        }
+      ],
+      "locationsSummary": "#1: CD-01-04B (143 EA) [Lot: 2026083001, 2026100299] | #2: CC-04-05B (160 EA) [Lot: 2026083001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 15:18:24",
+      "updatedAt": "14/12/2026 15:18:26"
+    },
     {
       "repId": "H9R-20261214-36824",
       "requestDate": "14/12/2026 14:29:48",
