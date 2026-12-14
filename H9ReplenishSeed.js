@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T02:53:34.502Z",
+  "updatedAt": "2026-12-14T02:54:26.760Z",
   "items": [
     {
       "repId": "H9R-20261214-18169",
@@ -50,7 +50,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "CI-02-01A",
@@ -60,11 +60,16 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-01A (10000 EA) [Lot: 2026120301, 2026083001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000021)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 09:41:46",
-      "updatedAt": "14/12/2026 09:42:04",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-14T02:54:24.633Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261214-000021",
+      "kingdeeTransferItem": "1005QT00771 | Spec: 75503640AA",
+      "kingdeeTransferFromBin": "CI-02-01A (10000)",
+      "kingdeeTransferQty": "10000 EA",
+      "kingdeeTransferredAt": "14/12/2026 09:54:24"
     },
     {
       "repId": "H9R-20261214-34982",
@@ -2366,14 +2371,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-11T20:08:56.332Z",
+      "updatedAt": "2026-12-14T02:54:26.738Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CC-01-07A สำหรับ Spec 75170119AA (พบ Bin: CQ-02-12A, CH-02-07B, L5-13) (ตรวจทั้ง Standard และ Entruste",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): เปลี่ยน Document Type เป็น Entrusted Processing Direct Transfer ไม่สำเร็จ",
       "deleted": false,
       "h9Location": "H9-L5-13 (ชั้น 5 · ช่อง 13)",
       "cancelledBy": "",
