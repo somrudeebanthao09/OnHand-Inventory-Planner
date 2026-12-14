@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-14T23:12:10.144Z",
+  "updatedAt": "2026-12-14T23:25:44.670Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -17043,7 +17043,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "16/11/2026 16:33:05",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "16/11/2026 16:33:05",
+      "updatedAt": "15/12/2026 06:18:22",
       "photoTakenAt": "16/11/2026 16:33:05",
       "locationsJson": "[]",
       "issuerUsername": "wh",
@@ -17051,7 +17051,10 @@ window.PART_REQUISITIONS_SEED = {
       "photoUrl": "part-photos/REQ-20261116-40120.jpg",
       "leadTimeSummary": "",
       "deleted": false,
-      "deletedAt": ""
+      "deletedAt": "",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferToWh": "CK028",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
     },
     {
       "reqId": "REQ-20261114-41054",
@@ -17079,7 +17082,7 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "14/11/2026 16:54:58",
       "hasPhoto": true,
       "photoTakenAt": "14/11/2026 16:54:58",
-      "updatedAt": "14/11/2026 16:54:58",
+      "updatedAt": "15/12/2026 06:25:44",
       "photoUrl": "",
       "deleted": false,
       "deletedAt": "",
@@ -17090,7 +17093,10 @@ window.PART_REQUISITIONS_SEED = {
         }
       ],
       "issuePhotoDataUrl": "",
-      "photoAttachmentUrl": ""
+      "photoAttachmentUrl": "",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferToWh": "CK028",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
     },
     {
       "reqId": "REQ-20261114-86608",
