@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T06:10:58.479Z",
+  "updatedAt": "2026-12-14T06:34:36.549Z",
   "items": [
+    {
+      "repId": "H9R-20261214-61042",
+      "requestDate": "14/12/2026 13:10:52",
+      "requestedAt": "14/12/2026 13:34:37",
+      "materialCode": "1005QT00267",
+      "materialName": "250A LUG SPACER/LINK",
+      "specification": "75170113AA",
+      "h9Location": "H9-L1-04 (ชั้น 1 · ช่อง 4)",
+      "requestQty": 1442,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CF-01-05A",
+          "qty": 1442,
+          "lot": ""
+        }
+      ],
+      "locationsSummary": "#1: CF-01-05A (1442 EA)",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 13:34:33",
+      "updatedAt": "14/12/2026 13:34:37"
+    },
     {
       "repId": "H9R-20261214-37694",
       "requestDate": "14/12/2026 11:32:36",
