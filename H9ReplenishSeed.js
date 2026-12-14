@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-14T02:59:28.856Z",
+  "updatedAt": "2026-12-14T03:00:32.780Z",
   "items": [
+    {
+      "repId": "H9R-20261214-12252",
+      "requestDate": "14/12/2026 09:58:39",
+      "requestedAt": "14/12/2026 10:00:33",
+      "materialCode": "1005QT00807",
+      "materialName": "TERM.BAR(GROUND) QO113FT",
+      "specification": "75504-031-55",
+      "h9Location": "H9-L2-22 (ชั้น 2 · ช่อง 22)",
+      "requestQty": 1224,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CQ-04-04A",
+          "qty": 1224,
+          "lot": "2026102201"
+        }
+      ],
+      "locationsSummary": "#1: CQ-04-04A (1224 EA) [Lot: 2026102201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 10:00:29",
+      "updatedAt": "14/12/2026 10:00:33"
+    },
     {
       "repId": "H9R-20261214-18169",
       "requestDate": "14/12/2026 09:41:49",
