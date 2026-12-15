@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T02:18:38.120Z",
+  "updatedAt": "2026-12-15T02:26:22.308Z",
   "items": [
+    {
+      "repId": "H9R-20261215-67879",
+      "requestDate": "15/12/2026 09:18:30",
+      "requestedAt": "15/12/2026 09:26:21",
+      "materialCode": "1005QT00165",
+      "materialName": "Neutral bridge with clinching nut",
+      "specification": "BRU87274",
+      "h9Location": "H9-L4-04 (ชั้น 4 · ช่อง 4)",
+      "requestQty": 800,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-02-12B",
+          "qty": 800,
+          "lot": "2026112501, 2026112503"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-12B (800 EA) [Lot: 2026112501, 2026112503]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 09:26:09",
+      "updatedAt": "15/12/2026 09:26:21"
+    },
     {
       "repId": "H9R-20261215-18879",
       "requestDate": "15/12/2026 07:10:09",
