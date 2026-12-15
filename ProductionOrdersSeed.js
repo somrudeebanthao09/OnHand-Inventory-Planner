@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-15T23:28:27.559Z",
+  "snapshotAt": "2026-12-15T23:48:20.469Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 22937,
   "orders": [
@@ -1738,8 +1738,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 450,
-      "wipQty": 250,
+      "consumedQty": 534,
+      "wipQty": 166,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -1768,8 +1768,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 900,
-      "wipQty": 500,
+      "consumedQty": 1068,
+      "wipQty": 332,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -1798,8 +1798,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 900,
-      "wipQty": 500,
+      "consumedQty": 1068,
+      "wipQty": 332,
       "issuingWarehouse": "Customer Supplied Material Warehouse",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -1828,8 +1828,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 900,
-      "wipQty": 500,
+      "consumedQty": 1068,
+      "wipQty": 332,
       "issuingWarehouse": "Customer Supplied Material Warehouse",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -1858,8 +1858,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 5400,
-      "wipQty": 3000,
+      "consumedQty": 6408,
+      "wipQty": 1992,
       "issuingWarehouse": "Customer Supplied Material Warehouse",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -1888,8 +1888,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 450,
-      "wipQty": 250,
+      "consumedQty": 534,
+      "wipQty": 166,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -11758,8 +11758,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 2849,
-      "wipQty": 3360,
+      "consumedQty": 3511,
+      "wipQty": 2698,
       "issuingWarehouse": "Aluminum Die Casting Semi-Finished Product Warehouse-Waiting CNC",
       "requiredTime": "2026-12-14 14:20:14"
     },
@@ -55978,8 +55978,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 3613,
-      "wipQty": 1487,
+      "consumedQty": 5100,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-09 21:48:52"
     },
