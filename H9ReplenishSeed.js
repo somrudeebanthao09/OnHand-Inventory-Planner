@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T20:30:07.297Z",
+  "updatedAt": "2026-12-15T20:44:51.646Z",
   "items": [
+    {
+      "repId": "H9R-20261215-23222",
+      "requestDate": "16/12/2026 03:29:02",
+      "requestedAt": "16/12/2026 03:44:51",
+      "materialCode": "1005QT00673",
+      "materialName": "NEUTRAL bar 2 + 14",
+      "specification": "75504067GA",
+      "h9Location": "H9-L2-24 (ชั้น 2 · ช่อง 24)",
+      "requestQty": 630,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CO-04-04B",
+          "qty": 630,
+          "lot": "2026120101"
+        }
+      ],
+      "locationsSummary": "#1: CO-04-04B (630 EA) [Lot: 2026120101]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 03:44:48",
+      "updatedAt": "16/12/2026 03:44:51"
+    },
     {
       "repId": "H9R-20261215-52602",
       "requestDate": "16/12/2026 03:24:09",
