@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T09:30:47.023Z",
+  "updatedAt": "2026-12-15T09:43:13.481Z",
   "items": [
     {
       "repId": "H9R-20261215-41774",
@@ -1777,7 +1777,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "transferred",
       "locations": [
         {
           "location": "CF-01-05A",
@@ -1787,17 +1787,17 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CF-01-05A (1442 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CF-01-05A สำหรับ Spec 75170113AA (พบ Bin: FR061, L1-04) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 13:34:33",
-      "updatedAt": "2026-12-15T02:06:50.081Z",
+      "updatedAt": "15/12/2026 16:43:13",
       "_sheetSyncPending": false,
       "sheetRow": 129,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
+      "kingdeeTransferQty": "1442 EA",
+      "kingdeeTransferredAt": "15/12/2026 16:43:13",
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
