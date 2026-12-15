@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T00:29:37.717Z",
+  "updatedAt": "2026-12-15T00:42:18.923Z",
   "items": [
     {
       "repId": "H9R-20261215-64971",
@@ -44,7 +44,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CI-02-12B",
@@ -54,10 +54,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-12B (432 EA) [Lot: 2026120501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 06:51:46",
-      "updatedAt": "2026-12-15T00:21:17.715Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -139,7 +139,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-15A",
@@ -149,10 +149,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-15A (3500 EA) [Lot: 2026120902]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 06:41:12",
-      "updatedAt": "2026-12-14T23:56:36.363Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -170,7 +170,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-01-11A",
@@ -180,10 +180,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-11A (2400 EA) [Lot: 2026112103, 2026083001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 06:30:42",
-      "updatedAt": "2026-12-15T00:02:46.154Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -235,7 +235,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CI-02-12B",
@@ -245,10 +245,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-12B (864 EA) [Lot: 2026120501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 06:05:19",
-      "updatedAt": "2026-12-15T00:08:56.371Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -266,7 +266,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-04A",
@@ -276,10 +276,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-04A (630 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 05:51:25",
-      "updatedAt": "2026-12-15T00:15:06.414Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -297,7 +297,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CO-02-16B",
@@ -307,10 +307,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CO-02-16B (2000 EA) [Lot: 2026120302, 2026120301]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 20:50:09",
-      "updatedAt": "2026-12-14T13:58:21.413Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261214-000102"
     },
@@ -363,7 +363,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-08A",
@@ -373,10 +373,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-08A (1365 EA) [Lot: 2026100299, 2026102201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Attempted to use detached Frame '7AD246FBEB66E21FA1EEDA2626610B57'.",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 18:57:48",
-      "updatedAt": "2026-12-14T13:27:36.635Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
@@ -499,7 +499,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-02A",
@@ -509,10 +509,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-02A (200 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 17:44:31",
-      "updatedAt": "2026-12-14T13:31:37.846Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261214-000089"
     },
@@ -530,7 +530,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-03-04A",
@@ -540,10 +540,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-03-04A (1260 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 16:35:03",
-      "updatedAt": "2026-12-14T13:33:28.861Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 143,
       "kingdeeTransferDoc": "ZJDB-261214-000090",
@@ -690,7 +690,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-07-01B",
@@ -700,10 +700,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-07-01B (700 EA) [Lot: 2026102001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 15:25:12",
-      "updatedAt": "2026-12-14T13:37:28.432Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 139,
       "kingdeeTransferDoc": "ZJDB-261214-000093",
@@ -775,7 +775,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-03-12B",
@@ -785,10 +785,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-03-12B (1065 EA) [Lot: 2026083001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 14:36:03",
-      "updatedAt": "2026-12-14T13:41:28.261Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 137,
       "kingdeeTransferDoc": "ZJDB-261214-000094",
@@ -815,7 +815,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CI-02-01A",
@@ -825,10 +825,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-01A (28000 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 14:29:37",
-      "updatedAt": "2026-12-14T13:43:18.407Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 136,
       "kingdeeTransferDoc": "ZJDB-261214-000095",
@@ -855,7 +855,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-01-10B",
@@ -865,10 +865,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-10B (925 EA) [Lot: 2026112001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 14:26:04",
-      "updatedAt": "2026-12-14T13:45:08.031Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 135,
       "kingdeeTransferDoc": "ZJDB-261214-000096",
@@ -895,7 +895,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-11B",
@@ -905,10 +905,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-11B (1000 EA) [Lot: 2026083001, 2026111401]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 14:21:53",
-      "updatedAt": "2026-12-14T13:47:00.556Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 134,
       "kingdeeTransferDoc": "ZJDB-261214-000097",
@@ -975,7 +975,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CI-01-15A",
@@ -985,10 +985,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-01-15A (500 EA) [Lot: 2026092501, 2026092503]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 13:47:32",
-      "updatedAt": "2026-12-14T13:49:11.784Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 132,
       "kingdeeTransferDoc": "ZJDB-261214-000098",
@@ -1015,7 +1015,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CH-06-14A",
@@ -1025,10 +1025,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CH-06-14A (197 EA) [Lot: 2026120101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 13:43:41",
-      "updatedAt": "2026-12-14T13:50:46.507Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 131,
       "kingdeeTransferDoc": "ZJDB-261214-000099",
@@ -1135,7 +1135,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CI-02-09B",
@@ -1145,10 +1145,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-09B (1000 EA) [Lot: 2026120501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 13:10:50",
-      "updatedAt": "2026-12-14T13:53:55.909Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 128,
       "kingdeeTransferDoc": "ZJDB-261214-000100",
@@ -1215,7 +1215,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-07-10A",
@@ -1225,10 +1225,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-07-10A (1200 EA) [Lot: 2026101701]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 11:28:24",
-      "updatedAt": "2026-12-14T13:56:28.710Z",
+      "updatedAt": "2026-12-15T00:42:18.918Z",
       "_sheetSyncPending": false,
       "sheetRow": 126,
       "kingdeeTransferDoc": "ZJDB-261214-000101",

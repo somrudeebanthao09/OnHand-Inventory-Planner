@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-15T00:42:01.855Z",
+  "updatedAt": "2026-12-15T00:42:18.782Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -97,14 +97,14 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "15/12/2026 04:26:16",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "15/12/2026 04:45:45",
+      "updatedAt": "15/12/2026 07:42:18",
       "photoTakenAt": "15/12/2026 04:26:16",
       "issuerUsername": "wh",
       "photoUrl": "part-photos/REQ-20261215-18196.jpg",
       "hasPhoto": true,
       "kingdeeTransferDoc": "",
       "kingdeeTransferToWh": "CK028",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
+      "kingdeeTransferStatus": "รอตัดจ่ายในระบบ"
     },
     {
       "reqId": "REQ-20261214-88933",
@@ -138,14 +138,14 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "14/12/2026 21:07:33",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "14/12/2026 21:25:43",
+      "updatedAt": "15/12/2026 07:42:18",
       "photoTakenAt": "14/12/2026 21:07:33",
       "issuerUsername": "wh",
       "photoUrl": "part-photos/REQ-20261214-88933.jpg",
       "hasPhoto": true,
       "kingdeeTransferDoc": "",
       "kingdeeTransferToWh": "CK028",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
+      "kingdeeTransferStatus": "รอตัดจ่ายในระบบ"
     },
     {
       "reqId": "REQ-20261212-97043",
