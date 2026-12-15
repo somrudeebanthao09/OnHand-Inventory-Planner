@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T09:12:42.445Z",
+  "updatedAt": "2026-12-15T09:15:08.330Z",
   "items": [
     {
       "repId": "H9R-20261215-41774",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "P/B",
@@ -25,10 +25,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: P/B (10000 PCS)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin P/B สำหรับ Spec QGH32675 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 15:46:44",
-      "updatedAt": "2026-12-15T08:49:45.063Z",
+      "updatedAt": "2026-12-15T09:15:08.326Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
