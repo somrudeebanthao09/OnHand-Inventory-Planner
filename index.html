@@ -19554,7 +19554,7 @@
       addH9RepBinRow();
     }
     if (!h9RepItems.length) saveH9RepLocal(loadH9RepLocal());
-    ensureH9PartLocationsLoaded().then(() => {
+    ensureH9PartLocationsLoaded(true).then(() => {
       if (h9RepSelectedPart && el('h9RepSelectedPartInfo') && !el('h9RepSelectedPartInfo').classList.contains('hidden')) {
         const locs = lookupH9PartLocations(h9RepSelectedPart.materialCode, h9RepSelectedPart.specification, h9RepSelectedPart.materialName);
         const h9LocStr = formatH9LocLabel(locs);
