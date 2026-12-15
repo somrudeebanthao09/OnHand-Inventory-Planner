@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T07:04:05.881Z",
+  "updatedAt": "2026-12-15T07:04:43.768Z",
   "items": [
     {
       "repId": "H9R-20261215-64493",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CE-03-07A",
@@ -25,11 +25,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CE-03-07A (1200 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CE-03-07A สำหรับ Spec 48010-083-50 (พบ Bin: Public area, CE-04-03B, L6-18, CI-07-04A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 14:03:56",
-      "updatedAt": "15/12/2026 14:04:05",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-15T07:04:44.367Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": ""
     },
     {
       "repId": "H9R-20261215-20292",
