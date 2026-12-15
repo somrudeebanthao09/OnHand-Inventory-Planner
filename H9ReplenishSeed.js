@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T10:41:46.671Z",
+  "updatedAt": "2026-12-15T10:47:57.867Z",
   "items": [
+    {
+      "repId": "H9R-20261215-71062",
+      "requestDate": "15/12/2026 17:41:42",
+      "requestedAt": "15/12/2026 17:47:57",
+      "materialCode": "1005QT00525",
+      "materialName": "DOOR CATCH LATCH (FLAT DOOR)",
+      "specification": "75170173AA",
+      "h9Location": "H9-L5-06 (ชั้น 5 · ช่อง 6)",
+      "requestQty": 900,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-03-02A",
+          "qty": 900,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: CC-03-02A (900 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 17:47:55",
+      "updatedAt": "15/12/2026 17:47:57"
+    },
     {
       "repId": "H9R-20261215-32579",
       "requestDate": "15/12/2026 17:40:12",
