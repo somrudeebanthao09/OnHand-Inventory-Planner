@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T10:40:18.756Z",
+  "updatedAt": "2026-12-15T10:40:34.170Z",
   "items": [
     {
       "repId": "H9R-20261215-70533",
@@ -58,13 +58,17 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000097)",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 17:36:55",
-      "updatedAt": "2026-12-15T10:39:11.087Z",
+      "updatedAt": "15/12/2026 17:40:34",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261215-000097",
       "kingdeeTransferItem": "1005QT00188 | Spec: BRU53757",
       "kingdeeTransferFromBin": "CI-02-04A (4000)",
       "kingdeeTransferQty": "4000 EA",
-      "kingdeeTransferredAt": "15/12/2026 17:39:11"
+      "kingdeeTransferredAt": "15/12/2026 17:39:11",
+      "deleted": false,
+      "cancelReason": "จำนวนผิด",
+      "cancelledBy": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "cancelledAt": "15/12/2026 17:40:34"
     },
     {
       "repId": "H9R-20261215-41774",
