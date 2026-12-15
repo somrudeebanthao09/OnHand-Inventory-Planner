@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T02:06:50.095Z",
+  "updatedAt": "2026-12-15T02:07:13.692Z",
   "items": [
     {
       "repId": "H9R-20261215-64971",
@@ -1322,7 +1322,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CD-02-04B",
@@ -1332,10 +1332,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CD-02-04B (9000 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin CD-02-04B สำหรับ Spec 75503762AA (พบ Bin: L2-29) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 10:49:33",
-      "updatedAt": "2026-12-15T02:04:52.469Z",
+      "updatedAt": "2026-12-15T02:07:13.679Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
