@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T09:15:45.145Z",
+  "updatedAt": "2026-12-15T09:30:47.023Z",
   "items": [
     {
       "repId": "H9R-20261215-41774",
@@ -1737,7 +1737,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "transferred",
       "locations": [
         {
           "location": "Public area",
@@ -1747,17 +1747,17 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (10000 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบ Storage Bin Public area สำหรับ Spec 23701-00200 (พบ Bin: L4-16) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 13:41:16",
-      "updatedAt": "2026-12-15T02:06:27.673Z",
+      "updatedAt": "15/12/2026 16:30:47",
       "_sheetSyncPending": false,
       "sheetRow": 130,
-      "kingdeeTransferDoc": "",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
+      "kingdeeTransferQty": "10000 EA",
+      "kingdeeTransferredAt": "15/12/2026 16:30:47",
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
