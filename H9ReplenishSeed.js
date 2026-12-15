@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T04:43:19.229Z",
+  "updatedAt": "2026-12-15T06:15:37.156Z",
   "items": [
     {
       "repId": "H9R-20261215-20292",
@@ -1146,7 +1146,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "transferred",
       "locations": [
         {
           "location": "CD-01-04B",
@@ -1161,17 +1161,17 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CD-01-04B (143 EA) [Lot: 2026083001, 2026100299] | #2: CC-04-05B (160 EA) [Lot: 2026083001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): สต็อกใน Bin CC-04-05B มีไม่พอ (124 < 160) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 15:18:24",
-      "updatedAt": "2026-12-14T13:39:35.064Z",
+      "updatedAt": "15/12/2026 13:15:37",
       "_sheetSyncPending": false,
       "sheetRow": 138,
-      "kingdeeTransferDoc": "",
+      "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
+      "kingdeeTransferQty": "303 EA",
+      "kingdeeTransferredAt": "15/12/2026 13:15:37",
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
