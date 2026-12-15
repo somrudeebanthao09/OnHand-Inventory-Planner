@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T11:21:59.831Z",
+  "updatedAt": "2026-12-15T11:24:21.450Z",
   "items": [
+    {
+      "repId": "H9R-20261215-10156",
+      "requestDate": "15/12/2026 18:21:14",
+      "requestedAt": "15/12/2026 18:24:21",
+      "materialCode": "1005QT00795",
+      "materialName": "SPACER",
+      "specification": "75022-312-02",
+      "h9Location": "H9-L1-21 (ชั้น 1 · ช่อง 21)",
+      "requestQty": 10000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CF-01-04B",
+          "qty": 10000,
+          "lot": "2026083001"
+        }
+      ],
+      "locationsSummary": "#1: CF-01-04B (10000 EA) [Lot: 2026083001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 18:24:17",
+      "updatedAt": "15/12/2026 18:24:21"
+    },
     {
       "repId": "H9R-20261215-71062",
       "requestDate": "15/12/2026 17:41:42",
