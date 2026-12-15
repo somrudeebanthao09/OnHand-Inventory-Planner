@@ -1,6 +1,36 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T03:34:19.702Z",
+  "updatedAt": "2026-12-15T03:36:34.195Z",
   "items": [
+    {
+      "repId": "H9R-20261215-20628",
+      "requestDate": "15/12/2026 10:33:09",
+      "requestedAt": "15/12/2026 10:35:12",
+      "materialCode": "1005QT00139",
+      "materialName": "Neutral busbar_R 18way",
+      "specification": "BRU53706",
+      "h9Location": "H9-L1-08 (ชั้น 1 · ช่อง 8)",
+      "requestQty": 817,
+      "unit": "EA",
+      "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CH-07-14A",
+          "qty": 817,
+          "lot": "2026120101, 2026112502"
+        }
+      ],
+      "locationsSummary": "#1: CH-07-14A (817 EA) [Lot: 2026120101, 2026112502]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 10:35:08",
+      "updatedAt": "15/12/2026 10:35:23",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261215-11523",
       "requestDate": "15/12/2026 10:15:50",
@@ -90,7 +120,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "CI-02-15A",
@@ -100,11 +130,16 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-02-15A (256 EA) [Lot: 2026101201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000062)",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 09:46:42",
-      "updatedAt": "15/12/2026 09:47:02",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-15T03:35:09.455Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261215-000062",
+      "kingdeeTransferItem": "1005QT00901 | Spec: JYT49962",
+      "kingdeeTransferFromBin": "CI-02-15A (256)",
+      "kingdeeTransferQty": "256 EA",
+      "kingdeeTransferredAt": "15/12/2026 10:35:09"
     },
     {
       "repId": "H9R-20261215-24353",
@@ -120,7 +155,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-01-17A",
@@ -130,11 +165,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-17A (8000 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): สต็อกใน Bin CC-01-17A มีไม่พอ (4340 < 8000) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 09:41:48",
-      "updatedAt": "15/12/2026 09:42:06",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-15T03:36:34.169Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": ""
     },
     {
       "repId": "H9R-20261215-42577",
