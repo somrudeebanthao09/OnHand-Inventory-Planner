@@ -1,6 +1,36 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T07:46:38.541Z",
+  "updatedAt": "2026-12-15T07:47:47.245Z",
   "items": [
+    {
+      "repId": "H9R-20261215-10482",
+      "requestDate": "15/12/2026 14:45:03",
+      "requestedAt": "15/12/2026 14:47:42",
+      "materialCode": "1005CY00014",
+      "materialName": "HINGE",
+      "specification": "BRU30898",
+      "h9Location": "H9-L3-28 (ชั้น 3 · ช่อง 28)",
+      "requestQty": 5000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CF-01-05A",
+          "qty": 5000,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: CF-01-05A (5000 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 14:47:33",
+      "updatedAt": "15/12/2026 14:47:47",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261215-53876",
       "requestDate": "15/12/2026 14:40:56",
