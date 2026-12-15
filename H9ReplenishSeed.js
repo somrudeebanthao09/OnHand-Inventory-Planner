@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T00:57:36.167Z",
+  "updatedAt": "2026-12-15T00:58:21.000Z",
   "items": [
     {
       "repId": "H9R-20261215-64971",
@@ -1247,7 +1247,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-07-10A",
@@ -1257,10 +1257,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-07-10A (1200 EA) [Lot: 2026101701]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number SKU Inventory Quantity 1 1 1005QT00336 BUSBAR 12 with CLINCHING NUT 75170120AA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026101701 EA 1,200.000 | Check the available amount (Insufficient amount))",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 11:28:24",
-      "updatedAt": "2026-12-15T00:42:18.918Z",
+      "updatedAt": "2026-12-15T00:58:20.986Z",
       "_sheetSyncPending": false,
       "sheetRow": 126,
       "kingdeeTransferDoc": "ZJDB-261214-000101",
