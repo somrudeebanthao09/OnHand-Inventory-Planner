@@ -19416,7 +19416,10 @@
         return { cls: 'green', html: `✅ Transfer เรียบร้อย${doc}${at}`, canTransfer: false, canRetry: false, canCancel: false };
       }
       if (isH9RepFailed(r)) {
-        return { cls: 'red', html: `⚠️ ${esc(r.kingdeeTransferStatus || 'โอนไม่สำเร็จ')}`, canTransfer: false, canRetry: true, canCancel: true };
+        const draftBadge = r.kingdeeTransferDoc
+          ? `<div style="margin-top:4px;font-weight:700;color:#9a3412">📄 มี Draft: ${esc(r.kingdeeTransferDoc)}</div>`
+          : (!/Draft:/i.test(r.kingdeeTransferStatus || '') ? `<div style="margin-top:4px;font-weight:600;color:#991b1b">❌ ไม่มี Draft</div>` : '');
+        return { cls: 'red', html: `⚠️ ${esc(r.kingdeeTransferStatus || 'โอนไม่สำเร็จ')}${draftBadge}`, canTransfer: false, canRetry: true, canCancel: true };
       }
       if (r.status === 'saved') {
         return { cls: 'amber', html: '📝 บันทึกแล้ว (รอตรวจสอบ/กด Transfer)', canTransfer: true, canRetry: false, canCancel: true };
