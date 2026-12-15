@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T00:55:41.200Z",
+  "updatedAt": "2026-12-15T00:56:15.156Z",
   "items": [
     {
       "repId": "H9R-20261215-64971",
@@ -1007,7 +1007,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CI-01-15A",
@@ -1017,10 +1017,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CI-01-15A (500 EA) [Lot: 2026092501, 2026092503]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number SKU Inventory Quantity 1 1 1005QT00172 Neutral busbar_R 48way BRU53711 Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026092502 EA 520.000 | Check the available amount (Insufficient amount))",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 13:47:32",
-      "updatedAt": "2026-12-15T00:42:18.918Z",
+      "updatedAt": "2026-12-15T00:56:15.141Z",
       "_sheetSyncPending": false,
       "sheetRow": 132,
       "kingdeeTransferDoc": "ZJDB-261214-000098",
