@@ -1,6 +1,40 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T02:47:02.913Z",
+  "updatedAt": "2026-12-15T03:15:51.234Z",
   "items": [
+    {
+      "repId": "H9R-20261215-77254",
+      "requestDate": "15/12/2026 10:13:50",
+      "requestedAt": "15/12/2026 10:15:50",
+      "materialCode": "1005QT00389",
+      "materialName": "CENTER COVER 18",
+      "specification": "75170109AA",
+      "h9Location": "H9-L6-02 (ชั้น 6 · ช่อง 2)",
+      "requestQty": 669,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-06-08A",
+          "qty": 660,
+          "lot": "2026120901"
+        },
+        {
+          "location": "CC-01-02A",
+          "qty": 9,
+          "lot": "2026102401"
+        }
+      ],
+      "locationsSummary": "#1: CC-06-08A (660 EA) [Lot: 2026120901] | #2: CC-01-02A (9 EA) [Lot: 2026102401]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 10:15:28",
+      "updatedAt": "15/12/2026 10:15:50"
+    },
     {
       "repId": "H9R-20261215-74276",
       "requestDate": "15/12/2026 09:42:00",
