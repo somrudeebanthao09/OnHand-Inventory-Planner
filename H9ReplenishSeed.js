@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T14:11:29.090Z",
+  "updatedAt": "2026-12-15T14:13:50.666Z",
   "items": [
+    {
+      "repId": "H9R-20261215-64022",
+      "requestDate": "15/12/2026 21:09:45",
+      "requestedAt": "15/12/2026 21:13:50",
+      "materialCode": "1005QT00753",
+      "materialName": "RIVET 5/32\" x 3/8\"",
+      "specification": "75503646AA",
+      "h9Location": "H9-L4-09 (ชั้น 4 · ช่อง 9)",
+      "requestQty": 998,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-02B",
+          "qty": 998,
+          "lot": "2026100299, 2026100801"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-02B (998 EA) [Lot: 2026100299, 2026100801]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 21:13:21",
+      "updatedAt": "15/12/2026 21:13:50"
+    },
     {
       "repId": "H9R-20261215-73615",
       "requestDate": "15/12/2026 20:57:25",
