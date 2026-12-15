@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T14:14:53.265Z",
+  "updatedAt": "2026-12-15T14:25:18.973Z",
   "items": [
+    {
+      "repId": "H9R-20261215-67598",
+      "requestDate": "15/12/2026 21:13:50",
+      "requestedAt": "15/12/2026 21:25:19",
+      "materialCode": "1005CY00017",
+      "materialName": "BUSWAY BASE ADD-ON 4 WAY",
+      "specification": "BRU30901",
+      "h9Location": "H9-L5-26 (ชั้น 5 · ช่อง 26)",
+      "requestQty": 232,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-04-01B",
+          "qty": 232,
+          "lot": "2026121001"
+        }
+      ],
+      "locationsSummary": "#1: CC-04-01B (232 EA) [Lot: 2026121001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 21:25:15",
+      "updatedAt": "15/12/2026 21:25:19"
+    },
     {
       "repId": "H9R-20261215-64022",
       "requestDate": "15/12/2026 21:09:45",
