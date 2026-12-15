@@ -1,6 +1,36 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T14:27:52.426Z",
+  "updatedAt": "2026-12-15T14:49:25.544Z",
   "items": [
+    {
+      "repId": "H9R-20261215-49844",
+      "requestDate": "15/12/2026 21:25:45",
+      "requestedAt": "15/12/2026 21:48:46",
+      "materialCode": "1005CY00016",
+      "materialName": "BUSWAY BASE 2 + 2 WAY",
+      "specification": "BRU30900",
+      "h9Location": "H9-L5-24 (ชั้น 5 · ช่อง 24)",
+      "requestQty": 253,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CO-03-05A",
+          "qty": 253,
+          "lot": "2026120401"
+        }
+      ],
+      "locationsSummary": "#1: CO-03-05A (253 EA) [Lot: 2026120401]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 21:48:02",
+      "updatedAt": "15/12/2026 21:48:54",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261215-67598",
       "requestDate": "15/12/2026 21:13:50",
