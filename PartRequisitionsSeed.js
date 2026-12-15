@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-15T04:42:01.463Z",
+  "updatedAt": "2026-12-15T04:42:28.002Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -97,14 +97,14 @@ window.PART_REQUISITIONS_SEED = {
       "issuedAt": "15/12/2026 04:26:16",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "15/12/2026 11:39:16",
+      "updatedAt": "15/12/2026 11:42:27",
       "photoTakenAt": "15/12/2026 04:26:16",
       "issuerUsername": "wh",
       "photoUrl": "part-photos/REQ-20261215-18196.jpg",
       "hasPhoto": true,
       "kingdeeTransferDoc": "",
       "kingdeeTransferToWh": "CK028",
-      "kingdeeTransferStatus": ""
+      "kingdeeTransferStatus": "รอระบบตัดจ่ายเข้า CK028"
     },
     {
       "reqId": "REQ-20261214-88933",
