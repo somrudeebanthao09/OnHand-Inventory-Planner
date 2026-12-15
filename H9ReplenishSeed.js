@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T07:27:36.320Z",
+  "updatedAt": "2026-12-15T07:35:36.375Z",
   "items": [
+    {
+      "repId": "H9R-20261215-48949",
+      "requestDate": "15/12/2026 14:26:11",
+      "requestedAt": "15/12/2026 14:35:36",
+      "materialCode": "1005QT00231",
+      "materialName": "STL METAL BOX SUB ASSEMBLY 2 + 10, 10 WAY",
+      "specification": "NVE96530",
+      "h9Location": "H9-L1-21 (ชั้น 1 · ช่อง 21)",
+      "requestQty": 10000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CF-01-04B",
+          "qty": 10000,
+          "lot": ""
+        }
+      ],
+      "locationsSummary": "#1: CF-01-04B (10000 EA)",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 14:35:33",
+      "updatedAt": "15/12/2026 14:35:36"
+    },
     {
       "repId": "H9R-20261215-31184",
       "requestDate": "15/12/2026 14:24:36",
