@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-15T13:13:07.260Z",
+  "snapshotAt": "2026-12-15T13:25:35.338Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 22937,
   "orders": [
@@ -109990,7 +109990,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5001HJ00212",
       "productName": "FRONT COVER 2 + 4,4 WAY Welding",
       "department": "Automotive Welding & Riveting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5001CY00091",
       "materialName": "FRONT COVER 2 + 4,4 WAY Process 4",
@@ -110020,7 +110020,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5001HJ00212",
       "productName": "FRONT COVER 2 + 4,4 WAY Welding",
       "department": "Automotive Welding & Riveting Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "1005CY00919",
       "materialName": "FRONT SIDE COVER stamping",
