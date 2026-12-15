@@ -1,6 +1,41 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T21:18:38.495Z",
+  "updatedAt": "2026-12-15T21:30:29.192Z",
   "items": [
+    {
+      "repId": "H9R-20261215-73501",
+      "requestDate": "16/12/2026 04:28:29",
+      "requestedAt": "16/12/2026 04:28:59",
+      "materialCode": "1005QT00677",
+      "materialName": "NEUTRAL BRIDGE WITH CLINCHING NUT",
+      "specification": "75170132AA",
+      "h9Location": "H9-L4-05 (ชั้น 4 · ช่อง 5)",
+      "requestQty": 600,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "transferred",
+      "locations": [
+        {
+          "location": "CE-02-01A",
+          "qty": 600,
+          "lot": "2026120901"
+        }
+      ],
+      "locationsSummary": "#1: CE-02-01A (600 EA) [Lot: 2026120901]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261216-000007)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 04:28:56",
+      "updatedAt": "2026-12-15T21:30:30.380Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261216-000007",
+      "kingdeeTransferItem": "1005QT00677 | Spec: 75170132AA",
+      "kingdeeTransferFromBin": "CE-02-01A (600)",
+      "kingdeeTransferQty": "600 EA",
+      "kingdeeTransferredAt": "16/12/2026 04:30:30"
+    },
     {
       "repId": "H9R-20261215-95809",
       "requestDate": "16/12/2026 03:57:25",
