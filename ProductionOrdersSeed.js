@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-15T19:48:23.273Z",
+  "snapshotAt": "2026-12-15T20:08:19.478Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 22937,
   "orders": [
@@ -131,7 +131,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "OUTER STAMPING PACKING",
       "department": "Automotive Post-Processing Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Partially Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5002CY00053",
       "materialName": "OUTER STAMPING",
       "specification": "TM-865A-1",
@@ -143,13 +143,13 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 7700,
-      "ppbomIssuedQty": 2200,
-      "ppbomUnissuedQty": 5500,
+      "ppbomIssuedQty": 7700,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
       "consumedQty": 0,
-      "wipQty": 2200,
+      "wipQty": 7700,
       "issuingWarehouse": "Automobile Semi-finished Product Warehouse-Waiting Packaging",
       "requiredTime": "2026-12-15 19:22:06"
     },
