@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T00:10:09.833Z",
+  "updatedAt": "2026-12-15T00:15:06.422Z",
   "items": [
     {
       "repId": "H9R-20261215-64971",
@@ -260,7 +260,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-02-04A",
@@ -270,11 +270,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-04A (630 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 05:51:25",
-      "updatedAt": "15/12/2026 05:51:33",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-15T00:15:06.414Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": ""
     },
     {
       "repId": "H9R-20261214-69463",
