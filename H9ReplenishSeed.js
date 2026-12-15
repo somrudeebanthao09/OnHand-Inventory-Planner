@@ -1,6 +1,41 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T13:58:18.362Z",
+  "updatedAt": "2026-12-15T14:11:29.090Z",
   "items": [
+    {
+      "repId": "H9R-20261215-73615",
+      "requestDate": "15/12/2026 20:57:25",
+      "requestedAt": "15/12/2026 21:09:45",
+      "materialCode": "1005QT00534",
+      "materialName": "EARTH TERMINAL 100A 30W",
+      "specification": "75503579DA",
+      "h9Location": "H9-L2-09 (ชั้น 2 · ช่อง 9)",
+      "requestQty": 328,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "transferred",
+      "locations": [
+        {
+          "location": "CC-02-06B",
+          "qty": 328,
+          "lot": "2026102201, 2026083001"
+        }
+      ],
+      "locationsSummary": "#1: CC-02-06B (328 EA) [Lot: 2026102201, 2026083001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000116)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 21:09:41",
+      "updatedAt": "2026-12-15T14:11:29.901Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261215-000116",
+      "kingdeeTransferItem": "1005QT00534 | Spec: 75503579DA",
+      "kingdeeTransferFromBin": "CC-02-06B (328)",
+      "kingdeeTransferQty": "328 EA",
+      "kingdeeTransferredAt": "15/12/2026 21:11:29"
+    },
     {
       "repId": "H9R-20261215-39185",
       "requestDate": "15/12/2026 20:47:38",
