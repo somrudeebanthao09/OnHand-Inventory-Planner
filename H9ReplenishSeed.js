@@ -1,6 +1,36 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T15:48:10.540Z",
+  "updatedAt": "2026-12-15T15:49:59.097Z",
   "items": [
+    {
+      "repId": "H9R-20261215-77883",
+      "requestDate": "15/12/2026 22:48:10",
+      "requestedAt": "15/12/2026 22:49:07",
+      "materialCode": "1005QT00533",
+      "materialName": "EARTH TERMINAL 100A 24way",
+      "specification": "NNZ96186",
+      "h9Location": "H9-L5-19 (ชั้น 5 · ช่อง 19)",
+      "requestQty": 504,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CE-04-08A",
+          "qty": 504,
+          "lot": "2026091101"
+        }
+      ],
+      "locationsSummary": "#1: CE-04-08A (504 EA) [Lot: 2026091101]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 22:49:05",
+      "updatedAt": "15/12/2026 22:49:11",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261215-19429",
       "requestDate": "15/12/2026 22:43:46",
@@ -15,7 +45,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "saved",
+      "status": "cancelled",
       "locations": [
         {
           "location": "CE-04-08A",
@@ -25,10 +55,15 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CE-04-08A (504 EA) [Lot: 2026091101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "ยกเลิกแล้ว: จำนวนผิด (เจ้าหน้าที่คลังจ่าย Part (Warehouse))",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 22:48:07",
-      "updatedAt": "15/12/2026 22:48:10"
+      "updatedAt": "15/12/2026 22:48:38",
+      "_sheetSyncPending": false,
+      "deleted": false,
+      "cancelReason": "จำนวนผิด",
+      "cancelledBy": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "cancelledAt": "15/12/2026 22:48:38"
     },
     {
       "repId": "H9R-20261215-37073",
