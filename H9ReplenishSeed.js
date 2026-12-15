@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T02:07:13.692Z",
+  "updatedAt": "2026-12-15T02:18:30.634Z",
   "items": [
+    {
+      "repId": "H9R-20261215-18879",
+      "requestDate": "15/12/2026 07:10:09",
+      "requestedAt": "15/12/2026 09:18:30",
+      "materialCode": "1005QT00351",
+      "materialName": "Busbar 30 with clinching nut 100A CCA",
+      "specification": "NVE14525",
+      "h9Location": "H9-L3-06 (ชั้น 3 · ช่อง 6)",
+      "requestQty": 1266,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CF-02-01B",
+          "qty": 1266,
+          "lot": "2026090901"
+        }
+      ],
+      "locationsSummary": "#1: CF-02-01B (1266 EA) [Lot: 2026090901]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 09:18:14",
+      "updatedAt": "15/12/2026 09:18:30"
+    },
     {
       "repId": "H9R-20261215-64971",
       "requestDate": "15/12/2026 07:03:14",
