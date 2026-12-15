@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T11:05:00.039Z",
+  "updatedAt": "2026-12-15T11:05:52.157Z",
   "items": [
     {
       "repId": "H9R-20261215-71062",
@@ -334,7 +334,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CF-01-04B",
@@ -344,10 +344,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CF-01-04B (10000 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CF-01-04B สำหรับ Spec NVE96530 (พบ Bin: Public area, CI-03-01A, CQ-08-16B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 14:35:33",
-      "updatedAt": "2026-12-15T07:36:18.315Z",
+      "updatedAt": "2026-12-15T11:05:52.152Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": ""
     },
