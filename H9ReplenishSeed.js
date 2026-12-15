@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T02:42:06.461Z",
+  "updatedAt": "2026-12-15T02:46:58.980Z",
   "items": [
+    {
+      "repId": "H9R-20261215-74276",
+      "requestDate": "15/12/2026 09:42:00",
+      "requestedAt": "15/12/2026 09:46:58",
+      "materialCode": "1005QT00901",
+      "materialName": "BUSBAR ASSY 2 + 4",
+      "specification": "JYT49962",
+      "h9Location": "H9-L1-29 (ชั้น 1 · ช่อง 29)",
+      "requestQty": 256,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CI-02-15A",
+          "qty": 256,
+          "lot": "2026101201"
+        }
+      ],
+      "locationsSummary": "#1: CI-02-15A (256 EA) [Lot: 2026101201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 09:46:42",
+      "updatedAt": "15/12/2026 09:46:58"
+    },
     {
       "repId": "H9R-20261215-24353",
       "requestDate": "15/12/2026 09:36:17",
