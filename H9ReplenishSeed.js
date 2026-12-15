@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T10:28:50.511Z",
+  "updatedAt": "2026-12-15T10:37:02.066Z",
   "items": [
+    {
+      "repId": "H9R-20261215-49446",
+      "requestDate": "15/12/2026 17:34:51",
+      "requestedAt": "15/12/2026 17:37:01",
+      "materialCode": "1005QT00188",
+      "materialName": "Loading table paper",
+      "specification": "BRU53757",
+      "h9Location": "H9-L5-16 (ชั้น 5 · ช่อง 16)",
+      "requestQty": 4000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CI-02-04A",
+          "qty": 4000,
+          "lot": "2026120301"
+        }
+      ],
+      "locationsSummary": "#1: CI-02-04A (4000 EA) [Lot: 2026120301]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 17:36:55",
+      "updatedAt": "15/12/2026 17:37:01"
+    },
     {
       "repId": "H9R-20261215-41774",
       "requestDate": "15/12/2026 15:45:26",
