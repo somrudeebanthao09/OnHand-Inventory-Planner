@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T00:52:30.704Z",
+  "updatedAt": "2026-12-15T00:53:17.738Z",
   "items": [
     {
       "repId": "H9R-20261215-64971",
@@ -807,7 +807,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-03-12B",
@@ -817,10 +817,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-03-12B (1065 EA) [Lot: 2026083001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number SKU Inventory Quantity 1 1 1005QT00685 Neutral termial bar 2 + 18 way 75504124AA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026083001 EA 1,415.000 | Check the available amount (Insufficient amount))",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 14:36:03",
-      "updatedAt": "2026-12-15T00:42:18.918Z",
+      "updatedAt": "2026-12-15T00:53:17.728Z",
       "_sheetSyncPending": false,
       "sheetRow": 137,
       "kingdeeTransferDoc": "ZJDB-261214-000094",
