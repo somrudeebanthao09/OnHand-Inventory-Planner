@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T02:36:27.875Z",
+  "updatedAt": "2026-12-15T02:42:00.485Z",
   "items": [
+    {
+      "repId": "H9R-20261215-24353",
+      "requestDate": "15/12/2026 09:36:17",
+      "requestedAt": "15/12/2026 09:41:59",
+      "materialCode": "1005QT00164",
+      "materialName": "Link screw + Spring washer",
+      "specification": "75503595AA",
+      "h9Location": "H9-L4-14 (ชั้น 4 · ช่อง 14)",
+      "requestQty": 8000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-17A",
+          "qty": 8000,
+          "lot": ""
+        }
+      ],
+      "locationsSummary": "#1: CC-01-17A (8000 EA)",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 09:41:48",
+      "updatedAt": "15/12/2026 09:41:59"
+    },
     {
       "repId": "H9R-20261215-42577",
       "requestDate": "15/12/2026 09:35:27",
