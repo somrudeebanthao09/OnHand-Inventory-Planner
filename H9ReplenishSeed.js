@@ -1,6 +1,41 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T07:04:43.768Z",
+  "updatedAt": "2026-12-15T07:27:36.320Z",
   "items": [
+    {
+      "repId": "H9R-20261215-31184",
+      "requestDate": "15/12/2026 14:24:36",
+      "requestedAt": "15/12/2026 14:26:11",
+      "materialCode": "1005QT00168",
+      "materialName": "Lug WBS 100A",
+      "specification": "48020-043-05",
+      "h9Location": "H9-L5-09 (ชั้น 5 · ช่อง 9)",
+      "requestQty": 15615,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "transferred",
+      "locations": [
+        {
+          "location": "CC-01-01A",
+          "qty": 15615,
+          "lot": "2026092501"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-01A (15615 EA) [Lot: 2026092501]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000074)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 14:26:08",
+      "updatedAt": "2026-12-15T07:27:10.147Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261215-000074",
+      "kingdeeTransferItem": "1005QT00168 | Spec: 48020-043-05",
+      "kingdeeTransferFromBin": "CC-01-01A (15615)",
+      "kingdeeTransferQty": "15615 EA",
+      "kingdeeTransferredAt": "15/12/2026 14:27:10"
+    },
     {
       "repId": "H9R-20261215-64493",
       "requestDate": "15/12/2026 14:02:57",
