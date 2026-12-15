@@ -19923,24 +19923,34 @@
       retryBtn.disabled = true;
       retryBtn.textContent = '⏳ กำลังส่งคิวใหม่...';
       try {
-        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
-        const resp = await fetchWithTimeout(`${base}/h9-replenish`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'retry', repId })
-        }, 6000);
-        const data = await resp.json();
-        if (data?.ok && Array.isArray(data.items)) {
-          saveH9RepLocal(data.items);
-          if (window.__nunthakarnWorkerHealth?.workerOnline) {
-            window.__nunthakarnWorkerHealth.activeTransferId = repId;
+        const updatedRetry = {
+          ...retryItem,
+          status: 'pending',
+          kingdeeTransferToWh: 'CK032',
+          kingdeeTransferStatus: 'รอระบบ Transfer เข้า CK032',
+          updatedAt: new Date().toISOString()
+        };
+        await saveH9ReplenishRecord(updatedRetry);
+        try {
+          const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+          const resp = await fetchWithTimeout(`${base}/h9-replenish`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'retry', repId })
+          }, 6000);
+          const data = await resp.json();
+          if (data?.ok && Array.isArray(data.items)) {
+            saveH9RepLocal(data.items);
+            if (window.__nunthakarnWorkerHealth?.workerOnline) {
+              window.__nunthakarnWorkerHealth.activeTransferId = repId;
+            }
+            setTimeout(refreshNunthakarnWorkerBadge, 1500);
+            setTimeout(refreshNunthakarnWorkerBadge, 3500);
           }
-          setTimeout(refreshNunthakarnWorkerBadge, 1500);
-          setTimeout(refreshNunthakarnWorkerBadge, 3500);
-        }
+        } catch (_) {}
         toast('🔄 ส่งรายการเข้าคิว Transfer CK032 ใหม่แล้ว');
-      } catch (_) {
-        toast('⚠️ ไม่สามารถเชื่อมต่อเครื่องเซิร์ฟเวอร์ Transfer ได้');
+      } catch (err) {
+        toast(`⚠️ ส่งคิวใหม่ไม่สำเร็จ: ${err?.message || 'ไม่สามารถเชื่อมต่อได้'}`);
       } finally {
         renderH9ReplenishTable();
         updateH9RepBadges();
