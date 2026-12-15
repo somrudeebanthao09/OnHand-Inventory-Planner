@@ -19364,6 +19364,19 @@
     `).join('');
   }
 
+  // Lot ของ Bin ต้นทางที่ย้ายเข้า CK032 (เก็บไว้ใน locations[].lot คั่นด้วย ,)
+
+  function h9RepLotChipsHtml(lotRaw) {
+
+    const lots = [...new Set(String(lotRaw || '').split(/[,;]+/).map(x => x.trim()).filter(Boolean))];
+
+    if (!lots.length) return '';
+
+    return ` <span style="display:inline-flex;flex-wrap:wrap;gap:3px;vertical-align:middle">🏷️ ${lots.map(lt => `<span style="display:inline-block;padding:1px 6px;border-radius:5px;background:#ecfeff;border:1px solid #a5f3fc;color:#0e7490;font-size:11px;font-weight:800;font-family:ui-monospace,Consolas,monospace">Lot ${esc(lt)}</span>`).join('')}</span>`;
+
+  }
+
+
   function h9RepPhotoLinkHtml(r) {
     const url = String(r?.photoUrl || '');
     if (/^https:\/\//i.test(url)) {
@@ -19390,7 +19403,7 @@
       if (q) {
         const hay = [
           r.repId, r.materialCode, r.materialName, r.specification,
-          r.locationsSummary, r.staffName, r.note, r.kingdeeTransferDoc, r.kingdeeTransferStatus
+          r.locationsSummary, (Array.isArray(r.locations) ? r.locations.map(l => l?.lot || "").join(" ") : ""), r.staffName, r.note, r.kingdeeTransferDoc, r.kingdeeTransferStatus
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -19447,7 +19460,7 @@
         const unitLabel = r.unit || 'PCS';
         const displayH9Loc = r.h9Location || formatH9LocLabel(lookupH9PartLocations(r.materialCode, r.specification, r.materialName));
         const locsText = Array.isArray(r.locations) && r.locations.length
-          ? r.locations.map((l, i) => `#${i + 1}: ${esc(l.location)} (${fmtQty(l.qty)} ${esc(unitLabel)})`).join(' · ')
+          ? r.locations.map((l, i) => `#${i + 1}: ${esc(l.location)} (${fmtQty(l.qty)} ${esc(unitLabel)})${h9RepLotChipsHtml(l.lot)}`).join(' · ')
           : esc(r.locationsSummary || '—');
         return `
           <div class="${badge.isActive ? 'transfer-active-card' : ''}" style="border:1.5px solid ${badge.isActive ? '#2563eb' : (badge.cls === 'green' ? '#86efac' : (badge.cls === 'red' ? '#fca5a5' : '#fcd34d'))};background:#fff;border-radius:12px;padding:12px;margin-bottom:10px">
@@ -19482,7 +19495,7 @@
         const unitLabel = r.unit || 'PCS';
         const displayH9Loc = r.h9Location || formatH9LocLabel(lookupH9PartLocations(r.materialCode, r.specification, r.materialName));
         const locsText = Array.isArray(r.locations) && r.locations.length
-          ? r.locations.map((l, i) => `<div><b>#${i + 1}:</b> ${esc(l.location)} (<b>${fmtQty(l.qty)}</b> ${esc(unitLabel)})</div>`).join('')
+          ? r.locations.map((l, i) => `<div><b>#${i + 1}:</b> ${esc(l.location)} (<b>${fmtQty(l.qty)}</b> ${esc(unitLabel)})${h9RepLotChipsHtml(l.lot)}</div>`).join('')
           : esc(r.locationsSummary || '—');
         return `
           <tr class="${badge.isActive ? 'transfer-active-row' : ''}" style="border-bottom:1px solid #e2e8f0">
