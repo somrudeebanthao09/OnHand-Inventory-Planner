@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T04:17:03.824Z",
+  "updatedAt": "2026-12-15T04:25:17.951Z",
   "items": [
     {
       "repId": "H9R-20261215-20292",
@@ -220,7 +220,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "transferred",
       "locations": [
         {
           "location": "CC-01-17A",
@@ -230,12 +230,14 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-17A (8000 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (โอนไม่ได้): สต็อกใน Bin CC-01-17A มีไม่พอ (4340 < 8000) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 09:41:48",
-      "updatedAt": "2026-12-15T03:36:34.169Z",
+      "updatedAt": "15/12/2026 11:25:17",
       "_sheetSyncPending": false,
-      "kingdeeTransferDoc": ""
+      "kingdeeTransferDoc": "OK",
+      "kingdeeTransferQty": "8000 EA",
+      "kingdeeTransferredAt": "15/12/2026 11:25:17"
     },
     {
       "repId": "H9R-20261215-42577",
