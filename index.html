@@ -18876,8 +18876,8 @@
   let h9PartLocList = [];
   let h9PartLocLoaded = false;
 
-  async function ensureH9PartLocationsLoaded() {
-    if (h9PartLocLoaded && h9PartLocList.length) return h9PartLocList;
+  async function ensureH9PartLocationsLoaded(force = false) {
+    if (!force && h9PartLocLoaded && h9PartLocList.length) return h9PartLocList;
     if (Array.isArray(window.H9_PART_LOCATIONS_SEED?.items) && window.H9_PART_LOCATIONS_SEED.items.length) {
       h9PartLocList = window.H9_PART_LOCATIONS_SEED.items;
     } else {
@@ -19960,7 +19960,7 @@
     el('h9ReplenishForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!h9PartLocList.length) {
-        await Promise.race([ensureH9PartLocationsLoaded(), new Promise(r => setTimeout(r, 800))]);
+        await Promise.race([ensureH9PartLocationsLoaded(true), new Promise(r => setTimeout(r, 1200))]);
       }
       const rawPart = String(el('h9RepPartInput')?.value || '').trim();
       let matCode = h9RepSelectedPart?.materialCode || rawPart.split(/\s+|\(/)[0].trim();
@@ -19970,7 +19970,26 @@
       if (!spec && h9MatchedLocs.length) spec = h9MatchedLocs[0].spec || '';
       if (!matName && h9MatchedLocs.length) matName = h9MatchedLocs[0].name || '';
       if (!matCode && h9MatchedLocs.length) matCode = h9MatchedLocs[0].code || matCode;
-      const h9Location = h9RepSelectedPart?.h9Location || formatH9LocLabel(h9MatchedLocs);
+      const h9Location = formatH9LocLabel(h9MatchedLocs);
+      const hasValidLSlot = h9MatchedLocs.length > 0 && /L\d+-\d+/i.test(h9Location);
+      const exactPartMatchesSlot = h9MatchedLocs.some(p => {
+        const pc = String(p.code || '').trim().toUpperCase();
+        const ps = String(p.spec || '').trim().toUpperCase();
+        const mc = String(matCode || '').trim().toUpperCase();
+        const sp = String(spec || '').trim().toUpperCase();
+        return (!mc || !pc || pc === mc) && (!sp || !ps || ps === sp);
+      });
+      if (!hasValidLSlot || !exactPartMatchesSlot) {
+        const slotHint = h9MatchedLocs.length
+          ? `ช่อง ${h9Location || '-'} กำหนดไว้สำหรับ: ${h9MatchedLocs.map(p => `${p.code}${p.spec ? ` (${p.spec})` : ''}`).join(', ')}`
+          : 'ไม่พบช่อง L ที่ผูกไว้กับรหัส Part นี้ในตาราง H9PartLocations';
+        showH9ResultPopup(
+          '🔒',
+          'รหัส Part ไม่ตรงกับช่อง L ที่กำหนด!',
+          `Part ที่กรอก: ${matCode || rawPart}${spec ? ` (${spec})` : ''}\n${slotHint}\n\nไม่สามารถ Save ได้ กรุณาตรวจสอบรหัส Part หรืออัปเดตตารางช่อง L ก่อนทำรายการ`
+        );
+        return;
+      }
       const unit = String(el('h9RepUnitInput')?.value || 'PCS').trim() || 'PCS';
       const topQtyVal = Number(el('h9RepQtyInput')?.value) || 0;
       const rawBinRows = Array.from(document.querySelectorAll('#h9RepBinRows .h9-rep-bin-row'))
