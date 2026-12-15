@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T15:27:55.096Z",
+  "updatedAt": "2026-12-15T15:48:10.540Z",
   "items": [
+    {
+      "repId": "H9R-20261215-19429",
+      "requestDate": "15/12/2026 22:43:46",
+      "requestedAt": "15/12/2026 22:48:10",
+      "materialCode": "1005QT00533",
+      "materialName": "EARTH TERMINAL 100A 24way",
+      "specification": "NNZ96186",
+      "h9Location": "H9-L5-19 (ชั้น 5 · ช่อง 19)",
+      "requestQty": 504,
+      "unit": "EA",
+      "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CE-04-08A",
+          "qty": 504,
+          "lot": "2026091101"
+        }
+      ],
+      "locationsSummary": "#1: CE-04-08A (504 EA) [Lot: 2026091101]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 22:48:07",
+      "updatedAt": "15/12/2026 22:48:10"
+    },
     {
       "repId": "H9R-20261215-37073",
       "requestDate": "15/12/2026 22:16:30",
