@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-15T23:04:16.981Z",
+  "updatedAt": "2026-12-15T23:15:33.341Z",
   "items": [
+    {
+      "repId": "H9R-20261215-83963",
+      "requestDate": "16/12/2026 06:03:18",
+      "requestedAt": "16/12/2026 06:15:32",
+      "materialCode": "1005QT00615",
+      "materialName": "LATERAL CONNECTOR",
+      "specification": "75170119AA",
+      "h9Location": "H9-L5-13 (ชั้น 5 · ช่อง 13)",
+      "requestQty": 4000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-07A",
+          "qty": 4000,
+          "lot": "2026120901"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-07A (4000 EA) [Lot: 2026120901]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 06:15:30",
+      "updatedAt": "16/12/2026 06:15:32"
+    },
     {
       "repId": "H9R-20261215-19722",
       "requestDate": "16/12/2026 04:40:12",
