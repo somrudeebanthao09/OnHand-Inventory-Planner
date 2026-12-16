@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-15T23:48:20.469Z",
+  "snapshotAt": "2026-12-16T00:08:23.644Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 22937,
   "orders": [
@@ -148,8 +148,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 4104,
-      "wipQty": 3596,
+      "consumedQty": 5904,
+      "wipQty": 1796,
       "issuingWarehouse": "Automobile Semi-finished Product Warehouse-Waiting Packaging",
       "requiredTime": "2026-12-15 19:22:06"
     },
@@ -13048,8 +13048,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1050,
-      "wipQty": 669,
+      "consumedQty": 1230,
+      "wipQty": 489,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Bending",
       "requiredTime": "2026-12-14 10:00:33"
     },
@@ -13078,8 +13078,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 2100,
-      "wipQty": 1458,
+      "consumedQty": 2460,
+      "wipQty": 1098,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-12-14 10:00:33"
     },
@@ -25468,8 +25468,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1155,
-      "wipQty": 215,
+      "consumedQty": 1316,
+      "wipQty": 54,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Powder Coating",
       "requiredTime": "2026-12-11 19:55:03"
     },
@@ -36508,8 +36508,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 146,
-      "wipQty": 204,
+      "consumedQty": 350,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-12-11 12:54:36"
     },
@@ -54478,8 +54478,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 355,
-      "wipQty": 495,
+      "consumedQty": 388,
+      "wipQty": 462,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-12-10 14:02:23"
     },
