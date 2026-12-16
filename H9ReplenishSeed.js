@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T03:39:53.839Z",
+  "updatedAt": "2026-12-16T03:46:00.348Z",
   "items": [
+    {
+      "repId": "H9R-20261216-96606",
+      "requestDate": "16/12/2026 10:39:47",
+      "requestedAt": "16/12/2026 10:45:59",
+      "materialCode": "1005QT00806",
+      "materialName": "TERM BAR 9H;7SCR (for SDCS14)",
+      "specification": "75022-892-92",
+      "h9Location": "H9-L2-21 (ชั้น 2 · ช่อง 21)",
+      "requestQty": 238,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CD-01-01B",
+          "qty": 238,
+          "lot": ""
+        }
+      ],
+      "locationsSummary": "#1: CD-01-01B (238 EA)",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 10:44:58",
+      "updatedAt": "16/12/2026 10:45:59"
+    },
     {
       "repId": "H9R-20261216-52086",
       "requestDate": "16/12/2026 10:36:58",
