@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T10:43:50.149Z",
+  "updatedAt": "2026-12-16T10:46:47.434Z",
   "items": [
     {
       "repId": "H9R-20261216-72706",
@@ -457,7 +457,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "Public area",
@@ -467,11 +467,16 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (840 EA) [Lot: 2026120501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261216-000075)",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 10:39:43",
-      "updatedAt": "16/12/2026 10:39:53",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-16T10:45:49.684Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261216-000075",
+      "kingdeeTransferItem": "1005QT00766 | Spec: 75503797AA",
+      "kingdeeTransferFromBin": "Public area (840)",
+      "kingdeeTransferQty": "840 EA",
+      "kingdeeTransferredAt": "16/12/2026 17:44:49"
     },
     {
       "repId": "H9R-20261216-46722",
@@ -487,7 +492,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "transferred",
       "locations": [
         {
           "location": "Public area",
@@ -497,11 +502,16 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: Public area (840 EA) [Lot: 2026121501, 2026112801]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261216-000076)",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 10:36:55",
-      "updatedAt": "16/12/2026 10:37:03",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-16T10:46:48.034Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": "ZJDB-261216-000076",
+      "kingdeeTransferItem": "1005QT00798 | Spec: 75503796AA",
+      "kingdeeTransferFromBin": "Public area (840)",
+      "kingdeeTransferQty": "840 EA",
+      "kingdeeTransferredAt": "16/12/2026 17:46:48"
     },
     {
       "repId": "H9R-20261216-44703",
