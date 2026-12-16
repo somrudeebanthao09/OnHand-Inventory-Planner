@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T04:27:16.927Z",
+  "updatedAt": "2026-12-16T04:32:10.139Z",
   "items": [
+    {
+      "repId": "H9R-20261216-41257",
+      "requestDate": "16/12/2026 11:27:11",
+      "requestedAt": "16/12/2026 11:32:09",
+      "materialCode": "1005QT00170",
+      "materialName": "Screw #8-32 x 7/8 T20 Pan Taptite",
+      "specification": "BRU53712",
+      "h9Location": "H9-L4-10 (ชั้น 4 · ช่อง 10)",
+      "requestQty": 4000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CQ-02-06B",
+          "qty": 4000,
+          "lot": "2026120401"
+        }
+      ],
+      "locationsSummary": "#1: CQ-02-06B (4000 EA) [Lot: 2026120401]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 11:32:06",
+      "updatedAt": "16/12/2026 11:32:09"
+    },
     {
       "repId": "H9R-20261216-99659",
       "requestDate": "16/12/2026 11:15:47",
