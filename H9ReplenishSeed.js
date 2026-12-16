@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T02:53:19.780Z",
+  "updatedAt": "2026-12-16T03:21:43.511Z",
   "items": [
+    {
+      "repId": "H9R-20261216-39821",
+      "requestDate": "16/12/2026 09:52:59",
+      "requestedAt": "16/12/2026 10:21:43",
+      "materialCode": "1005QT00627",
+      "materialName": "LUG SUPPORT SCREW 250A",
+      "specification": "75503639AA",
+      "h9Location": "H9-L4-03 (ชั้น 4 · ช่อง 3)",
+      "requestQty": 7500,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-04B",
+          "qty": 7500,
+          "lot": "2026083001, 2026111201"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-04B (7500 EA) [Lot: 2026083001, 2026111201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 10:21:04",
+      "updatedAt": "16/12/2026 10:21:43"
+    },
     {
       "repId": "H9R-20261216-78547",
       "requestDate": "16/12/2026 09:51:41",
