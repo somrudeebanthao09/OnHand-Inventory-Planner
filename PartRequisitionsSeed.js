@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-16T16:46:57.333Z",
+  "updatedAt": "2026-12-16T16:47:24.682Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -36,6 +36,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-12-14T03:03:48.311Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261216-44678",
+      "requestDate": "16/12/2026 23:47:24",
+      "requestedAt": "16/12/2026 23:47:24",
+      "moNumber": "MO-20261209-004822",
+      "ppbomNumber": "PPBOM-20261209-005205",
+      "directTransferDocs": "ZJDB-261209-000205",
+      "materialCode": "1005CY00011",
+      "materialName": "DOLLY COVER 4/6 WAY",
+      "specification": "BRU30895",
+      "requestQty": 28,
+      "unit": "PCS",
+      "reason": "เบิกเพิ่มตามใบสั่งผลิต (MO)",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | CO-02-02A (Customer Supplied Material Warehouse) | CD-07-04A (Customer Supplied Material Warehouse) | CO-06-11A (Customer Supplied Material Warehouse) | CD-01-04B (Customer Supplied Material Warehouse) | CC-09-01B (Customer Supplied Material Warehouse) | Public area (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CI-08-02A (Customer Supplied Material Warehouse) | CO-07-01B (Customer Supplied Material Warehouse) | CO-01-03A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026100203, 2026100205, 2026100206, 2026101401, 2026101501, 2026101601, 2026101902, 2026111703, 2026120801, 2026121001, 2026121002, 2026121003",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "16/12/2026 23:47:24",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261216-17272",
       "requestDate": "16/12/2026 23:46:57",
