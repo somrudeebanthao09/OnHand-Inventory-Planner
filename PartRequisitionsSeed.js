@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-16T12:39:37.497Z",
+  "updatedAt": "2026-12-16T14:36:40.254Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -36,6 +36,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-12-14T03:03:48.311Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261216-00163",
+      "requestDate": "16/12/2026 21:36:39",
+      "requestedAt": "16/12/2026 21:36:39",
+      "moNumber": "MO-20261215-005123",
+      "ppbomNumber": "PPBOM-20261215-005523",
+      "directTransferDocs": "ZJDB-261215-000084",
+      "materialCode": "1005QT00703",
+      "materialName": "OUTGOING BASE 12",
+      "specification": "75170106AA",
+      "requestQty": 131,
+      "unit": "PCS",
+      "reason": "ของไม่ครบตามถุง/Shortage",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "CD-04-04B (Customer Supplied Material Warehouse) | CE-03-08B (Customer Supplied Material Warehouse) | ไม่ระบุ Location (Sealed Inventory Warehouse) | CD-05-02B (Customer Supplied Material Warehouse) | CD-01-05B (Customer Supplied Material Warehouse) | CD-06-03B (Customer Supplied Material Warehouse) | CD-03-05A (Customer Supplied Material Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse) | CD-02-05A (Customer Supplied Material Warehouse) | CD-06-04B (Customer Supplied Material Warehouse) | CD-06-04A (Customer Supplied Material Warehouse) | CD-05-04A (Customer Supplied Material Warehouse) | CI-07-06A (Customer Supplied Material Warehouse) | CC-06-02A (Customer Supplied Material Warehouse) | CC-05-06B (Customer Supplied Material Warehouse) | CD-07-01B (Customer Supplied Material Warehouse) | CD-06-01B (Customer Supplied Material Warehouse) | CD-06-01A (Customer Supplied Material Warehouse) | CD-05-03A (Customer Supplied Material Warehouse) | CD-03-02A (Customer Supplied Material Warehouse) | CD-06-02A (Customer Supplied Material Warehouse)",
+      "lotSummary": "2026083001, 2026112305, 2026112303, 2026090901, 2026100102, 2026102603, 2026112301, 2026112311, 2026112302, 2026112306, 2026112307, 2026112312, 2026112308, 2026112309, 2026112313, 2026121201, 2026121401, 2026121402, 2026121501",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "16/12/2026 21:36:40",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261216-34067",
       "requestDate": "16/12/2026 07:27:13",
