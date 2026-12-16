@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T11:17:16.671Z",
+  "updatedAt": "2026-12-16T11:18:34.172Z",
   "items": [
     {
       "repId": "H9R-20261216-72706",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-01-10B",
@@ -25,12 +25,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-10B (1663 EA) [Lot: 2026112001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261216-000091): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number 1 1 1005QT00531 EARTH TERMINAL 100A 18W 75503579BA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026112001 | Check the available amount (Insufficient amount))",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 16:42:33",
-      "updatedAt": "2026-12-16T11:17:16.657Z",
+      "updatedAt": "2026-12-16T11:18:34.827Z",
       "_sheetSyncPending": false,
-      "kingdeeTransferDoc": "ZJDB-261216-000064"
+      "kingdeeTransferDoc": "ZJDB-261216-000091"
     },
     {
       "repId": "H9R-20261216-22665",
