@@ -1,6 +1,36 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T03:28:13.659Z",
+  "updatedAt": "2026-12-16T03:31:10.618Z",
   "items": [
+    {
+      "repId": "H9R-20261216-44703",
+      "requestDate": "16/12/2026 10:28:16",
+      "requestedAt": "16/12/2026 10:30:45",
+      "materialCode": "1005QT00166",
+      "materialName": "Screw for incoming plate",
+      "specification": "21594-14160",
+      "h9Location": "H9-L4-15 (ชั้น 4 · ช่อง 15)",
+      "requestQty": 24000,
+      "unit": "PCS",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "pending",
+      "locations": [
+        {
+          "location": "CE-02-02B",
+          "qty": 24000,
+          "lot": "2026120901"
+        }
+      ],
+      "locationsSummary": "#1: CE-02-02B (24000 PCS) [Lot: 2026120901]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 10:30:39",
+      "updatedAt": "16/12/2026 10:30:57",
+      "_sheetSyncPending": false
+    },
     {
       "repId": "H9R-20261216-72475",
       "requestDate": "16/12/2026 10:21:43",
