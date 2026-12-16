@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T08:47:37.452Z",
+  "updatedAt": "2026-12-16T08:50:22.811Z",
   "items": [
+    {
+      "repId": "H9R-20261216-30402",
+      "requestDate": "16/12/2026 15:48:30",
+      "requestedAt": "16/12/2026 15:50:22",
+      "materialCode": "1005QT00750",
+      "materialName": "RECEPTICAL (FILLER) RAL9010",
+      "specification": "75170176AA",
+      "h9Location": "H9-L6-14 (ชั้น 6 · ช่อง 14)",
+      "requestQty": 1197,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-06A",
+          "qty": 1197,
+          "lot": "2026091201, 2026083001"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-06A (1197 EA) [Lot: 2026091201, 2026083001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 15:50:19",
+      "updatedAt": "16/12/2026 15:50:22"
+    },
     {
       "repId": "H9R-20261216-65083",
       "requestDate": "16/12/2026 15:45:39",
@@ -15,7 +44,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "saved",
+      "status": "cancelled",
       "locations": [
         {
           "location": "CD-01-05A",
@@ -25,10 +54,15 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CD-01-05A (237 EA) [Lot: 2026091201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "ยกเลิกแล้ว: จำนวนผิด (เจ้าหน้าที่คลังจ่าย Part (Warehouse))",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 15:47:11",
-      "updatedAt": "16/12/2026 15:47:37"
+      "updatedAt": "16/12/2026 15:48:50",
+      "_sheetSyncPending": false,
+      "deleted": false,
+      "cancelReason": "จำนวนผิด",
+      "cancelledBy": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "cancelledAt": "16/12/2026 15:48:50"
     },
     {
       "repId": "H9R-20261216-36848",
@@ -44,7 +78,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "saved",
+      "status": "pending",
       "locations": [
         {
           "location": "CD-01-05A",
@@ -54,10 +88,11 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CD-01-05A (237 EA) [Lot: 2026091201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 15:45:35",
-      "updatedAt": "16/12/2026 15:45:39"
+      "updatedAt": "16/12/2026 15:48:59",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261216-41257",
