@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T03:57:00.352Z",
+  "updatedAt": "2026-12-16T04:12:19.768Z",
   "items": [
+    {
+      "repId": "H9R-20261216-33404",
+      "requestDate": "16/12/2026 10:56:38",
+      "requestedAt": "16/12/2026 11:12:19",
+      "materialCode": "1005QT00678",
+      "materialName": "NEUTRAL BUS BAR",
+      "specification": "75170035AA",
+      "h9Location": "H9-L2-28 (ชั้น 2 · ช่อง 28)",
+      "requestQty": 183,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CF-01-03A",
+          "qty": 183,
+          "lot": ""
+        }
+      ],
+      "locationsSummary": "#1: CF-01-03A (183 EA)",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 11:12:15",
+      "updatedAt": "16/12/2026 11:12:19"
+    },
     {
       "repId": "H9R-20261216-76214",
       "requestDate": "16/12/2026 10:52:12",
