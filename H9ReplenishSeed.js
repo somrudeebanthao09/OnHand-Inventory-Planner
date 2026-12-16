@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T04:14:12.107Z",
+  "updatedAt": "2026-12-16T04:15:47.860Z",
   "items": [
+    {
+      "repId": "H9R-20261216-86951",
+      "requestDate": "16/12/2026 11:13:59",
+      "requestedAt": "16/12/2026 11:15:47",
+      "materialCode": "1005QT00154",
+      "materialName": "Recepticle",
+      "specification": "BRU53691",
+      "h9Location": "H9-L7-18 (ชั้น 7 · ช่อง 18)",
+      "requestQty": 800,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CH-02-02A",
+          "qty": 800,
+          "lot": "2026120303"
+        }
+      ],
+      "locationsSummary": "#1: CH-02-02A (800 EA) [Lot: 2026120303]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 11:15:42",
+      "updatedAt": "16/12/2026 11:15:47"
+    },
     {
       "repId": "H9R-20261216-29159",
       "requestDate": "16/12/2026 11:12:19",
