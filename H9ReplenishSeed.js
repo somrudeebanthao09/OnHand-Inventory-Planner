@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T03:37:03.763Z",
+  "updatedAt": "2026-12-16T03:39:47.715Z",
   "items": [
+    {
+      "repId": "H9R-20261216-52086",
+      "requestDate": "16/12/2026 10:36:58",
+      "requestedAt": "16/12/2026 10:39:47",
+      "materialCode": "1005QT00766",
+      "materialName": "SCHNEIDER LOGO PLATE",
+      "specification": "75503797AA",
+      "h9Location": "H9-L1-20 (ชั้น 1 · ช่อง 20)",
+      "requestQty": 840,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 840,
+          "lot": "2026120501"
+        }
+      ],
+      "locationsSummary": "#1: Public area (840 EA) [Lot: 2026120501]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 10:39:43",
+      "updatedAt": "16/12/2026 10:39:47"
+    },
     {
       "repId": "H9R-20261216-46722",
       "requestDate": "16/12/2026 10:30:45",
