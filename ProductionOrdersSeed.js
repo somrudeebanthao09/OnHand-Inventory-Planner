@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-16T10:07:39.153Z",
+  "snapshotAt": "2026-12-16T10:27:45.468Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 23352,
   "orders": [
@@ -11068,8 +11068,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 601,
-      "wipQty": 99,
+      "consumedQty": 700,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -11098,8 +11098,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1202,
-      "wipQty": 198,
+      "consumedQty": 1400,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -11128,8 +11128,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1202,
-      "wipQty": 198,
+      "consumedQty": 1400,
+      "wipQty": 0,
       "issuingWarehouse": "Customer Supplied Material Warehouse",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -11158,8 +11158,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1202,
-      "wipQty": 198,
+      "consumedQty": 1400,
+      "wipQty": 0,
       "issuingWarehouse": "Customer Supplied Material Warehouse",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -11188,8 +11188,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 7212,
-      "wipQty": 1188,
+      "consumedQty": 8400,
+      "wipQty": 0,
       "issuingWarehouse": "Customer Supplied Material Warehouse",
       "requiredTime": "2026-12-15 17:09:56"
     },
@@ -11218,8 +11218,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 601,
-      "wipQty": 99,
+      "consumedQty": 700,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Assembly",
       "requiredTime": "2026-12-15 17:09:56"
     },
