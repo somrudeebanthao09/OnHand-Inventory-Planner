@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T11:25:45.931Z",
+  "updatedAt": "2026-12-16T11:26:58.358Z",
   "items": [
     {
       "repId": "H9R-20261216-72706",
@@ -974,7 +974,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-02-11B",
@@ -984,12 +984,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-11B (2277 EA) [Lot: 2026083001, 2026111401]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261216-000095): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number SKU Inventory Quantity 1 2 1005QT00716 Plastic with glue size A4 75503809AA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026111401 EA 1,118.000 | Check the available amount (Insufficient amount))",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 03:28:51",
-      "updatedAt": "2026-12-16T11:24:55.891Z",
+      "updatedAt": "2026-12-16T11:26:59.026Z",
       "_sheetSyncPending": false,
-      "kingdeeTransferDoc": "ZJDB-261216-000083"
+      "kingdeeTransferDoc": "ZJDB-261216-000095"
     },
     {
       "repId": "H9R-20261215-41725",
