@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T08:50:50.348Z",
+  "updatedAt": "2026-12-16T09:40:58.635Z",
   "items": [
+    {
+      "repId": "H9R-20261216-22665",
+      "requestDate": "16/12/2026 16:39:48",
+      "requestedAt": "16/12/2026 16:40:58",
+      "materialCode": "1005QT00748",
+      "materialName": "RECEPTICAL (CURVE)",
+      "specification": "75170175AA",
+      "h9Location": "H9-L3-20 (ชั้น 3 · ช่อง 20)",
+      "requestQty": 356,
+      "unit": "EA",
+      "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CG-03-01B",
+          "qty": 356,
+          "lot": "2026091201"
+        }
+      ],
+      "locationsSummary": "#1: CG-03-01B (356 EA) [Lot: 2026091201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 16:40:50",
+      "updatedAt": "16/12/2026 16:40:58"
+    },
     {
       "repId": "H9R-20261216-30402",
       "requestDate": "16/12/2026 15:48:30",
