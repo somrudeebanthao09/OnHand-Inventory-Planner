@@ -20347,7 +20347,7 @@
         method: 'PUT',
         headers: { 'Filename': `wh-issue-${Date.now()}.json` },
         body: relayBody
-      }, 15000);
+      }, 30000);
       if (!putRes.ok) throw new Error('ส่งข้อมูลผ่าน Cloud Relay ไม่สำเร็จ');
       localStorage.setItem('whIssuesCache', JSON.stringify(whIssues));
       if (el('whIssueSyncBadge')) el('whIssueSyncBadge').textContent = '📡 ส่งผ่าน Cloud Relay ➔ Google Sheet (WHIssues)';
