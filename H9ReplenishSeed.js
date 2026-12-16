@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T11:23:37.138Z",
+  "updatedAt": "2026-12-16T11:25:45.931Z",
   "items": [
     {
       "repId": "H9R-20261216-72706",
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-01-10B",
@@ -25,12 +25,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-10B (1663 EA) [Lot: 2026112001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261216-000094): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number SKU Inventory Quantity 1 1 1005QT00531 EARTH TERMINAL 100A 18W 75503579BA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026112001 EA 1,663.000 | Check the available amount (Insufficient amount))",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 16:42:33",
-      "updatedAt": "2026-12-16T11:23:37.289Z",
+      "updatedAt": "2026-12-16T11:24:36.488Z",
       "_sheetSyncPending": false,
-      "kingdeeTransferDoc": "ZJDB-261216-000091"
+      "kingdeeTransferDoc": "ZJDB-261216-000094"
     },
     {
       "repId": "H9R-20261216-22665",
@@ -974,7 +974,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-11B",
@@ -984,10 +984,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-11B (2277 EA) [Lot: 2026083001, 2026111401]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261216-000083): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number SKU Inventory Quantity 1 2 1005QT00716 Plastic with glue size A4 75503809AA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026111401 EA 1,118.000 | Check the available amount (Insufficient amount))",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 03:28:51",
-      "updatedAt": "2026-12-16T10:50:47.510Z",
+      "updatedAt": "2026-12-16T11:24:55.891Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261216-000083"
     },
@@ -1005,7 +1005,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-03A",
@@ -1015,10 +1015,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-03A (158 EA) [Lot: 2026111401]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261216-000003): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number SKU Inventory Quantity 1 1 1005QT00716 Plastic with glue size A4 75503809AA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026111401 EA 1,118.000 | Check the available amount (Insufficient amount))",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 03:23:54",
-      "updatedAt": "2026-12-15T20:25:08.841Z",
+      "updatedAt": "2026-12-16T11:25:14.480Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261216-000003"
     },
