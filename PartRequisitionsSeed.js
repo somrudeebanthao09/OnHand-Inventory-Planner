@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-16T00:27:14.921Z",
+  "updatedAt": "2026-12-16T00:30:39.049Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -53,17 +53,26 @@ window.PART_REQUISITIONS_SEED = {
       "requesterUsername": "LeaderA",
       "shift": "A",
       "requesterNote": "",
-      "status": "pending",
-      "locations": [],
-      "locationsSummary": "",
+      "status": "issued",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 1,
+          "lot": "2026103001"
+        }
+      ],
+      "locationsSummary": "Loc#1: Public area (1 PCS) [Lot: 2026103001]",
       "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Defective Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse)",
-      "lotSummary": "2026100299, 2026112801, 2026112802, 2026120401, 2026120402, 2026103001, 2026112803, 2026120403, 2026120406, 2026120407",
-      "issuerName": "",
-      "issuedAt": "",
+      "lotSummary": "2026103001",
+      "issuerName": "ธนวัฒน์",
+      "issuedAt": "16/12/2026 07:30:33",
       "issuerNote": "",
       "issuePhotoDataUrl": "",
-      "updatedAt": "16/12/2026 07:27:13",
-      "photoTakenAt": ""
+      "updatedAt": "16/12/2026 07:30:33",
+      "photoTakenAt": "16/12/2026 07:30:33",
+      "issuerUsername": "wh",
+      "photoUrl": "part-photos/REQ-20261216-34067.jpg",
+      "hasPhoto": true
     },
     {
       "reqId": "REQ-20261215-01754",
