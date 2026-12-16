@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T10:43:10.330Z",
+  "updatedAt": "2026-12-16T10:43:50.149Z",
   "items": [
     {
       "repId": "H9R-20261216-72706",
@@ -426,7 +426,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CD-01-01B",
@@ -436,11 +436,12 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CD-01-01B (238 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CD-01-01B สำหรับ Spec 75022-892-92 (พบ Bin: L2-21, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 10:44:58",
-      "updatedAt": "16/12/2026 10:46:10",
-      "_sheetSyncPending": false
+      "updatedAt": "2026-12-16T10:43:50.749Z",
+      "_sheetSyncPending": false,
+      "kingdeeTransferDoc": ""
     },
     {
       "repId": "H9R-20261216-52086",
