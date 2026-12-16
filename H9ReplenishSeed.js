@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T09:40:58.635Z",
+  "updatedAt": "2026-12-16T09:42:37.474Z",
   "items": [
+    {
+      "repId": "H9R-20261216-72706",
+      "requestDate": "16/12/2026 16:40:58",
+      "requestedAt": "16/12/2026 16:42:37",
+      "materialCode": "1005QT00531",
+      "materialName": "EARTH TERMINAL 100A 18W",
+      "specification": "75503579BA",
+      "h9Location": "H9-L2-07 (ชั้น 2 · ช่อง 7)",
+      "requestQty": 1663,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CC-01-10B",
+          "qty": 1663,
+          "lot": "2026112001"
+        }
+      ],
+      "locationsSummary": "#1: CC-01-10B (1663 EA) [Lot: 2026112001]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 16:42:33",
+      "updatedAt": "16/12/2026 16:42:37"
+    },
     {
       "repId": "H9R-20261216-22665",
       "requestDate": "16/12/2026 16:39:48",
@@ -15,7 +44,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "saved",
+      "status": "pending",
       "locations": [
         {
           "location": "CG-03-01B",
@@ -25,10 +54,11 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CG-03-01B (356 EA) [Lot: 2026091201]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 16:40:50",
-      "updatedAt": "16/12/2026 16:40:58"
+      "updatedAt": "16/12/2026 16:41:03",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261216-30402",
