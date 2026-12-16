@@ -19716,11 +19716,18 @@
     async function refreshNunthakarnWorkerBadge() {
       const badge = el('nunthakarnWorkerStatusBadge');
       if (!badge) return;
-      try {
-        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
-        const resp = await fetchWithTimeout(`${base}/transfer-worker-status`, { cache: 'no-store' }, 4000);
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        const h = await resp.json();
+      const applyWorkerHealth = (h) => {
+        if (!h || typeof h !== 'object') return false;
+        const recentDone = (h9RepItems || []).some(r => {
+          if (!isH9RepDone(r) || !r.kingdeeTransferredAt) return false;
+          const m = String(r.kingdeeTransferredAt).match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})(?::(\d{2}))?/);
+          if (!m) return false;
+          const dt = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5]), Number(m[6] || 0));
+          return Date.now() - dt.getTime() <= 10 * 60 * 1000;
+        });
+        if (recentDone && !h.workerOnline) {
+          h = { ...h, workerOnline: true, workerSeen: true };
+        }
         const prevH = window.__nunthakarnWorkerHealth;
         window.__nunthakarnWorkerHealth = h;
         if (activePage === 'h9-replenish' && (prevH?.activeTransferId !== h?.activeTransferId || prevH?.workerOnline !== h?.workerOnline || prevH?.pendingTransfersCount !== h?.pendingTransfersCount)) {
@@ -19743,7 +19750,21 @@
             ? `⚠️ ยังไม่พบเครื่อง Nunthakarn (ค้าง ${h.oldestPendingMinutes} นาที)`
             : '⏳ รอเชื่อมต่อเครื่อง Nunthakarn';
         }
+        return true;
+      };
+      try {
+        const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
+        const resp = await fetchWithTimeout(`${base}/transfer-worker-status`, { cache: 'no-store' }, 4000);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const h = await resp.json();
+        applyWorkerHealth(h);
       } catch (_) {
+        try {
+          const seedTxt = await fetchWithTimeout(`https://raw.githubusercontent.com/somrudeebanthao09/OnHand-Inventory-Planner/main/WorkerStatusSeed.js?t=${Date.now()}`, { cache: 'no-store' }, 6000).then(r => r.ok ? r.text() : '');
+          const m = seedTxt.match(/TRANSFER_WORKER_STATUS_SEED\s*=\s*(\{[\s\S]*\})\s*;?/);
+          if (m && applyWorkerHealth(JSON.parse(m[1]))) return;
+        } catch (_) {}
+        if (window.TRANSFER_WORKER_STATUS_SEED && applyWorkerHealth(window.TRANSFER_WORKER_STATUS_SEED)) return;
         badge.className = 'badge gray';
         badge.textContent = '🖥️ เครื่อง Nunthakarn: ไม่ทราบสถานะ';
       }
