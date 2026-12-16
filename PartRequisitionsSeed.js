@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-16T00:02:26.806Z",
+  "updatedAt": "2026-12-16T00:27:14.921Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -36,6 +36,35 @@ window.PART_REQUISITIONS_SEED = {
     "updatedAt": "2026-12-14T03:03:48.311Z"
   },
   "items": [
+    {
+      "reqId": "REQ-20261216-34067",
+      "requestDate": "16/12/2026 07:27:13",
+      "requestedAt": "16/12/2026 07:27:13",
+      "moNumber": "MO-20261214-005067",
+      "ppbomNumber": "PPBOM-20261214-005466",
+      "directTransferDocs": "ZJDB-261214-000083",
+      "materialCode": "1005QT00310",
+      "materialName": "BOX ASSY 450 100A LUGS sub-contract",
+      "specification": "75503826AA-S",
+      "requestQty": 1,
+      "unit": "PCS",
+      "reason": "งานเสีย/NG ในไลน์ผลิต",
+      "requesterName": "ภาคภูมิ",
+      "requesterUsername": "LeaderA",
+      "shift": "A",
+      "requesterNote": "",
+      "status": "pending",
+      "locations": [],
+      "locationsSummary": "",
+      "onHandLocation": "ไม่ระบุ Location (Sealed Inventory Warehouse) | Public area (Defective Warehouse) | ไม่ระบุ Location (H9 Assembly-Workshop Warehouse)",
+      "lotSummary": "2026100299, 2026112801, 2026112802, 2026120401, 2026120402, 2026103001, 2026112803, 2026120403, 2026120406, 2026120407",
+      "issuerName": "",
+      "issuedAt": "",
+      "issuerNote": "",
+      "issuePhotoDataUrl": "",
+      "updatedAt": "16/12/2026 07:27:13",
+      "photoTakenAt": ""
+    },
     {
       "reqId": "REQ-20261215-01754",
       "requestDate": "15/12/2026 06:31:41",
