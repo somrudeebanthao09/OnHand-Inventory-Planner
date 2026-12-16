@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T11:29:06.852Z",
+  "updatedAt": "2026-12-16T11:29:57.465Z",
   "items": [
     {
       "repId": "H9R-20261216-72706",
@@ -2398,7 +2398,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-03-04A",
@@ -2408,10 +2408,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-03-04A (44 EA) [Lot: 2026121001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-03-04A สำหรับ Spec 75503580BA (พบ Bin: CC-04-03B, CQ-02-01B, CQ-01-01B, CQ-02-01A, L3-15) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 06:47:03",
-      "updatedAt": "2026-12-16T11:29:07.014Z",
+      "updatedAt": "2026-12-16T11:29:56.871Z",
       "kingdeeTransferDoc": ""
     },
     {
