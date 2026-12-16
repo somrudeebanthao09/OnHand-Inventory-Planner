@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T01:50:34.504Z",
+  "updatedAt": "2026-12-16T02:53:19.780Z",
   "items": [
+    {
+      "repId": "H9R-20261216-78547",
+      "requestDate": "16/12/2026 09:51:41",
+      "requestedAt": "16/12/2026 09:52:59",
+      "materialCode": "1005QT00054",
+      "materialName": "์์Nut #5",
+      "specification": "23001-00170",
+      "h9Location": "H9-L7-15 (ชั้น 7 · ช่อง 15)",
+      "requestQty": 487,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CD-01-01B",
+          "qty": 487,
+          "lot": "2026100299"
+        }
+      ],
+      "locationsSummary": "#1: CD-01-01B (487 EA) [Lot: 2026100299]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 09:52:40",
+      "updatedAt": "16/12/2026 09:52:59"
+    },
     {
       "repId": "H9R-20261215-68698",
       "requestDate": "16/12/2026 06:55:00",
