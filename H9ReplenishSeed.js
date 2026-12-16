@@ -1,6 +1,35 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T08:45:39.829Z",
+  "updatedAt": "2026-12-16T08:47:37.452Z",
   "items": [
+    {
+      "repId": "H9R-20261216-65083",
+      "requestDate": "16/12/2026 15:45:39",
+      "requestedAt": "16/12/2026 15:47:37",
+      "materialCode": "1005QT00524",
+      "materialName": "DOOR CATCH (CURVE DOOR)",
+      "specification": "75170172AA",
+      "h9Location": "H9-L3-21 (ชั้น 3 · ช่อง 21)",
+      "requestQty": 237,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "status": "saved",
+      "locations": [
+        {
+          "location": "CD-01-05A",
+          "qty": 237,
+          "lot": "2026091201"
+        }
+      ],
+      "locationsSummary": "#1: CD-01-05A (237 EA) [Lot: 2026091201]",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 15:47:11",
+      "updatedAt": "16/12/2026 15:47:37"
+    },
     {
       "repId": "H9R-20261216-36848",
       "requestDate": "16/12/2026 15:38:09",
