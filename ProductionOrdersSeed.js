@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-17T19:05:25.299Z",
+  "snapshotAt": "2026-12-17T19:25:32.048Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 23642,
   "orders": [
@@ -5248,8 +5248,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 105,
-      "wipQty": 566,
+      "consumedQty": 551,
+      "wipQty": 120,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-17 14:37:59"
     },
@@ -23758,8 +23758,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1172,
-      "wipQty": 124,
+      "consumedQty": 1279,
+      "wipQty": 17,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Powder Coating",
       "requiredTime": "2026-12-15 11:58:41"
     },
