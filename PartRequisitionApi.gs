@@ -82,6 +82,8 @@ function doPost(e) {
         result = { ok: true, items: partReqApiListKingdeeLogs_() };
       } else if (params.action === 'h9_replenish_list') {
         result = { ok: true, items: h9ReplenishList_() };
+      } else if (params.action === 'h9_replenish_photos') {
+        result = { ok: true, photos: h9ReplenishPhotoLookup_(String(params.repIds || '')) };
       } else if (params.action === 'h9_replenish_save') {
         const record = JSON.parse(String(params.record || '{}'));
         result = h9ReplenishSave_(session, record);
@@ -1292,6 +1294,43 @@ function partReqApiMessage_(result) {
 }
 
 const H9_REPLENISH_SHEET_NAME = 'H9Replenish';
+
+// หารูปถ่ายยืนยันการเติมสต็อค H9 จาก Google Drive โดยตรง (ไม่พึ่งลิงก์ในชีต)
+// ไฟล์ถูกตั้งชื่อเป็น <รหัสPart>_<repId>.jpg ใน H9_Replenish_Photos/วันที่/กะ
+// repIdsCsv: "H9R-20261216-54480,H9R-..." (สูงสุด 30 รายการต่อครั้ง) -> { repId: thumbnailUrl }
+function h9ReplenishPhotoLookup_(repIdsCsv) {
+  const ids = String(repIdsCsv || '').split(',').map(s => s.trim())
+    .filter(s => /^H9R-\d{8}-\d+$/.test(s)).slice(0, 30);
+  const out = {};
+  if (!ids.length) return out;
+  const cache = CacheService.getScriptCache();
+  const missing = [];
+  ids.forEach(id => {
+    const hit = cache.get('h9photo_' + id);
+    if (hit === 'none') return; // เพิ่งค้นแล้วไม่พบ: ไม่ค้นซ้ำภายใน 30 นาที
+    if (hit) out[id] = hit; else missing.push(id);
+  });
+  missing.forEach(id => {
+    try {
+      const it = DriveApp.searchFiles(`title contains '${id}' and mimeType contains 'image/' and trashed = false`);
+      let best = null;
+      while (it.hasNext()) {
+        const f = it.next();
+        if (!new RegExp('_' + id + '\\.(jpe?g|png|webp)$', 'i').test(f.getName())) continue;
+        if (!best || f.getLastUpdated() > best.getLastUpdated()) best = f;
+      }
+      if (best) {
+        try { best.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (_) {}
+        const url = `https://drive.google.com/thumbnail?id=${best.getId()}&sz=w1200`;
+        out[id] = url;
+        cache.put('h9photo_' + id, url, 21600);
+      } else {
+        cache.put('h9photo_' + id, 'none', 1800);
+      }
+    } catch (_) {}
+  });
+  return out;
+}
 const H9_REPLENISH_HEADERS = [
   'repId', 'requestDate', 'materialCode', 'materialName', 'specification', 'requestQty', 'unit',
   'staffName', 'staffUsername', 'shift', 'note', 'requestedAt', 'status',
