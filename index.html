@@ -15739,7 +15739,7 @@
     if (!partReqApiCanPostMessage()) return Promise.reject(new Error('PART_API_ORIGIN_OR_CONFIG_UNAVAILABLE'));
     const timeoutMs = Number(timeoutOverrideMs) > 0
       ? Number(timeoutOverrideMs)
-      : (['list', 'save', 'pick_list', 'pick_save', 'h9_replenish_save'].includes(String(fields?.action || '')) ? 20000 : 10000);
+      : (['list', 'save', 'pick_list', 'pick_save', 'h9_replenish_save', 'h9_replenish_photos'].includes(String(fields?.action || '')) ? 20000 : 10000);
     return new Promise((resolve, reject) => {
       const requestId = `part-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       const frameName = `part_req_api_${requestId.replace(/[^a-z0-9_]/gi, '')}`;
@@ -19007,10 +19007,54 @@
     if (!incoming) return existing;
     const re = h9RepStatusRank(existing);
     const ri = h9RepStatusRank(incoming);
-    if (ri !== re) return ri > re ? { ...existing, ...incoming } : { ...incoming, ...existing };
-    const ta = parsePartReqDateTimeMs(incoming.updatedAt || incoming.kingdeeTransferredAt || incoming.requestedAt || incoming.requestDate) || 0;
-    const tb = parsePartReqDateTimeMs(existing.updatedAt || existing.kingdeeTransferredAt || existing.requestedAt || existing.requestDate) || 0;
-    return ta >= tb ? { ...existing, ...incoming } : { ...incoming, ...existing };
+    let merged;
+    if (ri !== re) {
+      merged = ri > re ? { ...existing, ...incoming } : { ...incoming, ...existing };
+    } else {
+      const ta = parsePartReqDateTimeMs(incoming.updatedAt || incoming.kingdeeTransferredAt || incoming.requestedAt || incoming.requestDate) || 0;
+      const tb = parsePartReqDateTimeMs(existing.updatedAt || existing.kingdeeTransferredAt || existing.requestedAt || existing.requestDate) || 0;
+      merged = ta >= tb ? { ...existing, ...incoming } : { ...incoming, ...existing };
+    }
+    // ลิงก์รูปใน Drive ที่รู้แล้วต้องไม่ถูกลบทิ้งด้วยข้อมูลที่ไม่มีลิงก์ (เช่น รายการจาก Helper)
+    const knownPhoto = [incoming.photoUrl, existing.photoUrl].find(u => /^https:\/\//i.test(String(u || '')));
+    if (knownPhoto && !/^https:\/\//i.test(String(merged.photoUrl || ''))) merged.photoUrl = knownPhoto;
+    return merged;
+  }
+
+  // ดึงรูปถ่ายยืนยันจาก Google Drive โดยตรง (ค้นจากเลขรายการในชื่อไฟล์) สำหรับรายการที่มีรูปแต่ยังไม่มีลิงก์
+  const h9RepPhotoLookupTried = new Set();
+  let h9RepPhotoLookupBusy = false;
+  async function fillH9RepPhotosFromDrive() {
+    if (h9RepPhotoLookupBusy || typeof callPartReqSharedApi !== 'function') return;
+    const need = (h9RepItems || []).filter(r => r?.repId
+      && !h9RepPhotoLookupTried.has(r.repId)
+      && !/^https:\/\//i.test(String(r.photoUrl || ''))
+      && (r.hasPhoto === true || String(r.hasPhoto || '').toLowerCase() === 'yes'))
+      .map(r => r.repId);
+    if (!need.length) return;
+    h9RepPhotoLookupBusy = true;
+    let changed = false;
+    try {
+      for (let i = 0; i < need.length; i += 20) {
+        const batch = need.slice(i, i + 20);
+        let res = null;
+        try { res = await callPartReqSharedApi('h9_replenish_photos', { repIds: batch.join(',') }); } catch (_) {}
+        if (!res?.ok) break; // Apps Script ยังไม่รองรับ/ออฟไลน์: ลองใหม่รอบหน้า
+        batch.forEach(id => h9RepPhotoLookupTried.add(id));
+        const photos = res.photos || {};
+        h9RepItems = h9RepItems.map(r => {
+          const url = photos[r.repId];
+          if (url && /^https:\/\//i.test(url) && r.photoUrl !== url) { changed = true; return { ...r, photoUrl: url, hasPhoto: true }; }
+          return r;
+        });
+      }
+    } finally {
+      h9RepPhotoLookupBusy = false;
+    }
+    if (changed) {
+      saveH9RepLocal(h9RepItems);
+      renderH9ReplenishTable();
+    }
   }
 
   function loadH9RepLocal() {
@@ -19071,6 +19115,7 @@
     renderH9ReplenishTable();
     updateH9RepBadges();
     flushH9RepPhotoOutbox().catch(() => {});
+    fillH9RepPhotosFromDrive().catch(() => {});
   }
 
   async function saveH9ReplenishRecord(record, photoDataUrl = '') {
@@ -19098,7 +19143,13 @@
         const data = await resp.json();
         if (data?.ok) {
           if (Array.isArray(data.items)) {
-            saveH9RepLocal(data.items.map(x => ({ ...x, _sheetSyncPending: false })));
+            const prevById = new Map((h9RepItems || []).map(x => [x.repId, x]));
+            saveH9RepLocal(data.items.map(x => {
+              const merged = { ...x, _sheetSyncPending: false };
+              const prevUrl = String(prevById.get(x.repId)?.photoUrl || '');
+              if (/^https:\/\//i.test(prevUrl) && !/^https:\/\//i.test(String(merged.photoUrl || ''))) merged.photoUrl = prevUrl;
+              return merged;
+            }));
             renderH9ReplenishTable();
             updateH9RepBadges();
           }
