@@ -16157,7 +16157,7 @@
       const relayRes = await fetchWithTimeout(`https://ntfy.sh/${PART_REQ_CLOUD_TOPIC}`, {
         method: 'POST',
         body: JSON.stringify(compactRecord)
-      }, 6000);
+      }, 15000);
       return Boolean(relayRes?.ok);
     } catch (e) {
       console.warn('[PartReq] Cloud relay push warn:', e);
