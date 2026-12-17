@@ -16154,9 +16154,11 @@
       const compactRecord = hasLargePhoto
         ? { ...record, issuePhotoDataUrl: '', photoAttachmentUrl, hasPhoto: true }
         : record;
+      const compactBody = JSON.stringify(compactRecord);
       const relayRes = await fetchWithTimeout(`https://ntfy.sh/${PART_REQ_CLOUD_TOPIC}`, {
         method: 'POST',
-        body: JSON.stringify(compactRecord)
+        keepalive: compactBody.length < 60000,
+        body: compactBody
       }, 15000);
       return Boolean(relayRes?.ok);
     } catch (e) {
@@ -16178,10 +16180,12 @@
     const relayPromise = pushRecordToCloudRelay(stamped).catch(() => false);
     const helperPromise = checkHelperHealth().then(helperBase => {
       if (!helperBase) return false;
+      const bodyStr = JSON.stringify({ record: stamped });
       return fetchWithTimeout(`${helperBase}/part-requisitions`, {
         method: 'POST',
+        keepalive: bodyStr.length < 60000,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ record: stamped })
+        body: bodyStr
       }, 8000).then(r => Boolean(r?.ok)).catch(() => false);
     }).catch(() => false);
 
