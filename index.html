@@ -19025,16 +19025,43 @@
   // ดึงรูปถ่ายยืนยันจาก Google Drive โดยตรง (ค้นจากเลขรายการในชื่อไฟล์) สำหรับรายการที่มีรูปแต่ยังไม่มีลิงก์
   const h9RepPhotoLookupTried = new Set();
   let h9RepPhotoLookupBusy = false;
+  let h9RepPhotoLookupRetryAfter = 0; // ค้นไม่สำเร็จ: เว้น 2 นาทีก่อนลองเองอีกครั้ง (แตะสถานะเพื่อลองทันที)
+  // แสดงสถานะการค้นรูปจาก Drive บนหน้าจอ (มือถือไม่มี Console) แตะเพื่อค้นใหม่
+  function setH9RepPhotoDiag(text, color = '#64748b') {
+    const anchors = [el('h9RepMobileList'), el('h9RepTableBody')?.closest('table')].filter(Boolean);
+    anchors.forEach(anchor => {
+      let box = anchor.previousElementSibling;
+      if (!box || !box.classList.contains('h9-photo-diag')) {
+        box = document.createElement('div');
+        box.className = 'h9-photo-diag';
+        box.style.cssText = 'font-size:11px;font-weight:600;margin:4px 0 8px;cursor:pointer;line-height:1.4';
+        box.title = 'แตะเพื่อค้นรูปจาก Google Drive อีกครั้ง';
+        box.addEventListener('click', () => {
+          h9RepPhotoLookupTried.clear();
+          h9RepPhotoLookupRetryAfter = 0;
+          fillH9RepPhotosFromDrive().catch(() => {});
+        });
+        anchor.parentNode.insertBefore(box, anchor);
+      }
+      box.style.color = color;
+      box.textContent = text;
+    });
+  }
+
   async function fillH9RepPhotosFromDrive() {
-    if (h9RepPhotoLookupBusy || typeof callPartReqSharedApi !== 'function') return;
+    if (h9RepPhotoLookupBusy) return;
+    if (typeof callPartReqSharedApi !== 'function') { setH9RepPhotoDiag('📷 ค้นรูปจาก Drive ไม่ได้: ยังไม่ได้ตั้งค่า Apps Script', '#b91c1c'); return; }
     const need = (h9RepItems || []).filter(r => r?.repId
       && !h9RepPhotoLookupTried.has(r.repId)
       && !/^https:\/\//i.test(String(r.photoUrl || ''))
       && (r.hasPhoto === true || String(r.hasPhoto || '').toLowerCase() === 'yes'))
       .map(r => r.repId);
-    if (!need.length) return;
+    if (!need.length || Date.now() < h9RepPhotoLookupRetryAfter) return;
     h9RepPhotoLookupBusy = true;
     let changed = false;
+    let found = 0;
+    let lastDiag = null;
+    setH9RepPhotoDiag(`📷 กำลังค้นรูปจาก Google Drive (${need.length} รายการ)...`);
     try {
       for (let i = 0; i < need.length; i += 150) {
         const batch = need.slice(i, i + 150);
@@ -19043,8 +19070,13 @@
         try { res = await callPartReqSharedApi('h9_replenish_photos', { repIds: batch.join(',') }); } catch (e) { err = e; }
         if (!res?.ok) { // Apps Script ยังไม่รองรับ/ออฟไลน์: ลองใหม่รอบหน้า
           console.warn('[H9 photos] lookup failed', err?.message || res?.error || res);
+          setH9RepPhotoDiag(`📷 ค้นรูปจาก Drive ไม่สำเร็จ: ${err?.message || res?.error || 'ไม่มีคำตอบจาก Apps Script'} (แตะเพื่อลองใหม่)`, '#b91c1c');
+          lastDiag = 'failed';
+          h9RepPhotoLookupRetryAfter = Date.now() + 2 * 60 * 1000;
           break;
         }
+        lastDiag = res.diag || {};
+        found += Object.keys(res.photos || {}).length;
         console.info('[H9 photos] lookup', res.diag || {}, 'found', Object.keys(res.photos || {}).length, 'of', batch.length);
         batch.forEach(id => h9RepPhotoLookupTried.add(id));
         const photos = res.photos || {};
@@ -19056,6 +19088,12 @@
       }
     } finally {
       h9RepPhotoLookupBusy = false;
+    }
+    if (lastDiag && lastDiag !== 'failed') {
+      const d = lastDiag;
+      const detail = d.roots === undefined ? 'Apps Script ยังเป็นเวอร์ชันเก่า'
+        : `โฟลเดอร์ H9_Replenish_Photos ${d.roots} · โฟลเดอร์วันที่ ${d.datesScanned} · ไฟล์ ${d.filesSeen} · ลิงก์ในชีต ${d.sheetHits}`;
+      setH9RepPhotoDiag(`📷 พบรูปใน Drive ${found}/${need.length} รายการ (${detail})`, found ? '#047857' : '#b45309');
     }
     if (changed) {
       saveH9RepLocal(h9RepItems);
