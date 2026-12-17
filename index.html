@@ -15739,7 +15739,8 @@
     if (!partReqApiCanPostMessage()) return Promise.reject(new Error('PART_API_ORIGIN_OR_CONFIG_UNAVAILABLE'));
     const timeoutMs = Number(timeoutOverrideMs) > 0
       ? Number(timeoutOverrideMs)
-      : (['list', 'save', 'pick_list', 'pick_save', 'h9_replenish_save', 'h9_replenish_photos'].includes(String(fields?.action || '')) ? 20000 : 10000);
+      : (String(fields?.action || '') === 'h9_replenish_photos' ? 60000
+        : (['list', 'save', 'pick_list', 'pick_save', 'h9_replenish_save'].includes(String(fields?.action || '')) ? 20000 : 10000));
     return new Promise((resolve, reject) => {
       const requestId = `part-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       const frameName = `part_req_api_${requestId.replace(/[^a-z0-9_]/gi, '')}`;
@@ -19035,11 +19036,16 @@
     h9RepPhotoLookupBusy = true;
     let changed = false;
     try {
-      for (let i = 0; i < need.length; i += 20) {
-        const batch = need.slice(i, i + 20);
+      for (let i = 0; i < need.length; i += 150) {
+        const batch = need.slice(i, i + 150);
         let res = null;
-        try { res = await callPartReqSharedApi('h9_replenish_photos', { repIds: batch.join(',') }); } catch (_) {}
-        if (!res?.ok) break; // Apps Script ยังไม่รองรับ/ออฟไลน์: ลองใหม่รอบหน้า
+        let err = null;
+        try { res = await callPartReqSharedApi('h9_replenish_photos', { repIds: batch.join(',') }); } catch (e) { err = e; }
+        if (!res?.ok) { // Apps Script ยังไม่รองรับ/ออฟไลน์: ลองใหม่รอบหน้า
+          console.warn('[H9 photos] lookup failed', err?.message || res?.error || res);
+          break;
+        }
+        console.info('[H9 photos] lookup', res.diag || {}, 'found', Object.keys(res.photos || {}).length, 'of', batch.length);
         batch.forEach(id => h9RepPhotoLookupTried.add(id));
         const photos = res.photos || {};
         h9RepItems = h9RepItems.map(r => {
