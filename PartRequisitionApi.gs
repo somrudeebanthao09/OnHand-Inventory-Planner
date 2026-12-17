@@ -83,7 +83,8 @@ function doPost(e) {
       } else if (params.action === 'h9_replenish_list') {
         result = { ok: true, items: h9ReplenishList_() };
       } else if (params.action === 'h9_replenish_photos') {
-        result = { ok: true, photos: h9ReplenishPhotoLookup_(String(params.repIds || '')) };
+        const lookup = h9ReplenishPhotoLookup_(String(params.repIds || ''));
+        result = { ok: true, photos: lookup.photos, diag: lookup.diag };
       } else if (params.action === 'h9_replenish_save') {
         const record = JSON.parse(String(params.record || '{}'));
         result = h9ReplenishSave_(session, record);
@@ -1295,41 +1296,124 @@ function partReqApiMessage_(result) {
 
 const H9_REPLENISH_SHEET_NAME = 'H9Replenish';
 
-// หารูปถ่ายยืนยันการเติมสต็อค H9 จาก Google Drive โดยตรง (ไม่พึ่งลิงก์ในชีต)
-// ไฟล์ถูกตั้งชื่อเป็น <รหัสPart>_<repId>.jpg ใน H9_Replenish_Photos/วันที่/กะ
-// repIdsCsv: "H9R-20261216-54480,H9R-..." (สูงสุด 30 รายการต่อครั้ง) -> { repId: thumbnailUrl }
+// อ่านแถวชีต H9Replenish (คีย์คือ repId: partReqApiReadRows_ ใช้ไม่ได้เพราะกรองด้วย reqId)
+// _idx = ลำดับแถวข้อมูล (แถวชีตจริง = _idx + 2)
+function h9ReplenishReadRows_(sheet) {
+  const values = sheet.getDataRange().getValues();
+  if (values.length < 2) return [];
+  const headers = values[0].map(v => String(v || '').trim());
+  const out = [];
+  for (let i = 1; i < values.length; i++) {
+    const item = {};
+    headers.forEach((h, c) => { if (h) item[h] = values[i][c]; });
+    item._idx = i - 1;
+    if (String(item.repId || '').trim()) out.push(item);
+  }
+  return out;
+}
+
+// หาโฟลเดอร์หลัก H9_Replenish_Photos (ไม่สร้างใหม่): ข้าง Google Sheet ก่อน แล้วค่อยค้นทั้ง Drive
+function h9ReplenishPhotoRootFolders_() {
+  const name = 'H9_Replenish_Photos';
+  const roots = [];
+  const seen = {};
+  const add = f => { const id = f.getId(); if (!seen[id]) { seen[id] = true; roots.push(f); } };
+  try {
+    const parents = DriveApp.getFileById(PART_REQ_API_SPREADSHEET_ID).getParents();
+    while (parents.hasNext()) {
+      const it = parents.next().getFoldersByName(name);
+      while (it.hasNext()) add(it.next());
+    }
+  } catch (_) {}
+  try { const it = DriveApp.getRootFolder().getFoldersByName(name); while (it.hasNext()) add(it.next()); } catch (_) {}
+  try { const it = DriveApp.getFoldersByName(name); while (it.hasNext() && roots.length < 5) add(it.next()); } catch (_) {}
+  return roots;
+}
+
+// หารูปถ่ายยืนยันการเติมสต็อค H9 สำหรับหลายรายการในครั้งเดียว
+// 1) ลิงก์ที่บันทึกไว้ในชีต H9Replenish (photoUrl)
+// 2) ไล่ดูไฟล์ใน Drive: H9_Replenish_Photos/<YYYY-MM-DD>/กะ A|B/<รหัสPart>_<repId>.jpg
+//    (ดูโฟลเดอร์วันที่ตามเลข repId และ ±1 วัน)
+// repIdsCsv: "H9R-20261216-54480,H9R-..." -> { photos: { repId: thumbnailUrl }, diag }
 function h9ReplenishPhotoLookup_(repIdsCsv) {
-  const ids = String(repIdsCsv || '').split(',').map(s => s.trim())
-    .filter(s => /^H9R-\d{8}-\d+$/.test(s)).slice(0, 30);
-  const out = {};
-  if (!ids.length) return out;
+  const ids = Array.from(new Set(String(repIdsCsv || '').split(',').map(s => s.trim())
+    .filter(s => /^H9R-\d{8}-\d+$/.test(s)))).slice(0, 300);
+  const photos = {};
+  const diag = { requested: ids.length, cacheHits: 0, sheetHits: 0, driveHits: 0, roots: 0, datesScanned: 0, filesSeen: 0 };
+  if (!ids.length) return { photos, diag };
   const cache = CacheService.getScriptCache();
-  const missing = [];
+  let missing = [];
+  const cached = cache.getAll(ids.map(id => 'h9photo_' + id));
   ids.forEach(id => {
-    const hit = cache.get('h9photo_' + id);
-    if (hit === 'none') return; // เพิ่งค้นแล้วไม่พบ: ไม่ค้นซ้ำภายใน 30 นาที
-    if (hit) out[id] = hit; else missing.push(id);
+    const hit = cached['h9photo_' + id];
+    if (hit && /^https:\/\//.test(hit)) { photos[id] = hit; diag.cacheHits++; } else missing.push(id);
   });
-  missing.forEach(id => {
+  const remember = {};
+
+  // 1) ลิงก์ในชีต
+  if (missing.length) {
     try {
-      const it = DriveApp.searchFiles(`title contains '${id}' and mimeType contains 'image/' and trashed = false`);
-      let best = null;
-      while (it.hasNext()) {
-        const f = it.next();
-        if (!new RegExp('_' + id + '\\.(jpe?g|png|webp)$', 'i').test(f.getName())) continue;
-        if (!best || f.getLastUpdated() > best.getLastUpdated()) best = f;
-      }
-      if (best) {
-        try { best.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (_) {}
-        const url = `https://drive.google.com/thumbnail?id=${best.getId()}&sz=w1200`;
-        out[id] = url;
-        cache.put('h9photo_' + id, url, 21600);
-      } else {
-        cache.put('h9photo_' + id, 'none', 1800);
+      const sheet = SpreadsheetApp.openById(PART_REQ_API_SPREADSHEET_ID).getSheetByName(H9_REPLENISH_SHEET_NAME);
+      if (sheet) {
+        const want = {};
+        missing.forEach(id => { want[id] = true; });
+        h9ReplenishReadRows_(sheet).forEach(r => {
+          const id = String(r.repId || '').trim();
+          const url = String(r.photoUrl || '').trim();
+          if (want[id] && /^https:\/\//i.test(url)) { photos[id] = url; remember['h9photo_' + id] = url; diag.sheetHits++; }
+        });
+        missing = missing.filter(id => !photos[id]);
       }
     } catch (_) {}
-  });
-  return out;
+  }
+
+  // 2) ไล่ดูโฟลเดอร์ใน Drive ตามวันที่
+  if (missing.length) {
+    const want = {};
+    const dates = {};
+    missing.forEach(id => {
+      want[id] = true;
+      const m = /^H9R-(\d{4})(\d{2})(\d{2})-/.exec(id);
+      const base = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      [-1, 0, 1].forEach(d => { dates[new Date(base + d * 86400000).toISOString().slice(0, 10)] = true; });
+    });
+    const best = {};
+    const roots = h9ReplenishPhotoRootFolders_();
+    diag.roots = roots.length;
+    const nameRe = /_(H9R-\d{8}-\d+)\.(jpe?g|png|webp)$/i;
+    const scan = folder => {
+      const files = folder.getFiles();
+      while (files.hasNext()) {
+        const f = files.next();
+        diag.filesSeen++;
+        const m = nameRe.exec(f.getName());
+        if (!m || !want[m[1]]) continue;
+        if (f.isTrashed && f.isTrashed()) continue;
+        const prev = best[m[1]];
+        if (!prev || f.getLastUpdated() > prev.getLastUpdated()) best[m[1]] = f;
+      }
+    };
+    roots.forEach(root => {
+      Object.keys(dates).forEach(dateName => {
+        const dIt = root.getFoldersByName(dateName);
+        while (dIt.hasNext()) {
+          const dateFolder = dIt.next();
+          diag.datesScanned++;
+          scan(dateFolder);
+          const sIt = dateFolder.getFolders();
+          while (sIt.hasNext()) scan(sIt.next());
+        }
+      });
+    });
+    Object.keys(best).forEach(id => {
+      const url = `https://drive.google.com/thumbnail?id=${best[id].getId()}&sz=w1200`;
+      photos[id] = url;
+      remember['h9photo_' + id] = url;
+      diag.driveHits++;
+    });
+  }
+  try { if (Object.keys(remember).length) cache.putAll(remember, 21600); } catch (_) {}
+  return { photos, diag };
 }
 const H9_REPLENISH_HEADERS = [
   'repId', 'requestDate', 'materialCode', 'materialName', 'specification', 'requestQty', 'unit',
@@ -1369,9 +1453,9 @@ function h9ReplenishParseLocations_(val) {
 
 function h9ReplenishList_() {
   const sheet = h9ReplenishGetSheet_();
-  const rows = partReqApiReadRows_(sheet);
-  return rows.map((row, idx) => ({
-    sheetRow: idx + 2,
+  const rows = h9ReplenishReadRows_(sheet);
+  return rows.map(row => ({
+    sheetRow: row._idx + 2,
     repId: String(row.repId || '').trim(),
     requestDate: formatPartReqDateTime_(row.requestDate, row.requestedAt),
     materialCode: String(row.materialCode || '').trim(),
@@ -1412,9 +1496,10 @@ function h9ReplenishSave_(session, record) {
   }
   const repId = String(record.repId || '').trim() || ('H9R-' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyyMMdd') + '-' + String(Math.floor(10000 + Math.random() * 90000)));
   const sheet = h9ReplenishGetSheet_();
-  const rows = partReqApiReadRows_(sheet);
-  const existingIdx = rows.findIndex(r => String(r.repId || '').trim() === repId);
-  const existing = existingIdx >= 0 ? rows[existingIdx] : {};
+  const rows = h9ReplenishReadRows_(sheet);
+  const existingRow = rows.find(r => String(r.repId || '').trim() === repId);
+  const existingIdx = existingRow ? existingRow._idx : -1;
+  const existing = existingRow || {};
   const nowStr = formatPartReqDateTime_(new Date(), '');
   // รูปถ่ายยืนยัน: เก็บไฟล์ลง Drive (H9_Replenish_Photos/วันที่/กะ) แล้วเก็บแค่ลิงก์ในชีต
   const photoUrl = record.photoDataUrl ? savePartPhotoToDrive_({
@@ -1427,8 +1512,9 @@ function h9ReplenishSave_(session, record) {
   }, 'H9_Replenish_Photos') : '';
   if (record.photoOnly) {
     // ส่งรูปซ้ำภายหลัง: อัปเดตเฉพาะคอลัมน์รูปของแถวที่มีอยู่แล้ว
-    if (existingIdx < 0) throw new Error('H9_REPLENISH_NOT_FOUND');
     if (!photoUrl) throw new Error('PHOTO_SAVE_FAILED');
+    // ยังไม่มีแถวในชีต: ไฟล์อยู่ใน Drive แล้ว ทุกเครื่องหาเจอผ่าน h9_replenish_photos
+    if (existingIdx < 0) return { ok: true, item: { repId, photoUrl, hasPhoto: true } };
     const hdrs = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(h => String(h || '').trim());
     const setCell = (name, val) => { const c = hdrs.indexOf(name); if (c >= 0) sheet.getRange(existingIdx + 2, c + 1).setValue(val); };
     setCell('photoUrl', photoUrl);
