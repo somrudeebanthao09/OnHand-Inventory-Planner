@@ -19541,6 +19541,8 @@
     });
   }
 
+  const H9_REP_MOBILE_PAGE = 40;
+  let h9RepMobileLimit = H9_REP_MOBILE_PAGE;
   function renderH9ReplenishTable() {
     const tbody = el('h9RepTableBody');
     const mobileList = el('h9RepMobileList');
@@ -19585,7 +19587,10 @@
     }
 
     if (mobileList) {
-      mobileList.innerHTML = filtered.map(r => {
+      // มือถือ (โดยเฉพาะ iPhone): การ์ดหลายร้อยใบทำให้ Safari วาดจอไม่ทัน/จอขาว จึงแสดงทีละชุด
+      const mobileRows = filtered.slice(0, h9RepMobileLimit);
+      const moreCount = filtered.length - mobileRows.length;
+      mobileList.innerHTML = mobileRows.map(r => {
         const badge = getTransferBadge(r);
         const unitLabel = r.unit || 'PCS';
         const displayH9Loc = r.h9Location || formatH9LocLabel(lookupH9PartLocations(r.materialCode, r.specification, r.materialName));
@@ -19616,7 +19621,14 @@
             ${badge.canCancel ? `<button type="button" class="btn soft h9-rep-cancel-btn" data-id="${esc(r.repId)}" style="width:100%;margin-top:6px;height:36px;border-color:#fca5a5;color:#b91c1c;background:#fff5f5;font-weight:700">🚫 ยกเลิกรายการนี้</button>` : ''}
           </div>
         `;
-      }).join('');
+      }).join('') + (moreCount > 0
+        ? `<button type="button" class="btn" data-h9-more="1" style="width:100%;padding:12px;margin:4px 0 12px;font-weight:700">⬇️ แสดงเพิ่ม (${mobileRows.length}/${filtered.length})</button>`
+        : '');
+      const moreBtn = mobileList.querySelector('[data-h9-more]');
+      if (moreBtn) moreBtn.addEventListener('click', () => {
+        h9RepMobileLimit += H9_REP_MOBILE_PAGE;
+        renderH9ReplenishTable();
+      });
     }
 
     if (tbody) {
