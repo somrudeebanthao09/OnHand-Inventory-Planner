@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-17T20:25:41.602Z",
+  "snapshotAt": "2026-12-17T20:45:24.184Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 23642,
   "orders": [
@@ -23218,8 +23218,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 279,
-      "wipQty": 1965,
+      "consumedQty": 1003,
+      "wipQty": 1241,
       "issuingWarehouse": "Aluminum Die Casting Semi-Finished Product Warehouse-Waiting Packaging",
       "requiredTime": "2026-12-15 14:33:24"
     },
