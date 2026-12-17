@@ -18827,16 +18827,19 @@
   }
 
   let h9RepPendingPhotoIds = null;
+  let h9RepPhotoOutboxCache = null;
   function loadH9RepPhotoOutbox() {
     let v = [];
     try { v = JSON.parse(localStorage.getItem(H9_REP_PHOTO_OUTBOX_KEY) || '[]'); } catch (_) {}
     if (!Array.isArray(v)) v = [];
     h9RepPendingPhotoIds = new Set(v.map(p => p.repId));
+    h9RepPhotoOutboxCache = v;
     return v;
   }
   function saveH9RepPhotoOutbox(list) {
     let items = (list || []).slice(-15);
     h9RepPendingPhotoIds = new Set(items.map(p => p.repId));
+    h9RepPhotoOutboxCache = items;
     while (items.length) {
       try { localStorage.setItem(H9_REP_PHOTO_OUTBOX_KEY, JSON.stringify(items)); return; } catch (_) { items = items.slice(1); }
     }
@@ -19387,16 +19390,38 @@
   }
 
 
+  // รูปถ่ายยืนยันการเติมสต็อค H9: แสดงรูปย่อในรายการ กดแล้วเปิดรูปเต็มในแท็บใหม่
+  function h9RepPhotoThumbHtml(srcList, fullUrl, caption, captionColor) {
+    const [first, ...rest] = srcList.filter(Boolean);
+    if (!first) return '';
+    const img = `<img src="${esc(first)}" data-fallbacks="${esc(JSON.stringify(rest))}" onerror="window._partReqImgFallback && window._partReqImgFallback(this)" alt="รูปยืนยันการเติมสต็อค H9" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:96px;height:72px;object-fit:cover;border-radius:7px;border:2px solid #16a34a;background:#f1f5f9">`;
+    const body = fullUrl
+      ? `<a href="${esc(fullUrl)}" target="_blank" rel="noopener" title="กดเพื่อดูรูปเต็ม" style="display:inline-block">${img}</a>`
+      : img;
+    return `<div style="margin-top:5px">${body}<div style="font-size:10.5px;font-weight:700;color:${captionColor};margin-top:2px">${caption}</div></div>`;
+  }
   function h9RepPhotoLinkHtml(r) {
     const url = String(r?.photoUrl || '');
     if (/^https:\/\//i.test(url)) {
-      return `<div style="margin-top:4px"><a href="${esc(url)}" target="_blank" rel="noopener" style="font-size:11.5px;font-weight:800;color:#0f766e">📷 ดูรูปยืนยัน</a></div>`;
+      const driveId = typeof partReqExtractDriveId === 'function' ? partReqExtractDriveId(url) : '';
+      const thumbs = driveId
+        ? [`https://drive.google.com/thumbnail?id=${driveId}&sz=w320`, `https://lh3.googleusercontent.com/d/${driveId}=w320`, url]
+        : [url];
+      const fullUrl = driveId ? `https://drive.google.com/file/d/${driveId}/view` : url;
+      return h9RepPhotoThumbHtml(thumbs, fullUrl, '📷 กดดูรูปเต็ม', '#0f766e');
     }
-    if (!h9RepPendingPhotoIds) loadH9RepPhotoOutbox();
-    if (h9RepPendingPhotoIds.has(r?.repId)) {
-      return '<div style="margin-top:4px;font-size:11.5px;font-weight:700;color:#b45309">📷 รูปรออัปโหลด...</div>';
+    const outbox = h9RepPhotoOutboxCache || loadH9RepPhotoOutbox();
+    const pending = outbox.find(p => p?.repId === r?.repId);
+    if (pending) {
+      const dataUrl = String(pending.photoDataUrl || '');
+      return /^data:image\//.test(dataUrl)
+        ? h9RepPhotoThumbHtml([dataUrl], '', '📷 รูปรออัปโหลด...', '#b45309')
+        : '<div style="margin-top:4px;font-size:11.5px;font-weight:700;color:#b45309">📷 รูปรออัปโหลด...</div>';
     }
-    return '';
+    if (r?.hasPhoto === true || String(r?.hasPhoto || '').toLowerCase() === 'yes') {
+      return '<div style="margin-top:4px;font-size:11px;font-weight:700;color:#64748b">📷 มีรูป (ยังไม่ได้ลิงก์รูป)</div>';
+    }
+    return '<div style="margin-top:4px;font-size:11px;font-weight:700;color:#94a3b8">📷 ไม่มีรูป</div>';
   }
 
   function getFilteredH9RepRows() {
