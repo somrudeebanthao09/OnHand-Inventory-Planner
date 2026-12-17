@@ -376,8 +376,28 @@ function getOrCreateDriveSubFolder_(parentFolder, name) {
   return parentFolder.createFolder(name);
 }
 
+// ข้อผิดพลาดล่าสุดตอนบันทึกรูปลง Drive (เช่น ยังไม่ได้อนุญาตสิทธิ์ Drive ให้ Apps Script)
+let PART_PHOTO_LAST_ERROR_ = '';
+
+// เจ้าของ Apps Script กดรันฟังก์ชันนี้ 1 ครั้งในหน้า Editor เพื่ออนุญาตสิทธิ์ Google Drive
+// (Web App รันในนามเจ้าของ ถ้ายังไม่อนุญาต การบันทึก/ค้นรูปใน Drive จะล้มเหลวทั้งหมด)
+function setupPhotoDriveAccess() {
+  let baseParent = DriveApp.getRootFolder();
+  try {
+    const parents = DriveApp.getFileById(PART_REQ_API_SPREADSHEET_ID).getParents();
+    if (parents.hasNext()) baseParent = parents.next();
+  } catch (_) {}
+  const out = {};
+  ['H9_Replenish_Photos', 'Part_Requisitions_Photos'].forEach(name => {
+    out[name] = getOrCreateDriveSubFolder_(baseParent, name).getUrl();
+  });
+  Logger.log(JSON.stringify(out, null, 2));
+  return out;
+}
+
 // บันทึกรูปถ่ายยืนยันการจ่ายขึ้น Google Drive แบ่งโฟลเดอร์: วันที่ (YYYY-MM-DD) -> กะ (กะ A/B) -> <รหัสPart>_<reqId>.jpg
 function savePartPhotoToDrive_(record, rootFolderName) {
+  PART_PHOTO_LAST_ERROR_ = '';
   try {
     const dataUrl = String(record.issuePhotoDataUrl || '');
     const m = /^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/i.exec(dataUrl);
@@ -431,6 +451,7 @@ function savePartPhotoToDrive_(record, rootFolderName) {
 
     return `https://drive.google.com/thumbnail?id=${file.getId()}&sz=w1200`;
   } catch (err) {
+    PART_PHOTO_LAST_ERROR_ = String(err && err.message || err).slice(0, 300);
     return '';
   }
 }
@@ -1313,9 +1334,10 @@ function h9ReplenishReadRows_(sheet) {
 }
 
 // หาโฟลเดอร์หลัก H9_Replenish_Photos (ไม่สร้างใหม่): ข้าง Google Sheet ก่อน แล้วค่อยค้นทั้ง Drive
-function h9ReplenishPhotoRootFolders_() {
+function h9ReplenishPhotoRootFolders_(diag) {
   const name = 'H9_Replenish_Photos';
   const roots = [];
+  const note = err => { if (diag && !diag.driveError) diag.driveError = String(err && err.message || err).slice(0, 300); };
   const seen = {};
   const add = f => { const id = f.getId(); if (!seen[id]) { seen[id] = true; roots.push(f); } };
   try {
@@ -1324,9 +1346,9 @@ function h9ReplenishPhotoRootFolders_() {
       const it = parents.next().getFoldersByName(name);
       while (it.hasNext()) add(it.next());
     }
-  } catch (_) {}
-  try { const it = DriveApp.getRootFolder().getFoldersByName(name); while (it.hasNext()) add(it.next()); } catch (_) {}
-  try { const it = DriveApp.getFoldersByName(name); while (it.hasNext() && roots.length < 5) add(it.next()); } catch (_) {}
+  } catch (e) { note(e); }
+  try { const it = DriveApp.getRootFolder().getFoldersByName(name); while (it.hasNext()) add(it.next()); } catch (e) { note(e); }
+  try { const it = DriveApp.getFoldersByName(name); while (it.hasNext() && roots.length < 5) add(it.next()); } catch (e) { note(e); }
   return roots;
 }
 
@@ -1378,7 +1400,7 @@ function h9ReplenishPhotoLookup_(repIdsCsv) {
       [-1, 0, 1].forEach(d => { dates[new Date(base + d * 86400000).toISOString().slice(0, 10)] = true; });
     });
     const best = {};
-    const roots = h9ReplenishPhotoRootFolders_();
+    const roots = h9ReplenishPhotoRootFolders_(diag);
     diag.roots = roots.length;
     const nameRe = /_(H9R-\d{8}-\d+)\.(jpe?g|png|webp)$/i;
     const scan = folder => {
@@ -1512,7 +1534,7 @@ function h9ReplenishSave_(session, record) {
   }, 'H9_Replenish_Photos') : '';
   if (record.photoOnly) {
     // ส่งรูปซ้ำภายหลัง: อัปเดตเฉพาะคอลัมน์รูปของแถวที่มีอยู่แล้ว
-    if (!photoUrl) throw new Error('PHOTO_SAVE_FAILED');
+    if (!photoUrl) throw new Error('PHOTO_SAVE_FAILED: ' + (PART_PHOTO_LAST_ERROR_ || 'unknown'));
     // ยังไม่มีแถวในชีต: ไฟล์อยู่ใน Drive แล้ว ทุกเครื่องหาเจอผ่าน h9_replenish_photos
     if (existingIdx < 0) return { ok: true, item: { repId, photoUrl, hasPhoto: true } };
     const hdrs = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(h => String(h || '').trim());
@@ -1562,7 +1584,8 @@ function h9ReplenishSave_(session, record) {
   const values = headers.map(h => (h in rowObj ? rowObj[h] : ''));
   const targetRow = existingIdx >= 0 ? existingIdx + 2 : sheet.getLastRow() + 1;
   sheet.getRange(targetRow, 1, 1, headers.length).setValues([values]);
-  return { ok: true, item: { ...rowObj, sheetRow: targetRow, locations: locs, deleted: rowObj.deleted === 'TRUE' } };
+  const photoError = record.photoDataUrl && !photoUrl ? ('PHOTO_SAVE_FAILED: ' + (PART_PHOTO_LAST_ERROR_ || 'unknown')) : '';
+  return { ok: true, photoError, item: { ...rowObj, sheetRow: targetRow, locations: locs, deleted: rowObj.deleted === 'TRUE' } };
 }
 
 function h9PartLocationsList_() {

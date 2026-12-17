@@ -19061,6 +19061,7 @@
     let changed = false;
     let found = 0;
     let lastDiag = null;
+    const batchFailedIds = [];
     setH9RepPhotoDiag(`📷 กำลังค้นรูปจาก Google Drive (${need.length} รายการ)...`);
     try {
       for (let i = 0; i < need.length; i += 150) {
@@ -19076,6 +19077,7 @@
           break;
         }
         lastDiag = res.diag || {};
+        if (lastDiag.driveError) batch.forEach(id => batchFailedIds.push(id));
         found += Object.keys(res.photos || {}).length;
         console.info('[H9 photos] lookup', res.diag || {}, 'found', Object.keys(res.photos || {}).length, 'of', batch.length);
         batch.forEach(id => h9RepPhotoLookupTried.add(id));
@@ -19091,9 +19093,15 @@
     }
     if (lastDiag && lastDiag !== 'failed') {
       const d = lastDiag;
+      if (d.driveError) {
+        setH9RepPhotoDiag(`📷 Apps Script เข้า Google Drive ไม่ได้: ${d.driveError} — เจ้าของ Apps Script ต้องเปิด Editor แล้วกดรันฟังก์ชัน setupPhotoDriveAccess 1 ครั้งเพื่ออนุญาตสิทธิ์ Drive (แตะเพื่อลองใหม่)`, '#b91c1c');
+        h9RepPhotoLookupRetryAfter = Date.now() + 2 * 60 * 1000;
+        batchFailedIds.forEach(id => h9RepPhotoLookupTried.delete(id));
+      } else {
       const detail = d.roots === undefined ? 'Apps Script ยังเป็นเวอร์ชันเก่า'
         : `โฟลเดอร์ H9_Replenish_Photos ${d.roots} · โฟลเดอร์วันที่ ${d.datesScanned} · ไฟล์ ${d.filesSeen} · ลิงก์ในชีต ${d.sheetHits}`;
       setH9RepPhotoDiag(`📷 พบรูปใน Drive ${found}/${need.length} รายการ (${detail})`, found ? '#047857' : '#b45309');
+      }
     }
     if (changed) {
       saveH9RepLocal(h9RepItems);
@@ -19209,6 +19217,10 @@
         const payload = photoDataUrl ? { ...record, photoDataUrl } : record;
         const res = await callPartReqSharedApi('h9_replenish_save', { record: JSON.stringify(payload) });
         if (res?.ok && photoDataUrl) markH9RepPhotoUploaded(record.repId, String(res.item?.photoUrl || ''));
+        if (res?.photoError) {
+          console.warn('[H9 photos] upload failed', res.photoError);
+          setH9RepPhotoDiag(`📷 อัปโหลดรูปขึ้น Drive ไม่สำเร็จ (รูปยังเก็บในเครื่องนี้ จะส่งใหม่อัตโนมัติ): ${res.photoError}`, '#b91c1c');
+        }
         return Boolean(res?.ok);
       } catch (_) { return false; }
     })();
