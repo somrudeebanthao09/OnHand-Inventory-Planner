@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:46:03.904Z",
+  "updatedAt": "2026-12-18T11:46:39.889Z",
   "items": [
     {
       "sheetRow": 302,
@@ -455,7 +455,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "18/12/2026​ 11:48:40",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CF-01-02B (9000 EA) [Lot: 2026120101]",
       "locations": [
         {
@@ -464,14 +464,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120101"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:26:22",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-18T11:46:40.796Z",
+      "kingdeeTransferDoc": "ZJDB-261218-000064",
+      "kingdeeTransferItem": "1005QT00774 | Spec: 75503595AA",
+      "kingdeeTransferFromBin": "CF-01-02B (9000)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "9000 EA",
+      "kingdeeTransferredAt": "18/12/2026 18:46:40",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261218-000064)",
       "deleted": false,
       "h9Location": "H9-L4-14 (ชั้น 4 · ช่อง 14)",
       "cancelledBy": "",
