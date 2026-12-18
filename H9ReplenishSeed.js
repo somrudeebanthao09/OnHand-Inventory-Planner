@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T13:32:35.024Z",
+  "updatedAt": "2026-12-18T14:06:32.654Z",
   "items": [
     {
       "sheetRow": 302,
@@ -640,6 +640,86 @@ window.H9_REPLENISH_SEED = {
       "hasPhoto": true,
       "photoTakenAt": "18/12/2026 11:31:00",
       "photoUrl": "https://drive.google.com/thumbnail?id=1Rs4KHsCLG3RLUwBGhNbWQY3-pTbWvt3D&sz=w1200"
+    },
+    {
+      "sheetRow": 303,
+      "repId": "H9R-20261217-38129",
+      "requestDate": "18/12/2026​ 01:35:40",
+      "materialCode": "1005CY00017",
+      "materialName": "BUSWAY BASE ADD-ON 4 WAY",
+      "specification": "BRU30901",
+      "requestQty": 696,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "18/12/2026​ 02:25:13",
+      "status": "transferred",
+      "locationsSummary": "#1: CC-04-01B (696 EA) [Lot: 2026121001]",
+      "locations": [
+        {
+          "location": "CC-04-01B",
+          "qty": 696,
+          "lot": "2026121001"
+        }
+      ],
+      "updatedAt": "2026-12-18T14:06:33.520Z",
+      "kingdeeTransferDoc": "ZJDB-261218-000087",
+      "kingdeeTransferItem": "1005CY00017 | Spec: BRU30901",
+      "kingdeeTransferFromBin": "CC-04-01B (696)",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "696 EA",
+      "kingdeeTransferredAt": "18/12/2026 21:06:33",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261218-000087)",
+      "deleted": false,
+      "h9Location": "H9-L5-26 (ชั้น 5 · ช่อง 26)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 02:25:11",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1dbFK9nMXqG3-QKalYCLMmJnQsAEhO3jK&sz=w1200"
+    },
+    {
+      "sheetRow": 304,
+      "repId": "H9R-20261217-80219",
+      "requestDate": "18/12/2026​ 01:25:50",
+      "materialCode": "1005QT00615",
+      "materialName": "LATERAL CONNECTOR",
+      "specification": "75170119AA",
+      "requestQty": 4000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "18/12/2026​ 01:35:40",
+      "status": "pending",
+      "locationsSummary": "#1: CC-01-07A (4000 EA) [Lot: 2026120901]",
+      "locations": [
+        {
+          "location": "CC-01-07A",
+          "qty": 4000,
+          "lot": "2026120901"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 21:04:15",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-13 (ชั้น 5 · ช่อง 13)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 01:34:03",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261216-54480",
