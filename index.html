@@ -19181,6 +19181,15 @@
     if (Array.isArray(loaded)) {
       const localMap = new Map((h9RepItems || []).map(x => [x.repId, x]));
       const mergedList = loaded.map(r => mergeH9RepRecords(localMap.get(r.repId), r));
+      // รายการที่ Helper เก็บไว้ (H9ReplenishSeed) แต่ไม่มีใน Google Sheet เช่นช่วงที่ Apps Script ใช้ไม่ได้
+      // ต้องแสดงต่อ ไม่งั้นงานช่วงนั้นจะหายไปจากรายการ
+      const loadedIds = new Set(mergedList.map(m => m.repId));
+      const seedItems = Array.isArray(window.H9_REPLENISH_SEED?.items) ? window.H9_REPLENISH_SEED.items : [];
+      for (const seedItem of seedItems) {
+        if (!seedItem?.repId || loadedIds.has(seedItem.repId)) continue;
+        loadedIds.add(seedItem.repId);
+        mergedList.push(mergeH9RepRecords(localMap.get(seedItem.repId), { ...seedItem, _sheetSyncPending: false }));
+      }
       for (const locItem of (h9RepItems || [])) {
         if (locItem?.repId && !mergedList.some(m => m.repId === locItem.repId)) {
           const t = parsePartReqDateTimeMs(locItem.updatedAt || locItem.requestedAt) || 0;
