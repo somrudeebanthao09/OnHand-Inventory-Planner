@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T14:20:23.165Z",
+  "updatedAt": "2026-12-18T14:21:12.593Z",
   "items": [
     {
       "sheetRow": 305,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "18/12/2026​ 21:19:54",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CC-02-10A (1280 EA) [Lot: 2026111601]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026111601"
         }
       ],
-      "updatedAt": "18/12/2026​ 21:20:03",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-18T14:21:13.471Z",
+      "kingdeeTransferDoc": "ZJDB-261218-000090",
+      "kingdeeTransferItem": "1005CY00018 | Spec: BRU30902",
+      "kingdeeTransferFromBin": "CC-02-10A (1280)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "1280 EA",
+      "kingdeeTransferredAt": "18/12/2026 21:21:13",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261218-000090)",
       "deleted": false,
       "h9Location": "H9-L5-28 (ชั้น 5 · ช่อง 28)",
       "cancelledBy": "",
