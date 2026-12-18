@@ -19157,7 +19157,8 @@
       for (const locItem of (h9RepItems || [])) {
         if (locItem?.repId && !mergedList.some(m => m.repId === locItem.repId)) {
           const t = parsePartReqDateTimeMs(locItem.updatedAt || locItem.requestedAt) || 0;
-          if (t && Date.now() - t < 5 * 60 * 1000) mergedList.push(locItem);
+          // รายการที่ยังรอเข้า Sheet ต้องเก็บไว้เสมอ (ไม่งั้นจะหายจากเครื่องก่อนส่งสำเร็จ)
+          if (locItem._sheetSyncPending || (t && Date.now() - t < 5 * 60 * 1000)) mergedList.push(locItem);
         }
       }
       saveH9RepLocal(mergedList);
@@ -19168,10 +19169,14 @@
     updateH9RepBadges();
     flushH9RepPhotoOutbox().catch(() => {});
     fillH9RepPhotosFromDrive().catch(() => {});
+    retryH9RepPendingSync().catch(() => {});
   }
 
   async function saveH9ReplenishRecord(record, photoDataUrl = '') {
-    const localRec = { ...record, _sheetSyncPending: true };
+    // ส่งเฉพาะข้อมูลจริง ไม่ส่งฟิลด์ภายใน (_sheetSyncPending/_syncError/...)
+    record = Object.fromEntries(Object.entries(record || {}).filter(([k]) => !k.startsWith('_')));
+    const syncErrs = {};
+    const localRec = { ...record, _sheetSyncPending: true, _syncAttemptAt: Date.now() };
     const localList = [localRec, ...h9RepItems.filter(x => x.repId !== record.repId)];
     saveH9RepLocal(localList);
     renderH9ReplenishTable();
@@ -19181,12 +19186,13 @@
     const relayPromise = fetchWithTimeout(`https://ntfy.sh/${H9_REP_CLOUD_TOPIC}`, {
       method: 'POST',
       body: JSON.stringify(record)
-    }, 5000).then(r => Boolean(r?.ok)).catch(() => false);
+    }, 5000).then(r => { if (!r?.ok) syncErrs.relay = `HTTP ${r?.status}`; return Boolean(r?.ok); })
+      .catch(e => { syncErrs.relay = e?.message || 'error'; return false; });
 
     const helperPromise = (async () => {
       try {
         const base = (typeof checkHelperHealth === 'function' ? await checkHelperHealth() : null) || activeHelperBaseUrl || 'http://127.0.0.1:49371';
-        if (!base) return false;
+        if (!base) { syncErrs.helper = 'ไม่พบ Helper'; return false; }
         const resp = await fetchWithTimeout(`${base}/h9-replenish`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -19207,7 +19213,8 @@
           }
           return true;
         }
-      } catch (_) {}
+        syncErrs.helper = data?.error || `HTTP ${resp?.status}`;
+      } catch (e) { syncErrs.helper = e?.message || 'ติดต่อ Helper ไม่ได้'; }
       return false;
     })();
 
@@ -19221,14 +19228,15 @@
           console.warn('[H9 photos] upload failed', res.photoError);
           setH9RepPhotoDiag(`📷 อัปโหลดรูปขึ้น Drive ไม่สำเร็จ (รูปยังเก็บในเครื่องนี้ จะส่งใหม่อัตโนมัติ): ${res.photoError}`, '#b91c1c');
         }
+        if (!res?.ok) syncErrs.gas = res?.error || 'no response';
         return Boolean(res?.ok);
-      } catch (_) { return false; }
+      } catch (e) { syncErrs.gas = e?.message || 'error'; return false; }
     })();
 
     const markSynced = () => {
       const idx = h9RepItems.findIndex(x => x.repId === record.repId);
       if (idx >= 0 && h9RepItems[idx]._sheetSyncPending) {
-        h9RepItems[idx] = { ...h9RepItems[idx], _sheetSyncPending: false };
+        h9RepItems[idx] = { ...h9RepItems[idx], _sheetSyncPending: false, _syncError: '' };
         saveH9RepLocal(h9RepItems);
         renderH9ReplenishTable();
       }
@@ -19248,10 +19256,42 @@
         if (rOk || hOk || gOk) {
           markSynced();
           toast(`✅ ซิงค์ ${record.materialCode} ลง Google Sheet แล้ว`);
+        } else {
+          // ส่งไม่สำเร็จทุกช่องทาง: เก็บเหตุผลไว้แสดงบนการ์ด และให้ retryH9RepPendingSync ส่งใหม่ภายหลัง
+          const msg = `ntfy: ${syncErrs.relay || '-'} · Helper: ${syncErrs.helper || '-'} · Apps Script: ${syncErrs.gas || '-'}`;
+          console.warn('[H9 sync] all channels failed', record.repId, msg);
+          const idx = h9RepItems.findIndex(x => x.repId === record.repId);
+          if (idx >= 0 && h9RepItems[idx]._sheetSyncPending) {
+            h9RepItems[idx] = { ...h9RepItems[idx], _syncError: msg, _syncAttemptAt: Date.now() };
+            saveH9RepLocal(h9RepItems);
+            renderH9ReplenishTable();
+          }
         }
       }).catch(() => {});
     }
     return fastOk === true;
+  }
+
+  // รายการที่ยัง "รอบันทึกเข้า Google Sheet" (ส่งครั้งแรกไม่สำเร็จ): ส่งใหม่อัตโนมัติทีละรายการ
+  let h9RepRetryBusy = false;
+  async function retryH9RepPendingSync() {
+    if (h9RepRetryBusy) return;
+    // เฉพาะรายการที่สร้างบนเครื่องนี้และยังไม่มีในข้อมูลกลาง (seed) ภายใน 7 วัน ไม่ส่งรายการเก่าที่ Transfer แล้วซ้ำ
+    const seedIds = new Set((window.H9_REPLENISH_SEED?.items || []).map(x => x?.repId));
+    const due = (h9RepItems || []).filter(r => r?._sheetSyncPending && !r.deleted && r.repId
+      && !seedIds.has(r.repId) && !isH9RepDone(r)
+      && Date.now() - (parsePartReqDateTimeMs(r.requestedAt || r.updatedAt) || 0) < 7 * 86400000
+      && Date.now() - (Number(r._syncAttemptAt) || 0) > 60 * 1000).slice(0, 5);
+    if (!due.length) return;
+    h9RepRetryBusy = true;
+    try {
+      for (const r of due) {
+        try { await saveH9ReplenishRecord(r); } catch (_) {}
+        await new Promise(res => setTimeout(res, 1500));
+      }
+    } finally {
+      h9RepRetryBusy = false;
+    }
   }
 
   function isH9RepDone(r) {
@@ -19615,7 +19655,7 @@
               <span class="badge ${badge.isActive ? 'transfer-active-pill' : (badge.cls === 'red' ? '' : badge.cls)}" style="${badge.cls === 'red' ? 'background:#fee2e2;color:#991b1b;' : ''}font-size:12px;font-weight:800;padding:4px 10px">${badge.html}</span>
               <span style="font-size:11.5px;color:#475569;font-family:ui-monospace,Consolas,monospace">${esc(r.requestedAt || r.requestDate)}</span>
             </div>
-            <div style="margin-bottom:5px;font-size:11px;font-weight:700">${r._sheetSyncPending ? '<span style="color:#b45309">🟡 รอบันทึกเข้า Google Sheet...</span>' : '<span style="color:#15803d">🟢 บันทึกเข้า Google Sheet แล้ว</span>'}</div>
+            <div style="margin-bottom:5px;font-size:11px;font-weight:700">${r._sheetSyncPending ? `<span style="color:#b45309">🟡 รอบันทึกเข้า Google Sheet... (ส่งใหม่อัตโนมัติ)</span>${r._syncError ? `<div style="color:#b91c1c;font-weight:600;font-size:10.5px;margin-top:2px">ส่งไม่สำเร็จ: ${esc(r._syncError)}</div>` : ''}` : '<span style="color:#15803d">🟢 บันทึกเข้า Google Sheet แล้ว</span>'}</div>
             <div style="font-size:13.5px;font-weight:800;color:#0f766e">${esc(r.materialCode)} · <span style="color:#0f172a">${esc(r.materialName || '—')}</span></div>
             ${r.specification ? `<div style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;background:#fef9c3;border:1px solid #facc15;font-size:14px;font-weight:900;color:#713f12">${esc(r.specification)}</div>` : ''}
             <div style="margin-top:6px;font-size:12.5px;color:#334155">
