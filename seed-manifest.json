@@ -4,16 +4,10 @@
   "onhand": {
    "file": "OnHandSeed.js",
    "global": "ONHAND_SEED",
-   "snapshotAt": "2026-12-18T10:36:43.049Z",
-   "commit": "fe18b7f1afd888907c4ed1742a537ef1bc5e71e0",
-   "fullBytes": 4886775,
+   "snapshotAt": "2026-12-18T10:45:40.505Z",
+   "commit": "6f575b9a35ceb0eb6bf80d371fd71cf3056a4d41",
+   "fullBytes": 4886719,
    "chain": [
-    {
-     "from": "2026-12-17T13:45:22.815Z",
-     "to": "2026-12-17T14:05:46.390Z",
-     "path": "seed-deltas/onhand/20261217T134522815Z-20261217T140546390Z.json",
-     "bytes": 75145
-    },
     {
      "from": "2026-12-17T14:05:46.390Z",
      "to": "2026-12-17T14:25:22.523Z",
@@ -439,6 +433,12 @@
      "to": "2026-12-18T10:36:43.049Z",
      "path": "seed-deltas/onhand/20261218T102344241Z-20261218T103643049Z.json",
      "bytes": 69241
+    },
+    {
+     "from": "2026-12-18T10:36:43.049Z",
+     "to": "2026-12-18T10:45:40.505Z",
+     "path": "seed-deltas/onhand/20261218T103643049Z-20261218T104540505Z.json",
+     "bytes": 335
     }
    ]
   },
@@ -1766,5 +1766,5 @@
    ]
   }
  },
- "generatedAt": "2026-12-18T10:45:06.483Z"
+ "generatedAt": "2026-12-18T10:47:54.937Z"
 }
