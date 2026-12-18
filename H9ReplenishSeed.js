@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:52:55.358Z",
+  "updatedAt": "2026-12-18T11:53:07.943Z",
   "items": [
     {
       "sheetRow": 302,
@@ -1526,10 +1526,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CD-01-01B (487 EA) [Lot: 2026100299]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 09:52:40",
-      "updatedAt": "18/12/2026​ 18:52:53",
+      "updatedAt": "2026-12-18T11:53:07.927Z",
       "sheetRow": 183,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
