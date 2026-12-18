@@ -19669,10 +19669,14 @@
         return { cls: 'amber', html: '📝 บันทึกแล้ว (รอตรวจสอบ/กด Transfer)', canTransfer: true, canRetry: false, canCancel: true };
       }
       const wh = window.__nunthakarnWorkerHealth;
-      const pendingFirst = (h9RepItems || []).find(x => !x.deleted && x.status === 'pending' && !isH9RepDone(x) && !isH9RepFailed(x));
+      const pendingList = (h9RepItems || []).filter(x => !x.deleted && x.status === 'pending' && !isH9RepDone(x) && !isH9RepFailed(x));
+      const pendingFirst = pendingList[0];
+      const optActive = (window.__h9OptimisticActive && window.__h9OptimisticActive.until > Date.now())
+        ? pendingList.find(x => x.repId === window.__h9OptimisticActive.repId)
+        : null;
       const activeId = (wh?.workerOnline && wh?.activeTransferId)
         ? wh.activeTransferId
-        : ((wh?.workerOnline && (wh?.pendingTransfersCount || 0) > 0) ? pendingFirst?.repId : '');
+        : ((wh?.workerOnline && (optActive || (wh?.pendingTransfersCount || 0) > 0 || pendingFirst)) ? (optActive?.repId || pendingFirst?.repId) : '');
       if (activeId && r.repId === activeId) {
         return { cls: 'blue-active', html: '⚡ กำลัง Transfer เข้า Kingdee...', canTransfer: false, canRetry: false, canCancel: false, isActive: true };
       }
@@ -20138,6 +20142,7 @@
           saveH9RepLocal(data.items);
           if (window.__nunthakarnWorkerHealth?.workerOnline) {
             window.__nunthakarnWorkerHealth.activeTransferId = repId;
+            window.__h9OptimisticActive = { repId, until: Date.now() + 20000 };
           }
           setTimeout(refreshNunthakarnWorkerBadge, 1500);
           setTimeout(refreshNunthakarnWorkerBadge, 3500);
@@ -20209,6 +20214,7 @@
             saveH9RepLocal(data.items);
             if (window.__nunthakarnWorkerHealth?.workerOnline) {
               window.__nunthakarnWorkerHealth.activeTransferId = repId;
+              window.__h9OptimisticActive = { repId, until: Date.now() + 20000 };
             }
             setTimeout(refreshNunthakarnWorkerBadge, 1500);
             setTimeout(refreshNunthakarnWorkerBadge, 3500);
