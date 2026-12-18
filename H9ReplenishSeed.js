@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T07:57:08.185Z",
+  "updatedAt": "2026-12-18T07:57:41.367Z",
   "items": [
     {
       "sheetRow": 162,
@@ -42,7 +42,7 @@ window.H9_REPLENISH_SEED = {
       "photoUrl": "https://drive.google.com/thumbnail?id=1nI14hqqB8qssJWSolACFoA0oDzvpt-bT&sz=w1200"
     },
     {
-      "sheetRow": 161,
+      "sheetRow": 160,
       "repId": "H9R-20261218-33035",
       "requestDate": "18/12/2026​ 14:33:27",
       "materialCode": "1005CY00019",
@@ -64,7 +64,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-18T07:57:08.691Z",
+      "updatedAt": "18/12/2026​ 14:57:10",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -79,7 +79,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "18/12/2026 14:40:18",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1PK2Jz4L4l_KgodFNC35ZbVScPHLUrjKJ&sz=w1200"
     },
     {
       "sheetRow": 159,
