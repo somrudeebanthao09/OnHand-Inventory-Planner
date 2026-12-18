@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:45:39.949Z",
+  "updatedAt": "2026-12-18T11:46:03.904Z",
   "items": [
     {
       "sheetRow": 302,
@@ -144,7 +144,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:45:31",
+      "updatedAt": "18/12/2026​ 18:45:53",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -184,7 +184,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "18/12/2026​ 18:45:02",
+      "updatedAt": "18/12/2026​ 18:45:56",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -224,7 +224,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:45:26",
+      "updatedAt": "18/12/2026​ 18:45:59",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -264,7 +264,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:45:22",
+      "updatedAt": "18/12/2026​ 18:46:01",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -424,7 +424,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "2026-12-18T11:45:40.841Z",
+      "updatedAt": "18/12/2026​ 18:45:42",
       "kingdeeTransferDoc": "ZJDB-261218-000063",
       "kingdeeTransferItem": "1005QT00772 | Spec: 75503762AA",
       "kingdeeTransferFromBin": "Public area (18000)",
