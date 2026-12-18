@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:27:09.382Z",
+  "updatedAt": "2026-12-18T11:27:39.021Z",
   "items": [
+    {
+      "sheetRow": 302,
+      "repId": "H9R-20261218-37246",
+      "requestDate": "18/12/2026​ 18:14:44",
+      "materialCode": "1005QT00806",
+      "materialName": "TERM BAR 9H;7SCR (for SDCS14)",
+      "specification": "75022-892-92",
+      "requestQty": 3456,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 18:27:17",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (3456 EA) [Lot: 2026121701]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 3456,
+          "lot": "2026121701"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 18:27:20",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L2-21 (ชั้น 2 · ช่อง 21)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 18:27:05",
+      "photoUrl": "https://drive.google.com/thumbnail?id=196nLOaPJt89gNfLl5K43JLNZ7hbFxy0o&sz=w1200"
+    },
     {
       "sheetRow": 301,
       "repId": "H9R-20261218-11123",
