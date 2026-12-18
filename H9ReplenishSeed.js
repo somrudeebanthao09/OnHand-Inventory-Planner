@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T13:27:04.948Z",
+  "updatedAt": "2026-12-18T13:32:35.024Z",
   "items": [
     {
       "sheetRow": 302,
@@ -175,7 +175,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "18/12/2026​ 14:44:41",
-      "status": "failed",
+      "status": "transferred",
       "locationsSummary": "#1: CF-02-06A (296 EA)",
       "locations": [
         {
@@ -184,14 +184,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "18/12/2026​ 19:03:50",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "18/12/2026​ 20:32:10",
+      "kingdeeTransferDoc": "ZJDB-261218-000086",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CF-02-06A สำหรับ Spec BRU30900 (พบ Bin: Public area, CO-03-05A, CJ-01-10A, CO-05-15A, CO-06-11B, L5-24) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferQty": "296 EA",
+      "kingdeeTransferredAt": "18/12/2026 20:32:09",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: ZJDB-261218-000086)",
       "deleted": false,
       "h9Location": "H9-L5-24 (ชั้น 5 · ช่อง 24)",
       "cancelledBy": "",
