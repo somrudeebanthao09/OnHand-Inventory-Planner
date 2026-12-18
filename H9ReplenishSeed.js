@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T12:01:41.789Z",
+  "updatedAt": "2026-12-18T12:03:48.330Z",
   "items": [
     {
       "sheetRow": 302,
@@ -175,7 +175,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "18/12/2026​ 14:44:41",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CF-02-06A (296 EA)",
       "locations": [
         {
@@ -184,14 +184,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-18T11:59:37.737Z",
+      "updatedAt": "2026-12-18T12:02:24.846Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CF-02-06A สำหรับ Spec BRU30900 (พบ Bin: Public area, CO-03-05A, CJ-01-10A, CO-05-15A, CO-06-11B, L5-24) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L5-24 (ชั้น 5 · ช่อง 24)",
       "cancelledBy": "",
@@ -1156,7 +1156,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-18T11:58:09.554Z",
+      "updatedAt": "18/12/2026​ 18:59:40",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -2990,7 +2990,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CE-03-07A",
@@ -3000,10 +3000,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CE-03-07A (1200 EA)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CE-03-07A สำหรับ Spec 48010-083-50 (พบ Bin: Public area, CE-04-03B, L6-18, CI-07-04A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 14:03:56",
-      "updatedAt": "18/12/2026​ 15:28:21",
+      "updatedAt": "2026-12-18T12:03:48.311Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "",
       "sheetRow": 219,
