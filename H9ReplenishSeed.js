@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T08:09:11.334Z",
+  "updatedAt": "2026-12-18T08:09:41.305Z",
   "items": [
     {
       "sheetRow": 162,
@@ -3621,7 +3621,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 139,
       "repId": "H9R-20261214-26315",
-      "requestDate": "14/12/2026 15:18:27",
+      "requestDate": "14/12/2026​ 15:18:27",
       "materialCode": "1005QT00553",
       "materialName": "Filler Plate with bag (1PC)",
       "specification": "HRB76070",
@@ -3631,7 +3631,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 15:25:16",
+      "requestedAt": "14/12/2026​ 15:25:16",
       "status": "transferred",
       "locationsSummary": "#1: CC-07-01B (700 EA) [Lot: 2026102001]",
       "locations": [
@@ -3641,7 +3641,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026102001"
         }
       ],
-      "updatedAt": "2026-12-15T00:52:30.688Z",
+      "updatedAt": "18/12/2026​ 15:09:39",
       "kingdeeTransferDoc": "ZJDB-261215-000012",
       "kingdeeTransferItem": "1005QT00553 | Spec: HRB76070",
       "kingdeeTransferFromBin": "CC-07-01B (700)",
@@ -3662,7 +3662,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 138,
       "repId": "H9R-20261214-41461",
-      "requestDate": "14/12/2026 15:16:45",
+      "requestDate": "14/12/2026​ 15:16:45",
       "materialCode": "1005QT00620",
       "materialName": "Live cable ASM for 4 + 4 Split way -Torc",
       "specification": "EAV68969",
@@ -3672,7 +3672,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 15:18:26",
+      "requestedAt": "14/12/2026​ 15:18:26",
       "status": "transferred",
       "locationsSummary": "#1: CD-01-04B (143 EA) [Lot: 2026083001, 2026100299] | #2: CC-04-05B (160 EA) [Lot: 2026083001]",
       "locations": [
@@ -3687,7 +3687,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001"
         }
       ],
-      "updatedAt": "15/12/2026 13:15:37",
+      "updatedAt": "18/12/2026​ 15:09:37",
       "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -3708,7 +3708,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 137,
       "repId": "H9R-20261214-36824",
-      "requestDate": "14/12/2026 14:29:48",
+      "requestDate": "14/12/2026​ 14:29:48",
       "materialCode": "1005QT00685",
       "materialName": "Neutral termial bar 2 + 18 way",
       "specification": "75504124AA",
@@ -3718,7 +3718,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 14:36:06",
+      "requestedAt": "14/12/2026​ 14:36:06",
       "status": "transferred",
       "locationsSummary": "#1: CC-03-12B (1065 EA) [Lot: 2026083001]",
       "locations": [
@@ -3728,7 +3728,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001"
         }
       ],
-      "updatedAt": "2026-12-15T01:34:16.755Z",
+      "updatedAt": "18/12/2026​ 15:09:35",
       "kingdeeTransferDoc": "ZJDB-261215-000022",
       "kingdeeTransferItem": "1005QT00685 | Spec: 75504124AA",
       "kingdeeTransferFromBin": "CC-03-12B (1065)",
@@ -3749,7 +3749,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 136,
       "repId": "H9R-20261214-84915",
-      "requestDate": "14/12/2026 14:26:05",
+      "requestDate": "14/12/2026​ 14:26:05",
       "materialCode": "1005QT00162",
       "materialName": "Plastite screw M3\\*10 (posidive)",
       "specification": "75503643AA",
@@ -3759,7 +3759,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 14:29:48",
+      "requestedAt": "14/12/2026​ 14:29:48",
       "status": "transferred",
       "locationsSummary": "#1: CI-02-01A (28000 EA) [Lot: 2026121001]",
       "locations": [
@@ -3769,7 +3769,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "2026-12-15T01:35:08.851Z",
+      "updatedAt": "18/12/2026​ 15:09:32",
       "kingdeeTransferDoc": "ZJDB-261215-000023",
       "kingdeeTransferItem": "1005QT00162 | Spec: 75503643AA",
       "kingdeeTransferFromBin": "CI-02-01A (28000)",
@@ -3790,7 +3790,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 135,
       "repId": "H9R-20261214-58339",
-      "requestDate": "14/12/2026 14:21:57",
+      "requestDate": "14/12/2026​ 14:21:57",
       "materialCode": "1005QT00531",
       "materialName": "EARTH TERMINAL 100A 18W",
       "specification": "75503579BA",
@@ -3800,7 +3800,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 14:26:05",
+      "requestedAt": "14/12/2026​ 14:26:05",
       "status": "transferred",
       "locationsSummary": "#1: CC-01-10B (925 EA) [Lot: 2026112001]",
       "locations": [
@@ -3810,7 +3810,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026112001"
         }
       ],
-      "updatedAt": "2026-12-15T00:54:51.062Z",
+      "updatedAt": "18/12/2026​ 15:09:30",
       "kingdeeTransferDoc": "ZJDB-261215-000015",
       "kingdeeTransferItem": "1005QT00531 | Spec: 75503579BA",
       "kingdeeTransferFromBin": "CC-01-10B (925)",
@@ -3831,7 +3831,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 134,
       "repId": "H9R-20261214-50642",
-      "requestDate": "14/12/2026 14:20:30",
+      "requestDate": "14/12/2026​ 14:20:30",
       "materialCode": "1005QT00716",
       "materialName": "Plastic with glue size A4",
       "specification": "75503809AA",
@@ -3841,7 +3841,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 14:21:56",
+      "requestedAt": "14/12/2026​ 14:21:56",
       "status": "transferred",
       "locationsSummary": "#1: CC-02-11B (1000 EA) [Lot: 2026083001, 2026111401]",
       "locations": [
@@ -3851,7 +3851,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001, 2026111401"
         }
       ],
-      "updatedAt": "2026-12-15T00:55:41.183Z",
+      "updatedAt": "18/12/2026​ 15:09:28",
       "kingdeeTransferDoc": "ZJDB-261215-000016",
       "kingdeeTransferItem": "1005QT00716 | Spec: 75503809AA",
       "kingdeeTransferFromBin": "CC-02-11B (1000)",
@@ -3872,7 +3872,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 133,
       "repId": "H9R-20261214-56138",
-      "requestDate": "14/12/2026 13:47:52",
+      "requestDate": "14/12/2026​ 13:47:52",
       "materialCode": "1005QT00678",
       "materialName": "NEUTRAL BUS BAR",
       "specification": "75170035AA",
@@ -3882,7 +3882,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 13:52:45",
+      "requestedAt": "14/12/2026​ 13:52:45",
       "status": "transferred",
       "locationsSummary": "#1: CI-02-06A (3600 EA)",
       "locations": [
@@ -3892,7 +3892,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "15/12/2026 15:25:02",
+      "updatedAt": "18/12/2026​ 15:09:26",
       "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -3913,7 +3913,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 132,
       "repId": "H9R-20261214-37254",
-      "requestDate": "14/12/2026 13:43:44",
+      "requestDate": "14/12/2026​ 13:43:44",
       "materialCode": "1005QT00172",
       "materialName": "Neutral busbar_R 48way",
       "specification": "BRU53711",
@@ -3923,7 +3923,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 13:47:52",
+      "requestedAt": "14/12/2026​ 13:47:52",
       "status": "transferred",
       "locationsSummary": "#1: CI-01-15A (500 EA) [Lot: 2026092501, 2026092503]",
       "locations": [
@@ -3933,7 +3933,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026092501, 2026092503"
         }
       ],
-      "updatedAt": "2026-12-15T01:35:45.115Z",
+      "updatedAt": "18/12/2026​ 15:09:24",
       "kingdeeTransferDoc": "ZJDB-261215-000024",
       "kingdeeTransferItem": "1005QT00172 | Spec: BRU53711",
       "kingdeeTransferFromBin": "CI-01-15A (500)",
@@ -3954,7 +3954,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 131,
       "repId": "H9R-20261214-16713",
-      "requestDate": "14/12/2026 13:41:19",
+      "requestDate": "14/12/2026​ 13:41:19",
       "materialCode": "1005QT00148",
       "materialName": "Neutral busbar_L 48way",
       "specification": "BRU53704",
@@ -3964,7 +3964,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 13:43:44",
+      "requestedAt": "14/12/2026​ 13:43:44",
       "status": "transferred",
       "locationsSummary": "#1: CH-06-14A (197 EA) [Lot: 2026120101]",
       "locations": [
@@ -3974,7 +3974,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120101"
         }
       ],
-      "updatedAt": "2026-12-15T00:56:51.792Z",
+      "updatedAt": "18/12/2026​ 15:09:22",
       "kingdeeTransferDoc": "ZJDB-261215-000018",
       "kingdeeTransferItem": "1005QT00148 | Spec: BRU53704",
       "kingdeeTransferFromBin": "CH-06-14A (197)",
@@ -3995,7 +3995,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 130,
       "repId": "H9R-20261214-50996",
-      "requestDate": "14/12/2026 13:34:37",
+      "requestDate": "14/12/2026​ 13:34:37",
       "materialCode": "1005QT00797",
       "materialName": "SPRING WASHER1/4",
       "specification": "23701-00200",
@@ -4005,7 +4005,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 13:41:18",
+      "requestedAt": "14/12/2026​ 13:41:18",
       "status": "transferred",
       "locationsSummary": "#1: Public area (10000 EA)",
       "locations": [
@@ -4015,7 +4015,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "15/12/2026 16:30:47",
+      "updatedAt": "18/12/2026​ 15:09:20",
       "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -4036,7 +4036,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 129,
       "repId": "H9R-20261214-61042",
-      "requestDate": "14/12/2026 13:10:52",
+      "requestDate": "14/12/2026​ 13:10:52",
       "materialCode": "1005QT00267",
       "materialName": "250A LUG SPACER/LINK",
       "specification": "75170113AA",
@@ -4046,7 +4046,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 13:34:37",
+      "requestedAt": "14/12/2026​ 13:34:37",
       "status": "transferred",
       "locationsSummary": "#1: CF-01-05A (1442 EA)",
       "locations": [
@@ -4056,7 +4056,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "15/12/2026 16:43:13",
+      "updatedAt": "18/12/2026​ 15:09:18",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -4077,7 +4077,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 128,
       "repId": "H9R-20261214-37694",
-      "requestDate": "14/12/2026 11:32:36",
+      "requestDate": "14/12/2026​ 11:32:36",
       "materialCode": "1005QT00528",
       "materialName": "EARTH PAD 250A",
       "specification": "75170131AA",
@@ -4087,7 +4087,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 13:10:52",
+      "requestedAt": "14/12/2026​ 13:10:52",
       "status": "transferred",
       "locationsSummary": "#1: CI-02-09B (1000 EA) [Lot: 2026120501]",
       "locations": [
@@ -4097,7 +4097,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120501"
         }
       ],
-      "updatedAt": "2026-12-15T01:36:31.785Z",
+      "updatedAt": "18/12/2026​ 15:09:17",
       "kingdeeTransferDoc": "ZJDB-261215-000025",
       "kingdeeTransferItem": "1005QT00528 | Spec: 75170131AA",
       "kingdeeTransferFromBin": "CI-02-09B (1000)",
@@ -4118,7 +4118,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 127,
       "repId": "H9R-20261214-64212",
-      "requestDate": "14/12/2026 11:28:28",
+      "requestDate": "14/12/2026​ 11:28:28",
       "materialCode": "1005QT00163",
       "materialName": "Link EZ100",
       "specification": "75170127AA",
@@ -4128,7 +4128,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 11:32:36",
+      "requestedAt": "14/12/2026​ 11:32:36",
       "status": "transferred",
       "locationsSummary": "#1: CD-06-01A (527 EA) [Lot: 2026120301]",
       "locations": [
@@ -4138,7 +4138,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120301"
         }
       ],
-      "updatedAt": "2026-12-15T02:04:20.543Z",
+      "updatedAt": "18/12/2026​ 15:09:14",
       "kingdeeTransferDoc": "ZJDB-261215-000037",
       "kingdeeTransferItem": "1005QT00163 | Spec: 75170127AA",
       "kingdeeTransferFromBin": "CD-06-01A (527)",
@@ -4159,7 +4159,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 126,
       "repId": "H9R-20261214-17979",
-      "requestDate": "14/12/2026 11:27:35",
+      "requestDate": "14/12/2026​ 11:27:35",
       "materialCode": "1005QT00336",
       "materialName": "BUSBAR 12 with CLINCHING NUT",
       "specification": "75170120AA",
@@ -4169,7 +4169,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "14/12/2026 11:28:28",
+      "requestedAt": "14/12/2026​ 11:28:28",
       "status": "transferred",
       "locationsSummary": "#1: CC-07-10A (1200 EA) [Lot: 2026101701]",
       "locations": [
@@ -4179,7 +4179,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026101701"
         }
       ],
-      "updatedAt": "2026-12-15T01:37:22.101Z",
+      "updatedAt": "18/12/2026​ 15:09:12",
       "kingdeeTransferDoc": "ZJDB-261215-000027",
       "kingdeeTransferItem": "1005QT00336 | Spec: 75170120AA",
       "kingdeeTransferFromBin": "CC-07-10A (1200)",
