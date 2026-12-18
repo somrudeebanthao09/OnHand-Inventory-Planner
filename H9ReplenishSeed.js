@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T22:54:59.545Z",
+  "updatedAt": "2026-12-18T23:21:56.133Z",
   "items": [
+    {
+      "sheetRow": 310,
+      "repId": "H9R-20261218-70238",
+      "requestDate": "19/12/2026​ 05:54:49",
+      "materialCode": "1005QT00615",
+      "materialName": "LATERAL CONNECTOR",
+      "specification": "75170119AA",
+      "requestQty": 3200,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "19/12/2026​ 06:21:14",
+      "status": "pending",
+      "locationsSummary": "#1: CC-01-07A (3200 EA) [Lot: 2026120901]",
+      "locations": [
+        {
+          "location": "CC-01-07A",
+          "qty": 3200,
+          "lot": "2026120901"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 06:21:22",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-13 (ชั้น 5 · ช่อง 13)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "19/12/2026 06:20:59",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 309,
       "repId": "H9R-20261218-10245",
