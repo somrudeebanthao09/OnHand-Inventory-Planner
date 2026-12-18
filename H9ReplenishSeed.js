@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:26:39.139Z",
+  "updatedAt": "2026-12-18T11:27:09.382Z",
   "items": [
     {
       "sheetRow": 301,
@@ -24,7 +24,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:25:31",
+      "updatedAt": "18/12/2026​ 18:26:53",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -55,7 +55,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "18/12/2026​ 15:57:58",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: Public area (1800 EA) [Lot: 2026121601, 2026121701]",
       "locations": [
         {
@@ -64,14 +64,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601, 2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:26:27",
+      "updatedAt": "18/12/2026​ 18:27:06",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): เปลี่ยน Document Type เป็น Entrusted Processing Direct Transfer ไม่สำเร็จ",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L7-16 (ชั้น 7 · ช่อง 16)",
       "cancelledBy": "",
@@ -104,14 +104,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:23:15",
+      "updatedAt": "18/12/2026​ 18:26:48",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L4-18 (ชั้น 4 · ช่อง 18)",
       "cancelledBy": "",
@@ -144,14 +144,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "18/12/2026​ 18:23:15",
+      "updatedAt": "18/12/2026​ 18:26:41",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-24 (ชั้น 5 · ช่อง 24)",
       "cancelledBy": "",
@@ -184,14 +184,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:23:15",
+      "updatedAt": "18/12/2026​ 18:26:38",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-27 (ชั้น 5 · ช่อง 27)",
       "cancelledBy": "",
