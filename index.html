@@ -3135,11 +3135,12 @@
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                 <div>
                   <strong style="font-size:14px;color:#0f766e;display:block">📸 ถ่ายรูปยืนยัน Part ที่ย้ายเข้า CK032 <span style="color:#dc2626;font-weight:800;font-size:12px">* (บังคับ)</span></strong>
-                  <small style="color:#115e59;font-size:12px">ต้องถ่ายรูปก่อนจึงจะบันทึกได้ · ถ่ายจากกล้องสดเท่านั้น (เลือกรูปเก่าจากเครื่องไม่ได้) ระบบจะประทับวัน-เวลา, Part, จำนวน และ Bin ลงในรูป</small>
+                  <small style="color:#115e59;font-size:12px">ต้องถ่ายรูปก่อนจึงจะบันทึกได้ (ถ่ายได้หลายรูป สูงสุด 5 รูป) · ถ่ายจากกล้องสดเท่านั้น (เลือกรูปเก่าจากเครื่องไม่ได้) ระบบจะประทับวัน-เวลา, Part, จำนวน และ Bin ลงในรูป</small>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                   <button type="button" class="btn primary" id="h9RepStartCameraBtn" style="padding:7px 14px;font-size:13px;background:#0f766e;border-color:#0d9488">📷 เปิดกล้องถ่ายรูป</button>
-                  <button type="button" class="btn danger hidden" id="h9RepRetakePhotoBtn" style="padding:7px 12px;font-size:12.5px">↺ ถ่ายใหม่</button>
+                  <button type="button" class="btn primary hidden" id="h9RepAddPhotoBtn" style="padding:7px 12px;font-size:12.5px;background:#0f766e;border-color:#0d9488">📷 ถ่ายเพิ่ม</button>
+                  <button type="button" class="btn danger hidden" id="h9RepRetakePhotoBtn" style="padding:7px 12px;font-size:12.5px">↺ ล้างแล้วถ่ายใหม่</button>
                 </div>
               </div>
               <div id="h9RepCameraWrap" class="hidden" style="text-align:center;background:#0f172a;border-radius:10px;padding:10px;margin-top:10px">
@@ -3151,7 +3152,7 @@
                 </div>
               </div>
               <div id="h9RepPhotoPreviewWrap" class="hidden" style="margin-top:10px;text-align:center">
-                <img id="h9RepPhotoPreviewImg" alt="รูปถ่ายยืนยันการเติมสต็อค H9" style="max-width:100%;max-height:280px;border-radius:9px;border:2px solid #16a34a;box-shadow:0 4px 12px rgba(0,0,0,0.12)">
+                <div id="h9RepPhotoGrid" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
                 <div id="h9RepPhotoBadge" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#15803d"></div>
               </div>
               <div id="h9RepPhotoWarning" style="margin-top:8px;padding:7px 10px;border-radius:7px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12.5px;font-weight:700">
@@ -18735,8 +18736,8 @@
   const H9_REP_PHOTO_OUTBOX_KEY = 'h9_replenish_photo_outbox_v1';
   let h9RepCameraStream = null;
   let h9RepCameraFacing = 'environment';
-  let h9RepPhotoDataUrl = '';
-  let h9RepPhotoTakenAt = '';
+  const H9_REP_MAX_PHOTOS = 5;
+  let h9RepPhotos = []; // [{ dataUrl, takenAt }] ถ่ายได้หลายรูป
 
   function stopH9RepCamera() {
     if (h9RepCameraStream) {
@@ -18749,13 +18750,28 @@
   }
 
   function updateH9RepPhotoState() {
-    const has = Boolean(h9RepPhotoDataUrl);
+    const count = h9RepPhotos.length;
+    const has = count > 0;
     el('h9RepPhotoPreviewWrap')?.classList.toggle('hidden', !has);
     el('h9RepRetakePhotoBtn')?.classList.toggle('hidden', !has);
+    el('h9RepAddPhotoBtn')?.classList.toggle('hidden', !has || count >= H9_REP_MAX_PHOTOS);
     el('h9RepStartCameraBtn')?.classList.toggle('hidden', has);
     el('h9RepPhotoWarning')?.classList.toggle('hidden', has);
-    if (el('h9RepPhotoPreviewImg')) el('h9RepPhotoPreviewImg').src = has ? h9RepPhotoDataUrl : '';
-    if (el('h9RepPhotoBadge')) el('h9RepPhotoBadge').textContent = has ? `✅ ถ่ายรูปแล้วเมื่อ ${h9RepPhotoTakenAt}` : '';
+    const grid = el('h9RepPhotoGrid');
+    if (grid) {
+      grid.innerHTML = h9RepPhotos.map((p, i) => `<div style="position:relative;display:inline-block">
+          <img src="${esc(p.dataUrl)}" alt="รูปยืนยันที่ ${i + 1}" style="display:block;width:${count === 1 ? '100%' : '140px'};max-width:100%;max-height:${count === 1 ? '280px' : '105px'};object-fit:cover;border-radius:9px;border:2px solid #16a34a;box-shadow:0 4px 12px rgba(0,0,0,0.12)">
+          <span style="position:absolute;left:4px;top:4px;background:rgba(15,23,42,.75);color:#fff;font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px">${i + 1}</span>
+          <button type="button" class="h9-rep-photo-del" data-idx="${i}" title="ลบรูปนี้" style="position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-weight:800;font-size:13px;line-height:24px;padding:0;cursor:pointer">✕</button>
+        </div>`).join('');
+      grid.querySelectorAll('.h9-rep-photo-del').forEach(b => b.addEventListener('click', () => {
+        h9RepPhotos.splice(Number(b.dataset.idx), 1);
+        updateH9RepPhotoState();
+      }));
+    }
+    if (el('h9RepPhotoBadge')) el('h9RepPhotoBadge').textContent = has
+      ? `✅ ถ่ายรูปแล้ว ${count} รูป (ล่าสุด ${h9RepPhotos[count - 1].takenAt})${count < H9_REP_MAX_PHOTOS ? ` · กด 📷 ถ่ายเพิ่ม ได้อีก ${H9_REP_MAX_PHOTOS - count} รูป` : ''}`
+      : '';
     const box = el('h9RepPhotoBox');
     if (box) { box.style.borderColor = has ? '#16a34a' : '#dc2626'; box.style.background = has ? '#f0fdf4' : '#fff7f7'; }
     const submitBtn = el('h9RepSubmitBtn');
@@ -18768,8 +18784,7 @@
 
   function clearH9RepPhoto() {
     stopH9RepCamera();
-    h9RepPhotoDataUrl = '';
-    h9RepPhotoTakenAt = '';
+    h9RepPhotos = [];
     updateH9RepPhotoState();
   }
 
@@ -18831,11 +18846,11 @@
     ctx.fillText(`Part: ${part}${spec ? ` (${spec})` : ''} · จำนวน: ${qty} ${unit}`, 14, h - band + fs1 + fs2 + 16);
     ctx.fillText(`Bin ต้นทาง: ${bins} · ผู้ทำรายการ: ${staff}`, 14, h - band + fs1 + fs2 * 2 + 22);
 
-    h9RepPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-    h9RepPhotoTakenAt = nowTh;
+    if (h9RepPhotos.length >= H9_REP_MAX_PHOTOS) h9RepPhotos.pop();
+    h9RepPhotos.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.78), takenAt: nowTh });
     stopH9RepCamera();
     updateH9RepPhotoState();
-    toast('📸 ถ่ายรูปยืนยันเรียบร้อย');
+    toast(`📸 ถ่ายรูปที่ ${h9RepPhotos.length} เรียบร้อย`);
   }
 
   let h9RepPendingPhotoIds = null;
@@ -18886,7 +18901,8 @@
           const base = p.record || {};
           const res = await callPartReqSharedApi('h9_replenish_save', { record: JSON.stringify({
             repId: p.repId, photoOnly: true, materialCode: base.materialCode, shift: base.shift, requestDate: base.requestDate,
-            photoTakenAt: base.photoTakenAt, photoDataUrl: p.photoDataUrl
+            photoTakenAt: base.photoTakenAt, photoDataUrl: p.photoDataUrl,
+            ...(Array.isArray(p.photoDataUrls) && p.photoDataUrls.length > 1 ? { photoDataUrls: p.photoDataUrls } : {})
           }) });
           if (res?.ok) markH9RepPhotoUploaded(p.repId, String(res.item?.photoUrl || ''));
         } catch (_) {}
@@ -19183,7 +19199,7 @@
     retryH9RepPendingSync().catch(() => {});
   }
 
-  async function saveH9ReplenishRecord(record, photoDataUrl = '') {
+  async function saveH9ReplenishRecord(record, photoDataUrl = '', photoDataUrls = null) {
     // ส่งเฉพาะข้อมูลจริง ไม่ส่งฟิลด์ภายใน (_sheetSyncPending/_syncError/...)
     record = Object.fromEntries(Object.entries(record || {}).filter(([k]) => !k.startsWith('_')));
     const syncErrs = {};
@@ -19232,9 +19248,11 @@
     const gasPromise = (async () => {
       if (typeof callPartReqSharedApi !== 'function') return false;
       try {
-        const payload = photoDataUrl ? { ...record, photoDataUrl } : record;
+        const extra = Array.isArray(photoDataUrls) ? photoDataUrls.filter(u => u && u !== photoDataUrl) : [];
+        const payload = photoDataUrl ? { ...record, photoDataUrl, ...(extra.length ? { photoDataUrls: [photoDataUrl, ...extra] } : {}) } : record;
         const res = await callPartReqSharedApi('h9_replenish_save', { record: JSON.stringify(payload) });
-        if (res?.ok && photoDataUrl) markH9RepPhotoUploaded(record.repId, String(res.item?.photoUrl || ''));
+        // ส่งรูปไม่ครบ: เก็บไว้ในคิวให้ส่งใหม่ทั้งชุด
+        if (res?.ok && photoDataUrl && !res.photoError) markH9RepPhotoUploaded(record.repId, String(res.item?.photoUrl || ''));
         if (res?.photoError) {
           console.warn('[H9 photos] upload failed', res.photoError);
           setH9RepPhotoDiag(`📷 อัปโหลดรูปขึ้น Drive ไม่สำเร็จ (รูปยังเก็บในเครื่องนี้ จะส่งใหม่อัตโนมัติ): ${res.photoError}`, '#b91c1c');
@@ -19559,22 +19577,29 @@
     return `<div style="margin-top:5px">${body}<div style="font-size:10.5px;font-weight:700;color:${captionColor};margin-top:2px">${caption}</div></div>`;
   }
   function h9RepPhotoLinkHtml(r) {
-    const url = String(r?.photoUrl || '');
-    if (/^https:\/\//i.test(url)) {
-      const driveId = typeof partReqExtractDriveId === 'function' ? partReqExtractDriveId(url) : '';
-      const thumbs = driveId
-        ? [`https://drive.google.com/thumbnail?id=${driveId}&sz=w320`, `https://lh3.googleusercontent.com/d/${driveId}=w320`, url]
-        : [url];
-      const fullUrl = driveId ? `https://drive.google.com/file/d/${driveId}/view` : url;
-      return h9RepPhotoThumbHtml(thumbs, fullUrl, '📷 กดดูรูปเต็ม', '#0f766e');
+    // photoUrl อาจมีหลายลิงก์คั่นด้วย " | " (ถ่ายหลายรูป)
+    const urls = String(r?.photoUrl || '').split(/\s*\|\s*/).filter(u => /^https:\/\//i.test(u));
+    const wrapMany = (parts, caption, color) => parts.length === 1 ? parts[0]
+      : `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start">${parts.join('')}</div><div style="font-size:10.5px;font-weight:700;color:${color};margin-top:2px">${caption}</div>`;
+    if (urls.length) {
+      const parts = urls.map(url => {
+        const driveId = typeof partReqExtractDriveId === 'function' ? partReqExtractDriveId(url) : '';
+        const thumbs = driveId
+          ? [`https://drive.google.com/thumbnail?id=${driveId}&sz=w320`, `https://lh3.googleusercontent.com/d/${driveId}=w320`, url]
+          : [url];
+        const fullUrl = driveId ? `https://drive.google.com/file/d/${driveId}/view` : url;
+        return h9RepPhotoThumbHtml(thumbs, fullUrl, urls.length === 1 ? '📷 กดดูรูปเต็ม' : '', '#0f766e');
+      });
+      return wrapMany(parts, `📷 ${urls.length} รูป · กดเพื่อดูรูปเต็ม`, '#0f766e');
     }
     const outbox = h9RepPhotoOutboxCache || loadH9RepPhotoOutbox();
     const pending = outbox.find(p => p?.repId === r?.repId);
     if (pending) {
-      const dataUrl = String(pending.photoDataUrl || '');
-      return /^data:image\//.test(dataUrl)
-        ? h9RepPhotoThumbHtml([dataUrl], '', '📷 รูปรออัปโหลด...', '#b45309')
-        : '<div style="margin-top:4px;font-size:11.5px;font-weight:700;color:#b45309">📷 รูปรออัปโหลด...</div>';
+      const dataUrls = (Array.isArray(pending.photoDataUrls) && pending.photoDataUrls.length ? pending.photoDataUrls : [pending.photoDataUrl])
+        .map(String).filter(u => /^data:image\//.test(u));
+      if (!dataUrls.length) return '<div style="margin-top:4px;font-size:11.5px;font-weight:700;color:#b45309">📷 รูปรออัปโหลด...</div>';
+      const parts = dataUrls.map(u => h9RepPhotoThumbHtml([u], '', dataUrls.length === 1 ? '📷 รูปรออัปโหลด...' : '', '#b45309'));
+      return wrapMany(parts, `📷 ${dataUrls.length} รูปรออัปโหลด...`, '#b45309');
     }
     if (r?.hasPhoto === true || String(r?.hasPhoto || '').toLowerCase() === 'yes') {
       return '<div style="margin-top:4px;font-size:11px;font-weight:700;color:#64748b">📷 มีรูป (ยังไม่ได้ลิงก์รูป)</div>';
@@ -19906,6 +19931,10 @@
     el('h9RepShutterBtn')?.addEventListener('click', captureH9RepPhoto);
     el('h9RepCloseCameraBtn')?.addEventListener('click', stopH9RepCamera);
     el('h9RepRetakePhotoBtn')?.addEventListener('click', () => { clearH9RepPhoto(); startH9RepCamera(); });
+    el('h9RepAddPhotoBtn')?.addEventListener('click', () => {
+      if (h9RepPhotos.length >= H9_REP_MAX_PHOTOS) { toast(`⚠️ ถ่ายได้สูงสุด ${H9_REP_MAX_PHOTOS} รูป`); return; }
+      startH9RepCamera();
+    });
     el('h9RepSwitchCameraBtn')?.addEventListener('click', () => {
       h9RepCameraFacing = h9RepCameraFacing === 'environment' ? 'user' : 'environment';
       startH9RepCamera();
@@ -20256,14 +20285,15 @@
       }
       const totalQty = topQtyVal || sumBinsQty;
       const locsTextConfirm = locs.map(l => `${l.location} (${l.qty})`).join(', ');
-      const photoDataUrl = h9RepPhotoDataUrl;
+      const photoDataUrls = h9RepPhotos.map(p => p.dataUrl);
+      const photoDataUrl = photoDataUrls[0] || '';
       if (!photoDataUrl) {
         showH9ResultPopup('📷', 'ต้องถ่ายรูปยืนยันก่อนบันทึก', 'กรุณากด 📷 เปิดกล้องถ่ายรูป แล้วถ่ายรูป Part ที่ย้ายเข้า CK032 ให้สำเร็จก่อน\nจึงจะบันทึกรายการได้');
         el('h9RepPhotoBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
       const okSave = window.confirm(
-        `ยืนยันบันทึกรายการเติมสต็อค H9 (CK032)?\n\nPart: ${matCode}${spec ? ` (${spec})` : ''}${h9Location ? `\nโลเคชั่น H9: ${h9Location}` : ''}\nจำนวน: ${totalQty} ${unit}\nBin ต้นทาง: ${locsTextConfirm}\nรูปยืนยัน: แนบแล้ว`
+        `ยืนยันบันทึกรายการเติมสต็อค H9 (CK032)?\n\nPart: ${matCode}${spec ? ` (${spec})` : ''}${h9Location ? `\nโลเคชั่น H9: ${h9Location}` : ''}\nจำนวน: ${totalQty} ${unit}\nBin ต้นทาง: ${locsTextConfirm}\nรูปยืนยัน: แนบแล้ว ${photoDataUrls.length} รูป`
       );
       if (!okSave) return;
       const cu = getCurrentUser();
@@ -20290,14 +20320,15 @@
         kingdeeTransferToWh: 'CK032',
         kingdeeTransferStatus: 'บันทึกแล้ว (ยังไม่กด Transfer)',
         hasPhoto: Boolean(photoDataUrl),
-        photoTakenAt: photoDataUrl ? (h9RepPhotoTakenAt || nowStr) : '',
+        photoTakenAt: photoDataUrl ? (h9RepPhotos[0]?.takenAt || nowStr) : '',
+        photoCount: photoDataUrls.length,
         updatedAt: nowStr
       };
       const btn = el('h9RepSubmitBtn');
       if (btn) { btn.disabled = true; btn.textContent = '⏳ กำลังบันทึกรายการ...'; }
       try {
-        if (photoDataUrl) saveH9RepPhotoOutbox([...loadH9RepPhotoOutbox().filter(p => p.repId !== repId), { repId, record, photoDataUrl, queuedAt: Date.now() }]);
-        saveH9ReplenishRecord(record, photoDataUrl).catch(() => {});
+        if (photoDataUrl) saveH9RepPhotoOutbox([...loadH9RepPhotoOutbox().filter(p => p.repId !== repId), { repId, record, photoDataUrl, photoDataUrls, queuedAt: Date.now() }]);
+        saveH9ReplenishRecord(record, photoDataUrl, photoDataUrls).catch(() => {});
         el('h9RepResetFormBtn')?.click();
         showH9ResultPopup(
           '✅',

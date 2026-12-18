@@ -1357,6 +1357,7 @@ function h9ReplenishPhotoRootFolders_(diag) {
 // 2) ไล่ดูไฟล์ใน Drive: H9_Replenish_Photos/<YYYY-MM-DD>/กะ A|B/<รหัสPart>_<repId>.jpg
 //    (ดูโฟลเดอร์วันที่ตามเลข repId และ ±1 วัน)
 // repIdsCsv: "H9R-20261216-54480,H9R-..." -> { photos: { repId: thumbnailUrl }, diag }
+const H9_REPLENISH_MAX_PHOTOS = 5;
 function h9ReplenishPhotoLookup_(repIdsCsv) {
   const ids = Array.from(new Set(String(repIdsCsv || '').split(',').map(s => s.trim())
     .filter(s => /^H9R-\d{8}-\d+$/.test(s)))).slice(0, 300);
@@ -1399,10 +1400,10 @@ function h9ReplenishPhotoLookup_(repIdsCsv) {
       const base = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
       [-1, 0, 1].forEach(d => { dates[new Date(base + d * 86400000).toISOString().slice(0, 10)] = true; });
     });
-    const best = {};
+    const best = {}; // repId -> { รูปที่ n: ไฟล์ล่าสุด }
     const roots = h9ReplenishPhotoRootFolders_(diag);
     diag.roots = roots.length;
-    const nameRe = /_(H9R-\d{8}-\d+)\.(jpe?g|png|webp)$/i;
+    const nameRe = /_(H9R-\d{8}-\d+)(?:_(\d+))?\.(jpe?g|png|webp)$/i;
     const scan = folder => {
       const files = folder.getFiles();
       while (files.hasNext()) {
@@ -1411,8 +1412,10 @@ function h9ReplenishPhotoLookup_(repIdsCsv) {
         const m = nameRe.exec(f.getName());
         if (!m || !want[m[1]]) continue;
         if (f.isTrashed && f.isTrashed()) continue;
-        const prev = best[m[1]];
-        if (!prev || f.getLastUpdated() > prev.getLastUpdated()) best[m[1]] = f;
+        const n = Number(m[2] || 1);
+        const slot = best[m[1]] || (best[m[1]] = {});
+        const prev = slot[n];
+        if (!prev || f.getLastUpdated() > prev.getLastUpdated()) slot[n] = f;
       }
     };
     roots.forEach(root => {
@@ -1428,7 +1431,8 @@ function h9ReplenishPhotoLookup_(repIdsCsv) {
       });
     });
     Object.keys(best).forEach(id => {
-      const url = `https://drive.google.com/thumbnail?id=${best[id].getId()}&sz=w1200`;
+      const url = Object.keys(best[id]).map(Number).sort((x, y) => x - y)
+        .map(n => `https://drive.google.com/thumbnail?id=${best[id][n].getId()}&sz=w1200`).join(' | ');
       photos[id] = url;
       remember['h9photo_' + id] = url;
       diag.driveHits++;
@@ -1524,17 +1528,36 @@ function h9ReplenishSave_(session, record) {
   const existing = existingRow || {};
   const nowStr = formatPartReqDateTime_(new Date(), '');
   // รูปถ่ายยืนยัน: เก็บไฟล์ลง Drive (H9_Replenish_Photos/วันที่/กะ) แล้วเก็บแค่ลิงก์ในชีต
-  const photoUrl = record.photoDataUrl ? savePartPhotoToDrive_({
-    issuePhotoDataUrl: record.photoDataUrl,
-    reqId: repId,
-    materialCode: record.materialCode || existing.materialCode,
-    shift: record.shift || existing.shift,
-    requestDate: record.requestDate || existing.requestDate,
-    photoTakenAt: record.photoTakenAt
-  }, 'H9_Replenish_Photos') : '';
+  // ถ่ายได้หลายรูป (สูงสุด 5): รูปแรกชื่อ <Part>_<repId>.jpg รูปถัดไป <Part>_<repId>_2.jpg ...
+  // ในชีตเก็บลิงก์ทุกรูปคั่นด้วย " | "
+  const photoDataUrls = (Array.isArray(record.photoDataUrls) ? record.photoDataUrls : [])
+    .concat(record.photoDataUrl ? [record.photoDataUrl] : [])
+    .map(v => String(v || ''))
+    .filter((v, i, arr) => /^data:image\//i.test(v) && arr.indexOf(v) === i)
+    .slice(0, H9_REPLENISH_MAX_PHOTOS);
+  if (record.photoDataUrl && photoDataUrls[0] !== String(record.photoDataUrl)) {
+    photoDataUrls.splice(photoDataUrls.indexOf(String(record.photoDataUrl)), 1);
+    photoDataUrls.unshift(String(record.photoDataUrl));
+  }
+  const photoUrls = [];
+  let photoErr = '';
+  photoDataUrls.forEach((dataUrl, i) => {
+    const url = savePartPhotoToDrive_({
+      issuePhotoDataUrl: dataUrl,
+      reqId: i === 0 ? repId : `${repId}_${i + 1}`,
+      materialCode: record.materialCode || existing.materialCode,
+      shift: record.shift || existing.shift,
+      requestDate: record.requestDate || existing.requestDate,
+      photoTakenAt: record.photoTakenAt
+    }, 'H9_Replenish_Photos');
+    if (url) photoUrls.push(url); else if (!photoErr) photoErr = PART_PHOTO_LAST_ERROR_ || 'unknown';
+  });
+  PART_PHOTO_LAST_ERROR_ = photoErr;
+  const photoUrl = photoUrls.join(' | ');
+  if (photoUrl) { try { CacheService.getScriptCache().put('h9photo_' + repId, photoUrl, 21600); } catch (_) {} }
   if (record.photoOnly) {
     // ส่งรูปซ้ำภายหลัง: อัปเดตเฉพาะคอลัมน์รูปของแถวที่มีอยู่แล้ว
-    if (!photoUrl) throw new Error('PHOTO_SAVE_FAILED: ' + (PART_PHOTO_LAST_ERROR_ || 'unknown'));
+    if (!photoUrl || photoUrls.length < photoDataUrls.length) throw new Error('PHOTO_SAVE_FAILED: ' + (PART_PHOTO_LAST_ERROR_ || 'unknown'));
     // ยังไม่มีแถวในชีต: ไฟล์อยู่ใน Drive แล้ว ทุกเครื่องหาเจอผ่าน h9_replenish_photos
     if (existingIdx < 0) return { ok: true, item: { repId, photoUrl, hasPhoto: true } };
     const hdrs = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(h => String(h || '').trim());
@@ -1584,7 +1607,7 @@ function h9ReplenishSave_(session, record) {
   const values = headers.map(h => (h in rowObj ? rowObj[h] : ''));
   const targetRow = existingIdx >= 0 ? existingIdx + 2 : sheet.getLastRow() + 1;
   sheet.getRange(targetRow, 1, 1, headers.length).setValues([values]);
-  const photoError = record.photoDataUrl && !photoUrl ? ('PHOTO_SAVE_FAILED: ' + (PART_PHOTO_LAST_ERROR_ || 'unknown')) : '';
+  const photoError = photoDataUrls.length && photoUrls.length < photoDataUrls.length ? ('PHOTO_SAVE_FAILED: ' + (PART_PHOTO_LAST_ERROR_ || 'unknown')) : '';
   return { ok: true, photoError, item: { ...rowObj, sheetRow: targetRow, locations: locs, deleted: rowObj.deleted === 'TRUE' } };
 }
 
