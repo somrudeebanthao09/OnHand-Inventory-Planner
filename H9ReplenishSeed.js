@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T08:52:10.295Z",
+  "updatedAt": "2026-12-18T08:58:40.503Z",
   "items": [
+    {
+      "sheetRow": 300,
+      "repId": "H9R-20261218-27588",
+      "requestDate": "18/12/2026​ 15:49:42",
+      "materialCode": "1005QT00749",
+      "materialName": "RECEPTICAL (FILLER) BLUE GRAY",
+      "specification": "75170176BA",
+      "requestQty": 1800,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 15:57:58",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (1800 EA) [Lot: 2026121601, 2026121701]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 1800,
+          "lot": "2026121601, 2026121701"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 15:58:12",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L7-16 (ชั้น 7 · ช่อง 16)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 15:57:55",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1IQUF4eJcDYRwxFBSe7GlG4rIjwr79ls6&sz=w1200"
+    },
     {
       "sheetRow": 299,
       "repId": "H9R-20261218-49725",
