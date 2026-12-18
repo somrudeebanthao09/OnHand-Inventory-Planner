@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:56:16.536Z",
+  "updatedAt": "2026-12-18T11:56:24.714Z",
   "items": [
     {
       "sheetRow": 302,
@@ -184,14 +184,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-18T11:55:59.344Z",
+      "updatedAt": "18/12/2026​ 18:56:02",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-24 (ชั้น 5 · ช่อง 24)",
       "cancelledBy": "",
@@ -791,7 +791,7 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-01-10B สำหรับ Spec 75503579BA (พบ Bin: Public area, L2-07) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 16:42:33",
-      "updatedAt": "2026-12-18T11:56:17.279Z",
+      "updatedAt": "18/12/2026​ 18:56:18",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261216-000097",
       "sheetRow": 165,
@@ -1134,20 +1134,21 @@ window.H9_REPLENISH_SEED = {
       "photoUrl": ""
     },
     {
+      "sheetRow": 174,
       "repId": "H9R-20261216-33404",
       "requestDate": "16/12/2026​ 10:56:38",
-      "requestedAt": "16/12/2026​ 11:12:19",
       "materialCode": "1005QT00678",
       "materialName": "NEUTRAL BUS BAR",
       "specification": "75170035AA",
-      "h9Location": "H9-L2-28 (ชั้น 2 · ช่อง 28)",
       "requestQty": 183,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "requestedAt": "16/12/2026​ 11:12:19",
+      "status": "pending",
+      "locationsSummary": "#1: CF-01-03A (183 EA)",
       "locations": [
         {
           "location": "CF-01-03A",
@@ -1155,24 +1156,23 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "locationsSummary": "#1: CF-01-03A (183 EA)",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CF-01-03A สำหรับ Spec 75170035AA (พบ Bin: CH-05-02B, L2-28) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
-      "hasPhoto": true,
-      "photoTakenAt": "16/12/2026 11:12:15",
-      "updatedAt": "18/12/2026​ 15:26:45",
-      "_sheetSyncPending": false,
+      "updatedAt": "2026-12-18T11:56:23.129Z",
       "kingdeeTransferDoc": "",
-      "sheetRow": 174,
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "",
       "deleted": false,
+      "h9Location": "H9-L2-28 (ชั้น 2 · ช่อง 28)",
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 11:12:15",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261216-76214",
