@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T13:17:06.530Z",
+  "updatedAt": "2026-12-18T13:17:22.382Z",
   "items": [
     {
       "sheetRow": 302,
@@ -1937,7 +1937,7 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-02-11B สำหรับ Spec 75503809AA (พบ Bin: L4-17, CG-07-05A, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 03:28:51",
-      "updatedAt": "2026-12-18T13:17:07.454Z",
+      "updatedAt": "18/12/2026​ 20:17:09",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261216-000095",
       "sheetRow": 193,
@@ -1952,20 +1952,21 @@ window.H9_REPLENISH_SEED = {
       "photoUrl": ""
     },
     {
+      "sheetRow": 194,
       "repId": "H9R-20261215-41725",
       "requestDate": "15/12/2026​ 23:16:39",
-      "requestedAt": "16/12/2026​ 03:24:09",
       "materialCode": "1005QT00716",
       "materialName": "Plastic with glue size A4",
       "specification": "75503809AA",
-      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "requestQty": 158,
       "unit": "EA",
       "staffName": "ธนวัฒน์",
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "requestedAt": "16/12/2026​ 03:24:09",
+      "status": "pending",
+      "locationsSummary": "#1: CC-02-03A (158 EA) [Lot: 2026111401]",
       "locations": [
         {
           "location": "CC-02-03A",
@@ -1973,24 +1974,23 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026111401"
         }
       ],
-      "locationsSummary": "#1: CC-02-03A (158 EA) [Lot: 2026111401]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261216-000096): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number 1 1 1005QT00716 Plastic with glue size A4 75503809AA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026111401 | Check the available amount (Insufficient amount))",
-      "hasPhoto": true,
-      "photoTakenAt": "16/12/2026 03:23:54",
-      "updatedAt": "18/12/2026​ 15:27:24",
-      "_sheetSyncPending": false,
+      "updatedAt": "2026-12-18T13:17:20.311Z",
       "kingdeeTransferDoc": "ZJDB-261216-000096",
-      "sheetRow": 194,
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "",
       "deleted": false,
+      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 03:23:54",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261215-67232",
