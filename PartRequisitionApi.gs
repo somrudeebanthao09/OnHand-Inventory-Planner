@@ -1602,11 +1602,22 @@ function h9ReplenishSave_(session, record) {
     photoTakenAt: String(record.photoTakenAt || existing.photoTakenAt || '').trim(),
     hasPhoto: (photoUrl || record.photoUrl || existing.photoUrl || record.hasPhoto === true || String(existing.hasPhoto || '').toLowerCase() === 'yes') ? 'Yes' : 'No'
   };
-  const width = Math.max(sheet.getLastColumn(), H9_REPLENISH_HEADERS.length);
-  const headers = sheet.getRange(1, 1, 1, width).getValues()[0].map(h => String(h || '').trim());
-  const values = headers.map(h => (h in rowObj ? rowObj[h] : ''));
-  const targetRow = existingIdx >= 0 ? existingIdx + 2 : sheet.getLastRow() + 1;
-  sheet.getRange(targetRow, 1, 1, headers.length).setValues([values]);
+  // ล็อกเฉพาะช่วงหาแถว + เขียน (อัปโหลดรูปอยู่นอกล็อก) และหาแถวใหม่ในล็อก
+  // กันกรณีสองเครื่อง/สองช่องทางบันทึก repId เดียวกันพร้อมกันแล้วได้แถวซ้ำ
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  let targetRow;
+  try {
+    const width = Math.max(sheet.getLastColumn(), H9_REPLENISH_HEADERS.length);
+    const headers = sheet.getRange(1, 1, 1, width).getValues()[0].map(h => String(h || '').trim());
+    const values = headers.map(h => (h in rowObj ? rowObj[h] : ''));
+    const fresh = h9ReplenishReadRows_(sheet).find(r => String(r.repId || '').trim() === repId);
+    targetRow = fresh ? fresh._idx + 2 : sheet.getLastRow() + 1;
+    sheet.getRange(targetRow, 1, 1, headers.length).setValues([values]);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
   const photoError = photoDataUrls.length && photoUrls.length < photoDataUrls.length ? ('PHOTO_SAVE_FAILED: ' + (PART_PHOTO_LAST_ERROR_ || 'unknown')) : '';
   return { ok: true, photoError, item: { ...rowObj, sheetRow: targetRow, locations: locs, deleted: rowObj.deleted === 'TRUE' } };
 }
