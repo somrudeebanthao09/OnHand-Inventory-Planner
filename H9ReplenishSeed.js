@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:51:24.189Z",
+  "updatedAt": "2026-12-18T11:51:31.342Z",
   "items": [
     {
       "sheetRow": 302,
@@ -135,7 +135,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "18/12/2026​ 15:49:41",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: Public area (16000 EA) [Lot: 2026121701]",
       "locations": [
         {
@@ -144,14 +144,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:49:28",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-18T11:51:31.160Z",
+      "kingdeeTransferDoc": "ZJDB-261218-000071",
+      "kingdeeTransferItem": "1005QT00763 | Spec: 75503737AA",
+      "kingdeeTransferFromBin": "Public area (16000)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "16000 EA",
+      "kingdeeTransferredAt": "18/12/2026 18:51:31",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261218-000071)",
       "deleted": false,
       "h9Location": "H9-L4-18 (ชั้น 4 · ช่อง 18)",
       "cancelledBy": "",
@@ -778,7 +778,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-01-10B",
@@ -788,10 +788,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-10B (1663 EA) [Lot: 2026112001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261216-000097): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number SKU Inventory Quantity 1 1 1005QT00531 EARTH TERMINAL 100A 18W 75503579BA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026112001 EA 1,663.000 | Check the available amount (Insufficient amount))",
+      "kingdeeTransferStatus": "",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 16:42:33",
-      "updatedAt": "18/12/2026​ 15:26:24",
+      "updatedAt": "2026-12-18T11:51:31.326Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261216-000097",
       "sheetRow": 165,
