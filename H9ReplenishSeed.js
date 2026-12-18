@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T14:07:41.433Z",
+  "updatedAt": "2026-12-18T14:20:23.165Z",
   "items": [
+    {
+      "sheetRow": 305,
+      "repId": "H9R-20261218-88297",
+      "requestDate": "18/12/2026​ 21:15:59",
+      "materialCode": "1005CY00018",
+      "materialName": "BUSWAY COVER 2 + 4 WAY",
+      "specification": "BRU30902",
+      "requestQty": 1280,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "18/12/2026​ 21:19:54",
+      "status": "pending",
+      "locationsSummary": "#1: CC-02-10A (1280 EA) [Lot: 2026111601]",
+      "locations": [
+        {
+          "location": "CC-02-10A",
+          "qty": 1280,
+          "lot": "2026111601"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 21:20:03",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-28 (ชั้น 5 · ช่อง 28)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 21:19:15",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 302,
       "repId": "H9R-20261218-37246",
