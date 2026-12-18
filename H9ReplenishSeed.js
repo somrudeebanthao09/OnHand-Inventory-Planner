@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:50:33.354Z",
+  "updatedAt": "2026-12-18T11:50:55.373Z",
   "items": [
     {
       "sheetRow": 302,
@@ -264,7 +264,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "2026-12-18T11:50:33.345Z",
+      "updatedAt": "2026-12-18T11:50:55.357Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -624,7 +624,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120102"
         }
       ],
-      "updatedAt": "2026-12-18T11:50:27.296Z",
+      "updatedAt": "18/12/2026​ 18:50:28",
       "kingdeeTransferDoc": "ZJDB-261218-000070",
       "kingdeeTransferItem": "1005QT00552 | Spec: 75022-900-01",
       "kingdeeTransferFromBin": "CH-02-08B (2000)",
