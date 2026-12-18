@@ -14846,6 +14846,7 @@
   let partReqApiLastRecords = [];
   let partReqApiLoginPromise = null;
   const partReqApiLoginRetryAfter = new Map();
+  const partReqApiLoginLastError = new Map();
 
   function parsePartReqDateTimeMs(val) {
     if (!val) return 0;
@@ -15820,20 +15821,30 @@
     }
     if (saved?.token && saved.expiresAt > Date.now() + 30000) return saved;
     if (partReqApiLoginPromise) return partReqApiLoginPromise;
-    if (Date.now() < (partReqApiLoginRetryAfter.get(username) || 0)) throw new Error('PART_API_LOGIN_RETRY_DELAY');
+    if (Date.now() < (partReqApiLoginRetryAfter.get(username) || 0)) throw new Error(`PART_API_LOGIN_RETRY_DELAY (${username}: ${partReqApiLoginLastError.get(username) || 'login failed'})`);
     partReqApiLoginPromise = (async () => {
-      const password = (String(user.username || '').trim().toLowerCase() === username && user.password)
+      const ownPassword = (String(user.username || '').trim().toLowerCase() === username && user.password && !/^[•*]+$/.test(String(user.password)))
         ? String(user.password)
-        : '1234';
+        : '';
       const challenge = await postPartReqApiForm({ action: 'challenge', username }, 10000);
       if (!challenge?.ok || !challenge.salt) throw new Error(challenge?.error || 'PART_API_CHALLENGE_FAILED');
-      const verifier = await derivePartReqApiVerifier(password, challenge.salt, challenge.iterations);
-      const response = await postPartReqApiForm({ action: 'login', username, verifier }, 10000);
+      // The shared API account (wh/req) has its own password; a member account that
+      // happens to be named wh may hold a different or masked one. Try it, then 1234.
+      const candidates = [...new Set([ownPassword, '1234'].filter(Boolean))];
+      let response = null;
+      for (const password of candidates) {
+        const verifier = await derivePartReqApiVerifier(password, challenge.salt, challenge.iterations);
+        response = await postPartReqApiForm({ action: 'login', username, verifier }, 10000);
+        if (response?.ok && response.token) break;
+        if (response?.error && response.error !== 'INVALID_CREDENTIALS') break;
+      }
       if (!response?.ok || !response.token) {
-        partReqApiLoginRetryAfter.set(username, Date.now() + 60 * 1000);
+        partReqApiLoginRetryAfter.set(username, Date.now() + 30 * 1000);
+        partReqApiLoginLastError.set(username, String(response?.error || 'PART_API_LOGIN_FAILED'));
         throw new Error(response?.error || 'PART_API_LOGIN_FAILED');
       }
       partReqApiLoginRetryAfter.delete(username);
+      partReqApiLoginLastError.delete(username);
       const session = {
         token: response.token,
         username,
