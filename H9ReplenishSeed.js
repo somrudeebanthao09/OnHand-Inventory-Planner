@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T23:51:00.679Z",
+  "updatedAt": "2026-12-18T23:55:01.285Z",
   "items": [
+    {
+      "sheetRow": 314,
+      "repId": "H9R-20261218-82108",
+      "requestDate": "19/12/2026​ 06:50:28",
+      "materialCode": "1005QT00171",
+      "materialName": "Plastite screw M4\\*20 (torx)",
+      "specification": "75503594AA",
+      "requestQty": 12000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "19/12/2026​ 06:54:26",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (12000 EA) [Lot: 2026121701]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 12000,
+          "lot": "2026121701"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 06:54:32",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L4-08 (ชั้น 4 · ช่อง 8)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "19/12/2026 06:54:11",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 313,
       "repId": "H9R-20261218-11301",
