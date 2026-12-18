@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:23:13.080Z",
+  "updatedAt": "2026-12-18T11:23:39.471Z",
   "items": [
     {
       "sheetRow": 301,
@@ -24,7 +24,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.348Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -64,7 +64,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601, 2026121701"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.398Z",
+      "updatedAt": "18/12/2026​ 18:23:14",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -104,7 +104,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.472Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -144,7 +144,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.527Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -184,7 +184,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.575Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -224,7 +224,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.624Z",
+      "updatedAt": "18/12/2026​ 18:23:14",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -264,7 +264,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701, 2026121601"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.684Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -304,7 +304,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.739Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -344,7 +344,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701, 2026111601"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.785Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -384,7 +384,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.833Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -424,7 +424,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120101"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.886Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -464,7 +464,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120501, 2026121701"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.936Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -504,7 +504,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121501"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:12.982Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -544,7 +544,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120501"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:13.029Z",
+      "updatedAt": "18/12/2026​ 18:23:16",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -584,7 +584,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120102"
         }
       ],
-      "updatedAt": "2026-12-18T11:23:13.078Z",
+      "updatedAt": "18/12/2026​ 18:23:15",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
