@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T12:04:19.790Z",
+  "updatedAt": "2026-12-18T12:04:39.233Z",
   "items": [
     {
       "sheetRow": 302,
@@ -2990,7 +2990,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "15/12/2026​ 14:03:58",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CE-03-07A (1200 EA)",
       "locations": [
         {
@@ -2999,14 +2999,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "18/12/2026​ 19:03:50",
+      "updatedAt": "2026-12-18T12:04:39.047Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CE-03-07A สำหรับ Spec 48010-083-50 (พบ Bin: Public area, L6-18, CI-07-04A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L6-18 (ชั้น 6 · ช่อง 18)",
       "cancelledBy": "",
