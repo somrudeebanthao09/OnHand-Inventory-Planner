@@ -1,6 +1,486 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-16T15:49:35.680Z",
+  "updatedAt": "2026-12-18T07:52:12.382Z",
   "items": [
+    {
+      "sheetRow": 162,
+      "repId": "H9R-20261218-96206",
+      "requestDate": "18/12/2026​ 14:40:32",
+      "materialCode": "1005CY00016",
+      "materialName": "BUSWAY BASE 2 + 2 WAY",
+      "specification": "BRU30900",
+      "requestQty": 296,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 14:44:41",
+      "status": "pending",
+      "locationsSummary": "#1: CF-02-06A (296 EA)",
+      "locations": [
+        {
+          "location": "CF-02-06A",
+          "qty": 296,
+          "lot": ""
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:45:34",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-24 (ชั้น 5 · ช่อง 24)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 14:44:30",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1nI14hqqB8qssJWSolACFoA0oDzvpt-bT&sz=w1200"
+    },
+    {
+      "sheetRow": 161,
+      "repId": "H9R-20261218-33035",
+      "requestDate": "18/12/2026​ 14:33:27",
+      "materialCode": "1005CY00019",
+      "materialName": "BUSWAY COVER 2 + 2 WAY",
+      "specification": "BRU30903",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 14:40:32",
+      "status": "pending",
+      "locationsSummary": "#1: CD-01-01B (2000 EA) [Lot: 2026120901]",
+      "locations": [
+        {
+          "location": "CD-01-01B",
+          "qty": 2000,
+          "lot": "2026120901"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:40:38",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-27 (ชั้น 5 · ช่อง 27)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 14:40:18",
+      "photoUrl": ""
+    },
+    {
+      "sheetRow": 159,
+      "repId": "H9R-20261218-37090",
+      "requestDate": "18/12/2026​ 14:27:38",
+      "materialCode": "1005QT00390",
+      "materialName": "CIRCUIT IDENTIFICATION LABEL SPLIT",
+      "specification": "QGH32910",
+      "requestQty": 9000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 14:33:27",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (9000 EA) [Lot: 2026121701]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 9000,
+          "lot": "2026121701"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:33:37",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L8-26 (ชั้น 8 · ช่อง 26)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 14:33:13",
+      "photoUrl": "https://drive.google.com/thumbnail?id=17KGQpPWnpAKsZ7fI8vn0pzIkFdEOCNqq&sz=w1200"
+    },
+    {
+      "sheetRow": 158,
+      "repId": "H9R-20261218-48491",
+      "requestDate": "18/12/2026​ 14:25:11",
+      "materialCode": "1005QT00846",
+      "materialName": "WAY LABEL 36 (COVER)",
+      "specification": "75503785EA",
+      "requestQty": 1900,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 14:27:38",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (1900 EA) [Lot: 2026121701, 2026121601]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 1900,
+          "lot": "2026121701, 2026121601"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:28:09",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L7-02 (ชั้น 7 · ช่อง 2)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 14:27:35",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1QrU2l7TokldoHeMTLSaOBMy7-FDM949a&sz=w1200"
+    },
+    {
+      "sheetRow": 150,
+      "repId": "H9R-20261218-46584",
+      "requestDate": "18/12/2026​ 13:20:22",
+      "materialCode": "1005QT00744",
+      "materialName": "QR CODE LOAD CENTER",
+      "specification": "75503839AA",
+      "requestQty": 5996,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 13:22:01",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (5996 EA) [Lot: 2026121701]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 5996,
+          "lot": "2026121701"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:13:45",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L8-10 (ชั้น 8 · ช่อง 10)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 13:21:56",
+      "photoUrl": "https://drive.google.com/thumbnail?id=14JowPOC8jfnD6OtRbDexRK7fmZNl_4IJ&sz=w1200"
+    },
+    {
+      "sheetRow": 156,
+      "repId": "H9R-20261218-42676",
+      "requestDate": "18/12/2026​ 13:18:23",
+      "materialCode": "1005QT00858",
+      "materialName": "WAY LABEL CLASSIC CU 2 + 6",
+      "specification": "QGH32673",
+      "requestQty": 5000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 13:20:22",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (5000 EA) [Lot: 2026121701, 2026111601]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 5000,
+          "lot": "2026121701, 2026111601"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:14:08",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L6-28 (ชั้น 6 · ช่อง 28)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 13:20:18",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1pUv1j27e8ylZ_rADWSQsJFckhPC1hf-h&sz=w1200"
+    },
+    {
+      "sheetRow": 157,
+      "repId": "H9R-20261218-84848",
+      "requestDate": "18/12/2026​ 11:48:40",
+      "materialCode": "1005QT00772",
+      "materialName": "Screw 8-32\\*0.750\" Torx head",
+      "specification": "75503762AA",
+      "requestQty": 18000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 11:51:42",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (18000 EA) [Lot: 2026121601]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 18000,
+          "lot": "2026121601"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:14:10",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L2-29 (ชั้น 2 · ช่อง 29)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 11:51:39",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1Mc7fNHA9NqEaPjKMjm57QvK7JxZh8TeC&sz=w1200"
+    },
+    {
+      "sheetRow": 151,
+      "repId": "H9R-20261218-92070",
+      "requestDate": "18/12/2026​ 11:38:00",
+      "materialCode": "1005QT00774",
+      "materialName": "SCREW CON. + SPRING WASHER(M-SCREW/HEX)",
+      "specification": "75503595AA",
+      "requestQty": 9000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 11:48:40",
+      "status": "pending",
+      "locationsSummary": "#1: CF-01-02B (9000 EA) [Lot: 2026120101]",
+      "locations": [
+        {
+          "location": "CF-01-02B",
+          "qty": 9000,
+          "lot": "2026120101"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:13:46",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L4-14 (ชั้น 4 · ช่อง 14)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 11:45:41",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1vL4SqeIniLT4We6yts9K0xdt3sDWFyE5&sz=w1200"
+    },
+    {
+      "sheetRow": 152,
+      "repId": "H9R-20261218-49978",
+      "requestDate": "18/12/2026​ 11:37:05",
+      "materialCode": "1005QT00766",
+      "materialName": "SCHNEIDER LOGO PLATE",
+      "specification": "75503797AA",
+      "requestQty": 840,
+      "unit": "EA",
+      "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 11:38:00",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (840 EA) [Lot: 2026120501, 2026121701]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 840,
+          "lot": "2026120501, 2026121701"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:13:51",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L1-20 (ชั้น 1 · ช่อง 20)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 11:37:56",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1f1am4ZpjI-is67IGjkHhSW3Y9moKwJO9&sz=w1200"
+    },
+    {
+      "sheetRow": 153,
+      "repId": "H9R-20261218-18442",
+      "requestDate": "18/12/2026​ 11:33:15",
+      "materialCode": "1005QT00798",
+      "materialName": "SQUARE D LOGO PLATE",
+      "specification": "75503796AA",
+      "requestQty": 840,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 11:35:11",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (840 EA) [Lot: 2026121501]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 840,
+          "lot": "2026121501"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:13:53",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L1-19 (ชั้น 1 · ช่อง 19)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 11:35:08",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1uHjoTqimQ82o3kKwIE-pHQbXVSgExJHg&sz=w1200"
+    },
+    {
+      "sheetRow": 154,
+      "repId": "H9R-20261218-93102",
+      "requestDate": "18/12/2026​ 11:31:04",
+      "materialCode": "1005QT00751",
+      "materialName": "RECEPTICAL (FLAT)",
+      "specification": "75170174AA",
+      "requestQty": 300,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 11:33:14",
+      "status": "pending",
+      "locationsSummary": "#1: CI-02-07A (300 EA) [Lot: 2026120501]",
+      "locations": [
+        {
+          "location": "CI-02-07A",
+          "qty": 300,
+          "lot": "2026120501"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:13:56",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L7-17 (ชั้น 7 · ช่อง 17)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 11:33:12",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1G0fxI0Ey_a-si0zldLh1zbHsa9X32RlY&sz=w1200"
+    },
+    {
+      "sheetRow": 155,
+      "repId": "H9R-20261218-49058",
+      "requestDate": "18/12/2026​ 11:28:53",
+      "materialCode": "1005QT00552",
+      "materialName": "FILLER PLATE FOR LOAD CENTER BLACK COLOR",
+      "specification": "75022-900-01",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 11:31:04",
+      "status": "pending",
+      "locationsSummary": "#1: CH-02-08B (2000 EA) [Lot: 2026120102]",
+      "locations": [
+        {
+          "location": "CH-02-08B",
+          "qty": 2000,
+          "lot": "2026120102"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 14:14:03",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 11:31:00",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1Rs4KHsCLG3RLUwBGhNbWQY3-pTbWvt3D&sz=w1200"
+    },
     {
       "repId": "H9R-20261216-54480",
       "requestDate": "16/12/2026 22:35:25",
@@ -2729,20 +3209,21 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferredAt": "15/12/2026 07:49:01"
     },
     {
+      "sheetRow": 149,
       "repId": "H9R-20261214-70645",
       "requestDate": "14/12/2026 18:58:28",
-      "requestedAt": "14/12/2026 19:05:25",
       "materialCode": "1005QT00181",
       "materialName": "Center cover 18way",
       "specification": "75170109AA",
-      "h9Location": "H9-L6-03 (ชั้น 6 · ช่อง 3)",
       "requestQty": 660,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 19:05:25",
       "status": "transferred",
+      "locationsSummary": "#1: CC-06-08A (660 EA) [Lot: 2026120901]",
       "locations": [
         {
           "location": "CC-06-08A",
@@ -2750,34 +3231,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "locationsSummary": "#1: CC-06-08A (660 EA) [Lot: 2026120901]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000082)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 19:05:19",
       "updatedAt": "2026-12-14T13:11:10.199Z",
-      "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261214-000082",
       "kingdeeTransferItem": "1005QT00181 | Spec: 75170109AA",
       "kingdeeTransferFromBin": "CC-06-08A (660)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "660 EA",
-      "kingdeeTransferredAt": "14/12/2026 20:11:10"
+      "kingdeeTransferredAt": "14/12/2026 20:11:10",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000082)",
+      "deleted": false,
+      "h9Location": "H9-L6-03 (ชั้น 6 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 19:05:19",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 148,
       "repId": "H9R-20261214-56906",
       "requestDate": "14/12/2026 18:56:17",
-      "requestedAt": "14/12/2026 18:58:28",
       "materialCode": "1005QT00133",
       "materialName": "New Lug 100A",
       "specification": "NAT20545",
-      "h9Location": "H9-L6-16 (ชั้น 6 · ช่อง 16)",
       "requestQty": 1365,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 18:58:28",
       "status": "transferred",
+      "locationsSummary": "#1: CC-02-08A (1365 EA) [Lot: 2026100299, 2026102201]",
       "locations": [
         {
           "location": "CC-02-08A",
@@ -2785,34 +3272,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299, 2026102201"
         }
       ],
-      "locationsSummary": "#1: CC-02-08A (1365 EA) [Lot: 2026100299, 2026102201]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000009)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 18:57:48",
       "updatedAt": "2026-12-15T00:50:09.792Z",
-      "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261215-000009",
       "kingdeeTransferItem": "1005QT00133 | Spec: NAT20545",
       "kingdeeTransferFromBin": "CC-02-08A (1365)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1365 EA",
-      "kingdeeTransferredAt": "15/12/2026 07:50:09"
+      "kingdeeTransferredAt": "15/12/2026 07:50:09",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000009)",
+      "deleted": false,
+      "h9Location": "H9-L6-16 (ชั้น 6 · ช่อง 16)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 18:57:48",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 147,
       "repId": "H9R-20261214-88682",
       "requestDate": "14/12/2026 18:44:48",
-      "requestedAt": "14/12/2026 18:45:35",
       "materialCode": "1005QT00339",
       "materialName": "Busbar 18 with clinching nut 100A CCA",
       "specification": "NVE14523",
-      "h9Location": "H9-L3-03 (ชั้น 3 · ช่อง 3)",
       "requestQty": 1260,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 18:45:35",
       "status": "transferred",
+      "locationsSummary": "#1: CC-02-04A (1260 EA) [Lot: 2026121001]",
       "locations": [
         {
           "location": "CC-02-04A",
@@ -2820,34 +3313,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "locationsSummary": "#1: CC-02-04A (1260 EA) [Lot: 2026121001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000086)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 18:45:33",
       "updatedAt": "2026-12-14T13:28:19.176Z",
-      "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261214-000086",
       "kingdeeTransferItem": "1005QT00339 | Spec: NVE14523",
       "kingdeeTransferFromBin": "CC-02-04A (1260)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1260 EA",
-      "kingdeeTransferredAt": "14/12/2026 20:28:19"
+      "kingdeeTransferredAt": "14/12/2026 20:28:19",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000086)",
+      "deleted": false,
+      "h9Location": "H9-L3-03 (ชั้น 3 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 18:45:33",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 146,
       "repId": "H9R-20261214-29758",
       "requestDate": "14/12/2026 17:54:54",
-      "requestedAt": "14/12/2026 18:28:23",
       "materialCode": "1005QT00656",
       "materialName": "MG15 COMB BUSBAR 15W 1P",
       "specification": "GEX45212",
-      "h9Location": "H9-L2-38 (ชั้น 2 · ช่อง 38)",
       "requestQty": 900,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
+      "requestedAt": "14/12/2026 18:28:23",
       "status": "transferred",
+      "locationsSummary": "#1: CC-03-09B (900 EA) [Lot: 2026091201]",
       "locations": [
         {
           "location": "CC-03-09B",
@@ -2855,34 +3354,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026091201"
         }
       ],
-      "locationsSummary": "#1: CC-03-09B (900 EA) [Lot: 2026091201]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000087)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 18:28:20",
       "updatedAt": "2026-12-14T13:29:08.641Z",
-      "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261214-000087",
       "kingdeeTransferItem": "1005QT00656 | Spec: GEX45212",
       "kingdeeTransferFromBin": "CC-03-09B (900)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "900 EA",
-      "kingdeeTransferredAt": "14/12/2026 20:29:08"
+      "kingdeeTransferredAt": "14/12/2026 20:29:08",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000087)",
+      "deleted": false,
+      "h9Location": "H9-L2-38 (ชั้น 2 · ช่อง 38)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 18:28:20",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 145,
       "repId": "H9R-20261214-82124",
       "requestDate": "14/12/2026 17:44:34",
-      "requestedAt": "14/12/2026 17:54:54",
       "materialCode": "1005QT00149",
       "materialName": "Panel captive Screw",
       "specification": "BRU53754",
-      "h9Location": "H9-L6-04 (ชั้น 6 · ช่อง 4)",
       "requestQty": 12000,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 17:54:54",
       "status": "transferred",
+      "locationsSummary": "#1: CC-01-16A (12000 EA) [Lot: 2026090704, 2026090903]",
       "locations": [
         {
           "location": "CC-01-16A",
@@ -2890,34 +3395,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090704, 2026090903"
         }
       ],
-      "locationsSummary": "#1: CC-01-16A (12000 EA) [Lot: 2026090704, 2026090903]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000088)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 17:54:50",
       "updatedAt": "2026-12-14T13:29:50.280Z",
-      "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261214-000088",
       "kingdeeTransferItem": "1005QT00149 | Spec: BRU53754",
       "kingdeeTransferFromBin": "CC-01-16A (12000)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "12000 EA",
-      "kingdeeTransferredAt": "14/12/2026 20:29:50"
+      "kingdeeTransferredAt": "14/12/2026 20:29:50",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000088)",
+      "deleted": false,
+      "h9Location": "H9-L6-04 (ชั้น 6 · ช่อง 4)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 17:54:50",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 144,
       "repId": "H9R-20261214-22960",
       "requestDate": "14/12/2026 16:35:14",
-      "requestedAt": "14/12/2026 17:44:34",
       "materialCode": "1005QT00543",
       "materialName": "EARTH TERMINAL 250A 48W",
       "specification": "75503579NA",
-      "h9Location": "H9-L2-18 (ชั้น 2 · ช่อง 18)",
       "requestQty": 200,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 17:44:34",
       "status": "transferred",
+      "locationsSummary": "#1: CC-02-02A (200 EA) [Lot: 2026121001]",
       "locations": [
         {
           "location": "CC-02-02A",
@@ -2925,34 +3436,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "locationsSummary": "#1: CC-02-02A (200 EA) [Lot: 2026121001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000010)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 17:44:31",
       "updatedAt": "2026-12-15T00:50:56.921Z",
-      "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261215-000010",
       "kingdeeTransferItem": "1005QT00543 | Spec: 75503579NA",
       "kingdeeTransferFromBin": "CC-02-02A (200)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "200 EA",
-      "kingdeeTransferredAt": "15/12/2026 07:50:56"
+      "kingdeeTransferredAt": "15/12/2026 07:50:56",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000010)",
+      "deleted": false,
+      "h9Location": "H9-L2-18 (ชั้น 2 · ช่อง 18)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 17:44:31",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 143,
       "repId": "H9R-20261214-50850",
       "requestDate": "14/12/2026 16:25:29",
-      "requestedAt": "14/12/2026 16:35:13",
       "materialCode": "1005QT00686",
       "materialName": "NEUTRAL TERMINAL 11H; 9SCR",
       "specification": "75503580BA",
-      "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "requestQty": 1260,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 16:35:13",
       "status": "transferred",
+      "locationsSummary": "#1: CC-03-04A (1260 EA) [Lot: 2026121001]",
       "locations": [
         {
           "location": "CC-03-04A",
@@ -2960,39 +3477,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "locationsSummary": "#1: CC-03-04A (1260 EA) [Lot: 2026121001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000021)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 16:35:03",
       "updatedAt": "2026-12-15T01:33:26.711Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 143,
       "kingdeeTransferDoc": "ZJDB-261215-000021",
       "kingdeeTransferItem": "1005QT00686 | Spec: 75503580BA",
       "kingdeeTransferFromBin": "CC-03-04A (1260)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1260 EA",
       "kingdeeTransferredAt": "15/12/2026 08:33:26",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000021)",
       "deleted": false,
+      "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 16:35:03",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 142,
       "repId": "H9R-20261214-56655",
       "requestDate": "14/12/2026 16:23:28",
-      "requestedAt": "14/12/2026 16:25:29",
       "materialCode": "1005QT00342",
       "materialName": "BUSBAR 2 + 14",
       "specification": "75170040AA",
-      "h9Location": "H9-L1-23 (ชั้น 1 · ช่อง 23)",
       "requestQty": 1200,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 16:25:29",
       "status": "transferred",
+      "locationsSummary": "#1: CH-03-12B (1200 EA) [Lot: 2026102601]",
       "locations": [
         {
           "location": "CH-03-12B",
@@ -3000,39 +3518,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026102601"
         }
       ],
-      "locationsSummary": "#1: CH-03-12B (1200 EA) [Lot: 2026102601]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000091)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 16:25:26",
       "updatedAt": "2026-12-14T13:34:10.960Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 142,
       "kingdeeTransferDoc": "ZJDB-261214-000091",
       "kingdeeTransferItem": "1005QT00342 | Spec: 75170040AA",
       "kingdeeTransferFromBin": "CH-03-12B (1200)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1200 EA",
       "kingdeeTransferredAt": "14/12/2026 20:34:10",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000091)",
       "deleted": false,
+      "h9Location": "H9-L1-23 (ชั้น 1 · ช่อง 23)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 16:25:26",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 141,
       "repId": "H9R-20261214-89985",
       "requestDate": "14/12/2026 15:44:48",
-      "requestedAt": "14/12/2026 15:56:49",
       "materialCode": "1005QT00387",
       "materialName": "CENTER CONNECTOR",
       "specification": "75170118AA",
-      "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
       "requestQty": 1157,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 15:56:49",
       "status": "transferred",
+      "locationsSummary": "#1: CH-03-07A (1157 EA) [Lot: 2026083001]",
       "locations": [
         {
           "location": "CH-03-07A",
@@ -3040,39 +3559,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001"
         }
       ],
-      "locationsSummary": "#1: CH-03-07A (1157 EA) [Lot: 2026083001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000092)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 15:56:45",
       "updatedAt": "2026-12-14T13:35:00.181Z",
-      "sheetRow": 141,
       "kingdeeTransferDoc": "ZJDB-261214-000092",
       "kingdeeTransferItem": "1005QT00387 | Spec: 75170118AA",
       "kingdeeTransferFromBin": "CH-03-07A (1157)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1157 EA",
       "kingdeeTransferredAt": "14/12/2026 20:35:00",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261214-000092)",
       "deleted": false,
+      "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 15:56:45",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
+      "sheetRow": 140,
       "repId": "H9R-20261214-32724",
       "requestDate": "14/12/2026 15:25:16",
-      "requestedAt": "14/12/2026 15:44:48",
       "materialCode": "1005QT00615",
       "materialName": "LATERAL CONNECTOR",
       "specification": "75170119AA",
-      "h9Location": "H9-L5-13 (ชั้น 5 · ช่อง 13)",
       "requestQty": 8000,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 15:44:48",
       "status": "transferred",
+      "locationsSummary": "#1: CC-01-07A (8000 EA) [Lot: 2026120901]",
       "locations": [
         {
           "location": "CC-01-07A",
@@ -3080,39 +3600,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "locationsSummary": "#1: CC-01-07A (8000 EA) [Lot: 2026120901]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000038)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 15:44:46",
       "updatedAt": "2026-12-15T02:05:40.572Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 140,
       "kingdeeTransferDoc": "ZJDB-261215-000038",
       "kingdeeTransferItem": "1005QT00615 | Spec: 75170119AA",
       "kingdeeTransferFromBin": "CC-01-07A (8000)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "8000 EA",
       "kingdeeTransferredAt": "15/12/2026 09:05:40",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000038)",
       "deleted": false,
+      "h9Location": "H9-L5-13 (ชั้น 5 · ช่อง 13)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 15:44:46",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 139,
       "repId": "H9R-20261214-26315",
       "requestDate": "14/12/2026 15:18:27",
-      "requestedAt": "14/12/2026 15:25:16",
       "materialCode": "1005QT00553",
       "materialName": "Filler Plate with bag (1PC)",
       "specification": "HRB76070",
-      "h9Location": "H9-L5-22 (ชั้น 5 · ช่อง 22)",
       "requestQty": 700,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 15:25:16",
       "status": "transferred",
+      "locationsSummary": "#1: CC-07-01B (700 EA) [Lot: 2026102001]",
       "locations": [
         {
           "location": "CC-07-01B",
@@ -3120,39 +3641,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026102001"
         }
       ],
-      "locationsSummary": "#1: CC-07-01B (700 EA) [Lot: 2026102001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000012)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 15:25:12",
       "updatedAt": "2026-12-15T00:52:30.688Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 139,
       "kingdeeTransferDoc": "ZJDB-261215-000012",
       "kingdeeTransferItem": "1005QT00553 | Spec: HRB76070",
       "kingdeeTransferFromBin": "CC-07-01B (700)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "700 EA",
       "kingdeeTransferredAt": "15/12/2026 07:52:30",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000012)",
       "deleted": false,
+      "h9Location": "H9-L5-22 (ชั้น 5 · ช่อง 22)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 15:25:12",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 138,
       "repId": "H9R-20261214-41461",
       "requestDate": "14/12/2026 15:16:45",
-      "requestedAt": "14/12/2026 15:18:26",
       "materialCode": "1005QT00620",
       "materialName": "Live cable ASM for 4 + 4 Split way -Torc",
       "specification": "EAV68969",
-      "h9Location": "H9-L2-32 (ชั้น 2 · ช่อง 32)",
       "requestQty": 303,
       "unit": "EA",
       "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 15:18:26",
       "status": "transferred",
+      "locationsSummary": "#1: CD-01-04B (143 EA) [Lot: 2026083001, 2026100299] | #2: CC-04-05B (160 EA) [Lot: 2026083001]",
       "locations": [
         {
           "location": "CD-01-04B",
@@ -3165,39 +3687,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001"
         }
       ],
-      "locationsSummary": "#1: CD-01-04B (143 EA) [Lot: 2026083001, 2026100299] | #2: CC-04-05B (160 EA) [Lot: 2026083001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 15:18:24",
       "updatedAt": "15/12/2026 13:15:37",
-      "_sheetSyncPending": false,
-      "sheetRow": 138,
       "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "303 EA",
       "kingdeeTransferredAt": "15/12/2026 13:15:37",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
+      "h9Location": "H9-L2-32 (ชั้น 2 · ช่อง 32)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 15:18:24",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 137,
       "repId": "H9R-20261214-36824",
       "requestDate": "14/12/2026 14:29:48",
-      "requestedAt": "14/12/2026 14:36:06",
       "materialCode": "1005QT00685",
       "materialName": "Neutral termial bar 2 + 18 way",
       "specification": "75504124AA",
-      "h9Location": "H9-L2-27 (ชั้น 2 · ช่อง 27)",
       "requestQty": 1065,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 14:36:06",
       "status": "transferred",
+      "locationsSummary": "#1: CC-03-12B (1065 EA) [Lot: 2026083001]",
       "locations": [
         {
           "location": "CC-03-12B",
@@ -3205,39 +3728,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001"
         }
       ],
-      "locationsSummary": "#1: CC-03-12B (1065 EA) [Lot: 2026083001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000022)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 14:36:03",
       "updatedAt": "2026-12-15T01:34:16.755Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 137,
       "kingdeeTransferDoc": "ZJDB-261215-000022",
       "kingdeeTransferItem": "1005QT00685 | Spec: 75504124AA",
       "kingdeeTransferFromBin": "CC-03-12B (1065)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1065 EA",
       "kingdeeTransferredAt": "15/12/2026 08:34:16",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000022)",
       "deleted": false,
+      "h9Location": "H9-L2-27 (ชั้น 2 · ช่อง 27)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 14:36:03",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 136,
       "repId": "H9R-20261214-84915",
       "requestDate": "14/12/2026 14:26:05",
-      "requestedAt": "14/12/2026 14:29:48",
       "materialCode": "1005QT00162",
       "materialName": "Plastite screw M3\\*10 (posidive)",
       "specification": "75503643AA",
-      "h9Location": "H9-L4-06 (ชั้น 4 · ช่อง 6)",
       "requestQty": 28000,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 14:29:48",
       "status": "transferred",
+      "locationsSummary": "#1: CI-02-01A (28000 EA) [Lot: 2026121001]",
       "locations": [
         {
           "location": "CI-02-01A",
@@ -3245,39 +3769,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "locationsSummary": "#1: CI-02-01A (28000 EA) [Lot: 2026121001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000023)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 14:29:37",
       "updatedAt": "2026-12-15T01:35:08.851Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 136,
       "kingdeeTransferDoc": "ZJDB-261215-000023",
       "kingdeeTransferItem": "1005QT00162 | Spec: 75503643AA",
       "kingdeeTransferFromBin": "CI-02-01A (28000)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "28000 EA",
       "kingdeeTransferredAt": "15/12/2026 08:35:08",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000023)",
       "deleted": false,
+      "h9Location": "H9-L4-06 (ชั้น 4 · ช่อง 6)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 14:29:37",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 135,
       "repId": "H9R-20261214-58339",
       "requestDate": "14/12/2026 14:21:57",
-      "requestedAt": "14/12/2026 14:26:05",
       "materialCode": "1005QT00531",
       "materialName": "EARTH TERMINAL 100A 18W",
       "specification": "75503579BA",
-      "h9Location": "H9-L2-07 (ชั้น 2 · ช่อง 7)",
       "requestQty": 925,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 14:26:05",
       "status": "transferred",
+      "locationsSummary": "#1: CC-01-10B (925 EA) [Lot: 2026112001]",
       "locations": [
         {
           "location": "CC-01-10B",
@@ -3285,39 +3810,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026112001"
         }
       ],
-      "locationsSummary": "#1: CC-01-10B (925 EA) [Lot: 2026112001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000015)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 14:26:04",
       "updatedAt": "2026-12-15T00:54:51.062Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 135,
       "kingdeeTransferDoc": "ZJDB-261215-000015",
       "kingdeeTransferItem": "1005QT00531 | Spec: 75503579BA",
       "kingdeeTransferFromBin": "CC-01-10B (925)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "925 EA",
       "kingdeeTransferredAt": "15/12/2026 07:54:51",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000015)",
       "deleted": false,
+      "h9Location": "H9-L2-07 (ชั้น 2 · ช่อง 7)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 14:26:04",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 134,
       "repId": "H9R-20261214-50642",
       "requestDate": "14/12/2026 14:20:30",
-      "requestedAt": "14/12/2026 14:21:56",
       "materialCode": "1005QT00716",
       "materialName": "Plastic with glue size A4",
       "specification": "75503809AA",
-      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "requestQty": 1000,
       "unit": "EA",
       "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 14:21:56",
       "status": "transferred",
+      "locationsSummary": "#1: CC-02-11B (1000 EA) [Lot: 2026083001, 2026111401]",
       "locations": [
         {
           "location": "CC-02-11B",
@@ -3325,39 +3851,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001, 2026111401"
         }
       ],
-      "locationsSummary": "#1: CC-02-11B (1000 EA) [Lot: 2026083001, 2026111401]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000016)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 14:21:53",
       "updatedAt": "2026-12-15T00:55:41.183Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 134,
       "kingdeeTransferDoc": "ZJDB-261215-000016",
       "kingdeeTransferItem": "1005QT00716 | Spec: 75503809AA",
       "kingdeeTransferFromBin": "CC-02-11B (1000)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1000 EA",
       "kingdeeTransferredAt": "15/12/2026 07:55:41",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000016)",
       "deleted": false,
+      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 14:21:53",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 133,
       "repId": "H9R-20261214-56138",
       "requestDate": "14/12/2026 13:47:52",
-      "requestedAt": "14/12/2026 13:52:45",
       "materialCode": "1005QT00678",
       "materialName": "NEUTRAL BUS BAR",
       "specification": "75170035AA",
-      "h9Location": "H9-L2-28 (ชั้น 2 · ช่อง 28)",
       "requestQty": 3600,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 13:52:45",
       "status": "transferred",
+      "locationsSummary": "#1: CI-02-06A (3600 EA)",
       "locations": [
         {
           "location": "CI-02-06A",
@@ -3365,39 +3892,40 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "locationsSummary": "#1: CI-02-06A (3600 EA)",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 13:52:41",
       "updatedAt": "15/12/2026 15:25:02",
-      "_sheetSyncPending": false,
-      "sheetRow": 133,
       "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "3600 EA",
       "kingdeeTransferredAt": "15/12/2026 15:25:02",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
+      "h9Location": "H9-L2-28 (ชั้น 2 · ช่อง 28)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 13:52:41",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 132,
       "repId": "H9R-20261214-37254",
       "requestDate": "14/12/2026 13:43:44",
-      "requestedAt": "14/12/2026 13:47:52",
       "materialCode": "1005QT00172",
       "materialName": "Neutral busbar_R 48way",
       "specification": "BRU53711",
-      "h9Location": "H9-L1-18 (ชั้น 1 · ช่อง 18)",
       "requestQty": 500,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 13:47:52",
       "status": "transferred",
+      "locationsSummary": "#1: CI-01-15A (500 EA) [Lot: 2026092501, 2026092503]",
       "locations": [
         {
           "location": "CI-01-15A",
@@ -3405,39 +3933,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026092501, 2026092503"
         }
       ],
-      "locationsSummary": "#1: CI-01-15A (500 EA) [Lot: 2026092501, 2026092503]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000024)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 13:47:32",
       "updatedAt": "2026-12-15T01:35:45.115Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 132,
       "kingdeeTransferDoc": "ZJDB-261215-000024",
       "kingdeeTransferItem": "1005QT00172 | Spec: BRU53711",
       "kingdeeTransferFromBin": "CI-01-15A (500)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "500 EA",
       "kingdeeTransferredAt": "15/12/2026 08:35:45",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000024)",
       "deleted": false,
+      "h9Location": "H9-L1-18 (ชั้น 1 · ช่อง 18)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 13:47:32",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 131,
       "repId": "H9R-20261214-16713",
       "requestDate": "14/12/2026 13:41:19",
-      "requestedAt": "14/12/2026 13:43:44",
       "materialCode": "1005QT00148",
       "materialName": "Neutral busbar_L 48way",
       "specification": "BRU53704",
-      "h9Location": "H9-L1-17 (ชั้น 1 · ช่อง 17)",
       "requestQty": 197,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 13:43:44",
       "status": "transferred",
+      "locationsSummary": "#1: CH-06-14A (197 EA) [Lot: 2026120101]",
       "locations": [
         {
           "location": "CH-06-14A",
@@ -3445,39 +3974,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120101"
         }
       ],
-      "locationsSummary": "#1: CH-06-14A (197 EA) [Lot: 2026120101]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000018)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 13:43:41",
       "updatedAt": "2026-12-15T00:56:51.792Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 131,
       "kingdeeTransferDoc": "ZJDB-261215-000018",
       "kingdeeTransferItem": "1005QT00148 | Spec: BRU53704",
       "kingdeeTransferFromBin": "CH-06-14A (197)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "197 EA",
       "kingdeeTransferredAt": "15/12/2026 07:56:51",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000018)",
       "deleted": false,
+      "h9Location": "H9-L1-17 (ชั้น 1 · ช่อง 17)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 13:43:41",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 130,
       "repId": "H9R-20261214-50996",
       "requestDate": "14/12/2026 13:34:37",
-      "requestedAt": "14/12/2026 13:41:18",
       "materialCode": "1005QT00797",
       "materialName": "SPRING WASHER1/4",
       "specification": "23701-00200",
-      "h9Location": "H9-L4-16 (ชั้น 4 · ช่อง 16)",
       "requestQty": 10000,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 13:41:18",
       "status": "transferred",
+      "locationsSummary": "#1: Public area (10000 EA)",
       "locations": [
         {
           "location": "Public area",
@@ -3485,39 +4015,40 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "locationsSummary": "#1: Public area (10000 EA)",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 13:41:16",
       "updatedAt": "15/12/2026 16:30:47",
-      "_sheetSyncPending": false,
-      "sheetRow": 130,
       "kingdeeTransferDoc": "OK",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "10000 EA",
       "kingdeeTransferredAt": "15/12/2026 16:30:47",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: OK)",
       "deleted": false,
+      "h9Location": "H9-L4-16 (ชั้น 4 · ช่อง 16)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 13:41:16",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 129,
       "repId": "H9R-20261214-61042",
       "requestDate": "14/12/2026 13:10:52",
-      "requestedAt": "14/12/2026 13:34:37",
       "materialCode": "1005QT00267",
       "materialName": "250A LUG SPACER/LINK",
       "specification": "75170113AA",
-      "h9Location": "H9-L1-04 (ชั้น 1 · ช่อง 4)",
       "requestQty": 1442,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 13:34:37",
       "status": "transferred",
+      "locationsSummary": "#1: CF-01-05A (1442 EA)",
       "locations": [
         {
           "location": "CF-01-05A",
@@ -3525,39 +4056,40 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "locationsSummary": "#1: CF-01-05A (1442 EA)",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 13:34:33",
       "updatedAt": "15/12/2026 16:43:13",
-      "_sheetSyncPending": false,
-      "sheetRow": 129,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1442 EA",
       "kingdeeTransferredAt": "15/12/2026 16:43:13",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual)",
       "deleted": false,
+      "h9Location": "H9-L1-04 (ชั้น 1 · ช่อง 4)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 13:34:33",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 128,
       "repId": "H9R-20261214-37694",
       "requestDate": "14/12/2026 11:32:36",
-      "requestedAt": "14/12/2026 13:10:52",
       "materialCode": "1005QT00528",
       "materialName": "EARTH PAD 250A",
       "specification": "75170131AA",
-      "h9Location": "H9-L2-04 (ชั้น 2 · ช่อง 4)",
       "requestQty": 1000,
       "unit": "EA",
       "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 13:10:52",
       "status": "transferred",
+      "locationsSummary": "#1: CI-02-09B (1000 EA) [Lot: 2026120501]",
       "locations": [
         {
           "location": "CI-02-09B",
@@ -3565,39 +4097,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120501"
         }
       ],
-      "locationsSummary": "#1: CI-02-09B (1000 EA) [Lot: 2026120501]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000025)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 13:10:50",
       "updatedAt": "2026-12-15T01:36:31.785Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 128,
       "kingdeeTransferDoc": "ZJDB-261215-000025",
       "kingdeeTransferItem": "1005QT00528 | Spec: 75170131AA",
       "kingdeeTransferFromBin": "CI-02-09B (1000)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1000 EA",
       "kingdeeTransferredAt": "15/12/2026 08:36:31",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000025)",
       "deleted": false,
+      "h9Location": "H9-L2-04 (ชั้น 2 · ช่อง 4)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 13:10:50",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 127,
       "repId": "H9R-20261214-64212",
       "requestDate": "14/12/2026 11:28:28",
-      "requestedAt": "14/12/2026 11:32:36",
       "materialCode": "1005QT00163",
       "materialName": "Link EZ100",
       "specification": "75170127AA",
-      "h9Location": "H9-L5-14 (ชั้น 5 · ช่อง 14)",
       "requestQty": 527,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 11:32:36",
       "status": "transferred",
+      "locationsSummary": "#1: CD-06-01A (527 EA) [Lot: 2026120301]",
       "locations": [
         {
           "location": "CD-06-01A",
@@ -3605,39 +4138,40 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120301"
         }
       ],
-      "locationsSummary": "#1: CD-06-01A (527 EA) [Lot: 2026120301]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000037)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 11:32:33",
       "updatedAt": "2026-12-15T02:04:20.543Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 127,
       "kingdeeTransferDoc": "ZJDB-261215-000037",
       "kingdeeTransferItem": "1005QT00163 | Spec: 75170127AA",
       "kingdeeTransferFromBin": "CD-06-01A (527)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "527 EA",
       "kingdeeTransferredAt": "15/12/2026 09:04:20",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000037)",
       "deleted": false,
+      "h9Location": "H9-L5-14 (ชั้น 5 · ช่อง 14)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 11:32:33",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
+      "sheetRow": 126,
       "repId": "H9R-20261214-17979",
       "requestDate": "14/12/2026 11:27:35",
-      "requestedAt": "14/12/2026 11:28:28",
       "materialCode": "1005QT00336",
       "materialName": "BUSBAR 12 with CLINCHING NUT",
       "specification": "75170120AA",
-      "h9Location": "H9-L3-01 (ชั้น 3 · ช่อง 1)",
       "requestQty": 1200,
       "unit": "EA",
       "staffName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "14/12/2026 11:28:28",
       "status": "transferred",
+      "locationsSummary": "#1: CC-07-10A (1200 EA) [Lot: 2026101701]",
       "locations": [
         {
           "location": "CC-07-10A",
@@ -3645,23 +4179,23 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026101701"
         }
       ],
-      "locationsSummary": "#1: CC-07-10A (1200 EA) [Lot: 2026101701]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000027)",
-      "hasPhoto": true,
-      "photoTakenAt": "14/12/2026 11:28:24",
       "updatedAt": "2026-12-15T01:37:22.101Z",
-      "_sheetSyncPending": false,
-      "sheetRow": 126,
       "kingdeeTransferDoc": "ZJDB-261215-000027",
       "kingdeeTransferItem": "1005QT00336 | Spec: 75170120AA",
       "kingdeeTransferFromBin": "CC-07-10A (1200)",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "1200 EA",
       "kingdeeTransferredAt": "15/12/2026 08:37:22",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261215-000027)",
       "deleted": false,
+      "h9Location": "H9-L3-01 (ชั้น 3 · ช่อง 1)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "14/12/2026 11:28:24",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261214-46422",
@@ -5366,8 +5900,8 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: CO-04-12B (3000 EA) [Lot: 2026120101]",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: ZJDB-261212-000069)",
-      "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 13:42:21",
+      "hasPhoto": false,
+      "photoTakenAt": "",
       "updatedAt": "12/12/2026​ 14:33:29",
       "sheetRow": 125,
       "kingdeeTransferDoc": "ZJDB-261212-000069",
@@ -5379,7 +5913,8 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "photoUrl": ""
     },
     {
       "sheetRow": 124,
@@ -5419,6 +5954,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 13:34:21",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -5446,8 +5982,8 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: CE-05-09A (416 EA) [Lot: 2026090901]",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: ZJDB-261212-000071)",
-      "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 13:17:14",
+      "hasPhoto": false,
+      "photoTakenAt": "",
       "updatedAt": "12/12/2026​ 14:43:38",
       "_sheetSyncPending": false,
       "sheetRow": 123,
@@ -5459,7 +5995,8 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261212-39399",
@@ -5486,8 +6023,8 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: CF-06-06B (537 EA) [Lot: 2026100901]",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: ZJDB-261212-000074)",
-      "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 11:50:11",
+      "hasPhoto": false,
+      "photoTakenAt": "",
       "updatedAt": "12/12/2026​ 14:48:54",
       "_sheetSyncPending": false,
       "sheetRow": 122,
@@ -5499,7 +6036,8 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261212-76264",
@@ -5526,8 +6064,8 @@ window.H9_REPLENISH_SEED = {
       "locationsSummary": "#1: CI-01-12B (6000 EA) [Lot: 2026112701]",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual: ZJDB-261212-000056)",
-      "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 11:27:15",
+      "hasPhoto": false,
+      "photoTakenAt": "",
       "updatedAt": "12/12/2026​ 14:34:33",
       "_sheetSyncPending": false,
       "sheetRow": 121,
@@ -5539,7 +6077,8 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 120,
@@ -5579,6 +6118,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 11:23:22",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -5619,6 +6159,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 11:19:05",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -5659,6 +6200,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 11:16:58",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -5699,6 +6241,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 11:14:53",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -5744,6 +6287,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 10:19:18",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -5784,6 +6328,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 09:20:02",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -5824,6 +6369,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 09:10:19",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6138,6 +6684,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 02:51:00",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6178,6 +6725,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 02:45:59",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6218,6 +6766,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 02:34:16",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6258,6 +6807,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 02:23:37",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6298,6 +6848,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 02:14:56",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6338,6 +6889,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 01:58:02",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6378,6 +6930,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 01:41:22",
+      "photoUrl": "",
       "_sheetSyncPending": true
     },
     {
@@ -6418,6 +6971,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "12/12/2026 01:34:41",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6458,6 +7012,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 23:51:47",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6498,6 +7053,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 23:28:20",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6538,6 +7094,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 23:02:01",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6578,6 +7135,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 22:52:01",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6618,6 +7176,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 22:43:08",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6658,6 +7217,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 22:34:39",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6698,6 +7258,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 22:20:54",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6738,6 +7299,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 21:56:20",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6778,6 +7340,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 21:43:07",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6818,6 +7381,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 21:30:27",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6858,6 +7422,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 21:09:11",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6898,6 +7463,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 20:57:19",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6938,6 +7504,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 20:43:56",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -6978,6 +7545,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "11/12/2026 18:47:06",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7016,6 +7584,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7054,6 +7625,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": true
     },
     {
@@ -7092,6 +7666,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7130,6 +7707,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7168,6 +7748,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7206,6 +7789,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7244,6 +7830,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7282,6 +7871,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7320,6 +7912,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7358,7 +7953,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 75,
@@ -7396,6 +7994,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7434,6 +8035,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7472,6 +8076,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7510,7 +8117,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 71,
@@ -7548,6 +8158,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7586,6 +8199,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7624,7 +8240,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 68,
@@ -7662,6 +8281,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7700,6 +8322,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7738,6 +8363,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7776,7 +8404,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 64,
@@ -7814,6 +8445,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7852,7 +8486,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 62,
@@ -7890,6 +8527,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7928,6 +8568,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -7966,6 +8609,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8004,6 +8650,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8042,6 +8691,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8080,6 +8732,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8118,6 +8773,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8156,6 +8814,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8194,6 +8855,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8232,6 +8896,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8270,6 +8937,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8308,6 +8978,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8346,6 +9019,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8384,7 +9060,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 48,
@@ -8422,6 +9101,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8460,7 +9142,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 46,
@@ -8498,7 +9183,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 45,
@@ -8536,6 +9224,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8574,7 +9265,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 43,
@@ -8612,6 +9306,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8650,6 +9347,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8688,6 +9388,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8726,6 +9429,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8764,6 +9470,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8802,6 +9511,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8840,6 +9552,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8878,7 +9593,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 35,
@@ -8916,6 +9634,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8954,6 +9675,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -8992,6 +9716,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9030,6 +9757,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9073,6 +9803,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9111,6 +9844,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9149,6 +9885,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9187,6 +9926,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9225,6 +9967,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9263,6 +10008,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9301,6 +10049,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9339,6 +10090,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9377,6 +10131,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9415,7 +10172,10 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "_sheetSyncPending": false
+      "_sheetSyncPending": false,
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 21,
@@ -9453,6 +10213,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9491,7 +10254,10 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": ""
+      "kingdeeTransferredAt": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 17,
@@ -9529,6 +10295,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9567,6 +10336,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9605,6 +10377,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9643,6 +10418,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9681,6 +10459,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9719,6 +10500,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9757,6 +10541,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9794,7 +10581,10 @@ window.H9_REPLENISH_SEED = {
       "h9Location": "H9-L7-15 (ชั้น 7 · ช่อง 15)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 11,
@@ -9832,6 +10622,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9870,6 +10663,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9908,6 +10704,9 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
@@ -9983,7 +10782,10 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261209-93178",
@@ -10021,7 +10823,10 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261209-51881",
@@ -10059,7 +10864,10 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261209-57895",
@@ -10097,7 +10905,10 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261209-90003",
@@ -10135,7 +10946,10 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261209-65655",
@@ -10173,7 +10987,10 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 8,
@@ -10210,7 +11027,10 @@ window.H9_REPLENISH_SEED = {
       "h9Location": "H9-L6-04 (ชั้น 6 · ช่อง 4)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 7,
@@ -10247,7 +11067,10 @@ window.H9_REPLENISH_SEED = {
       "h9Location": "H9-L4-04 (ชั้น 4 · ช่อง 4)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 6,
@@ -10284,7 +11107,10 @@ window.H9_REPLENISH_SEED = {
       "h9Location": "H9-L2-10 (ชั้น 2 · ช่อง 10)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 5,
@@ -10321,7 +11147,10 @@ window.H9_REPLENISH_SEED = {
       "h9Location": "H9-L2-03 (ชั้น 2 · ช่อง 3)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "sheetRow": 4,
@@ -10358,7 +11187,10 @@ window.H9_REPLENISH_SEED = {
       "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261209-24073",
@@ -10395,7 +11227,10 @@ window.H9_REPLENISH_SEED = {
       "deleted": false,
       "cancelledBy": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
       "cancelledAt": "09/12/2026​ 11:13:38",
-      "cancelReason": "จำนวนผิด"
+      "cancelReason": "จำนวนผิด",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     },
     {
       "repId": "H9R-20261209-18091",
@@ -10432,7 +11267,10 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferredAt": "",
       "cancelledBy": "",
       "cancelledAt": "",
-      "cancelReason": ""
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
     }
   ]
 };
