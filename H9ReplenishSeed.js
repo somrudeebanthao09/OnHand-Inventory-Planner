@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:44:45.238Z",
+  "updatedAt": "2026-12-18T11:45:02.966Z",
   "items": [
     {
       "sheetRow": 302,
@@ -144,7 +144,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:43:44",
+      "updatedAt": "18/12/2026​ 18:44:45",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -264,7 +264,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:43:52",
+      "updatedAt": "18/12/2026​ 18:44:59",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -384,7 +384,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701, 2026111601"
         }
       ],
-      "updatedAt": "2026-12-18T11:44:46.145Z",
+      "updatedAt": "18/12/2026​ 18:44:47",
       "kingdeeTransferDoc": "ZJDB-261218-000062",
       "kingdeeTransferItem": "1005QT00858 | Spec: QGH32673",
       "kingdeeTransferFromBin": "Public area (5000)",
