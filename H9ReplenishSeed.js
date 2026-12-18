@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:56:24.714Z",
+  "updatedAt": "2026-12-18T11:56:54.590Z",
   "items": [
     {
       "sheetRow": 302,
@@ -1156,14 +1156,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-18T11:56:23.129Z",
+      "updatedAt": "18/12/2026​ 18:56:26",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L2-28 (ชั้น 2 · ช่อง 28)",
       "cancelledBy": "",
