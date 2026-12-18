@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:46:39.889Z",
+  "updatedAt": "2026-12-18T11:47:03.381Z",
   "items": [
     {
       "sheetRow": 302,
@@ -224,7 +224,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:45:59",
+      "updatedAt": "18/12/2026​ 18:46:59",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -264,7 +264,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:46:01",
+      "updatedAt": "18/12/2026​ 18:46:55",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -464,7 +464,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120101"
         }
       ],
-      "updatedAt": "2026-12-18T11:46:40.796Z",
+      "updatedAt": "18/12/2026​ 18:46:42",
       "kingdeeTransferDoc": "ZJDB-261218-000064",
       "kingdeeTransferItem": "1005QT00774 | Spec: 75503595AA",
       "kingdeeTransferFromBin": "CF-01-02B (9000)",
