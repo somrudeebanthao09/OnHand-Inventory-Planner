@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T13:17:52.305Z",
+  "updatedAt": "2026-12-18T13:18:02.410Z",
   "items": [
     {
       "sheetRow": 302,
@@ -1965,7 +1965,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "16/12/2026​ 03:24:09",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-02-03A (158 EA) [Lot: 2026111401]",
       "locations": [
         {
@@ -1974,14 +1974,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026111401"
         }
       ],
-      "updatedAt": "18/12/2026​ 20:17:22",
+      "updatedAt": "2026-12-18T13:18:03.332Z",
       "kingdeeTransferDoc": "ZJDB-261216-000096",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-02-03A สำหรับ Spec 75503809AA (พบ Bin: L4-17, CG-07-05A, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "cancelledBy": "",
