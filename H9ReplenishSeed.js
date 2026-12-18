@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:47:03.381Z",
+  "updatedAt": "2026-12-18T11:47:34.552Z",
   "items": [
     {
       "sheetRow": 302,
@@ -144,7 +144,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:45:53",
+      "updatedAt": "18/12/2026​ 18:47:06",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -184,7 +184,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "18/12/2026​ 18:45:56",
+      "updatedAt": "18/12/2026​ 18:47:03",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
