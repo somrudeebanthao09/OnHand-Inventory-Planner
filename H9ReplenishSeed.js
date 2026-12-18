@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T09:00:30.526Z",
+  "updatedAt": "2026-12-18T09:29:23.422Z",
   "items": [
+    {
+      "sheetRow": 301,
+      "repId": "H9R-20261218-11123",
+      "requestDate": "18/12/2026​ 16:25:01",
+      "materialCode": "1005QT00675",
+      "materialName": "NEUTRAL bar 2 + 6 (75022-892-54)",
+      "specification": "75504067CA",
+      "requestQty": 1198,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "18/12/2026​ 16:28:51",
+      "status": "pending",
+      "locationsSummary": "#1: CQ-02-07A (1198 EA) [Lot: 2026100299]",
+      "locations": [
+        {
+          "location": "CQ-02-07A",
+          "qty": 1198,
+          "lot": "2026100299"
+        }
+      ],
+      "updatedAt": "18/12/2026​ 16:29:02",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L2-26 (ชั้น 2 · ช่อง 26)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "18/12/2026 16:28:43",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1D1KKQoe2PlXfazCHo-W7GnTdtCoix7dk&sz=w1200"
+    },
     {
       "sheetRow": 300,
       "repId": "H9R-20261218-27588",
