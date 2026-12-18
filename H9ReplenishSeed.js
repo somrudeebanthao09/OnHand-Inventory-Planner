@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:51:31.342Z",
+  "updatedAt": "2026-12-18T11:51:54.427Z",
   "items": [
     {
       "sheetRow": 302,
@@ -144,7 +144,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "2026-12-18T11:51:31.160Z",
+      "updatedAt": "18/12/2026​ 18:51:32",
       "kingdeeTransferDoc": "ZJDB-261218-000071",
       "kingdeeTransferItem": "1005QT00763 | Spec: 75503737AA",
       "kingdeeTransferFromBin": "Public area (16000)",
@@ -791,7 +791,7 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferStatus": "",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 16:42:33",
-      "updatedAt": "2026-12-18T11:51:31.326Z",
+      "updatedAt": "18/12/2026​ 18:51:34",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261216-000097",
       "sheetRow": 165,
