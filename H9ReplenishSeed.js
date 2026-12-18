@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T23:29:56.263Z",
+  "updatedAt": "2026-12-18T23:43:29.948Z",
   "items": [
+    {
+      "sheetRow": 312,
+      "repId": "H9R-20261218-14772",
+      "requestDate": "19/12/2026​ 06:32:08",
+      "materialCode": "1005QT00694",
+      "materialName": "NUT #8-32",
+      "specification": "75500-407-01",
+      "requestQty": 15000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "19/12/2026​ 06:43:07",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (15000 EA) [Lot: 2026121701]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 15000,
+          "lot": "2026121701"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 06:43:14",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L4-27 (ชั้น 4 · ช่อง 27)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "19/12/2026 06:43:05",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 311,
       "repId": "H9R-20261218-41121",
