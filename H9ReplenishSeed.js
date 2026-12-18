@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T08:08:41.374Z",
+  "updatedAt": "2026-12-18T08:09:11.334Z",
   "items": [
     {
       "sheetRow": 162,
@@ -6083,7 +6083,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 120,
       "repId": "H9R-20261212-48713",
-      "requestDate": "12/12/2026 11:19:15",
+      "requestDate": "12/12/2026​ 11:19:15",
       "materialCode": "1005QT00550",
       "materialName": "EZ250A LINK (connector)",
       "specification": "75170114AA",
@@ -6093,7 +6093,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "requestedAt": "12/12/2026 11:23:37",
+      "requestedAt": "12/12/2026​ 11:23:37",
       "status": "transferred",
       "locationsSummary": "#1: CC-01-04A (437 EA) [Lot: 2026090901, 2026100201]",
       "locations": [
@@ -6103,13 +6103,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090901, 2026100201"
         }
       ],
-      "updatedAt": "2026-12-12T08:59:35.409Z",
+      "updatedAt": "18/12/2026​ 15:09:10",
       "kingdeeTransferDoc": "ZJDB-261212-000088",
       "kingdeeTransferItem": "1005QT00550 | Spec: 75170114AA",
       "kingdeeTransferFromBin": "CC-01-04A (437)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "437 EA",
-      "kingdeeTransferredAt": "12/12/2026 15:59:35",
+      "kingdeeTransferredAt": "Sat Dec 12 2026 15:59:35 GMT+0700 (เวลาอินโดจีน)",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000088)",
       "deleted": false,
       "h9Location": "H9-L5-07 (ชั้น 5 · ช่อง 7)",
@@ -6117,7 +6117,7 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 11:23:22",
+      "photoTakenAt": "Sat Dec 12 2026 11:23:22 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
@@ -6649,7 +6649,7 @@ window.H9_REPLENISH_SEED = {
     {
       "sheetRow": 113,
       "repId": "H9R-20261211-33805",
-      "requestDate": "12/12/2026 02:46:03",
+      "requestDate": "12/12/2026​ 02:46:03",
       "materialCode": "1005QT00542",
       "materialName": "EARTH TERMINAL 250A 42W",
       "specification": "75503579MA",
@@ -6659,7 +6659,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "12/12/2026 02:51:04",
+      "requestedAt": "12/12/2026​ 02:51:04",
       "status": "transferred",
       "locationsSummary": "#1: Public area (24 EA) [Lot: 2026121001]",
       "locations": [
@@ -6669,13 +6669,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "2026-12-12T09:13:06.019Z",
+      "updatedAt": "18/12/2026​ 15:09:08",
       "kingdeeTransferDoc": "ZJDB-261212-000091",
       "kingdeeTransferItem": "1005QT00542 | Spec: 75503579MA",
       "kingdeeTransferFromBin": "Public area (24)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "24 EA",
-      "kingdeeTransferredAt": "12/12/2026 16:11:56",
+      "kingdeeTransferredAt": "Sat Dec 12 2026 16:11:56 GMT+0700 (เวลาอินโดจีน)",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000091)",
       "deleted": false,
       "h9Location": "H9-L2-17 (ชั้น 2 · ช่อง 17)",
@@ -6683,14 +6683,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 02:51:00",
+      "photoTakenAt": "Sat Dec 12 2026 02:51:00 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 112,
       "repId": "H9R-20261211-66658",
-      "requestDate": "12/12/2026 02:34:20",
+      "requestDate": "12/12/2026​ 02:34:20",
       "materialCode": "1005QT00677",
       "materialName": "NEUTRAL BRIDGE WITH CLINCHING NUT",
       "specification": "75170132AA",
@@ -6700,7 +6700,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "12/12/2026 02:46:03",
+      "requestedAt": "12/12/2026​ 02:46:03",
       "status": "transferred",
       "locationsSummary": "#1: CE-02-01A (400 EA) [Lot: 2026120901]",
       "locations": [
@@ -6710,7 +6710,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-14T03:27:08.2232807Z",
+      "updatedAt": "18/12/2026​ 15:09:06",
       "kingdeeTransferDoc": "ZJDB-261214-000028",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -6724,14 +6724,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 02:45:59",
+      "photoTakenAt": "Sat Dec 12 2026 02:45:59 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 111,
       "repId": "H9R-20261211-24952",
-      "requestDate": "12/12/2026 02:23:39",
+      "requestDate": "12/12/2026​ 02:23:39",
       "materialCode": "1005QT00804",
       "materialName": "TERM BAR 15H;13SCR",
       "specification": "75022-892-52",
@@ -6741,7 +6741,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "12/12/2026 02:34:20",
+      "requestedAt": "12/12/2026​ 02:34:20",
       "status": "transferred",
       "locationsSummary": "#1: CC-03-08A (500 EA) [Lot: 2026121001]",
       "locations": [
@@ -6751,13 +6751,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "2026-12-11T20:08:23.784Z",
+      "updatedAt": "18/12/2026​ 15:09:03",
       "kingdeeTransferDoc": "ZJDB-261212-000005",
       "kingdeeTransferItem": "1005QT00804 | Spec: 75022-892-52",
       "kingdeeTransferFromBin": "CC-03-08A (500)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "500 EA",
-      "kingdeeTransferredAt": "12/12/2026 03:08:23",
+      "kingdeeTransferredAt": "Sat Dec 12 2026 03:08:23 GMT+0700 (เวลาอินโดจีน)",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000005)",
       "deleted": false,
       "h9Location": "H9-L1-30 (ชั้น 1 · ช่อง 30)",
@@ -6765,14 +6765,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 02:34:16",
+      "photoTakenAt": "Sat Dec 12 2026 02:34:16 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 110,
       "repId": "H9R-20261211-54102",
-      "requestDate": "12/12/2026 02:15:06",
+      "requestDate": "12/12/2026​ 02:15:06",
       "materialCode": "1005QT00615",
       "materialName": "LATERAL CONNECTOR",
       "specification": "75170119AA",
@@ -6782,7 +6782,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "12/12/2026 02:23:39",
+      "requestedAt": "12/12/2026​ 02:23:39",
       "status": "transferred",
       "locationsSummary": "#1: CC-01-07A (4000 EA) [Lot: 2026120901]",
       "locations": [
@@ -6792,7 +6792,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-14T03:15:26.795Z",
+      "updatedAt": "18/12/2026​ 15:09:01",
       "kingdeeTransferDoc": "ZJDB-261214-000025",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -6806,14 +6806,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 02:23:37",
+      "photoTakenAt": "Sat Dec 12 2026 02:23:37 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 109,
       "repId": "H9R-20261211-10305",
-      "requestDate": "12/12/2026 01:58:06",
+      "requestDate": "12/12/2026​ 01:58:06",
       "materialCode": "1005QT00687",
       "materialName": "NEUTRAL TERMINAL 14H; 12SCR",
       "specification": "75503580CA",
@@ -6823,7 +6823,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "12/12/2026 02:15:05",
+      "requestedAt": "12/12/2026​ 02:15:05",
       "status": "transferred",
       "locationsSummary": "#1: CI-03-09B (864 EA) [Lot: 2026120501]",
       "locations": [
@@ -6833,13 +6833,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120501"
         }
       ],
-      "updatedAt": "2026-12-11T20:09:46.809Z",
+      "updatedAt": "18/12/2026​ 15:08:58",
       "kingdeeTransferDoc": "ZJDB-261212-000006",
       "kingdeeTransferItem": "1005QT00687 | Spec: 75503580CA",
       "kingdeeTransferFromBin": "CI-03-09B (864)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "864 EA",
-      "kingdeeTransferredAt": "12/12/2026 03:09:46",
+      "kingdeeTransferredAt": "Sat Dec 12 2026 03:09:46 GMT+0700 (เวลาอินโดจีน)",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000006)",
       "deleted": false,
       "h9Location": "H9-L3-16 (ชั้น 3 · ช่อง 16)",
@@ -6847,14 +6847,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 02:14:56",
+      "photoTakenAt": "Sat Dec 12 2026 02:14:56 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 108,
       "repId": "H9R-20261211-56923",
-      "requestDate": "12/12/2026 01:41:28",
+      "requestDate": "12/12/2026​ 01:41:28",
       "materialCode": "1005QT00141",
       "materialName": "Neutral busbar_R 24way",
       "specification": "BRU53707",
@@ -6864,7 +6864,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "12/12/2026 01:58:05",
+      "requestedAt": "12/12/2026​ 01:58:05",
       "status": "transferred",
       "locationsSummary": "#1: CD-01-06A (720 EA) [Lot: 2026110501]",
       "locations": [
@@ -6874,13 +6874,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026110501"
         }
       ],
-      "updatedAt": "2026-12-11T20:10:23.993Z",
+      "updatedAt": "18/12/2026​ 15:08:56",
       "kingdeeTransferDoc": "ZJDB-261212-000007",
       "kingdeeTransferItem": "1005QT00141 | Spec: BRU53707",
       "kingdeeTransferFromBin": "CD-01-06A (720)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "720 EA",
-      "kingdeeTransferredAt": "12/12/2026 03:10:23",
+      "kingdeeTransferredAt": "Sat Dec 12 2026 03:10:23 GMT+0700 (เวลาอินโดจีน)",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000007)",
       "deleted": false,
       "h9Location": "H9-L1-10 (ชั้น 1 · ช่อง 10)",
@@ -6888,14 +6888,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 01:58:02",
+      "photoTakenAt": "Sat Dec 12 2026 01:58:02 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 107,
       "repId": "H9R-20261211-50864",
-      "requestDate": "12/12/2026 01:34:44",
+      "requestDate": "12/12/2026​ 01:34:44",
       "materialCode": "1005QT00140",
       "materialName": "Neutral busbar_L 24way",
       "specification": "BRU53700",
@@ -6905,7 +6905,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "12/12/2026 01:41:28",
+      "requestedAt": "12/12/2026​ 01:41:28",
       "status": "transferred",
       "locationsSummary": "#1: CH-07-15A (900 EA) [Lot: 2026120103]",
       "locations": [
@@ -6915,7 +6915,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120103"
         }
       ],
-      "updatedAt": "2026-12-14T02:56:31.266Z",
+      "updatedAt": "18/12/2026​ 15:08:53",
       "kingdeeTransferDoc": "ZJDB-261214-000022",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -6929,14 +6929,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 01:41:22",
+      "photoTakenAt": "Sat Dec 12 2026 01:41:22 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": true
     },
     {
       "sheetRow": 106,
       "repId": "H9R-20261211-68790",
-      "requestDate": "12/12/2026 01:09:21",
+      "requestDate": "12/12/2026​ 01:09:21",
       "materialCode": "1005QT00542",
       "materialName": "EARTH TERMINAL 250A 42W",
       "specification": "75503579MA",
@@ -6946,7 +6946,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "12/12/2026 01:34:44",
+      "requestedAt": "12/12/2026​ 01:34:44",
       "status": "transferred",
       "locationsSummary": "#1: Public area (159 EA) [Lot: 2026121001]",
       "locations": [
@@ -6956,13 +6956,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "2026-12-11T20:11:50.539Z",
+      "updatedAt": "18/12/2026​ 15:08:51",
       "kingdeeTransferDoc": "ZJDB-261212-000008",
       "kingdeeTransferItem": "1005QT00542 | Spec: 75503579MA",
       "kingdeeTransferFromBin": "Public area (159)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "159 EA",
-      "kingdeeTransferredAt": "12/12/2026 03:11:50",
+      "kingdeeTransferredAt": "Sat Dec 12 2026 03:11:50 GMT+0700 (เวลาอินโดจีน)",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000008)",
       "deleted": false,
       "h9Location": "H9-L2-17 (ชั้น 2 · ช่อง 17)",
@@ -6970,14 +6970,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "12/12/2026 01:34:41",
+      "photoTakenAt": "Sat Dec 12 2026 01:34:41 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 105,
       "repId": "H9R-20261211-32039",
-      "requestDate": "11/12/2026 23:45:44",
+      "requestDate": "11/12/2026​ 23:45:44",
       "materialCode": "1005QT00182",
       "materialName": "Busway neutral cover 18way",
       "specification": "BRU53696",
@@ -6987,7 +6987,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "11/12/2026 23:51:58",
+      "requestedAt": "11/12/2026​ 23:51:58",
       "status": "transferred",
       "locationsSummary": "#1: CC-05-03B (900 PCS) [Lot: 2026102101]",
       "locations": [
@@ -6997,13 +6997,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026102101"
         }
       ],
-      "updatedAt": "2026-12-11T20:12:41.250Z",
+      "updatedAt": "18/12/2026​ 15:08:49",
       "kingdeeTransferDoc": "ZJDB-261212-000009",
       "kingdeeTransferItem": "1005QT00182 | Spec: BRU53696",
       "kingdeeTransferFromBin": "CC-05-03B (900)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "900 PCS",
-      "kingdeeTransferredAt": "12/12/2026 03:12:41",
+      "kingdeeTransferredAt": "Sat Dec 12 2026 03:12:41 GMT+0700 (เวลาอินโดจีน)",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000009)",
       "deleted": false,
       "h9Location": "H9-L5-17 (ชั้น 5 · ช่อง 17)",
@@ -7011,14 +7011,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "11/12/2026 23:51:47",
+      "photoTakenAt": "Thu Nov 12 2026 23:51:47 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 104,
       "repId": "H9R-20261211-69623",
-      "requestDate": "11/12/2026 23:02:11",
+      "requestDate": "11/12/2026​ 23:02:11",
       "materialCode": "1005QT00469",
       "materialName": "DBF15-74 BUSBAR",
       "specification": "827083",
@@ -7028,7 +7028,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "11/12/2026 23:28:24",
+      "requestedAt": "11/12/2026​ 23:28:24",
       "status": "transferred",
       "locationsSummary": "#1: CC-01-12A (300 EA) [Lot: 2026100299]",
       "locations": [
@@ -7038,13 +7038,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299"
         }
       ],
-      "updatedAt": "2026-12-11T20:13:31.510Z",
+      "updatedAt": "18/12/2026​ 15:08:46",
       "kingdeeTransferDoc": "ZJDB-261212-000010",
       "kingdeeTransferItem": "1005QT00469 | Spec: 827083",
       "kingdeeTransferFromBin": "CC-01-12A (300)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "300 EA",
-      "kingdeeTransferredAt": "12/12/2026 03:13:31",
+      "kingdeeTransferredAt": "Sat Dec 12 2026 03:13:31 GMT+0700 (เวลาอินโดจีน)",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000010)",
       "deleted": false,
       "h9Location": "H9-L2-33 (ชั้น 2 · ช่อง 33)",
@@ -7052,14 +7052,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "11/12/2026 23:28:20",
+      "photoTakenAt": "Thu Nov 12 2026 23:28:20 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 103,
       "repId": "H9R-20261211-31616",
-      "requestDate": "11/12/2026 22:52:03",
+      "requestDate": "11/12/2026​ 22:52:03",
       "materialCode": "1005QT00181",
       "materialName": "Center cover 18way",
       "specification": "75170109AA",
@@ -7069,7 +7069,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "11/12/2026 23:02:11",
+      "requestedAt": "11/12/2026​ 23:02:11",
       "status": "transferred",
       "locationsSummary": "#1: CC-06-08A (660 EA) [Lot: 2026120901]",
       "locations": [
@@ -7079,7 +7079,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-14T02:58:36.666Z",
+      "updatedAt": "18/12/2026​ 15:08:44",
       "kingdeeTransferDoc": "ZJDB-261214-000023",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -7093,14 +7093,14 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "11/12/2026 23:02:01",
+      "photoTakenAt": "Thu Nov 12 2026 23:02:01 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
     {
       "sheetRow": 102,
       "repId": "H9R-20261211-11959",
-      "requestDate": "11/12/2026 22:43:11",
+      "requestDate": "11/12/2026​ 22:43:11",
       "materialCode": "1005QT00523",
       "materialName": "DOOR BRACE",
       "specification": "75170171AA",
@@ -7110,7 +7110,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "requestedAt": "11/12/2026 22:52:03",
+      "requestedAt": "11/12/2026​ 22:52:03",
       "status": "transferred",
       "locationsSummary": "#1: CC-01-06B (200 EA) [Lot: 20260904001]",
       "locations": [
@@ -7120,13 +7120,13 @@ window.H9_REPLENISH_SEED = {
           "lot": "20260904001"
         }
       ],
-      "updatedAt": "2026-12-11T20:14:54.544Z",
+      "updatedAt": "18/12/2026​ 15:08:41",
       "kingdeeTransferDoc": "ZJDB-261212-000011",
       "kingdeeTransferItem": "1005QT00523 | Spec: 75170171AA",
       "kingdeeTransferFromBin": "CC-01-06B (200)",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "200 EA",
-      "kingdeeTransferredAt": "12/12/2026 03:14:54",
+      "kingdeeTransferredAt": "Sat Dec 12 2026 03:14:54 GMT+0700 (เวลาอินโดจีน)",
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261212-000011)",
       "deleted": false,
       "h9Location": "H9-L5-05 (ชั้น 5 · ช่อง 5)",
@@ -7134,7 +7134,7 @@ window.H9_REPLENISH_SEED = {
       "cancelledAt": "",
       "cancelReason": "",
       "hasPhoto": true,
-      "photoTakenAt": "11/12/2026 22:52:01",
+      "photoTakenAt": "Thu Nov 12 2026 22:52:01 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": "",
       "_sheetSyncPending": false
     },
