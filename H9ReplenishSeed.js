@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:55:59.352Z",
+  "updatedAt": "2026-12-18T11:56:16.536Z",
   "items": [
     {
       "sheetRow": 302,
@@ -778,7 +778,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-01-10B",
@@ -788,10 +788,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-01-10B (1663 EA) [Lot: 2026112001]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-01-10B สำหรับ Spec 75503579BA (พบ Bin: Public area, L2-07) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 16:42:33",
-      "updatedAt": "18/12/2026​ 18:51:34",
+      "updatedAt": "2026-12-18T11:56:17.279Z",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261216-000097",
       "sheetRow": 165,
