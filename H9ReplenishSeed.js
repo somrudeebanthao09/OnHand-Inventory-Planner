@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T12:05:35.650Z",
+  "updatedAt": "2026-12-18T12:05:50.231Z",
   "items": [
     {
       "sheetRow": 302,
@@ -3622,7 +3622,7 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-03-04A สำหรับ Spec 75503580BA (พบ Bin: L3-15, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "15/12/2026 06:47:03",
-      "updatedAt": "2026-12-18T12:05:36.538Z",
+      "updatedAt": "18/12/2026​ 19:05:38",
       "kingdeeTransferDoc": "",
       "sheetRow": 234,
       "kingdeeTransferItem": "",
