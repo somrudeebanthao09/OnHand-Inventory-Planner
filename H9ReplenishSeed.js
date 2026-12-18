@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:57:21.378Z",
+  "updatedAt": "2026-12-18T11:57:29.303Z",
   "items": [
     {
       "sheetRow": 302,
@@ -1529,7 +1529,7 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261218-000074)",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 09:52:40",
-      "updatedAt": "2026-12-18T11:57:20.837Z",
+      "updatedAt": "18/12/2026​ 18:57:24",
       "sheetRow": 183,
       "kingdeeTransferDoc": "ZJDB-261218-000074",
       "kingdeeTransferItem": "1005QT00054 | Spec: 23001-00170",
