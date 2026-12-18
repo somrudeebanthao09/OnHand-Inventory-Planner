@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T13:15:38.738Z",
+  "updatedAt": "2026-12-18T13:15:51.491Z",
   "items": [
     {
       "sheetRow": 302,
@@ -1934,10 +1934,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-11B (2277 EA) [Lot: 2026083001, 2026111401]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 03:28:51",
-      "updatedAt": "2026-12-18T13:15:38.730Z",
+      "updatedAt": "18/12/2026​ 20:15:41",
       "_sheetSyncPending": false,
       "kingdeeTransferDoc": "ZJDB-261216-000095",
       "sheetRow": 193,
