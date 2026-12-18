@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-18T11:43:46.641Z",
+  "updatedAt": "2026-12-18T11:44:03.913Z",
   "items": [
     {
       "sheetRow": 302,
@@ -64,7 +64,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:40:32",
+      "updatedAt": "18/12/2026​ 18:43:43",
       "kingdeeTransferDoc": "ZJDB-261218-000058",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -144,7 +144,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:40:43",
+      "updatedAt": "18/12/2026​ 18:43:44",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -184,7 +184,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "18/12/2026​ 18:40:35",
+      "updatedAt": "18/12/2026​ 18:43:47",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -224,14 +224,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:37:32",
+      "updatedAt": "18/12/2026​ 18:43:49",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-27 (ชั้น 5 · ช่อง 27)",
       "cancelledBy": "",
@@ -264,7 +264,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "18/12/2026​ 18:43:29",
+      "updatedAt": "18/12/2026​ 18:43:52",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -344,7 +344,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "2026-12-18T11:43:47.308Z",
+      "updatedAt": "18/12/2026​ 18:43:48",
       "kingdeeTransferDoc": "ZJDB-261218-000061",
       "kingdeeTransferItem": "1005QT00744 | Spec: 75503839AA",
       "kingdeeTransferFromBin": "Public area (5996)",
