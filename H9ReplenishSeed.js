@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T02:05:15.631Z",
+  "updatedAt": "2026-12-19T02:05:34.673Z",
   "items": [
     {
       "sheetRow": 315,
@@ -1375,7 +1375,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "17/12/2026​ 03:05:20",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CC-02-04A (630 EA) [Lot: 2026121001]",
       "locations": [
         {
@@ -1384,14 +1384,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "19/12/2026​ 09:00:38",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-19T02:05:34.901Z",
+      "kingdeeTransferDoc": "ZJDB-261219-000010",
+      "kingdeeTransferItem": "1005QT00339 | Spec: NVE14523",
+      "kingdeeTransferFromBin": "CC-02-04A (630)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "630 EA",
+      "kingdeeTransferredAt": "19/12/2026 09:05:34",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261219-000010)",
       "deleted": false,
       "h9Location": "H9-L3-03 (ชั้น 3 · ช่อง 3)",
       "cancelledBy": "",
