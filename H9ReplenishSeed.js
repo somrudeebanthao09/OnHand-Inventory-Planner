@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T14:07:13.269Z",
+  "updatedAt": "2026-12-19T14:32:21.290Z",
   "items": [
+    {
+      "sheetRow": 340,
+      "repId": "H9R-20261219-75504",
+      "requestDate": "19/12/2026​ 21:27:28",
+      "materialCode": "1005QT00802",
+      "materialName": "TERM BAR 11H;9SCR",
+      "specification": "75022-892-51",
+      "requestQty": 1440,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "19/12/2026​ 21:31:16",
+      "status": "transferred",
+      "locationsSummary": "#1: CQ-04-14B (1440 EA) [Lot: 2026112001]",
+      "locations": [
+        {
+          "location": "CQ-04-14B",
+          "qty": 1440,
+          "lot": "2026112001"
+        }
+      ],
+      "updatedAt": "2026-12-19T14:32:22.023Z",
+      "kingdeeTransferDoc": "ZJDB-261219-000129",
+      "kingdeeTransferItem": "1005QT00802 | Spec: 75022-892-51",
+      "kingdeeTransferFromBin": "CQ-04-14B (1440)",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "1440 EA",
+      "kingdeeTransferredAt": "19/12/2026 21:32:22",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261219-000129)",
+      "deleted": false,
+      "h9Location": "H9-L1-31 (ชั้น 1 · ช่อง 31)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "19/12/2026 21:31:13",
+      "photoUrl": "https://drive.google.com/thumbnail?id=10LWTjP5EwBasoW6mMKiQZWSJco_Ux0v-&sz=w1200"
+    },
     {
       "sheetRow": 339,
       "repId": "H9R-20261219-86105",
