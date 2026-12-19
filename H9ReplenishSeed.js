@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T00:10:56.733Z",
+  "updatedAt": "2026-12-19T02:00:32.041Z",
   "items": [
     {
       "sheetRow": 315,
@@ -1159,6 +1159,126 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "18/12/2026 01:34:03",
+      "photoUrl": ""
+    },
+    {
+      "sheetRow": 316,
+      "repId": "H9R-20261216-13221",
+      "requestDate": "17/12/2026​ 04:32:57",
+      "materialCode": "1005QT00387",
+      "materialName": "CENTER CONNECTOR",
+      "specification": "75170118AA",
+      "requestQty": 3561,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "17/12/2026​ 04:47:10",
+      "status": "pending",
+      "locationsSummary": "#1: CQ-02-11B (3561 EA) [Lot: 2026083001]",
+      "locations": [
+        {
+          "location": "CQ-02-11B",
+          "qty": 3561,
+          "lot": "2026083001"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 09:00:23",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "17/12/2026 04:47:07",
+      "photoUrl": ""
+    },
+    {
+      "sheetRow": 317,
+      "repId": "H9R-20261216-62279",
+      "requestDate": "17/12/2026​ 04:30:39",
+      "materialCode": "1005QT00182",
+      "materialName": "Busway neutral cover 18way",
+      "specification": "BRU53696",
+      "requestQty": 407,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "17/12/2026​ 04:32:57",
+      "status": "pending",
+      "locationsSummary": "#1: CC-07-04B (407 EA) [Lot: 2026102101]",
+      "locations": [
+        {
+          "location": "CC-07-04B",
+          "qty": 407,
+          "lot": "2026102101"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 09:00:25",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-17 (ชั้น 5 · ช่อง 17)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "17/12/2026 04:32:54",
+      "photoUrl": ""
+    },
+    {
+      "sheetRow": 318,
+      "repId": "H9R-20261216-38603",
+      "requestDate": "17/12/2026​ 04:21:19",
+      "materialCode": "1005QT00615",
+      "materialName": "LATERAL CONNECTOR",
+      "specification": "75170119AA",
+      "requestQty": 4000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "17/12/2026​ 04:26:41",
+      "status": "pending",
+      "locationsSummary": "#1: CC-01-07A (4000 EA) [Lot: 2026120901]",
+      "locations": [
+        {
+          "location": "CC-01-07A",
+          "qty": 4000,
+          "lot": "2026120901"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 09:00:28",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-13 (ชั้น 5 · ช่อง 13)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "17/12/2026 04:25:50",
       "photoUrl": ""
     },
     {
@@ -4849,7 +4969,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 15:25:12",
-      "photoUrl": "",
+      "photoUrl": "https://drive.google.com/thumbnail?id=11i0ErSIL4bvtlCSx65Qr15e_AKEWBO86&sz=w1200",
       "_sheetSyncPending": false
     },
     {
