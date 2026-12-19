@@ -14346,7 +14346,10 @@
   function setSyncStep(step, state, text) {
     const badge = el(`syncStep${step}Badge`);
     const sub = el(`syncStep${step}Text`);
-    if (sub && text) sub.textContent = text;
+    if (sub) {
+      sub.style.whiteSpace = 'pre-line';
+      if (text) sub.textContent = text;
+    }
     if (!badge) return;
     badge.classList.remove('done', 'working', 'error');
     if (state === 'done') {
@@ -14763,8 +14766,11 @@
       if (cur?.status === 'processing') {
         if (!claimedAt) claimedAt = Date.now();
         setSyncStep(2, 'done', `เครื่อง Helper รับคำขอแล้ว${cur.handler ? ` (${cur.handler})` : ''}`);
-        setSyncStep(3, 'working', cur.message || 'กำลังดึงข้อมูลจาก Kingdee...');
-        el('syncProgressBar').style.width = '55%';
+        const msgLines = String(cur.message || 'กำลังดึงข้อมูลจาก Kingdee...').replace(/\s*\|\s*/g, '\n');
+        setSyncStep(3, 'working', msgLines);
+        const donePart = String(cur.message || '').match(/✅ ดึงแล้ว:\s*([^|]+)/);
+        const doneCnt = donePart ? donePart[1].split(',').filter(Boolean).length : 0;
+        el('syncProgressBar').style.width = `${Math.min(78, 35 + doneCnt * 7)}%`;
       } else if (cur?.status === 'completed' || cur?.status === 'failed') {
         done = cur; break;
       }
@@ -14905,23 +14911,40 @@
 
     setSyncStep(2, 'working', 'กำลังส่งคำขอให้ระบบดึงข้อมูลสดจาก Kingdee ERP...');
 
-    // Responsive progress updates while backend executes
-    let stepTimer1 = setTimeout(() => {
-      setSyncStep(2, 'working', 'กำลังเปิดรายงาน On-Hand และประมวลผล...');
-      el('syncProgressBar').style.width = '45%';
-    }, 1500);
+    const formatLocalSyncChecklist = (prog) => {
+      if (!prog || !Array.isArray(prog.tasks) || !prog.tasks.length) {
+        return prog?.currentText || 'กำลังดึงข้อมูลจาก Kingdee...';
+      }
+      const shortName = (lbl) => String(lbl || '').split(' (')[0];
+      const done = prog.tasks.filter(t => t.status === 'done').map(t => shortName(t.label));
+      const skipped = prog.tasks.filter(t => t.status === 'skipped').map(t => shortName(t.label));
+      const working = prog.tasks.filter(t => t.status === 'working').map(t => shortName(t.label));
+      const pending = prog.tasks.filter(t => t.status === 'pending').map(t => shortName(t.label));
+      const lines = [];
+      if (done.length) lines.push(`✅ ดึงแล้ว: ${done.join(', ')}`);
+      if (working.length) lines.push(`⚡ กำลังดึง: ${working.join(', ')}`);
+      if (pending.length) lines.push(`⏳ รอดึง: ${pending.join(', ')}`);
+      if (skipped.length) lines.push(`⚠️ ข้าม: ${skipped.join(', ')}`);
+      return lines.join('\n') || prog.currentText || 'กำลังดึงข้อมูลจาก Kingdee...';
+    };
 
-    let stepTimer2 = setTimeout(() => {
-      setSyncStep(2, 'done', 'เปิดรายงาน On-Hand สำเร็จ');
-      setSyncStep(3, 'working', 'กำลัง Query และส่งออกไฟล์ Excel...');
-      el('syncProgressBar').style.width = '70%';
-    }, 4500);
-
-    let stepTimer3 = setTimeout(() => {
-      setSyncStep(3, 'done', 'Kingdee ส่งออกไฟล์สำเร็จ');
-      setSyncStep(4, 'working', 'กำลังดาวน์โหลดและอ่านข้อมูล...');
-      el('syncProgressBar').style.width = '90%';
-    }, 9000);
+    const pollLocalProgress = async () => {
+      try {
+        const prog = await fetchWithTimeout(getHelperUrl('/sync-progress'), { cache: 'no-store' }, 2000).then(r => r.json());
+        if (!prog?.ok) return;
+        const pct = Number(prog.percent) || 30;
+        el('syncProgressBar').style.width = `${Math.max(25, Math.min(95, pct))}%`;
+        const seedsTask = (prog.tasks || []).find(t => t.key === 'seeds');
+        if (seedsTask?.status === 'working' || seedsTask?.status === 'done') {
+          setSyncStep(2, 'done', formatLocalSyncChecklist({ ...prog, tasks: (prog.tasks || []).filter(t => t.key !== 'seeds') }));
+          setSyncStep(3, seedsTask.status === 'done' ? 'done' : 'working', 'กำลังประมวลผลไฟล์ Seed & อัปโหลด GitHub...');
+        } else {
+          setSyncStep(2, 'working', formatLocalSyncChecklist(prog));
+        }
+      } catch (_) {}
+    };
+    const localProgressTimer = setInterval(pollLocalProgress, 1500);
+    setTimeout(pollLocalProgress, 400);
 
     try {
       const syncRes = await fetch(getHelperUrl('/run-admin-sync'), {
@@ -14929,9 +14952,7 @@
         cache: 'no-store'
       }).then(r => r.json());
 
-      clearTimeout(stepTimer1);
-      clearTimeout(stepTimer2);
-      clearTimeout(stepTimer3);
+      clearInterval(localProgressTimer);
 
       if (syncRes.ok && Array.isArray(syncRes.rows) && syncRes.rows.length > 0) {
         setSyncStep(2, 'done', 'ดึงข้อมูลสดจาก Kingdee สำเร็จ');
@@ -14952,9 +14973,7 @@
         throw new Error(syncRes.message || 'ไม่สามารถดึงข้อมูลสดจาก Kingdee ได้');
       }
     } catch (err) {
-      clearTimeout(stepTimer1);
-      clearTimeout(stepTimer2);
-      clearTimeout(stepTimer3);
+      clearInterval(localProgressTimer);
       console.warn('Direct admin sync error, checking shared seed fallback:', err);
 
       const shared = await fetchLatestSharedSeeds({ forceRemote: true });
