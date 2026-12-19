@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T15:29:32.484Z",
+  "updatedAt": "2026-12-19T15:30:21.918Z",
   "items": [
     {
       "sheetRow": 343,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 22:29:20",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CO-06-14A (4200 EA) [Lot: 2026120301]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120301"
         }
       ],
-      "updatedAt": "19/12/2026​ 22:29:29",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-19T15:30:22.714Z",
+      "kingdeeTransferDoc": "ZJDB-261219-000134",
+      "kingdeeTransferItem": "1005QT00511 | Spec: NVE96547",
+      "kingdeeTransferFromBin": "CO-06-14A (4200)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "4200 EA",
+      "kingdeeTransferredAt": "19/12/2026 22:30:22",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261219-000134)",
       "deleted": false,
       "h9Location": "H9-L5-20 (ชั้น 5 · ช่อง 20)",
       "cancelledBy": "",
