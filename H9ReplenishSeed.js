@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T03:19:36.465Z",
+  "updatedAt": "2026-12-19T03:21:53.669Z",
   "items": [
     {
       "sheetRow": 323,
@@ -304,7 +304,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090901"
         }
       ],
-      "updatedAt": "2026-12-19T03:19:36.727Z",
+      "updatedAt": "19/12/2026​ 10:19:38",
       "kingdeeTransferDoc": "ZJDB-261219-000019",
       "kingdeeTransferItem": "1005QT00351 | Spec: NVE14525",
       "kingdeeTransferFromBin": "CF-02-01B (630)",
@@ -335,7 +335,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 05:48:06",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-03-13B (1620 EA)",
       "locations": [
         {
@@ -344,14 +344,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "19/12/2026​ 10:18:40",
+      "updatedAt": "19/12/2026​ 10:21:23",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-03-13B สำหรับ Spec 75503580BA (พบ Bin: L3-15, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "cancelledBy": "",
@@ -2684,7 +2684,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "saved",
+      "status": "pending",
       "locations": [
         {
           "location": "CO-04-04B",
@@ -2694,10 +2694,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CO-04-04B (630 EA) [Lot: 2026120101]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "16/12/2026 03:44:48",
-      "updatedAt": "18/12/2026​ 15:27:21",
+      "updatedAt": "19/12/2026​ 10:19:19",
       "sheetRow": 192,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
