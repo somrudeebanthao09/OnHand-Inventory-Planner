@@ -90,6 +90,12 @@ function doPost(e) {
         result = h9ReplenishSave_(session, record);
       } else if (params.action === 'h9_part_locations_list') {
         result = { ok: true, items: h9PartLocationsList_() };
+      } else if (params.action === 'kingdee_sync_request') {
+        result = kingdeeSyncRequest_(String(params.requestedBy || session.username || ''));
+      } else if (params.action === 'kingdee_sync_status') {
+        result = { ok: true, request: kingdeeSyncGet_() };
+      } else if (params.action === 'kingdee_sync_update') {
+        result = kingdeeSyncUpdate_(params);
       } else {
         throw new Error('UNKNOWN_ACTION');
       }
@@ -1620,6 +1626,67 @@ function h9ReplenishSave_(session, record) {
   }
   const photoError = photoDataUrls.length && photoUrls.length < photoDataUrls.length ? ('PHOTO_SAVE_FAILED: ' + (PART_PHOTO_LAST_ERROR_ || 'unknown')) : '';
   return { ok: true, photoError, item: { ...rowObj, sheetRow: targetRow, locations: locs, deleted: rowObj.deleted === 'TRUE' } };
+}
+
+// คิวคำขอ "ดึงจาก Kingdee" จากมือถือ/เครื่องที่ไม่มี Helper
+// มือถือสร้างคำขอ -> หน้าเว็บบนเครื่อง Helper (127.0.0.1) รับคำขอแล้วสั่ง Helper ดึงสดจาก Kingdee
+// -> Helper อัปโหลด OnHandSeed.js ขึ้น GitHub -> มือถือโหลดชุดใหม่
+const KINGDEE_SYNC_PROP_ = 'KINGDEE_SYNC_REQUEST_V2';
+function kingdeeSyncGet_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(KINGDEE_SYNC_PROP_) || 'null'); } catch (_) { return null; }
+}
+function kingdeeSyncPut_(req) {
+  PropertiesService.getScriptProperties().setProperty(KINGDEE_SYNC_PROP_, JSON.stringify(req));
+  return req;
+}
+function kingdeeSyncRequest_(requestedBy) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const now = Date.now();
+    const cur = kingdeeSyncGet_();
+    const age = cur ? now - Number(cur.requestedAtMs || 0) : Infinity;
+    // คำขอที่ยังรอ/กำลังดึงอยู่: ใช้คำขอเดิม ไม่สั่ง Kingdee ซ้ำ
+    if (cur && ((cur.status === 'pending' && age < 5 * 60 * 1000) || (cur.status === 'processing' && age < 10 * 60 * 1000))) {
+      return { ok: true, request: cur, isExisting: true };
+    }
+    const req = {
+      id: 'KS-' + now + '-' + Math.floor(Math.random() * 1000),
+      status: 'pending',
+      requestedBy: String(requestedBy || '').slice(0, 80),
+      requestedAt: new Date(now).toISOString(),
+      requestedAtMs: now,
+      message: 'รอเครื่อง Helper รับคำขอ',
+      updatedAt: new Date(now).toISOString()
+    };
+    return { ok: true, request: kingdeeSyncPut_(req), isExisting: false };
+  } finally {
+    lock.releaseLock();
+  }
+}
+function kingdeeSyncUpdate_(params) {
+  const id = String(params.id || '');
+  const status = String(params.status || '');
+  if (!id || !['processing', 'completed', 'failed'].includes(status)) throw new Error('INVALID_SYNC_UPDATE');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const cur = kingdeeSyncGet_();
+    if (!cur || cur.id !== id) return { ok: false, error: 'SYNC_REQUEST_NOT_FOUND', request: cur };
+    // รับงาน: ให้เครื่องเดียวเท่านั้นที่เปลี่ยน pending -> processing
+    if (status === 'processing' && cur.status !== 'pending') return { ok: false, error: 'ALREADY_CLAIMED', request: cur };
+    const next = Object.assign({}, cur, {
+      status,
+      message: String(params.message || '').slice(0, 300),
+      updatedAt: new Date().toISOString()
+    });
+    if (params.handler) next.handler = String(params.handler).slice(0, 80);
+    if (params.rowCount) next.rowCount = Number(params.rowCount) || 0;
+    if (params.snapshotAt) next.snapshotAt = String(params.snapshotAt).slice(0, 40);
+    return { ok: true, request: kingdeeSyncPut_(next) };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function h9PartLocationsList_() {

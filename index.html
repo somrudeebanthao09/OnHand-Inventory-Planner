@@ -4206,6 +4206,7 @@
       await loadData();
       startScheduler();
       initAdminSyncWorker();
+      initPartApiKingdeeSyncWorker();
 
       const currentUser = getCurrentUser();
       if(!currentUser){
@@ -14673,6 +14674,151 @@
     }
   }
 
+  // ===== คำขอ "ดึงจาก Kingdee" ผ่าน Apps Script ระบบเบิก Part (ใช้ได้บน GitHub Pages / มือถือ) =====
+  // มือถือ: ส่งคำขอ -> รอเครื่อง Helper ดึงสด -> รอไฟล์ OnHandSeed ชุดใหม่ขึ้น GitHub แล้วค่อยแสดง
+  // เครื่อง Helper: หน้าเว็บที่เปิดทิ้งไว้ (เจอ Helper ที่ 127.0.0.1) คอยรับคำขอแล้วสั่ง /run-admin-sync
+  const KS_BTN_LABEL = '⚡ ดึงจาก Kingdee (Auto)';
+  let ksPhoneRunId = 0;
+  function ksResetBtn() {
+    const btn = el('autoFetchKingdeeBtn');
+    if (btn) { btn.disabled = false; btn.innerHTML = KS_BTN_LABEL; }
+  }
+  function ksFail(step, message) {
+    setSyncStep(step, 'error', message);
+    el('syncSpinIcon')?.classList.remove('spinning');
+    el('syncModalCancelBtn').style.display = 'inline-block';
+    el('syncModalCancelBtn').textContent = 'ปิด';
+    ksResetBtn();
+  }
+  const ksSleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function startPartApiKingdeeSync() {
+    const runId = ++ksPhoneRunId;
+    const alive = () => runId === ksPhoneRunId && el('autoSyncModal').classList.contains('show');
+    el('syncModalTitle').textContent = 'สั่งเครื่อง Helper ดึง On-Hand สดจาก Kingdee';
+    el('syncModalSubtitle').textContent = 'ส่งคำขอผ่านระบบกลาง ให้เครื่อง Helper ดึงข้อมูลจาก Kingdee ทันที (ใช้เวลาประมาณ 1–3 นาที)';
+    el('syncStep1Title').textContent = 'ส่งคำขอผ่านระบบกลาง (Apps Script)';
+    el('syncStep2Title').textContent = 'เครื่อง Helper รับคำขอ';
+    el('syncStep3Title').textContent = 'เครื่อง Helper ดึงยอดสดจาก Kingdee';
+    el('syncStep4Title').textContent = 'โหลดข้อมูลชุดใหม่เข้าหน้าจอ';
+    setSyncStep(1, 'working', 'กำลังส่งคำขอ...');
+    setSyncStep(2, 'pending', 'รอเครื่อง Helper');
+    setSyncStep(3, 'pending', 'รอเริ่มดึงจาก Kingdee');
+    setSyncStep(4, 'pending', 'รอข้อมูลชุดใหม่');
+    el('syncProgressBar').style.width = '15%';
+
+    let req;
+    try {
+      const user = getCurrentUser();
+      const res = await callPartReqSharedApi('kingdee_sync_request', { requestedBy: user?.displayName || user?.username || '' });
+      if (!res?.ok || !res.request?.id) throw new Error(res?.error || res?.message || 'ไม่ได้รับเลขคำขอ');
+      req = res.request;
+      setSyncStep(1, 'done', res.isExisting ? 'มีคำขอที่กำลังทำอยู่แล้ว รอผลจากคำขอนั้น' : 'ส่งคำขอสำเร็จ');
+    } catch (err) {
+      return ksFail(1, `ส่งคำขอไม่สำเร็จ: ${err.message || err}`);
+    }
+    el('syncProgressBar').style.width = '30%';
+    setSyncStep(2, 'working', 'รอเครื่อง Helper รับคำขอ (ต้องเปิดหน้า Material Planner ทิ้งไว้บนเครื่อง Helper)...');
+
+    // รอ Helper รับงาน สูงสุด ~90 วินาที และรอดึงเสร็จ สูงสุด ~6 นาที
+    const startedAt = Date.now();
+    let claimedAt = 0, done = null;
+    while (alive()) {
+      await ksSleep(3000);
+      if (!alive()) return;
+      let cur = null;
+      try { cur = (await callPartReqSharedApi('kingdee_sync_status'))?.request; } catch (_) {}
+      if (cur && cur.id !== req.id) { done = { status: 'failed', message: 'คำขอถูกแทนที่ด้วยคำขอใหม่' }; break; }
+      if (cur?.status === 'processing') {
+        if (!claimedAt) claimedAt = Date.now();
+        setSyncStep(2, 'done', `เครื่อง Helper รับคำขอแล้ว${cur.handler ? ` (${cur.handler})` : ''}`);
+        setSyncStep(3, 'working', cur.message || 'กำลังดึงข้อมูลจาก Kingdee...');
+        el('syncProgressBar').style.width = '55%';
+      } else if (cur?.status === 'completed' || cur?.status === 'failed') {
+        done = cur; break;
+      }
+      if (!claimedAt && Date.now() - startedAt > 90000) {
+        return ksFail(2, 'เครื่อง Helper ไม่ตอบรับคำขอภายใน 90 วินาที — กรุณาเปิดหน้า Material Planner บนเครื่อง Helper (ที่รันโปรแกรม Helper) ทิ้งไว้ แล้วลองใหม่ ข้อมูลบนหน้าจอยังเป็นชุดเดิม');
+      }
+      if (claimedAt && Date.now() - claimedAt > 6 * 60000) {
+        return ksFail(3, 'เครื่อง Helper ดึงข้อมูลนานเกิน 6 นาที ยังไม่เสร็จ — ข้อมูลบนหน้าจอยังเป็นชุดเดิม');
+      }
+    }
+    if (!done) return;
+    if (done.status === 'failed') {
+      setSyncStep(2, 'done', 'เครื่อง Helper รับคำขอแล้ว');
+      return ksFail(3, `เครื่อง Helper ดึงจาก Kingdee ไม่สำเร็จ: ${done.message || 'ไม่ทราบสาเหตุ'} — ข้อมูลบนหน้าจอยังเป็นชุดเดิม`);
+    }
+    setSyncStep(2, 'done', `เครื่อง Helper รับคำขอแล้ว${done.handler ? ` (${done.handler})` : ''}`);
+    setSyncStep(3, 'done', `ดึงจาก Kingdee สำเร็จ ${fmt(done.rowCount || 0)} รายการ${done.snapshotAt ? ` (ข้อมูลเวลา ${time(done.snapshotAt)})` : ''}`);
+    setSyncStep(4, 'working', 'รอไฟล์ข้อมูลชุดใหม่ขึ้นระบบกลาง (GitHub) ...');
+    el('syncProgressBar').style.width = '80%';
+
+    // Helper อัปโหลด OnHandSeed.js ขึ้น GitHub หลังดึงเสร็จ แล้ว GitHub Pages ต้องสร้างใหม่ (~1–2 นาที)
+    const targetMs = Date.parse(done.snapshotAt || '') || (Date.parse(done.requestedAt || '') || startedAt) - 60000;
+    const waitStart = Date.now();
+    let shared = null;
+    while (alive() && Date.now() - waitStart < 4 * 60000) {
+      try { shared = await fetchLatestSharedSeeds({ forceRemote: true }); } catch (_) { shared = null; }
+      const gotMs = Date.parse(shared?.snapshotAt || '');
+      if (shared?.ok && Number.isFinite(gotMs) && gotMs >= targetMs - 2000) break;
+      shared = null;
+      setSyncStep(4, 'working', `รอไฟล์ข้อมูลชุดใหม่ขึ้นระบบกลาง (GitHub) ... ${Math.round((Date.now() - waitStart) / 1000)} วินาที`);
+      await ksSleep(15000);
+    }
+    if (!alive()) return;
+    if (!shared) {
+      return ksFail(4, 'Helper ดึงจาก Kingdee สำเร็จแล้ว แต่ไฟล์ชุดใหม่ยังไม่ขึ้นระบบกลางภายใน 4 นาที — ลองกดรีเฟรชหน้าอีกครั้งในอีกสักครู่');
+    }
+    await applyNewSyncData(shared);
+    el('syncSuccessTime') && (el('syncSuccessTime').textContent = `ข้อมูลจาก Kingdee เวลา ${time(shared.snapshotAt)} (สั่งดึงผ่านเครื่อง Helper)`);
+  }
+
+  let ksWorkerTimer = null, ksWorkerBusy = false;
+  async function initPartApiKingdeeSyncWorker() {
+    if (hasGoogle() || !partReqApiConfigured()) return;
+    const helperBase = await checkHelperHealth(true);
+    if (!helperBase || !helperBase.includes('127.0.0.1')) return;
+    console.info('[KingdeeSyncWorker] เครื่องนี้มี Helper — คอยรับคำขอดึง Kingdee จากเครื่องอื่น');
+    clearInterval(ksWorkerTimer);
+    ksWorkerTimer = setInterval(pollPartApiKingdeeSyncRequest, 8000);
+  }
+  async function pollPartApiKingdeeSyncRequest() {
+    if (ksWorkerBusy) return;
+    ksWorkerBusy = true;
+    let req = null, claimed = false;
+    try {
+      const res = await callPartReqSharedApi('kingdee_sync_status');
+      req = res?.request;
+      if (!req || req.status !== 'pending') return;
+      if (Date.now() - (Number(req.requestedAtMs) || 0) > 5 * 60000) return;
+      const handler = `Helper ${location.hostname || '127.0.0.1'}`;
+      const claim = await callPartReqSharedApi('kingdee_sync_update', { id: req.id, status: 'processing', handler, message: 'เครื่อง Helper กำลังดึงข้อมูลจาก Kingdee...' });
+      if (!claim?.ok) return; // เครื่องอื่นรับไปแล้ว
+      claimed = true;
+      toast(`📡 ได้รับคำขอดึง Kingdee จาก ${req.requestedBy || 'เพื่อนร่วมงาน'} — กำลังดึงให้`);
+      let syncRes;
+      try {
+        syncRes = await fetch(getHelperUrl('/run-admin-sync'), { method: 'POST', cache: 'no-store' }).then(r => r.json());
+      } catch (err) {
+        syncRes = { ok: false, message: `เรียก Helper ไม่ได้: ${err.message || err}` };
+      }
+      if (syncRes?.ok && Array.isArray(syncRes.rows) && syncRes.rows.length) {
+        const snapshotAt = syncRes.snapshotAt || new Date().toISOString();
+        await callPartReqSharedApi('kingdee_sync_update', { id: req.id, status: 'completed', handler, message: 'ดึงข้อมูล On-Hand สำเร็จ', rowCount: syncRes.rows.length, snapshotAt });
+        try { await applyNewSyncData(syncRes); } catch (_) {}
+        toast(`✅ ดึง Kingdee ให้ ${req.requestedBy || 'เพื่อนร่วมงาน'} แล้ว (${fmt(syncRes.rows.length)} รายการ)`);
+      } else {
+        await callPartReqSharedApi('kingdee_sync_update', { id: req.id, status: 'failed', handler, message: syncRes?.message || syncRes?.error || 'Helper ไม่ส่งข้อมูลกลับมา' });
+      }
+    } catch (err) {
+      console.warn('[KingdeeSyncWorker]', err);
+      if (claimed && req?.id) { try { await callPartReqSharedApi('kingdee_sync_update', { id: req.id, status: 'failed', message: String(err.message || err) }); } catch (_) {} }
+    } finally {
+      ksWorkerBusy = false;
+    }
+  }
+
   async function triggerAutoKingdeeSync() {
     const btn = el('autoFetchKingdeeBtn');
     btn.disabled = true;
@@ -14686,6 +14832,7 @@
     el('syncSuccessBox').style.display = 'none';
     el('syncModalDoneBtn').style.display = 'none';
     el('syncModalCancelBtn').style.display = 'inline-block';
+    el('syncModalCancelBtn').textContent = 'ยกเลิก';
     el('syncModalTitle').textContent = 'ดึงข้อมูล On-Hand จาก Kingdee';
     el('syncModalSubtitle').textContent = 'กำลังเชื่อมต่อเพื่อส่งออกและดึงยอดคงเหลือสต็อกล่าสุดแบบเรียลไทม์';
     el('syncStep1Title').textContent = 'เชื่อมต่อระบบตัวช่วยในเครื่อง / เซิร์ฟเวอร์กลาง';
@@ -14703,6 +14850,9 @@
     if (!helperBase) {
       if (hasGoogle()) {
         return startRemoteAdminSync();
+      }
+      if (partReqApiConfigured()) {
+        return startPartApiKingdeeSync();
       }
       setSyncStep(1, 'done', 'เชื่อมต่อฐานข้อมูลกลางออนไลน์ (Shared Cloud Snapshot)');
       el('syncProgressBar').style.width = '35%';
