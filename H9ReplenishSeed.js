@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T13:50:57.590Z",
+  "updatedAt": "2026-12-19T13:58:43.606Z",
   "items": [
+    {
+      "sheetRow": 338,
+      "repId": "H9R-20261219-52115",
+      "requestDate": "19/12/2026​ 20:49:22",
+      "materialCode": "1005QT00212",
+      "materialName": "Banner for Diffuse",
+      "specification": "BRU53758",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "19/12/2026​ 20:58:18",
+      "status": "pending",
+      "locationsSummary": "#1: CH-03-03A (2000 EA) [Lot: 2026120301]",
+      "locations": [
+        {
+          "location": "CH-03-03A",
+          "qty": 2000,
+          "lot": "2026120301"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 20:58:28",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-03 (ชั้น 5 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "19/12/2026 20:58:05",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1IMFbmddVktBihgwc-hTpd4aR31TUzlQu&sz=w1200"
+    },
     {
       "sheetRow": 337,
       "repId": "H9R-20261219-25183",
