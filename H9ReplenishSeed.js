@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T23:35:47.883Z",
+  "updatedAt": "2026-12-19T23:36:24.397Z",
   "items": [
     {
       "sheetRow": 346,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "20/12/2026​ 06:34:04",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CI-3-11A (720 EA)",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "20/12/2026​ 06:34:25",
+      "updatedAt": "2026-12-19T23:36:24.383Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CI-3-11A สำหรับ Spec 75504-031-55 (พบ Bin: L2-22, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L2-22 (ชั้น 2 · ช่อง 22)",
       "cancelledBy": "",
