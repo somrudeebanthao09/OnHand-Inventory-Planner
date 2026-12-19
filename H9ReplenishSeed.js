@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T04:33:11.399Z",
+  "updatedAt": "2026-12-19T04:33:21.163Z",
   "items": [
     {
       "sheetRow": 324,
@@ -24,7 +24,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121802"
         }
       ],
-      "updatedAt": "2026-12-19T04:33:11.790Z",
+      "updatedAt": "19/12/2026​ 11:33:12",
       "kingdeeTransferDoc": "ZJDB-261219-000026",
       "kingdeeTransferItem": "1005QT00605 | Spec: 75170034AA",
       "kingdeeTransferFromBin": "Public area (2000)",
