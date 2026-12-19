@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T03:26:23.472Z",
+  "updatedAt": "2026-12-19T03:26:31.264Z",
   "items": [
     {
       "sheetRow": 323,
@@ -6504,7 +6504,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "pending",
+      "status": "failed",
       "locations": [
         {
           "location": "CC-02-08A",
@@ -6514,10 +6514,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-08A (1400 EA) [Lot: 2026100299, 2026112501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-02-08A สำหรับ Spec NAT20545 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "13/12/2026 21:31:45",
-      "updatedAt": "19/12/2026​ 10:18:28",
+      "updatedAt": "2026-12-19T03:26:31.577Z",
       "sheetRow": 261,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
