@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T02:02:45.454Z",
+  "updatedAt": "2026-12-19T02:03:02.260Z",
   "items": [
     {
       "sheetRow": 315,
@@ -1215,7 +1215,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "17/12/2026​ 04:32:57",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CC-07-04B (407 EA) [Lot: 2026102101]",
       "locations": [
         {
@@ -1224,14 +1224,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026102101"
         }
       ],
-      "updatedAt": "19/12/2026​ 09:00:25",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-19T02:03:02.481Z",
+      "kingdeeTransferDoc": "ZJDB-261219-000007",
+      "kingdeeTransferItem": "1005QT00182 | Spec: BRU53696",
+      "kingdeeTransferFromBin": "CC-07-04B (407)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "407 EA",
+      "kingdeeTransferredAt": "19/12/2026 09:03:02",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261219-000007)",
       "deleted": false,
       "h9Location": "H9-L5-17 (ชั้น 5 · ช่อง 17)",
       "cancelledBy": "",
@@ -1239,7 +1239,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "17/12/2026 04:32:54",
-      "photoUrl": "https://drive.google.com/thumbnail?id=1wyBwih_AilLZnarb9ZRxA-CVNI0-WEO2&sz=w1200"
+      "photoUrl": ""
     },
     {
       "sheetRow": 318,
