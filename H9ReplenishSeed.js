@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T19:02:42.323Z",
+  "updatedAt": "2026-12-19T23:35:47.883Z",
   "items": [
+    {
+      "sheetRow": 346,
+      "repId": "H9R-20261219-59213",
+      "requestDate": "19/12/2026​ 09:58:35",
+      "materialCode": "1005QT00807",
+      "materialName": "TERM.BAR(GROUND) QO113FT",
+      "specification": "75504-031-55",
+      "requestQty": 720,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "20/12/2026​ 06:34:04",
+      "status": "pending",
+      "locationsSummary": "#1: CI-3-11A (720 EA)",
+      "locations": [
+        {
+          "location": "CI-3-11A",
+          "qty": 720,
+          "lot": ""
+        }
+      ],
+      "updatedAt": "20/12/2026​ 06:34:25",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L2-22 (ชั้น 2 · ช่อง 22)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "20/12/2026 06:33:56",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1z8DXE-UXOWdifor82Vok1ShuVplfkdTz&sz=w1200"
+    },
     {
       "sheetRow": 345,
       "repId": "H9R-20261219-34356",
