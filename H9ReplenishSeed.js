@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T15:30:32.408Z",
+  "updatedAt": "2026-12-19T18:55:42.151Z",
   "items": [
+    {
+      "sheetRow": 344,
+      "repId": "H9R-20261219-74584",
+      "requestDate": "17/12/2026​ 04:47:10",
+      "materialCode": "1005QT00673",
+      "materialName": "NEUTRAL bar 2 + 14",
+      "specification": "75504067GA",
+      "requestQty": 882,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "20/12/2026​ 01:55:20",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (882 EA) [Lot: 2026121701, 2026121801]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 882,
+          "lot": "2026121701, 2026121801"
+        }
+      ],
+      "updatedAt": "20/12/2026​ 01:55:24",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L2-24 (ชั้น 2 · ช่อง 24)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "20/12/2026 01:55:11",
+      "photoUrl": "https://drive.google.com/thumbnail?id=18_1TCQYi_52VrBXaixjSsFtQNecpROf-&sz=w1200"
+    },
     {
       "sheetRow": 343,
       "repId": "H9R-20261219-85972",
