@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T02:03:02.260Z",
+  "updatedAt": "2026-12-19T02:03:16.159Z",
   "items": [
     {
       "sheetRow": 315,
@@ -1224,7 +1224,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026102101"
         }
       ],
-      "updatedAt": "2026-12-19T02:03:02.481Z",
+      "updatedAt": "19/12/2026​ 09:03:04",
       "kingdeeTransferDoc": "ZJDB-261219-000007",
       "kingdeeTransferItem": "1005QT00182 | Spec: BRU53696",
       "kingdeeTransferFromBin": "CC-07-04B (407)",
@@ -1239,7 +1239,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "17/12/2026 04:32:54",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1wyBwih_AilLZnarb9ZRxA-CVNI0-WEO2&sz=w1200"
     },
     {
       "sheetRow": 318,
