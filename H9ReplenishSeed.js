@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T18:55:42.151Z",
+  "updatedAt": "2026-12-19T19:01:42.753Z",
   "items": [
+    {
+      "sheetRow": 345,
+      "repId": "H9R-20261219-34356",
+      "requestDate": "20/12/2026​ 01:55:20",
+      "materialCode": "1005QT00605",
+      "materialName": "IP2 COVER 4 WAY ADD ON",
+      "specification": "75170034AA",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "20/12/2026​ 02:01:19",
+      "status": "pending",
+      "locationsSummary": "#1: CC-04-11B (2000 EA) [Lot: 2026120201]",
+      "locations": [
+        {
+          "location": "CC-04-11B",
+          "qty": 2000,
+          "lot": "2026120201"
+        }
+      ],
+      "updatedAt": "20/12/2026​ 02:01:30",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L2-31 (ชั้น 2 · ช่อง 31)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "20/12/2026 02:01:16",
+      "photoUrl": "https://drive.google.com/thumbnail?id=17YbMj5urCCGv90BoHmgq6IOvF949colP&sz=w1200"
+    },
     {
       "sheetRow": 344,
       "repId": "H9R-20261219-74584",
