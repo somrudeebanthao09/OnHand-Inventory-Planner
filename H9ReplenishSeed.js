@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T04:32:21.474Z",
+  "updatedAt": "2026-12-19T04:33:11.399Z",
   "items": [
     {
       "sheetRow": 324,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "19/12/2026​ 11:31:44",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: Public area (2000 EA) [Lot: 2026121801, 2026121802]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121802"
         }
       ],
-      "updatedAt": "19/12/2026​ 11:32:02",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-19T04:33:11.790Z",
+      "kingdeeTransferDoc": "ZJDB-261219-000026",
+      "kingdeeTransferItem": "1005QT00605 | Spec: 75170034AA",
+      "kingdeeTransferFromBin": "Public area (2000)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "2000 EA",
+      "kingdeeTransferredAt": "19/12/2026 11:33:11",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261219-000026)",
       "deleted": false,
       "h9Location": "H9-L2-31 (ชั้น 2 · ช่อง 31)",
       "cancelledBy": "",
