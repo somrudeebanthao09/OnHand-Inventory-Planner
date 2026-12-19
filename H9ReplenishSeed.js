@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T23:42:48.100Z",
+  "updatedAt": "2026-12-19T23:44:18.286Z",
   "items": [
+    {
+      "sheetRow": 348,
+      "repId": "H9R-20261219-65974",
+      "requestDate": "20/12/2026​ 06:42:21",
+      "materialCode": "1005QT00339",
+      "materialName": "Busbar 18 with clinching nut 100A CCA",
+      "specification": "NVE14523",
+      "requestQty": 420,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "20/12/2026​ 06:44:09",
+      "status": "pending",
+      "locationsSummary": "#1: CC-02-04A (420 EA) [Lot: 2026121001]",
+      "locations": [
+        {
+          "location": "CC-02-04A",
+          "qty": 420,
+          "lot": "2026121001"
+        }
+      ],
+      "updatedAt": "20/12/2026​ 06:44:16",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L3-03 (ชั้น 3 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "20/12/2026 06:44:06",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1DW51PJDTut2tH3yA0UBSXOrr9kL0Ualt&sz=w1200"
+    },
     {
       "sheetRow": 347,
       "repId": "H9R-20261219-74351",
