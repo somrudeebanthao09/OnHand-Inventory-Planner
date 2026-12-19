@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T08:31:03.572Z",
+  "updatedAt": "2026-12-19T08:32:03.705Z",
   "items": [
+    {
+      "sheetRow": 327,
+      "repId": "H9R-20261219-71393",
+      "requestDate": "19/12/2026​ 15:30:40",
+      "materialCode": "1005QT00598",
+      "materialName": "Interior2 + 18way label",
+      "specification": "75504153EA",
+      "requestQty": 1000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "19/12/2026​ 15:31:26",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (1000 EA) [Lot: 2026121801]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 1000,
+          "lot": "2026121801"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 15:31:47",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L7-21 (ชั้น 7 · ช่อง 21)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "19/12/2026 15:31:22",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1MiYkthsZM67hGJ8H2928WuScM47c3VRL&sz=w1200"
+    },
     {
       "sheetRow": 326,
       "repId": "H9R-20261219-13080",
