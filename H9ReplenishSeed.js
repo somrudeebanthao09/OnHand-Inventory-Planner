@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T03:26:31.264Z",
+  "updatedAt": "2026-12-19T03:26:54.451Z",
   "items": [
     {
       "sheetRow": 323,
@@ -6517,7 +6517,7 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-02-08A สำหรับ Spec NAT20545 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "hasPhoto": true,
       "photoTakenAt": "13/12/2026 21:31:45",
-      "updatedAt": "2026-12-19T03:26:31.577Z",
+      "updatedAt": "19/12/2026​ 10:26:32",
       "sheetRow": 261,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
