@@ -4191,6 +4191,37 @@
   const fmt = x => new Intl.NumberFormat('th-TH',{maximumFractionDigits:2}).format(n(x));
   const fmtQty = x => new Intl.NumberFormat('th-TH',{maximumFractionDigits:6}).format(n(x));
   const time = s => s ? new Date(s).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}) : 'ยังไม่เคยนำเข้า';
+  // เวลาที่ดึงยอด On-Hand ออกจาก Kingdee จริง (snapshotAt ของไฟล์ที่ Helper export) — ไม่ใช่เวลาที่บันทึก/โหลดจาก Google Sheet
+  function kingdeePulledAt(){
+    // ใช้เวลาของชุดข้อมูลที่แสดงอยู่จริง (db) ก่อน ถ้าไม่มีค่อยใช้ของไฟล์ snapshot
+    let cur='';try{cur=String(db?.settings?.lastInventoryAt||'');}catch(_){}
+    if(Number.isFinite(Date.parse(cur)))return cur;
+    const seed=String(window.ONHAND_SEED?.snapshotAt||'');
+    return Number.isFinite(Date.parse(seed))?seed:'';
+  }
+  function kingdeeAgeText(stamp){
+    const ms=Date.now()-Date.parse(stamp||'');
+    if(!Number.isFinite(ms))return '';
+    const m=Math.max(0,Math.round(ms/60000));
+    if(m<1)return 'เมื่อสักครู่';
+    if(m<60)return `${m} นาทีที่แล้ว`;
+    const h=Math.floor(m/60);
+    if(h<24)return `${h} ชม. ${m%60} นาทีที่แล้ว`;
+    return `${Math.floor(h/24)} วันที่แล้ว`;
+  }
+  let sheetStatusText='', sheetStatusTitle='';
+  function setSheetStatus(text,title){
+    if(text!=null)sheetStatusText=String(text);
+    if(title!=null)sheetStatusTitle=String(title);
+    refreshSyncPill();
+  }
+  function refreshSyncPill(){
+    const label=document.getElementById('syncState'),wrap=document.getElementById('syncStateWrap');
+    if(!label)return;
+    const at=kingdeePulledAt();
+    label.textContent=at?`Kingdee · ${time(at)}`:(sheetStatusText||'ยังไม่มีข้อมูล Kingdee');
+    if(wrap)wrap.title=[at?`ดึงยอด On-Hand จาก Kingdee เมื่อ ${time(at)} (${kingdeeAgeText(at)})`:'',sheetStatusText?`สถานะ: ${sheetStatusText}`:'',sheetStatusTitle].filter(Boolean).join('\n');
+  }
   const callGoogle = (name,...args) => new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args));
   const hasGoogle = () => Boolean(window.google?.script?.run);
   function toast(message){const t=el('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
@@ -4402,8 +4433,8 @@
         sourceRemote=true;
         lastSheetPullAt=new Date().toISOString();
         localStorage.setItem('onhandLastSheetPullAt',lastSheetPullAt);
-        el('syncState').textContent=`Sheets · ${time(lastSheetPullAt)}`;
-        if(el('syncStateWrap')) el('syncStateWrap').title=`Google Sheets · ดึงข้อมูลเมื่อ ${time(lastSheetPullAt)}`;
+        setSheetStatus(`Sheets · ${time(lastSheetPullAt)}`);
+        setSheetStatus(null,`Google Sheets · ดึงข้อมูลเมื่อ ${time(lastSheetPullAt)}`);
         el('reloadBtn').textContent='↻ โหลดซ้ำ';
         el('connectionNotice').classList.add('hidden');
         if((!db.departmentMap?.length || db.departmentMap.length === 0) && Array.isArray(window.DEPARTMENT_SEED?.rows)){
@@ -4460,16 +4491,16 @@
       }catch(err){
         sourceRemote=false;
         db=localDb();
-        el('syncState').textContent='Sheets หลุด';
-        if(el('syncStateWrap')) el('syncStateWrap').title='Google Sheets เชื่อมต่อไม่ได้ · ตรวจสอบสิทธิ์บัญชี';
+        setSheetStatus('Sheets หลุด');
+        setSheetStatus(null,'Google Sheets เชื่อมต่อไม่ได้ · ตรวจสอบสิทธิ์บัญชี');
         el('reloadBtn').textContent='↻ โหลดซ้ำ';
         console.error(err);
       }
     }else{
       sourceRemote=false;
       db=localDb();
-      el('syncState').textContent=db.inventory.length?'Snapshot ล่าสุด':'โหมดทดลอง';
-      if(el('syncStateWrap')) el('syncStateWrap').title=db.inventory.length?`On-Hand snapshot ล่าสุด (${fmt(db.inventory.length)} แถว) · ข้อมูลตรงกันทุกคน`:'โหมดทดลองใน browser';
+      setSheetStatus(db.inventory.length?'Snapshot ล่าสุด':'โหมดทดลอง');
+      setSheetStatus(null,db.inventory.length?`On-Hand snapshot ล่าสุด (${fmt(db.inventory.length)} แถว) · ข้อมูลตรงกันทุกคน`:'โหมดทดลองใน browser');
       el('reloadBtn').textContent='↻ โหลดซ้ำ';
     }
     const hasInitialInv = Array.isArray(db?.inventory) && db.inventory.length > 0;
@@ -4790,7 +4821,7 @@
     saveLocalDb(db);
     if(!hasGoogle())return;
     clearTimeout(remoteSaveTimer);
-    const save=()=>{const snapshot=JSON.parse(JSON.stringify(db));remoteSaveQueue=remoteSaveQueue.catch(()=>{}).then(()=>callGoogle('saveAppData',snapshot)).then(()=>{sourceRemote=true;el('syncState').textContent='บันทึกใน Google Sheets แล้ว'}).catch(err=>{sourceRemote=false;el('syncState').textContent='บันทึก Sheets ไม่สำเร็จ · ข้อมูลอยู่ใน browser';console.error(err);toast('เชื่อม Google Sheets ไม่สำเร็จ — เก็บไว้ใน browser ก่อน')});return remoteSaveQueue};
+    const save=()=>{const snapshot=JSON.parse(JSON.stringify(db));remoteSaveQueue=remoteSaveQueue.catch(()=>{}).then(()=>callGoogle('saveAppData',snapshot)).then(()=>{sourceRemote=true;setSheetStatus('บันทึกใน Google Sheets แล้ว')}).catch(err=>{sourceRemote=false;setSheetStatus('บันทึก Sheets ไม่สำเร็จ · ข้อมูลอยู่ใน browser');console.error(err);toast('เชื่อม Google Sheets ไม่สำเร็จ — เก็บไว้ใน browser ก่อน')});return remoteSaveQueue};
     if(force)return save();
     remoteSaveTimer=setTimeout(save,700);
   }
@@ -5245,7 +5276,7 @@
     const all = allProductionDepartments();
     return all.filter(d => active.includes(d) || d === 'H1 Assembly Production Line');
   };
-  function renderAll(){if(typeof invalidatePoTrackingCache==='function')invalidatePoTrackingCache();renderSelectors();renderOverview();renderPlanList();renderAnalysis();renderStock();renderSafety();renderImports();syncSwitches();computeOrderShortages();if(activePage==='orders')renderOrdersPage();if(typeof renderPoTrackingPage==='function')renderPoTrackingPage();}
+  function renderAll(){refreshSyncPill();if(typeof invalidatePoTrackingCache==='function')invalidatePoTrackingCache();renderSelectors();renderOverview();renderPlanList();renderAnalysis();renderStock();renderSafety();renderImports();syncSwitches();computeOrderShortages();if(activePage==='orders')renderOrdersPage();if(typeof renderPoTrackingPage==='function')renderPoTrackingPage();}
   function renderSelectors(){
     const options='<option value="">ทุกแผนก</option>'+activeDepts().map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('');
     ['overviewDept'].forEach(id=>{const x=el(id),v=x.value;x.innerHTML=options;if([...x.options].some(o=>o.value===v))x.value=v});
@@ -5369,7 +5400,7 @@
     el('riskCaption').textContent=selectedPlan().length?`แผนผลิต ${selectedPlan().length} รายการ · รวม Safety stock${dept?' · '+dept:''}`:'เพิ่มแผนผลิตเพื่อดู Part ที่อาจไม่พอ';
     const risk=a.filter(x=>x.shortage>0).slice(0,8);el('riskTable').innerHTML=renderMaterialResultTable(risk,false);
     const status=db.inventory.length&&db.bom.length?'พร้อมวิเคราะห์':db.inventory.length?'รอไฟล์ BOM':db.bom.length?'รอไฟล์ On-Hand':'ยังไม่มีข้อมูล';el('dataStatus').textContent=status;el('dataStatus').className='badge '+(db.inventory.length&&db.bom.length?'green':'gray');
-    el('sourceSummary').innerHTML=`<div class="section-label">${sourceRemote?'บันทึก On-Hand ใน Google Sheets ล่าสุด':'On-Hand ที่มีในเครื่องล่าสุด'}</div><div>${esc(time(db.settings.lastInventoryAt))}</div><div class="section-label">เว็บดึงข้อมูลจาก Google Sheets ล่าสุด</div><div>${esc(lastSheetPullAt?time(lastSheetPullAt):'ยังไม่เคยดึงจาก Google Sheets')}</div><div class="section-label">BOM Explosion</div><div>${esc(time(db.settings.lastBomAt))}</div><div class="section-label">รุ่นใน BOM</div><div>${fmt(modelsForDept('').length)} รุ่น · ${fmt(db.bom.length)} แถว</div>`;
+    el('sourceSummary').innerHTML=`<div class="section-label">ดึงยอด On-Hand จาก Kingdee ล่าสุด</div><div>${esc(time(kingdeePulledAt()))}${kingdeePulledAt()?` (${esc(kingdeeAgeText(kingdeePulledAt()))})`:''}</div><div class="section-label">เว็บดึงข้อมูลจาก Google Sheets ล่าสุด</div><div>${esc(lastSheetPullAt?time(lastSheetPullAt):'ยังไม่เคยดึงจาก Google Sheets')}</div><div class="section-label">BOM Explosion</div><div>${esc(time(db.settings.lastBomAt))}</div><div class="section-label">รุ่นใน BOM</div><div>${fmt(modelsForDept('').length)} รุ่น · ${fmt(db.bom.length)} แถว</div>`;
   }
   function renderMaterialResultTable(rows,showModels=true){
     if(!rows.length)return `<div class="empty"><b>${selectedPlan().length?'ไม่มี Part ขาดในแผนนี้':'ยังไม่มีผลวิเคราะห์'}</b>${selectedPlan().length?'':'นำเข้าไฟล์ BOM และ On-Hand แล้วเพิ่ม Model ที่จะผลิต'}</div>`;
@@ -6025,7 +6056,7 @@
   function renderStock(){
     ensureStockRowsCache();const q=(el('stockSearch').value||'').trim().toLocaleLowerCase(),wh=el('warehouseFilter').value,dept=el('stockDept').value;
     const lastInventoryImport=[...(db.imports||[])].filter(x=>x.type==='inventory').sort((a,b)=>(Date.parse(b.at)||0)-(Date.parse(a.at)||0))[0];
-    const snapshotAt=db.settings.lastInventoryAt||lastInventoryImport?.at||db.inventory.find(x=>x.importedAt)?.importedAt||'';
+    const snapshotAt=kingdeePulledAt()||lastInventoryImport?.at||db.inventory.find(x=>x.importedAt)?.importedAt||'';
     const rows=stockRowsCache.filter(row=>{
       const item=row.item;
       const globalMatch=warehouseMatch(item.warehouse, wh, row.departments)
@@ -6090,8 +6121,8 @@
         <span style="font-size:11.5px;color:var(--muted)">สต็อกล้น / ทุนจม ${isFilteredOver?'<b style="color:#6d28d9">(กรองอยู่ ✕)</b>':''}</span>
       </div>
       <div class="stock-summary-card">
-        <strong style="font-size:15px;color:#087e78">${esc(time(snapshotAt))} <span class="badge green" style="vertical-align:middle;font-size:10px;margin-left:4px">เรียลไทม์</span></strong>
-        <span>นำเข้า On-Hand ล่าสุด${lastInventoryImport?.filename?` · ${esc(lastInventoryImport.filename)}`:''}</span>
+        <strong style="font-size:15px;color:#087e78">${esc(time(snapshotAt))}${snapshotAt?` <span class="badge ${(Date.now()-Date.parse(snapshotAt))>45*60000?'amber':'green'}" style="vertical-align:middle;font-size:10px;margin-left:4px">${esc(kingdeeAgeText(snapshotAt))}</span>`:''}</strong>
+        <span>เวลาที่ดึงยอดจาก Kingdee ล่าสุด${lastInventoryImport?.filename?` · ${esc(lastInventoryImport.filename)}`:''}</span>
       </div>
     `;
 
@@ -6802,9 +6833,9 @@
         const snapshot=data.map(x=>({...x}));
         remoteSaveQueue=remoteSaveQueue.catch(()=>{}).then(()=>callGoogle('saveInventorySnapshot',snapshot,{filename:p.fileName,at:stamp}));
         const result=await remoteSaveQueue;
-        db.settings.lastInventoryAt=result.savedAt||stamp;sourceRemote=true;el('syncState').textContent='บันทึก On-Hand ใน Google Sheets แล้ว';
+        db.settings.lastInventoryAt=stamp;sourceRemote=true;setSheetStatus('บันทึก On-Hand ใน Google Sheets แล้ว');
         saveLocalDb(db);const pulled=await loadData();if(pulled)toast(`บันทึก On-Hand ${fmt(data.length)} แถวและโหลดกลับจาก Google Sheets แล้ว`);else showError('ไฟล์ถูกส่งไป Google Sheets แล้ว แต่หน้าเว็บยังดึงกลับมาไม่ได้ กด “โหลดจาก Google Sheets” เพื่อลองอีกครั้ง','บันทึกสำเร็จ · โหลดกลับไม่สำเร็จ');
-      }catch(err){sourceRemote=false;el('syncState').textContent='บันทึก On-Hand ลง Google Sheets ไม่สำเร็จ';console.error(err);updateConnectionNotice();renderAll();showError(`ข้อมูล On-Hand ยังอยู่ใน browser นี้ แต่บันทึกลง Google Sheets ไม่สำเร็จ: ${err?.message||err}`,'บันทึก Google Sheets ไม่สำเร็จ');}
+      }catch(err){sourceRemote=false;setSheetStatus('บันทึก On-Hand ลง Google Sheets ไม่สำเร็จ');console.error(err);updateConnectionNotice();renderAll();showError(`ข้อมูล On-Hand ยังอยู่ใน browser นี้ แต่บันทึกลง Google Sheets ไม่สำเร็จ: ${err?.message||err}`,'บันทึก Google Sheets ไม่สำเร็จ');}
     }else{
       await persist(true);updateConnectionNotice();renderAll();toast(!hasGoogle()?`นำเข้าแล้ว ${fmt(data.length)} แถว · เก็บเฉพาะ browser นี้ ไม่ได้แชร์ใน Google Sheets`:`บันทึก ${fmt(data.length)} แถวแล้ว`);
     }
@@ -13631,7 +13662,7 @@
       callGoogle('saveInventorySnapshot', rows, { filename: fname, at: stamp })
         .then(() => {
           sourceRemote = true;
-          if(el('syncState')) el('syncState').textContent = `Google Sheets · ดึงเมื่อ ${time(stamp)}`;
+          if(el('syncState')) setSheetStatus(`Google Sheets · ดึงเมื่อ ${time(stamp)}`);
         })
         .catch(e => console.warn('[AutoSync 10m] Google Sheets sync warning:', e));
     }
@@ -14460,7 +14491,7 @@
       callGoogle('saveInventorySnapshot', rows, { filename: fname, at: stamp })
         .then(() => {
           sourceRemote = true;
-          el('syncState').textContent = `Google Sheets · ดึงเมื่อ ${time(stamp)}`;
+          setSheetStatus(`Google Sheets · ดึงเมื่อ ${time(stamp)}`);
         })
         .catch(e => {
           console.warn('Background sync to Google Sheets failed:', e);
@@ -14482,7 +14513,7 @@
     el('syncPromptBox').style.display = 'none';
     el('syncSuccessBox').style.display = 'block';
     el('syncSuccessMsg').innerHTML = `🎉 ดึงข้อมูล On-Hand สำเร็จ ${fmt(rows.length)} รายการ!`;
-    el('syncSuccessTime').textContent = `อัปเดตเรียลไทม์: ${time(stamp)} (ยอดคงเหลือสดจาก Kingdee)`;
+    el('syncSuccessTime').textContent = `ข้อมูลดึงจาก Kingdee เมื่อ ${time(stamp)} (${kingdeeAgeText(stamp)})`;
     el('syncModalDoneBtn').style.display = 'inline-block';
     el('syncModalCancelBtn').style.display = 'none';
 
@@ -14490,7 +14521,7 @@
     btn.disabled = false;
     btn.innerHTML = '⚡ ดึงจาก Kingdee (Auto)';
 
-    toast(`✅ ดึงข้อมูล On-Hand เรียลไทม์สำเร็จ ${fmt(rows.length)} รายการ (${time(stamp)})`);
+    toast(`✅ ได้ข้อมูล On-Hand ${fmt(rows.length)} รายการ (ดึงจาก Kingdee เมื่อ ${time(stamp)})`);
 
     setTimeout(() => {
       el('autoSyncModal').classList.remove('show');
@@ -14586,7 +14617,7 @@
               el('syncPromptBox').style.display = 'none';
               el('syncSuccessBox').style.display = 'block';
               el('syncSuccessMsg').innerHTML = `🎉 ดึงข้อมูล On-Hand สำเร็จ ${fmt(db.inventory.length)} รายการ!`;
-              el('syncSuccessTime').textContent = `อัปเดตเรียลไทม์: ${time(db.settings.lastInventoryAt)} (ดึงผ่านเครื่อง Admin)`;
+              el('syncSuccessTime').textContent = `ข้อมูลดึงจาก Kingdee เมื่อ ${time(kingdeePulledAt())} (ดึงผ่านเครื่อง Admin)`;
               el('syncModalDoneBtn').style.display = 'inline-block';
               el('syncModalCancelBtn').style.display = 'none';
               btn.disabled = false;
