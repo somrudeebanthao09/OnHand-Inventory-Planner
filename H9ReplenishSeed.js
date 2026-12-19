@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T03:18:48.543Z",
+  "updatedAt": "2026-12-19T03:19:36.465Z",
   "items": [
     {
       "sheetRow": 323,
@@ -55,7 +55,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 07:10:41",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CF-0612B (3000 EA)",
       "locations": [
         {
@@ -64,14 +64,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "19/12/2026​ 07:10:43",
+      "updatedAt": "19/12/2026​ 10:18:59",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
       "cancelledBy": "",
@@ -135,7 +135,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 06:50:27",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: Public area (10872 EA) [Lot: 2026120901, 20261102]",
       "locations": [
         {
@@ -144,14 +144,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901, 20261102"
         }
       ],
-      "updatedAt": "19/12/2026​ 06:50:30",
+      "updatedAt": "19/12/2026​ 10:18:54",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L7-15 (ชั้น 7 · ช่อง 15)",
       "cancelledBy": "",
@@ -215,7 +215,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 06:29:23",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CE-02-01A (356 EA) [Lot: 2026120901]",
       "locations": [
         {
@@ -224,14 +224,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "19/12/2026​ 06:29:25",
+      "updatedAt": "19/12/2026​ 10:18:49",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L4-05 (ชั้น 4 · ช่อง 5)",
       "cancelledBy": "",
@@ -295,7 +295,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 05:54:48",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CF-02-01B (630 EA) [Lot: 2026090901]",
       "locations": [
         {
@@ -304,14 +304,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090901"
         }
       ],
-      "updatedAt": "19/12/2026​ 10:18:45",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-19T03:19:36.727Z",
+      "kingdeeTransferDoc": "ZJDB-261219-000019",
+      "kingdeeTransferItem": "1005QT00351 | Spec: NVE14525",
+      "kingdeeTransferFromBin": "CF-02-01B (630)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "630 EA",
+      "kingdeeTransferredAt": "19/12/2026 10:19:36",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261219-000019)",
       "deleted": false,
       "h9Location": "H9-L3-06 (ชั้น 3 · ช่อง 6)",
       "cancelledBy": "",
