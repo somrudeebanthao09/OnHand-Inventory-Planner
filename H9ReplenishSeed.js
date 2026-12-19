@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T02:00:32.041Z",
+  "updatedAt": "2026-12-19T02:02:16.479Z",
   "items": [
     {
       "sheetRow": 315,
@@ -1175,7 +1175,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "17/12/2026​ 04:47:10",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CQ-02-11B (3561 EA) [Lot: 2026083001]",
       "locations": [
         {
@@ -1184,14 +1184,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001"
         }
       ],
-      "updatedAt": "19/12/2026​ 09:00:23",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-19T02:01:24.516Z",
+      "kingdeeTransferDoc": "ZJDB-261219-000006",
+      "kingdeeTransferItem": "1005QT00387 | Spec: 75170118AA",
+      "kingdeeTransferFromBin": "CQ-02-11B (3561)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "3561 EA",
+      "kingdeeTransferredAt": "19/12/2026 09:01:24",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261219-000006)",
       "deleted": false,
       "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
       "cancelledBy": "",
@@ -1239,7 +1239,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "17/12/2026 04:32:54",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1wyBwih_AilLZnarb9ZRxA-CVNI0-WEO2&sz=w1200"
     },
     {
       "sheetRow": 318,
@@ -1279,7 +1279,127 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "17/12/2026 04:25:50",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1tJh0Yf88ZP7g6MSg-vI1mvU2_l9quQHS&sz=w1200"
+    },
+    {
+      "sheetRow": 319,
+      "repId": "H9R-20261216-32751",
+      "requestDate": "17/12/2026​ 04:12:36",
+      "materialCode": "1005QT00339",
+      "materialName": "Busbar 18 with clinching nut 100A CCA",
+      "specification": "NVE14523",
+      "requestQty": 630,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "17/12/2026​ 04:21:18",
+      "status": "saved",
+      "locationsSummary": "#1: CC-02-04A (630 EA) [Lot: 2026121001]",
+      "locations": [
+        {
+          "location": "CC-02-04A",
+          "qty": 630,
+          "lot": "2026121001"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 09:00:30",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L3-03 (ชั้น 3 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "17/12/2026 04:21:09",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1h6ePx86251sUfVOS6343BZ4ngzMHfsng&sz=w1200"
+    },
+    {
+      "sheetRow": 320,
+      "repId": "H9R-20261216-65177",
+      "requestDate": "17/12/2026​ 03:05:20",
+      "materialCode": "1005QT00181",
+      "materialName": "Center cover 18way",
+      "specification": "75170109AA",
+      "requestQty": 1268,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "17/12/2026​ 03:23:10",
+      "status": "pending",
+      "locationsSummary": "#1: CO-04-05A (1268 EA) [Lot: 2026102401]",
+      "locations": [
+        {
+          "location": "CO-04-05A",
+          "qty": 1268,
+          "lot": "2026102401"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 09:00:33",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L6-03 (ชั้น 6 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "17/12/2026 03:23:05",
+      "photoUrl": "https://drive.google.com/thumbnail?id=11ZTAEFaz6N6uGcUiC-F3qYI0O6Z3RUaD&sz=w1200"
+    },
+    {
+      "sheetRow": 321,
+      "repId": "H9R-20261216-75489",
+      "requestDate": "17/12/2026​ 02:54:11",
+      "materialCode": "1005QT00339",
+      "materialName": "Busbar 18 with clinching nut 100A CCA",
+      "specification": "NVE14523",
+      "requestQty": 630,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "17/12/2026​ 03:05:20",
+      "status": "pending",
+      "locationsSummary": "#1: CC-02-04A (630 EA) [Lot: 2026121001]",
+      "locations": [
+        {
+          "location": "CC-02-04A",
+          "qty": 630,
+          "lot": "2026121001"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 09:00:38",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L3-03 (ชั้น 3 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "17/12/2026 03:05:18",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1pzAOrnkrhjoLeMCUfmkf833i24O4h20O&sz=w1200"
     },
     {
       "repId": "H9R-20261216-54480",
@@ -1320,7 +1440,7 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1fLU2FwbBmrbUPFmLfmNqiryx1LueHoCB&sz=w1200"
     },
     {
       "repId": "H9R-20261216-36366",
@@ -1361,7 +1481,7 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1RYWx6s7b-N8Ft009r9Kq86ryYiajuUvE&sz=w1200"
     },
     {
       "repId": "H9R-20261216-37358",
@@ -1402,7 +1522,7 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1jFzWEDSk5kaPfJy_0J-49yWkzhfQ-SxO&sz=w1200"
     },
     {
       "repId": "H9R-20261216-72706",
@@ -1525,7 +1645,7 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1r0n3H9x8Y0o5MVeA8gujU-BHu2XNvSE5&sz=w1200"
     },
     {
       "repId": "H9R-20261216-65083",
@@ -1566,7 +1686,7 @@ window.H9_REPLENISH_SEED = {
       "kingdeeTransferFromBin": "",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1E9mPhiMOhk8hqtwBiii0cENFnmJdN8be&sz=w1200"
     },
     {
       "repId": "H9R-20261216-36848",
@@ -1607,7 +1727,7 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1KjXWZ598oC_7tiVjRtVgHEXYj-jbj-dx&sz=w1200"
     },
     {
       "repId": "H9R-20261216-41257",
@@ -4928,7 +5048,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "14/12/2026 15:44:46",
-      "photoUrl": "",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1V22p169ZsTT54guUaS3c02GucwNKi1Wt&sz=w1200",
       "_sheetSyncPending": false
     },
     {
@@ -7530,6 +7650,46 @@ window.H9_REPLENISH_SEED = {
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "photoUrl": ""
+    },
+    {
+      "sheetRow": 322,
+      "repId": "H9R-20261212-44256",
+      "requestDate": "12/12/2026​ 20:08:27",
+      "materialCode": "1005QT00806",
+      "materialName": "TERM BAR 9H;7SCR (for SDCS14)",
+      "specification": "75022-892-92",
+      "requestQty": 1296,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "12/12/2026​ 20:29:05",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (1296 EA) [Lot: 2026121201]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 1296,
+          "lot": "2026121201"
+        }
+      ],
+      "updatedAt": "19/12/2026​ 09:00:40",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L2-21 (ชั้น 2 · ช่อง 21)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "Sat Dec 12 2026 20:28:52 GMT+0700 (เวลาอินโดจีน)",
       "photoUrl": ""
     },
     {
