@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-19T00:00:29.678Z",
+  "snapshotAt": "2026-12-19T00:20:36.551Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24132,
   "orders": [
@@ -7018,8 +7018,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 723,
-      "wipQty": 239,
+      "consumedQty": 905,
+      "wipQty": 57,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Welding",
       "requiredTime": "2026-12-18 17:12:09"
     },
@@ -7048,8 +7048,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1446,
-      "wipQty": 718,
+      "consumedQty": 1810,
+      "wipQty": 354,
       "issuingWarehouse": "Customer Supplied Material Warehouse",
       "requiredTime": "2026-12-18 17:12:09"
     },
@@ -10858,8 +10858,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 1320,
+      "consumedQty": 360,
+      "wipQty": 960,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Welding",
       "requiredTime": "2026-12-18 12:26:14"
     },
@@ -11338,8 +11338,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 1116,
-      "wipQty": 936,
+      "consumedQty": 1620,
+      "wipQty": 432,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Welding",
       "requiredTime": "2026-12-18 11:01:37"
     },
@@ -28798,8 +28798,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 1050,
+      "consumedQty": 81,
+      "wipQty": 969,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Powder Coating",
       "requiredTime": "2026-12-16 14:27:06"
     },
