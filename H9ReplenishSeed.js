@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T08:29:34.054Z",
+  "updatedAt": "2026-12-19T08:30:03.415Z",
   "items": [
     {
       "sheetRow": 326,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "19/12/2026​ 15:29:24",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: Public area (20000 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "19/12/2026​ 15:29:27",
+      "updatedAt": "19/12/2026​ 15:29:39",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L8-29 (ชั้น 8 · ช่อง 29)",
       "cancelledBy": "",
