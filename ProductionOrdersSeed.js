@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-19T21:53:40.523Z",
+  "snapshotAt": "2026-12-19T22:13:40.432Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24557,
   "orders": [
@@ -29980,7 +29980,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6003BZ00002",
       "productName": "PF Inner base-RH(LHD) Die Casting Deburring Packing",
       "department": "Aluminum Die Casting - Post-Processing Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Complete",
       "pickStatus": "Fully Issued",
       "materialCode": "5003DM00003",
       "materialName": "PF Inner base-RH(LHD) Die Casting Deburring",
