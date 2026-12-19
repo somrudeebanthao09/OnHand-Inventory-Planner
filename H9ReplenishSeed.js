@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T03:03:48.557Z",
+  "updatedAt": "2026-12-19T03:18:48.543Z",
   "items": [
     {
       "sheetRow": 323,
@@ -295,7 +295,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 05:54:48",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CF-02-01B (630 EA) [Lot: 2026090901]",
       "locations": [
         {
@@ -304,14 +304,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090901"
         }
       ],
-      "updatedAt": "19/12/2026​ 05:54:50",
+      "updatedAt": "19/12/2026​ 10:18:45",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L3-06 (ชั้น 3 · ช่อง 6)",
       "cancelledBy": "",
@@ -335,7 +335,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 05:48:06",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CC-03-13B (1620 EA)",
       "locations": [
         {
@@ -344,14 +344,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "19/12/2026​ 05:48:09",
+      "updatedAt": "19/12/2026​ 10:18:40",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "cancelledBy": "",
@@ -1335,7 +1335,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "17/12/2026​ 04:21:18",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CC-02-04A (630 EA) [Lot: 2026121001]",
       "locations": [
         {
@@ -1344,14 +1344,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "19/12/2026​ 09:00:30",
+      "updatedAt": "19/12/2026​ 10:18:35",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L3-03 (ชั้น 3 · ช่อง 3)",
       "cancelledBy": "",
@@ -6504,7 +6504,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "saved",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-02-08A",
@@ -6514,10 +6514,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-02-08A (1400 EA) [Lot: 2026100299, 2026112501]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "13/12/2026 21:31:45",
-      "updatedAt": "18/12/2026​ 15:33:22",
+      "updatedAt": "19/12/2026​ 10:18:28",
       "sheetRow": 261,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
@@ -7333,7 +7333,7 @@ window.H9_REPLENISH_SEED = {
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "saved",
+      "status": "pending",
       "locations": [
         {
           "location": "CC-05-09A",
@@ -7343,10 +7343,10 @@ window.H9_REPLENISH_SEED = {
       ],
       "locationsSummary": "#1: CC-05-09A (154 EA) [Lot: 2026120905]",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "hasPhoto": true,
       "photoTakenAt": "13/12/2026 06:35:19",
-      "updatedAt": "18/12/2026​ 15:34:21",
+      "updatedAt": "19/12/2026​ 10:18:23",
       "sheetRow": 281,
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
