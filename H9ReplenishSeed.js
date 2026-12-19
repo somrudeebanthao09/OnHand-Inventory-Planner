@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-19T13:37:26.257Z",
+  "updatedAt": "2026-12-19T13:38:15.846Z",
   "items": [
     {
       "sheetRow": 335,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 20:37:02",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CC-02-10B (132 EA) [Lot: 2026083001]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001"
         }
       ],
-      "updatedAt": "19/12/2026​ 20:37:20",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-19T13:38:16.519Z",
+      "kingdeeTransferDoc": "ZJDB-261219-000120",
+      "kingdeeTransferItem": "1005QT00342 | Spec: 75170040AA",
+      "kingdeeTransferFromBin": "CC-02-10B (132)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "132 EA",
+      "kingdeeTransferredAt": "19/12/2026 20:38:16",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261219-000120)",
       "deleted": false,
       "h9Location": "H9-L1-23 (ชั้น 1 · ช่อง 23)",
       "cancelledBy": "",
