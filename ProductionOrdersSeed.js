@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-20T06:14:10.953Z",
+  "snapshotAt": "2026-12-20T06:33:37.453Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24557,
   "orders": [
@@ -14363,13 +14363,13 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 1400,
-      "ppbomIssuedQty": 1120,
-      "ppbomUnissuedQty": 280,
+      "ppbomIssuedQty": 1330,
+      "ppbomUnissuedQty": 70,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
       "consumedQty": 1330,
-      "wipQty": -210,
+      "wipQty": 0,
       "issuingWarehouse": "H9组装-线边库",
       "requiredTime": "2026-12-18 17:48:43"
     },
