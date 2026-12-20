@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T19:10:14.706Z",
+  "updatedAt": "2026-12-20T21:29:16.277Z",
   "items": [
+    {
+      "sheetRow": 365,
+      "repId": "H9R-20261220-20777",
+      "requestDate": "21/12/2026​ 02:09:42",
+      "materialCode": "1005QT00340",
+      "materialName": "BUSBAR 2 + 10",
+      "specification": "75170039AA",
+      "requestQty": 1350,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "21/12/2026​ 04:28:53",
+      "status": "saved",
+      "locationsSummary": "#1: CQ-05-11A (1350 EA) [Lot: 2026103002]",
+      "locations": [
+        {
+          "location": "CQ-05-11A",
+          "qty": 1350,
+          "lot": "2026103002"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 04:28:55",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L1-22 (ชั้น 1 · ช่อง 22)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 04:28:50",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1sV6YUbEzy0obE5G8ujzxdxOQ3IPa14f_&sz=w1200"
+    },
     {
       "sheetRow": 364,
       "repId": "H9R-20261220-76656",
