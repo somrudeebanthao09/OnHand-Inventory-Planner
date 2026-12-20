@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T10:50:48.473Z",
+  "updatedAt": "2026-12-20T10:51:53.870Z",
   "items": [
     {
       "sheetRow": 356,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "20/12/2026​ 17:50:11",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CO-02-16A (1758 EA) [Lot: 2026091501, 2026111802]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026091501, 2026111802"
         }
       ],
-      "updatedAt": "20/12/2026​ 17:50:21",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "2026-12-20T10:51:54.549Z",
+      "kingdeeTransferDoc": "ZJDB-261220-000015",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261220-000015): ไม่พบปุ่ม Submit (Check the available amount (Insufficient amount) # Entry Line Number Material Code Material Name Specification Inventory Organization Warehouse Lot Number SKU Inventory Quantity Available Inventory Quantity 1 1 1005QT00345 BUSBAR 2 + 6 75170038AA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026111801 EA 1,412.000 1,412.000 2 2 1005QT00345 BUSBAR 2 + 6 75170038AA Jinrong Electronic Technology(Thailand)Co,. LTD Customer Supplied Material Warehouse 2026111802 EA 1,285.000 1,285.000 | Check the available amount (Insufficient amount))",
       "deleted": false,
       "h9Location": "H9-L1-27 (ชั้น 1 · ช่อง 27)",
       "cancelledBy": "",
