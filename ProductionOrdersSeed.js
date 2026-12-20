@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-20T06:33:37.453Z",
+  "snapshotAt": "2026-12-20T06:52:50.084Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24557,
   "orders": [
@@ -11590,7 +11590,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6001ZZ00150",
       "productName": "CUT CHAMBER GRECO JR",
       "department": "H1 Assembly Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Complete",
       "pickStatus": "Not Issued",
       "materialCode": "5004BM00116",
       "materialName": "ARC PLATE STAMPING TH (2021  14CAV) NI PLATING",
