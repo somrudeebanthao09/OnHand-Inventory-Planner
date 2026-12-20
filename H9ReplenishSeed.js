@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T02:54:14.492Z",
+  "updatedAt": "2026-12-20T02:57:05.194Z",
   "items": [
     {
       "sheetRow": 351,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "20/12/2026​ 09:53:59",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-03-15A (4000 EA) [Lot: 2026120201]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120201"
         }
       ],
-      "updatedAt": "20/12/2026​ 09:54:10",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "2026-12-20T02:57:05.155Z",
+      "kingdeeTransferDoc": "ZJDB-261220-000006",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261220-000006): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: ไม่ทราบ)",
       "deleted": false,
       "h9Location": "H9-L5-29 (ชั้น 5 · ช่อง 29)",
       "cancelledBy": "",
