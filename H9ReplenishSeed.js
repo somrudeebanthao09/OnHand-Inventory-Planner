@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T17:18:52.109Z",
+  "updatedAt": "2026-12-20T19:10:14.706Z",
   "items": [
+    {
+      "sheetRow": 364,
+      "repId": "H9R-20261220-76656",
+      "requestDate": "20/12/2026​ 19:27:22",
+      "materialCode": "1005CY00016",
+      "materialName": "BUSWAY BASE 2 + 2 WAY",
+      "specification": "BRU30900",
+      "requestQty": 700,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "21/12/2026​ 02:09:42",
+      "status": "saved",
+      "locationsSummary": "#1: CD-04-05B (700 EA)",
+      "locations": [
+        {
+          "location": "CD-04-05B",
+          "qty": 700,
+          "lot": ""
+        }
+      ],
+      "updatedAt": "21/12/2026​ 02:09:44",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L5-24 (ชั้น 5 · ช่อง 24)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 02:09:39",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1tVRzxSGmNCz2TqfQt1cCg9bpHvRuysaa&sz=w1200"
+    },
     {
       "sheetRow": 363,
       "repId": "H9R-20261220-87483",
