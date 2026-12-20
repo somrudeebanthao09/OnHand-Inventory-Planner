@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T11:02:25.396Z",
+  "updatedAt": "2026-12-20T12:24:21.014Z",
   "items": [
+    {
+      "sheetRow": 358,
+      "repId": "H9R-20261220-86994",
+      "requestDate": "20/12/2026​ 19:22:39",
+      "materialCode": "1005QT00624",
+      "materialName": "Load table size A4",
+      "specification": "75503810AA",
+      "requestQty": 3500,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "20/12/2026​ 19:24:00",
+      "status": "pending",
+      "locationsSummary": "#1: CO-07-06A (3500 EA) [Lot: 2026111901]",
+      "locations": [
+        {
+          "location": "CO-07-06A",
+          "qty": 3500,
+          "lot": "2026111901"
+        }
+      ],
+      "updatedAt": "20/12/2026​ 19:24:08",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-15 (ชั้น 5 · ช่อง 15)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "20/12/2026 19:23:56",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1sz5LcAOI6ec8GRZrlBQO2VnKLCD028zd&sz=w1200"
+    },
     {
       "sheetRow": 357,
       "repId": "H9R-20261220-60327",
