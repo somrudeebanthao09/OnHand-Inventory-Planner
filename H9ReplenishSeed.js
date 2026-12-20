@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T10:45:48.126Z",
+  "updatedAt": "2026-12-20T10:49:49.051Z",
   "items": [
     {
       "sheetRow": 355,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "20/12/2026​ 17:42:51",
-      "status": "failed",
+      "status": "cancelled",
       "locationsSummary": "#1: CO-02-16A (3467 EA) [Lot: 2026091501, 2026111802]",
       "locations": [
         {
@@ -24,19 +24,19 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026091501, 2026111802"
         }
       ],
-      "updatedAt": "20/12/2026​ 17:45:46",
+      "updatedAt": "20/12/2026​ 17:49:32",
       "kingdeeTransferDoc": "ZJDB-261220-000014",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261220-000014): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
+      "kingdeeTransferStatus": "ยกเลิกแล้ว: จำนวนผิด (เจ้าหน้าที่คลังจ่าย Part (Warehouse))",
       "deleted": false,
       "h9Location": "H9-L1-27 (ชั้น 1 · ช่อง 27)",
-      "cancelledBy": "",
-      "cancelledAt": "",
-      "cancelReason": "",
+      "cancelledBy": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "cancelledAt": "20/12/2026 17:49:29",
+      "cancelReason": "จำนวนผิด",
       "hasPhoto": true,
       "photoTakenAt": "20/12/2026 17:42:43",
       "photoUrl": "https://drive.google.com/thumbnail?id=1ecKtcVrBZXa7tt7hPt-40i6cjMuhJ8HJ&sz=w1200"
