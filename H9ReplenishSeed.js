@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T11:01:24.719Z",
+  "updatedAt": "2026-12-20T11:02:06.202Z",
   "items": [
     {
       "sheetRow": 357,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "20/12/2026​ 17:59:50",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: Public area (200 EA) [Lot: 2026121601]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "20/12/2026​ 18:00:09",
+      "updatedAt": "2026-12-20T11:01:59.773Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): Navigation timeout of 35000 ms exceeded",
       "deleted": false,
       "h9Location": "H9-L1-24 (ชั้น 1 · ช่อง 24)",
       "cancelledBy": "",
