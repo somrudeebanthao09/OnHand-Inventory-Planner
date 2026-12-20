@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T00:07:09.619Z",
+  "updatedAt": "2026-12-20T00:12:40.239Z",
   "items": [
+    {
+      "sheetRow": 350,
+      "repId": "H9R-20261220-72002",
+      "requestDate": "20/12/2026​ 07:05:16",
+      "materialCode": "1005QT00181",
+      "materialName": "Center cover 18way",
+      "specification": "75170109AA",
+      "requestQty": 124,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "20/12/2026​ 07:12:16",
+      "status": "pending",
+      "locationsSummary": "#1: CC-07-13B (124 EA) [Lot: 2026102401]",
+      "locations": [
+        {
+          "location": "CC-07-13B",
+          "qty": 124,
+          "lot": "2026102401"
+        }
+      ],
+      "updatedAt": "20/12/2026​ 07:12:32",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L6-03 (ชั้น 6 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "20/12/2026 07:11:51",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1xgrbNQbkOik7vAw5O-DPwGNkxr5Nxk8Q&sz=w1200"
+    },
     {
       "sheetRow": 349,
       "repId": "H9R-20261220-92180",
