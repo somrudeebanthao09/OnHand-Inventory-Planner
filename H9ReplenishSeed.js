@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T14:58:12.718Z",
+  "updatedAt": "2026-12-20T16:01:54.373Z",
   "items": [
+    {
+      "sheetRow": 363,
+      "repId": "H9R-20261220-87483",
+      "requestDate": "20/12/2026​ 21:53:55",
+      "materialCode": "1005CY00017",
+      "materialName": "BUSWAY BASE ADD-ON 4 WAY",
+      "specification": "BRU30901",
+      "requestQty": 1387,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "20/12/2026​ 23:01:29",
+      "status": "saved",
+      "locationsSummary": "#1: CC-08-04B (1387 EA) [Lot: 2026120101]",
+      "locations": [
+        {
+          "location": "CC-08-04B",
+          "qty": 1387,
+          "lot": "2026120101"
+        }
+      ],
+      "updatedAt": "20/12/2026​ 23:01:32",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L5-26 (ชั้น 5 · ช่อง 26)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "20/12/2026 23:01:01",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1hDdheOa8fTEHqi9WNzv4eNwQyPk6g0DS&sz=w1200"
+    },
     {
       "sheetRow": 362,
       "repId": "H9R-20261220-71266",
