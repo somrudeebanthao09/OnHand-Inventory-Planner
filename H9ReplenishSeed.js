@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T12:26:50.631Z",
+  "updatedAt": "2026-12-20T12:27:50.906Z",
   "items": [
+    {
+      "sheetRow": 359,
+      "repId": "H9R-20261220-65231",
+      "requestDate": "20/12/2026​ 19:26:18",
+      "materialCode": "1005QT00254",
+      "materialName": "100 COPPER LINK MB",
+      "specification": "75170127AA",
+      "requestQty": 1250,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "20/12/2026​ 19:27:21",
+      "status": "pending",
+      "locationsSummary": "#1: CO-02-16B (1250 EA)",
+      "locations": [
+        {
+          "location": "CO-02-16B",
+          "qty": 1250,
+          "lot": ""
+        }
+      ],
+      "updatedAt": "20/12/2026​ 19:27:30",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L1-01 (ชั้น 1 · ช่อง 1)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "20/12/2026 19:27:18",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1JXwjG_Unn13V-HvOPHk4JGP_K6b6SPFN&sz=w1200"
+    },
     {
       "sheetRow": 358,
       "repId": "H9R-20261220-86994",
