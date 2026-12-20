@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-20T13:28:30.017Z",
+  "updatedAt": "2026-12-20T14:43:01.515Z",
   "items": [
+    {
+      "sheetRow": 361,
+      "repId": "H9R-20261220-42719",
+      "requestDate": "20/12/2026​ 20:27:59",
+      "materialCode": "1005QT00603",
+      "materialName": "IP2 COVER 2 + 4",
+      "specification": "75170033AA",
+      "requestQty": 262,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "CC-03-03B",
+      "requestedAt": "20/12/2026​ 21:42:48",
+      "status": "saved",
+      "locationsSummary": "#1: CD-01-01A (262 EA) [Lot: 2026083001, 2026102202]",
+      "locations": [
+        {
+          "location": "CD-01-01A",
+          "qty": 262,
+          "lot": "2026083001, 2026102202"
+        }
+      ],
+      "updatedAt": "20/12/2026​ 21:42:53",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L5-30 (ชั้น 5 · ช่อง 30)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "20/12/2026 21:42:46",
+      "photoUrl": "https://drive.google.com/thumbnail?id=19nq9i_0ENG-2VbxU1gWvQqLBgp6bxY8r&sz=w1200"
+    },
     {
       "sheetRow": 360,
       "repId": "H9R-20261220-12820",
