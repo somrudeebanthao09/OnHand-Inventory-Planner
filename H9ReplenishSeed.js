@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T09:33:38.834Z",
+  "updatedAt": "2026-12-21T10:41:01.713Z",
   "items": [
+    {
+      "sheetRow": 389,
+      "repId": "H9R-20261221-32881",
+      "requestDate": "21/12/2026​ 17:39:13",
+      "materialCode": "1005QT00771",
+      "materialName": "SCREW #8-32\\*3/8\" (TAPTITE-TORX) (Con.)",
+      "specification": "75503640AA",
+      "requestQty": 30000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 17:40:26",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (30000 EA) [Lot: 2026121801, 2026121701]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 30000,
+          "lot": "2026121801, 2026121701"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 17:40:34",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L4-12 (ชั้น 4 · ช่อง 12)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 17:39:28",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 388,
       "repId": "H9R-20261221-34941",
