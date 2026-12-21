@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T06:50:27.590Z",
+  "updatedAt": "2026-12-21T06:51:10.579Z",
   "items": [
     {
       "sheetRow": 375,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 13:50:07",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-03-02A (900 EA) [Lot: 2026121001]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "21/12/2026​ 13:50:15",
+      "updatedAt": "2026-12-21T06:51:10.874Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบเอกสารตัวอย่าง Entrusted Processing Direct Transfer ในหน้ารายการ",
       "deleted": false,
       "h9Location": "H9-L5-06 (ชั้น 5 · ช่อง 6)",
       "cancelledBy": "",
