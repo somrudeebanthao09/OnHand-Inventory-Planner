@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T07:25:03.475Z",
+  "updatedAt": "2026-12-21T07:27:03.335Z",
   "items": [
+    {
+      "sheetRow": 383,
+      "repId": "H9R-20261221-26600",
+      "requestDate": "21/12/2026​ 14:23:25",
+      "materialCode": "1005QT00744",
+      "materialName": "QR CODE LOAD CENTER",
+      "specification": "75503839AA",
+      "requestQty": 5996,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 14:26:32",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (5996 EA) [Lot: 2026121801, 2026121901]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 5996,
+          "lot": "2026121801, 2026121901"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 14:26:39",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L8-10 (ชั้น 8 · ช่อง 10)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 14:26:25",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 382,
       "repId": "H9R-20261221-77146",
