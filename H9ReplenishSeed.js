@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T12:56:45.482Z",
+  "updatedAt": "2026-12-21T12:57:15.898Z",
   "items": [
     {
       "sheetRow": 389,
@@ -384,7 +384,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "2026-12-21T12:56:26.956Z",
+      "updatedAt": "21/12/2026​ 19:56:30",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -824,7 +824,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121501"
         }
       ],
-      "updatedAt": "2026-12-21T12:56:27.519Z",
+      "updatedAt": "21/12/2026​ 19:56:30",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -864,7 +864,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026112103, 2026100299"
         }
       ],
-      "updatedAt": "2026-12-21T12:56:27.569Z",
+      "updatedAt": "21/12/2026​ 19:56:30",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
