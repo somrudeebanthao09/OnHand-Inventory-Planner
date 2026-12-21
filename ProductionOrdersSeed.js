@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-21T13:33:39.566Z",
+  "snapshotAt": "2026-12-21T13:54:11.214Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24595,
   "orders": [
@@ -10,7 +10,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6001BZ00052",
       "productName": "BIMETAL STRUT Packing",
       "department": "Electrical Post-Processing Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Complete",
       "pickStatus": "Fully Issued",
       "materialCode": "1005CY01063",
       "materialName": "BIMETAL STRUT SEMI FG",
