@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-21T16:13:50.832Z",
+  "snapshotAt": "2026-12-21T16:32:43.760Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24597,
   "orders": [
@@ -10,7 +10,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6002BZ00028",
       "productName": "Orifice Plate Stamping Packing",
       "department": "Automotive Post-Processing Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5002CY00039",
       "materialName": "Orifice Plate Stamping",
@@ -40,7 +40,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6002BZ00028",
       "productName": "Orifice Plate Stamping Packing",
       "department": "Automotive Post-Processing Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Complete",
       "pickStatus": "Fully Issued",
       "materialCode": "5002CY00039",
       "materialName": "Orifice Plate Stamping",
@@ -130,7 +130,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6001BZ00087",
       "productName": "PLATE MAGNET PACKING",
       "department": "Electrical Post-Processing Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5004BM00141",
       "materialName": "PLATE MAGNET Zinc phosphate",
