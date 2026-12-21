@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T07:34:03.806Z",
+  "updatedAt": "2026-12-21T07:56:36.591Z",
   "items": [
+    {
+      "sheetRow": 386,
+      "repId": "H9R-20261221-62073",
+      "requestDate": "21/12/2026​ 14:54:16",
+      "materialCode": "1005QT00536",
+      "materialName": "EARTH TERMINAL 100A 42W",
+      "specification": "75503579FA",
+      "requestQty": 440,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 14:55:12",
+      "status": "failed",
+      "locationsSummary": "#1: Public area (440 EA) [Lot: 2026121901]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 440,
+          "lot": "2026121901"
+        }
+      ],
+      "updatedAt": "2026-12-21T07:56:36.931Z",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบเอกสารตัวอย่าง Entrusted Processing Direct Transfer ในหน้ารายการ",
+      "deleted": false,
+      "h9Location": "H9-L2-11 (ชั้น 2 · ช่อง 11)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 14:55:08",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1n2o5r-bLpceiiwVsVd6erDTsKu3RGsPb&sz=w1200"
+    },
     {
       "sheetRow": 385,
       "repId": "H9R-20261221-93322",
