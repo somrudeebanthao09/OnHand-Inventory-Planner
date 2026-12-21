@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T13:26:17.508Z",
+  "updatedAt": "2026-12-21T13:28:03.664Z",
   "items": [
     {
       "sheetRow": 389,
@@ -744,7 +744,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "2026-12-21T13:26:18.118Z",
+      "updatedAt": "21/12/2026​ 20:26:19",
       "kingdeeTransferDoc": "ZJDB-261221-000093",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -775,7 +775,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 10:47:32",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: Public area (770 EA) [Lot: 2026121501]",
       "locations": [
         {
@@ -784,14 +784,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121501"
         }
       ],
-      "updatedAt": "21/12/2026​ 19:56:30",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "2026-12-21T13:28:04.270Z",
+      "kingdeeTransferDoc": "ZJDB-261221-000096",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261221-000096): บันทึก/อนุมัติไม่สำเร็จ (สถานะปัจจุบัน: Draft)",
       "deleted": false,
       "h9Location": "H9-L6-03 (ชั้น 6 · ช่อง 3)",
       "cancelledBy": "",
