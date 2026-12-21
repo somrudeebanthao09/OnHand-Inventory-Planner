@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T07:21:26.229Z",
+  "updatedAt": "2026-12-21T07:21:33.387Z",
   "items": [
+    {
+      "sheetRow": 381,
+      "repId": "H9R-20261221-75083",
+      "requestDate": "21/12/2026​ 14:19:55",
+      "materialCode": "1005QT00858",
+      "materialName": "WAY LABEL CLASSIC CU 2 + 6",
+      "specification": "QGH32673",
+      "requestQty": 10000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 14:21:21",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (10000 EA) [Lot: 2026111601, 2026121801]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 10000,
+          "lot": "2026111601, 2026121801"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 14:21:23",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L6-28 (ชั้น 6 · ช่อง 28)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 14:21:16",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1tkeigVha7J6OG6teA9alK1NanVfmFgiH&sz=w1200"
+    },
     {
       "sheetRow": 380,
       "repId": "H9R-20261221-59142",
@@ -24,7 +64,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "2026-12-21T07:21:26.568Z",
+      "updatedAt": "21/12/2026​ 14:21:28",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
