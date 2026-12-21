@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T13:33:17.671Z",
+  "updatedAt": "2026-12-21T13:34:09.752Z",
   "items": [
     {
       "sheetRow": 389,
@@ -904,7 +904,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100901"
         }
       ],
-      "updatedAt": "2026-12-21T13:33:18.283Z",
+      "updatedAt": "21/12/2026​ 20:33:20",
       "kingdeeTransferDoc": "ZJDB-261221-000099",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -935,7 +935,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 09:37:20",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-03-14B (300 EA)",
       "locations": [
         {
@@ -944,14 +944,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "21/12/2026​ 19:56:30",
-      "kingdeeTransferDoc": "",
+      "updatedAt": "2026-12-21T13:34:02.738Z",
+      "kingdeeTransferDoc": "ZJDB-261221-000100",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261221-000100): สต็อกใน Bin CC-03-14B มีไม่พอ (276 < 300) · สร้าง Draft ZJDB-261221-000100 ไว้ให้แก้ไขแล้ว",
       "deleted": false,
       "h9Location": "H9-L2-11 (ชั้น 2 · ช่อง 11)",
       "cancelledBy": "",
