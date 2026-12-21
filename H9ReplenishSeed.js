@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T03:20:31.249Z",
+  "updatedAt": "2026-12-21T03:46:32.988Z",
   "items": [
+    {
+      "sheetRow": 369,
+      "repId": "H9R-20261221-44860",
+      "requestDate": "21/12/2026​ 10:45:16",
+      "materialCode": "1005QT00389",
+      "materialName": "CENTER COVER 18",
+      "specification": "75170109AA",
+      "requestQty": 660,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 10:46:04",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (660 EA) [Lot: 2026121501]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 660,
+          "lot": "2026121501"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 10:46:14",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L6-02 (ชั้น 6 · ช่อง 2)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 10:46:00",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1ToS2a9aL7rIyWl3sN2cvN9eVpQRjSBti&sz=w1200"
+    },
     {
       "sheetRow": 368,
       "repId": "H9R-20261221-28011",
