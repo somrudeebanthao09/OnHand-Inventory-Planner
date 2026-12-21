@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T08:15:01.513Z",
+  "updatedAt": "2026-12-21T09:10:12.753Z",
   "items": [
+    {
+      "sheetRow": 387,
+      "repId": "H9R-20261221-54903",
+      "requestDate": "21/12/2026​ 16:08:48",
+      "materialCode": "1005QT00134",
+      "materialName": "New Lug support screw 100A",
+      "specification": "NAT20547",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 16:09:52",
+      "status": "saved",
+      "locationsSummary": "#1: CQ-02-06A (2000 EA) [Lot: 2026090902]",
+      "locations": [
+        {
+          "location": "CQ-02-06A",
+          "qty": 2000,
+          "lot": "2026090902"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 16:09:55",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L3-27 (ชั้น 3 · ช่อง 27)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 16:09:50",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1Ous-uiQqU5TkhE2lPWBBqTTmvaOLXBRo&sz=w1200"
+    },
     {
       "sheetRow": 386,
       "repId": "H9R-20261221-62073",
