@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T06:51:28.717Z",
+  "updatedAt": "2026-12-21T06:53:57.414Z",
   "items": [
+    {
+      "sheetRow": 376,
+      "repId": "H9R-20261221-53922",
+      "requestDate": "21/12/2026​ 13:50:07",
+      "materialCode": "1005QT00751",
+      "materialName": "RECEPTICAL (FLAT)",
+      "specification": "75170174AA",
+      "requestQty": 900,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 13:53:21",
+      "status": "pending",
+      "locationsSummary": "#1: Public area (900 EA) [Lot: 2026121601, 2026121801]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 900,
+          "lot": "2026121601, 2026121801"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 13:53:37",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L7-17 (ชั้น 7 · ช่อง 17)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 13:53:14",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1bcRA5aSqCFfTHo07KZAvEyyOAHWxV0f1&sz=w1200"
+    },
     {
       "sheetRow": 375,
       "repId": "H9R-20261221-25887",
