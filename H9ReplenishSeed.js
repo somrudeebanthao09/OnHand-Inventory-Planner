@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T07:23:33.511Z",
+  "updatedAt": "2026-12-21T07:24:04.341Z",
   "items": [
     {
       "sheetRow": 382,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 14:23:25",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: Public area (11992 EA) [Lot: 2026121801, 2026121901]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121901"
         }
       ],
-      "updatedAt": "21/12/2026​ 14:23:27",
+      "updatedAt": "21/12/2026​ 14:23:32",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L6-19 (ชั้น 6 · ช่อง 19)",
       "cancelledBy": "",
@@ -39,7 +39,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "21/12/2026 14:23:20",
-      "photoUrl": "https://drive.google.com/thumbnail?id=1j7cKd3PrEWmDUYh3nPeAMsT3PCiD3lmI&sz=w1200"
+      "photoUrl": ""
     },
     {
       "sheetRow": 381,
