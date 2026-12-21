@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T06:14:05.425Z",
+  "updatedAt": "2026-12-21T06:50:27.590Z",
   "items": [
+    {
+      "sheetRow": 375,
+      "repId": "H9R-20261221-25887",
+      "requestDate": "21/12/2026​ 13:49:28",
+      "materialCode": "1005QT00525",
+      "materialName": "DOOR CATCH LATCH (FLAT DOOR)",
+      "specification": "75170173AA",
+      "requestQty": 900,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 13:50:07",
+      "status": "pending",
+      "locationsSummary": "#1: CC-03-02A (900 EA) [Lot: 2026121001]",
+      "locations": [
+        {
+          "location": "CC-03-02A",
+          "qty": 900,
+          "lot": "2026121001"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 13:50:15",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-06 (ชั้น 5 · ช่อง 6)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 13:50:04",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1iVy68reIJII5LwV1WyerGvN1YN4v5_k5&sz=w1200"
+    },
     {
       "sheetRow": 374,
       "repId": "H9R-20261221-16708",
