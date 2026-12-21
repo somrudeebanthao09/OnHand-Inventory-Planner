@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T18:44:33.962Z",
+  "updatedAt": "2026-12-21T20:50:30.860Z",
   "items": [
+    {
+      "sheetRow": 394,
+      "repId": "H9R-20261221-63251",
+      "requestDate": "22/12/2026​ 03:48:36",
+      "materialCode": "1005QT00772",
+      "materialName": "Screw 8-32\\*0.750\" Torx head",
+      "specification": "75503762AA",
+      "requestQty": 9000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "22/12/2026​ 03:49:59",
+      "status": "pending",
+      "locationsSummary": "#1: CI-02-01B (9000 EA) [Lot: 2026121601]",
+      "locations": [
+        {
+          "location": "CI-02-01B",
+          "qty": 9000,
+          "lot": "2026121601"
+        }
+      ],
+      "updatedAt": "22/12/2026​ 03:50:18",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L2-29 (ชั้น 2 · ช่อง 29)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "22/12/2026 03:49:26",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1E6XlA7un20i2ALQKi71OB3cS68R2MDuv&sz=w1200"
+    },
     {
       "sheetRow": 393,
       "repId": "H9R-20261221-61924",
