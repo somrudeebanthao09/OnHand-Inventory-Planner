@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T07:18:33.867Z",
+  "updatedAt": "2026-12-21T07:19:03.212Z",
   "items": [
+    {
+      "sheetRow": 379,
+      "repId": "H9R-20261221-41239",
+      "requestDate": "21/12/2026​ 14:17:04",
+      "materialCode": "1005QT00670",
+      "materialName": "NEUTRAL 2 + 8 Way label",
+      "specification": "75504152FA",
+      "requestQty": 1000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 14:18:41",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (1000 EA) [Lot: 2026121801]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 1000,
+          "lot": "2026121801"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 14:18:43",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L7-25 (ชั้น 7 · ช่อง 25)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 14:18:38",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1PSFssB12juHKOVTu6CdiYL_-MLOWDmuP&sz=w1200"
+    },
     {
       "sheetRow": 378,
       "repId": "H9R-20261221-37916",
