@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T02:38:37.048Z",
+  "updatedAt": "2026-12-21T02:47:36.908Z",
   "items": [
+    {
+      "sheetRow": 367,
+      "repId": "H9R-20261221-43049",
+      "requestDate": "21/12/2026​ 09:37:20",
+      "materialCode": "1005QT00355",
+      "materialName": "Busbar 42 with clinching nut 100A CCA",
+      "specification": "NVE14528",
+      "requestQty": 750,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 09:47:21",
+      "status": "pending",
+      "locationsSummary": "#1: CD-02-02B (750 EA) [Lot: 2026100901]",
+      "locations": [
+        {
+          "location": "CD-02-02B",
+          "qty": 750,
+          "lot": "2026100901"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 09:47:29",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L2-01 (ชั้น 2 · ช่อง 1)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 09:47:18",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1b2KGKwWdVWpQS0rc2Tfwo_Oxb5GMd7IU&sz=w1200"
+    },
     {
       "sheetRow": 366,
       "repId": "H9R-20261221-11257",
