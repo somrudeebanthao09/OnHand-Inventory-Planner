@@ -1,6 +1,86 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T03:47:36.381Z",
+  "updatedAt": "2026-12-21T03:49:32.385Z",
   "items": [
+    {
+      "sheetRow": 371,
+      "repId": "H9R-20261221-97141",
+      "requestDate": "21/12/2026​ 10:47:32",
+      "materialCode": "1005QT00804",
+      "materialName": "TERM BAR 15H;13SCR",
+      "specification": "75022-892-52",
+      "requestQty": 2000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 10:49:19",
+      "status": "pending",
+      "locationsSummary": "#1: CC-03-08A (2000 EA) [Lot: 2026121001]",
+      "locations": [
+        {
+          "location": "CC-03-08A",
+          "qty": 2000,
+          "lot": "2026121001"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 10:49:27",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L1-30 (ชั้น 1 · ช่อง 30)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 10:49:14",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1DIyUGuFXrs7euthOLrFmuY0N__lf_8jy&sz=w1200"
+    },
+    {
+      "sheetRow": 370,
+      "repId": "H9R-20261221-41845",
+      "requestDate": "21/12/2026​ 10:46:04",
+      "materialCode": "1005QT00181",
+      "materialName": "Center cover 18way",
+      "specification": "75170109AA",
+      "requestQty": 770,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 10:47:32",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (770 EA) [Lot: 2026121501]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 770,
+          "lot": "2026121501"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 10:47:34",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L6-03 (ชั้น 6 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 10:47:22",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1P2fyrVx_C96sYrROXrYrG8x6f99hDAP3&sz=w1200"
+    },
     {
       "sheetRow": 369,
       "repId": "H9R-20261221-44860",
@@ -24,7 +104,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121501"
         }
       ],
-      "updatedAt": "2026-12-21T03:47:36.473Z",
+      "updatedAt": "21/12/2026​ 10:47:38",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
