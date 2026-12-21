@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T07:23:03.599Z",
+  "updatedAt": "2026-12-21T07:23:33.511Z",
   "items": [
+    {
+      "sheetRow": 382,
+      "repId": "H9R-20261221-77146",
+      "requestDate": "21/12/2026​ 14:21:21",
+      "materialCode": "1005QT00742",
+      "materialName": "QR CODE CONSUMER UNIT",
+      "specification": "75503837AA",
+      "requestQty": 11992,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 14:23:25",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (11992 EA) [Lot: 2026121801, 2026121901]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 11992,
+          "lot": "2026121801, 2026121901"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 14:23:27",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L6-19 (ชั้น 6 · ช่อง 19)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 14:23:20",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1j7cKd3PrEWmDUYh3nPeAMsT3PCiD3lmI&sz=w1200"
+    },
     {
       "sheetRow": 381,
       "repId": "H9R-20261221-75083",
