@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-21T10:33:27.092Z",
+  "snapshotAt": "2026-12-21T10:52:29.353Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24593,
   "orders": [
@@ -41,7 +41,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "MIDDLE TERMINAL Stamping Clinching Plating Packing",
       "department": "Electrical Post-Processing Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Partially Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5004BM00091",
       "materialName": "MIDDLE TERMINAL Stamping Clinching Plating",
       "specification": "48187096AA",
@@ -53,13 +53,13 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 122000,
-      "ppbomIssuedQty": 95114,
-      "ppbomUnissuedQty": 26886,
+      "ppbomIssuedQty": 122000,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
       "consumedQty": 0,
-      "wipQty": 95114,
+      "wipQty": 122000,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-21 16:35:25"
     },
