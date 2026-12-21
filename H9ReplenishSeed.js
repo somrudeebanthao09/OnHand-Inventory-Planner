@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T07:28:03.615Z",
+  "updatedAt": "2026-12-21T07:29:33.412Z",
   "items": [
+    {
+      "sheetRow": 384,
+      "repId": "H9R-20261221-30083",
+      "requestDate": "21/12/2026​ 14:26:32",
+      "materialCode": "1005QT00054",
+      "materialName": "์์Nut #5",
+      "specification": "23001-00170",
+      "requestQty": 24000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "21/12/2026​ 14:29:10",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (24000 EA) [Lot: 2026120901, 2026121801]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 24000,
+          "lot": "2026120901, 2026121801"
+        }
+      ],
+      "updatedAt": "21/12/2026​ 14:29:13",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L7-15 (ชั้น 7 · ช่อง 15)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "21/12/2026 14:29:06",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1GHDGFx5YXYcuI1NpOsaV0uyl6nDabdZD&sz=w1200"
+    },
     {
       "sheetRow": 383,
       "repId": "H9R-20261221-26600",
