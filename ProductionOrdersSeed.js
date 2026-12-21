@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-21T04:52:22.597Z",
+  "snapshotAt": "2026-12-21T05:13:27.539Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24561,
   "orders": [
@@ -41,7 +41,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "YOKE Plating Packing",
       "department": "Electrical Post-Processing Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Not Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5004BM00090",
       "materialName": "YOKE Plating",
       "specification": "48187064AA",
@@ -53,12 +53,12 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 30600,
-      "ppbomIssuedQty": 0,
-      "ppbomUnissuedQty": 30600,
+      "ppbomIssuedQty": 30600,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
+      "consumedQty": 30600,
       "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-21 10:38:32"
