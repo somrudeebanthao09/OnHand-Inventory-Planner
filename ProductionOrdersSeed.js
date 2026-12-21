@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-21T11:52:41.771Z",
+  "snapshotAt": "2026-12-21T12:14:12.341Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24593,
   "orders": [
@@ -58,8 +58,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 122000,
+      "consumedQty": 122000,
+      "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-21 16:35:25"
     },
@@ -71,7 +71,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "BIMETAL SUPPORT GRECO COPPER PLATING PACKING (2023）",
       "department": "Electrical Post-Processing Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Not Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5004BM00131",
       "materialName": "BIMETAL SUPPORT GRECO COPPER PLATING  (2023）",
       "specification": "51207070",
@@ -83,12 +83,12 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 190000,
-      "ppbomIssuedQty": 0,
-      "ppbomUnissuedQty": 190000,
+      "ppbomIssuedQty": 190000,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
+      "consumedQty": 190000,
       "wipQty": 0,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-21 10:43:16"
