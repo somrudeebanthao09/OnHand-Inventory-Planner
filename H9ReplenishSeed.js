@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T13:24:00.116Z",
+  "updatedAt": "2026-12-21T13:24:33.811Z",
   "items": [
     {
       "sheetRow": 389,
@@ -664,7 +664,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026103101"
         }
       ],
-      "updatedAt": "2026-12-21T13:24:00.718Z",
+      "updatedAt": "21/12/2026​ 20:24:04",
       "kingdeeTransferDoc": "ZJDB-261221-000092",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -695,7 +695,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 10:50:42",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: Public area (9000 EA) [Lot: 2026121601]",
       "locations": [
         {
@@ -704,14 +704,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "21/12/2026​ 19:56:29",
+      "updatedAt": "2026-12-21T13:24:33.643Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin Public area สำหรับ Spec 75503762AA (พบ Bin: CI-02-01B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L2-29 (ชั้น 2 · ช่อง 29)",
       "cancelledBy": "",
