@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-22T03:44:36.413Z",
+  "updatedAt": "2026-12-22T03:45:01.263Z",
   "items": [
     {
       "sheetRow": 395,
@@ -64,7 +64,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:20.608Z",
+      "updatedAt": "22/12/2026​ 10:44:22",
       "kingdeeTransferDoc": "ZJDB-261222-000275",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -224,7 +224,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120501"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:20.775Z",
+      "updatedAt": "22/12/2026​ 10:44:23",
       "kingdeeTransferDoc": "ZJDB-261221-000111",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -264,7 +264,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121701"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:20.930Z",
+      "updatedAt": "22/12/2026​ 10:44:24",
       "kingdeeTransferDoc": "ZJDB-261221-000069",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -304,7 +304,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:21.196Z",
+      "updatedAt": "22/12/2026​ 10:44:25",
       "kingdeeTransferDoc": "ZJDB-261221-000070",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -384,7 +384,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:21.456Z",
+      "updatedAt": "22/12/2026​ 10:44:25",
       "kingdeeTransferDoc": "ZJDB-261221-000071",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -424,7 +424,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:22.162Z",
+      "updatedAt": "22/12/2026​ 10:44:25",
       "kingdeeTransferDoc": "ZJDB-261221-000073",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -464,7 +464,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901, 2026121801"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:22.563Z",
+      "updatedAt": "22/12/2026​ 10:44:26",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -504,7 +504,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:22.842Z",
+      "updatedAt": "22/12/2026​ 10:44:25",
       "kingdeeTransferDoc": "ZJDB-261221-000074",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -544,7 +544,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:23.124Z",
+      "updatedAt": "22/12/2026​ 10:44:26",
       "kingdeeTransferDoc": "ZJDB-261221-000075",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -584,7 +584,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026111601, 2026121801"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:23.390Z",
+      "updatedAt": "22/12/2026​ 10:44:25",
       "kingdeeTransferDoc": "ZJDB-261221-000077",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -624,7 +624,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:23.711Z",
+      "updatedAt": "22/12/2026​ 10:44:25",
       "kingdeeTransferDoc": "ZJDB-261221-000080",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -664,7 +664,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:23.987Z",
+      "updatedAt": "22/12/2026​ 10:44:26",
       "kingdeeTransferDoc": "ZJDB-261221-000081",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -704,7 +704,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:24.241Z",
+      "updatedAt": "22/12/2026​ 10:44:28",
       "kingdeeTransferDoc": "ZJDB-261221-000082",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -744,7 +744,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:24.514Z",
+      "updatedAt": "22/12/2026​ 10:44:28",
       "kingdeeTransferDoc": "ZJDB-261221-000083",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -784,7 +784,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601, 2026121801"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:24.771Z",
+      "updatedAt": "22/12/2026​ 10:44:27",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -824,7 +824,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:25.087Z",
+      "updatedAt": "22/12/2026​ 10:44:27",
       "kingdeeTransferDoc": "ZJDB-261221-000085",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -864,7 +864,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:25.363Z",
+      "updatedAt": "22/12/2026​ 10:44:28",
       "kingdeeTransferDoc": "ZJDB-261221-000089",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -904,7 +904,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026103101"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:25.673Z",
+      "updatedAt": "22/12/2026​ 10:44:28",
       "kingdeeTransferDoc": "ZJDB-261221-000092",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -944,7 +944,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:25.944Z",
+      "updatedAt": "22/12/2026​ 10:44:28",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -984,7 +984,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:26.187Z",
+      "updatedAt": "22/12/2026​ 10:44:28",
       "kingdeeTransferDoc": "ZJDB-261221-000093",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1064,7 +1064,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121501"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:26.674Z",
+      "updatedAt": "22/12/2026​ 10:44:29",
       "kingdeeTransferDoc": "ZJDB-261221-000097",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1104,7 +1104,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026112103, 2026100299"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:26.924Z",
+      "updatedAt": "22/12/2026​ 10:44:29",
       "kingdeeTransferDoc": "ZJDB-261221-000098",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1144,7 +1144,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:27.162Z",
+      "updatedAt": "22/12/2026​ 10:44:29",
       "kingdeeTransferDoc": "ZJDB-261221-000099",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1184,7 +1184,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-22T03:44:27.434Z",
+      "updatedAt": "22/12/2026​ 10:44:29",
       "kingdeeTransferDoc": "ZJDB-261221-000100",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1344,7 +1344,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299, 2026102202"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:27.686Z",
+      "updatedAt": "22/12/2026​ 10:44:30",
       "kingdeeTransferDoc": "ZJDB-261220-000019",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1384,7 +1384,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001, 2026102202"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:27.921Z",
+      "updatedAt": "22/12/2026​ 10:44:30",
       "kingdeeTransferDoc": "ZJDB-261220-000018",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1504,7 +1504,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026111901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:28.435Z",
+      "updatedAt": "22/12/2026​ 10:44:30",
       "kingdeeTransferDoc": "ZJDB-261220-000016",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1664,7 +1664,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121901"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:29.214Z",
+      "updatedAt": "22/12/2026​ 10:44:38",
       "kingdeeTransferDoc": "ZJDB-261220-000011",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1704,7 +1704,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:29.463Z",
+      "updatedAt": "22/12/2026​ 10:44:38",
       "kingdeeTransferDoc": "ZJDB-261220-000010",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1744,7 +1744,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701, 2026121801"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:30.037Z",
+      "updatedAt": "22/12/2026​ 10:44:31",
       "kingdeeTransferDoc": "ZJDB-261220-000009",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1784,7 +1784,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120201"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:30.531Z",
+      "updatedAt": "22/12/2026​ 10:44:39",
       "kingdeeTransferDoc": "ZJDB-261220-000006",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1989,7 +1989,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-22T03:44:31.043Z",
+      "updatedAt": "22/12/2026​ 10:44:33",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -3029,7 +3029,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901, 20261102"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:32.363Z",
+      "updatedAt": "22/12/2026​ 10:44:34",
       "kingdeeTransferDoc": "ZJDB-261221-000067",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -3229,7 +3229,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-22T03:44:33.516Z",
+      "updatedAt": "22/12/2026​ 10:44:37",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -4450,20 +4450,21 @@ window.H9_REPLENISH_SEED = {
       "photoUrl": "https://drive.google.com/thumbnail?id=1jFzWEDSk5kaPfJy_0J-49yWkzhfQ-SxO&sz=w1200"
     },
     {
+      "sheetRow": 165,
       "repId": "H9R-20261216-72706",
       "requestDate": "16/12/2026​ 16:40:58",
-      "requestedAt": "16/12/2026​ 16:42:37",
       "materialCode": "1005QT00531",
       "materialName": "EARTH TERMINAL 100A 18W",
       "specification": "75503579BA",
-      "h9Location": "H9-L2-07 (ชั้น 2 · ช่อง 7)",
       "requestQty": 1663,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
+      "requestedAt": "16/12/2026​ 16:42:37",
       "status": "pending",
+      "locationsSummary": "#1: CC-01-10B (1663 EA) [Lot: 2026112001]",
       "locations": [
         {
           "location": "CC-01-10B",
@@ -4471,24 +4472,23 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026112001"
         }
       ],
-      "locationsSummary": "#1: CC-01-10B (1663 EA) [Lot: 2026112001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "",
-      "hasPhoto": true,
-      "photoTakenAt": "16/12/2026 16:42:33",
-      "updatedAt": "2026-12-22T03:44:36.392Z",
-      "_sheetSyncPending": false,
+      "updatedAt": "22/12/2026​ 10:44:38",
       "kingdeeTransferDoc": "ZJDB-261216-000097",
-      "sheetRow": 165,
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "",
       "deleted": false,
+      "h9Location": "H9-L2-07 (ชั้น 2 · ช่อง 7)",
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 16:42:33",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261216-22665",
@@ -4832,7 +4832,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "16/12/2026​ 11:12:19",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: CF-01-03A (183 EA)",
       "locations": [
         {
@@ -4841,14 +4841,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "18/12/2026​ 18:59:40",
+      "updatedAt": "22/12/2026​ 10:44:38",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CF-01-03A สำหรับ Spec 75170035AA (พบ Bin: CH-05-02B, L2-28) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "",
       "deleted": false,
       "h9Location": "H9-L2-28 (ชั้น 2 · ช่อง 28)",
       "cancelledBy": "",
@@ -4942,20 +4942,21 @@ window.H9_REPLENISH_SEED = {
       "photoUrl": ""
     },
     {
+      "sheetRow": 177,
       "repId": "H9R-20261216-96606",
       "requestDate": "16/12/2026​ 10:39:47",
-      "requestedAt": "16/12/2026​ 10:45:59",
       "materialCode": "1005QT00806",
       "materialName": "TERM BAR 9H;7SCR (for SDCS14)",
       "specification": "75022-892-92",
-      "h9Location": "H9-L2-21 (ชั้น 2 · ช่อง 21)",
       "requestQty": 238,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "requestedAt": "16/12/2026​ 10:45:59",
+      "status": "pending",
+      "locationsSummary": "#1: CD-01-01B (238 EA)",
       "locations": [
         {
           "location": "CD-01-01B",
@@ -4963,24 +4964,23 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "locationsSummary": "#1: CD-01-01B (238 EA)",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CD-01-01B สำหรับ Spec 75022-892-92 (พบ Bin: L2-21, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
-      "hasPhoto": true,
-      "photoTakenAt": "16/12/2026 10:44:58",
-      "updatedAt": "18/12/2026​ 15:26:52",
-      "_sheetSyncPending": false,
+      "updatedAt": "22/12/2026​ 10:44:38",
       "kingdeeTransferDoc": "",
-      "sheetRow": 177,
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "",
       "deleted": false,
+      "h9Location": "H9-L2-21 (ชั้น 2 · ช่อง 21)",
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 10:44:58",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261216-52086",
@@ -5596,20 +5596,21 @@ window.H9_REPLENISH_SEED = {
       "photoUrl": ""
     },
     {
+      "sheetRow": 193,
       "repId": "H9R-20261215-52602",
       "requestDate": "16/12/2026​ 03:24:09",
-      "requestedAt": "16/12/2026​ 03:29:02",
       "materialCode": "1005QT00716",
       "materialName": "Plastic with glue size A4",
       "specification": "75503809AA",
-      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "requestQty": 2277,
       "unit": "EA",
       "staffName": "ธนวัฒน์",
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "requestedAt": "16/12/2026​ 03:29:02",
+      "status": "pending",
+      "locationsSummary": "#1: CC-02-11B (2277 EA) [Lot: 2026083001, 2026111401]",
       "locations": [
         {
           "location": "CC-02-11B",
@@ -5617,24 +5618,23 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001, 2026111401"
         }
       ],
-      "locationsSummary": "#1: CC-02-11B (2277 EA) [Lot: 2026083001, 2026111401]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-02-11B สำหรับ Spec 75503809AA (พบ Bin: L4-17, CG-07-05A, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
-      "hasPhoto": true,
-      "photoTakenAt": "16/12/2026 03:28:51",
-      "updatedAt": "18/12/2026​ 20:17:09",
-      "_sheetSyncPending": false,
+      "updatedAt": "22/12/2026​ 10:44:39",
       "kingdeeTransferDoc": "ZJDB-261216-000095",
-      "sheetRow": 193,
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "",
       "deleted": false,
+      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "hasPhoto": true,
+      "photoTakenAt": "16/12/2026 03:28:51",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
       "sheetRow": 194,
@@ -5650,7 +5650,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "16/12/2026​ 03:24:09",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: CC-02-03A (158 EA) [Lot: 2026111401]",
       "locations": [
         {
@@ -5659,14 +5659,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026111401"
         }
       ],
-      "updatedAt": "18/12/2026​ 20:18:05",
+      "updatedAt": "2026-12-22T03:44:37.677Z",
       "kingdeeTransferDoc": "ZJDB-261216-000096",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-02-03A สำหรับ Spec 75503809AA (พบ Bin: L4-17, CG-07-05A, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "",
       "deleted": false,
       "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "cancelledBy": "",
@@ -6675,7 +6675,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "15/12/2026​ 14:03:58",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: CE-03-07A (1200 EA)",
       "locations": [
         {
@@ -6684,14 +6684,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "18/12/2026​ 19:04:42",
+      "updatedAt": "22/12/2026​ 10:44:39",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CE-03-07A สำหรับ Spec 48010-083-50 (พบ Bin: Public area, L6-18, CI-07-04A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "",
       "deleted": false,
       "h9Location": "H9-L6-18 (ชั้น 6 · ช่อง 18)",
       "cancelledBy": "",
@@ -6744,20 +6744,21 @@ window.H9_REPLENISH_SEED = {
       "photoUrl": ""
     },
     {
+      "sheetRow": 221,
       "repId": "H9R-20261215-68944",
       "requestDate": "15/12/2026​ 10:35:12",
-      "requestedAt": "15/12/2026​ 11:11:48",
       "materialCode": "1005QT00686",
       "materialName": "NEUTRAL TERMINAL 11H; 9SCR",
       "specification": "75503580BA",
-      "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "requestQty": 867,
       "unit": "EA",
       "staffName": "สาวิตรี",
       "staffUsername": "wh",
       "shift": "B",
       "note": "",
-      "status": "failed",
+      "requestedAt": "15/12/2026​ 11:11:48",
+      "status": "pending",
+      "locationsSummary": "#1: CQ-02-01b (867 EA)",
       "locations": [
         {
           "location": "CQ-02-01b",
@@ -6765,24 +6766,23 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "locationsSummary": "#1: CQ-02-01b (867 EA)",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261215-000105): สต็อกใน Bin CQ-02-01b มีไม่พอ (542 < 867) · สร้าง Draft ZJDB-261215-000105 ไว้ให้แก้ไขแล้ว",
-      "hasPhoto": true,
-      "photoTakenAt": "15/12/2026 11:11:36",
-      "updatedAt": "18/12/2026​ 15:28:24",
-      "_sheetSyncPending": false,
+      "updatedAt": "22/12/2026​ 10:44:39",
       "kingdeeTransferDoc": "ZJDB-261215-000105",
-      "sheetRow": 221,
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "",
       "deleted": false,
+      "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
-      "photoUrl": ""
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 11:11:36",
+      "photoUrl": "",
+      "_sheetSyncPending": false
     },
     {
       "repId": "H9R-20261215-20628",
@@ -7281,20 +7281,21 @@ window.H9_REPLENISH_SEED = {
       "photoUrl": ""
     },
     {
+      "sheetRow": 234,
       "repId": "H9R-20261214-35786",
       "requestDate": "15/12/2026​ 06:41:20",
-      "requestedAt": "15/12/2026​ 06:47:06",
       "materialCode": "1005QT00686",
       "materialName": "NEUTRAL TERMINAL 11H; 9SCR",
       "specification": "75503580BA",
-      "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "requestQty": 44,
       "unit": "EA",
       "staffName": "ธนวัฒน์",
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "requestedAt": "15/12/2026​ 06:47:06",
+      "status": "pending",
+      "locationsSummary": "#1: CC-03-04A (44 EA) [Lot: 2026121001]",
       "locations": [
         {
           "location": "CC-03-04A",
@@ -7302,22 +7303,21 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "locationsSummary": "#1: CC-03-04A (44 EA) [Lot: 2026121001]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-03-04A สำหรับ Spec 75503580BA (พบ Bin: L3-15, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
-      "hasPhoto": true,
-      "photoTakenAt": "15/12/2026 06:47:03",
-      "updatedAt": "18/12/2026​ 19:05:38",
+      "updatedAt": "22/12/2026​ 10:44:41",
       "kingdeeTransferDoc": "",
-      "sheetRow": 234,
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "",
       "deleted": false,
+      "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "15/12/2026 06:47:03",
       "photoUrl": ""
     },
     {
@@ -9376,20 +9376,21 @@ window.H9_REPLENISH_SEED = {
       "photoUrl": ""
     },
     {
+      "sheetRow": 261,
       "repId": "H9R-20261213-78248",
       "requestDate": "13/12/2026​ 20:39:04",
-      "requestedAt": "13/12/2026​ 21:31:55",
       "materialCode": "1005QT00133",
       "materialName": "New Lug 100A",
       "specification": "NAT20545",
-      "h9Location": "H9-L6-16 (ชั้น 6 · ช่อง 16)",
       "requestQty": 1400,
       "unit": "EA",
       "staffName": "ธนวัฒน์",
       "staffUsername": "wh",
       "shift": "A",
       "note": "",
-      "status": "failed",
+      "requestedAt": "13/12/2026​ 21:31:55",
+      "status": "pending",
+      "locationsSummary": "#1: CC-02-08A (1400 EA) [Lot: 2026100299, 2026112501]",
       "locations": [
         {
           "location": "CC-02-08A",
@@ -9397,22 +9398,21 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299, 2026112501"
         }
       ],
-      "locationsSummary": "#1: CC-02-08A (1400 EA) [Lot: 2026100299, 2026112501]",
-      "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-02-08A สำหรับ Spec NAT20545 (พบ Bin: Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
-      "hasPhoto": true,
-      "photoTakenAt": "13/12/2026 21:31:45",
-      "updatedAt": "19/12/2026​ 10:26:32",
-      "sheetRow": 261,
+      "updatedAt": "22/12/2026​ 10:44:41",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "",
       "deleted": false,
+      "h9Location": "H9-L6-16 (ชั้น 6 · ช่อง 16)",
       "cancelledBy": "",
       "cancelledAt": "",
       "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "13/12/2026 21:31:45",
       "photoUrl": ""
     },
     {
@@ -10591,7 +10591,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "12/12/2026​ 20:29:05",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: Public area (1296 EA) [Lot: 2026121201]",
       "locations": [
         {
@@ -10600,14 +10600,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121201"
         }
       ],
-      "updatedAt": "19/12/2026​ 09:06:10",
+      "updatedAt": "22/12/2026​ 10:44:41",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin Public area สำหรับ Spec 75022-892-92 (พบ Bin: L2-21) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
+      "kingdeeTransferStatus": "",
       "deleted": false,
       "h9Location": "H9-L2-21 (ชั้น 2 · ช่อง 21)",
       "cancelledBy": "",
