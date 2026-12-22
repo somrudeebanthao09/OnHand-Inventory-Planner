@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-22T02:49:28.637Z",
+  "updatedAt": "2026-12-22T02:50:58.334Z",
   "items": [
     {
       "sheetRow": 395,
@@ -335,7 +335,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 16:09:52",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CQ-02-06A (2000 EA) [Lot: 2026090902]",
       "locations": [
         {
@@ -344,14 +344,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090902"
         }
       ],
-      "updatedAt": "22/12/2026​ 09:48:56",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-22T02:50:58.561Z",
+      "kingdeeTransferDoc": "ZJDB-261222-000494",
+      "kingdeeTransferItem": "1005QT00134 | Spec: NAT20547",
+      "kingdeeTransferFromBin": "CQ-02-06A (2000)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "2000 EA",
+      "kingdeeTransferredAt": "22/12/2026 09:50:58",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261222-000494)",
       "deleted": false,
       "h9Location": "H9-L3-27 (ชั้น 3 · ช่อง 27)",
       "cancelledBy": "",
