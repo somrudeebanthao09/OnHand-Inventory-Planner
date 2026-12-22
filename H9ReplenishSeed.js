@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-22T06:41:28.530Z",
+  "updatedAt": "2026-12-22T07:21:25.746Z",
   "items": [
+    {
+      "sheetRow": 400,
+      "repId": "H9R-20261222-92379",
+      "requestDate": "22/12/2026​ 14:20:55",
+      "materialCode": "1005QT00343",
+      "materialName": "Busbar 2 + 18",
+      "specification": "75504112AA",
+      "requestQty": 600,
+      "unit": "EA",
+      "staffName": "ภิญโญ",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "บันทึกจาก H9 Part Location (Big)",
+      "requestedAt": "22/12/2026​ 14:20:55",
+      "status": "saved",
+      "locationsSummary": "#1: CC-07-04A (600 EA) [Lot: 2026121601]",
+      "locations": [
+        {
+          "location": "CC-07-04A",
+          "qty": 600,
+          "lot": "2026121601"
+        }
+      ],
+      "updatedAt": "22/12/2026​ 14:20:55",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L1-24",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": false,
+      "photoTakenAt": "",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 399,
       "repId": "H9R-20261222-42197",
