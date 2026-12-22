@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-21T21:10:29.193Z",
+  "updatedAt": "2026-12-22T02:48:59.333Z",
   "items": [
     {
       "sheetRow": 395,
@@ -335,7 +335,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 16:09:52",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CQ-02-06A (2000 EA) [Lot: 2026090902]",
       "locations": [
         {
@@ -344,14 +344,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090902"
         }
       ],
-      "updatedAt": "21/12/2026​ 16:09:55",
+      "updatedAt": "22/12/2026​ 09:48:56",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L3-27 (ชั้น 3 · ช่อง 27)",
       "cancelledBy": "",
