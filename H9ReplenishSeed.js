@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-22T02:50:58.334Z",
+  "updatedAt": "2026-12-22T02:52:52.935Z",
   "items": [
     {
       "sheetRow": 395,
@@ -344,7 +344,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026090902"
         }
       ],
-      "updatedAt": "2026-12-22T02:50:58.561Z",
+      "updatedAt": "22/12/2026​ 09:51:00",
       "kingdeeTransferDoc": "ZJDB-261222-000494",
       "kingdeeTransferItem": "1005QT00134 | Spec: NAT20547",
       "kingdeeTransferFromBin": "CQ-02-06A (2000)",
@@ -455,7 +455,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 14:29:10",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: Public area (24000 EA) [Lot: 2026120901, 2026121801]",
       "locations": [
         {
@@ -464,14 +464,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901, 2026121801"
         }
       ],
-      "updatedAt": "22/12/2026​ 09:49:15",
+      "updatedAt": "2026-12-22T02:52:53.238Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): กรอกคลังปลายทาง CK032 ไม่สำเร็จ (ไม่บันทึก Draft)",
       "deleted": false,
       "h9Location": "H9-L7-15 (ชั้น 7 · ช่อง 15)",
       "cancelledBy": "",
