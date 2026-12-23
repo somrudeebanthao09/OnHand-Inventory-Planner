@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T19:19:49.677Z",
+  "updatedAt": "2026-12-23T21:29:33.707Z",
   "items": [
+    {
+      "sheetRow": 418,
+      "repId": "H9R-20261223-66550",
+      "requestDate": "23/12/2026​ 09:16:05",
+      "materialCode": "1005QT00802",
+      "materialName": "TERM BAR 11H;9SCR",
+      "specification": "75022-892-51",
+      "requestQty": 1080,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "24/12/2026​ 04:28:38",
+      "status": "failed",
+      "locationsSummary": "#1: CI-03-07B (1080 EA) [Lot: 2026121701]",
+      "locations": [
+        {
+          "location": "CI-03-07B",
+          "qty": 1080,
+          "lot": "2026121701"
+        }
+      ],
+      "updatedAt": "2026-12-23T21:29:34.732Z",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): หน้า Direct Transfer โหลดไม่ทัน (ไม่พบ Query Inventory)",
+      "deleted": false,
+      "h9Location": "H9-L1-31 (ชั้น 1 · ช่อง 31)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "24/12/2026 04:28:27",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 417,
       "repId": "H9R-20261223-59323",
