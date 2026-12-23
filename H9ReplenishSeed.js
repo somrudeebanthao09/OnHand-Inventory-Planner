@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:20:48.538Z",
+  "updatedAt": "2026-12-23T03:21:39.272Z",
   "items": [
     {
       "sheetRow": 407,
@@ -1664,7 +1664,7 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-23T03:20:48.822Z",
+      "updatedAt": "23/12/2026​ 10:20:50",
       "kingdeeTransferDoc": "ZJDB-261221-000100",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -1815,7 +1815,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "20/12/2026​ 21:53:55",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CE-08-02A (1126 EA) [Lot: 2026100299, 2026102202]",
       "locations": [
         {
@@ -1824,14 +1824,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299, 2026102202"
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:30",
-      "kingdeeTransferDoc": "ZJDB-261220-000019",
+      "updatedAt": "2026-12-23T03:21:39.539Z",
+      "kingdeeTransferDoc": "ZJDB-261223-000019",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261223-000019): สต็อกใน Bin CE-08-02A มีไม่พอ (5 < 1126) · สร้าง Draft ZJDB-261223-000019 ไว้ให้แก้ไขแล้ว",
       "deleted": false,
       "h9Location": "H9-L5-30 (ชั้น 5 · ช่อง 30)",
       "cancelledBy": "",
