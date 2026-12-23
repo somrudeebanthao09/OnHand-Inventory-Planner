@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:22:35.475Z",
+  "updatedAt": "2026-12-23T03:23:18.029Z",
   "items": [
     {
       "sheetRow": 407,
@@ -1935,7 +1935,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "20/12/2026​ 19:27:21",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CO-02-16B (1250 EA)",
       "locations": [
         {
@@ -1944,14 +1944,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "2026-12-22T03:44:28.181Z",
+      "updatedAt": "2026-12-23T03:23:18.330Z",
       "kingdeeTransferDoc": "ZJDB-261220-000017",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CO-02-16B สำหรับ Spec 75170127AA (พบ Bin: L5-14, Public area, CC-08-14B, CC-03-15B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L1-01 (ชั้น 1 · ช่อง 1)",
       "cancelledBy": "",
