@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:29:35.728Z",
+  "updatedAt": "2026-12-23T03:29:51.023Z",
   "items": [
     {
       "sheetRow": 407,
@@ -3420,7 +3420,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 07:10:41",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CF-0612B (3000 EA)",
       "locations": [
         {
@@ -3429,14 +3429,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:39",
+      "updatedAt": "2026-12-23T03:29:51.335Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CF-0612B สำหรับ Spec 75170118AA (พบ Bin: CO-04-15A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
       "cancelledBy": "",
