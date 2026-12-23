@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:22:06.996Z",
+  "updatedAt": "2026-12-23T03:22:17.960Z",
   "items": [
     {
       "sheetRow": 407,
@@ -1855,7 +1855,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "CC-03-03B",
       "requestedAt": "20/12/2026​ 21:42:48",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CD-01-01A (262 EA) [Lot: 2026083001, 2026102202]",
       "locations": [
         {
@@ -1864,14 +1864,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001, 2026102202"
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:30",
+      "updatedAt": "2026-12-23T03:22:18.254Z",
       "kingdeeTransferDoc": "ZJDB-261220-000018",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CD-01-01A สำหรับ Spec 75170033AA (พบ Bin: CE-08-02A, CC-03-05B, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L5-30 (ชั้น 5 · ช่อง 30)",
       "cancelledBy": "",
