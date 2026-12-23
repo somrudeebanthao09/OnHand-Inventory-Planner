@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:17:35.775Z",
+  "updatedAt": "2026-12-23T03:20:48.538Z",
   "items": [
     {
       "sheetRow": 407,
@@ -1655,7 +1655,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 09:37:20",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-03-14B (300 EA)",
       "locations": [
         {
@@ -1664,14 +1664,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:29",
+      "updatedAt": "2026-12-23T03:20:48.822Z",
       "kingdeeTransferDoc": "ZJDB-261221-000100",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-03-14B สำหรับ Spec 75503579FA (พบ Bin: FR057, L1-11, Public area, L2-11) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L2-11 (ชั้น 2 · ช่อง 11)",
       "cancelledBy": "",
