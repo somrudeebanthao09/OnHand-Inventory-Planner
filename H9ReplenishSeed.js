@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:39:47.813Z",
+  "updatedAt": "2026-12-23T03:40:21.209Z",
   "items": [
     {
       "sheetRow": 407,
@@ -95,7 +95,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "22/12/2026​ 23:16:56",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CC-07-04A (800 EA) [Lot: 2026121601]",
       "locations": [
         {
@@ -104,14 +104,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "23/12/2026​ 09:16:18",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-23T03:40:21.547Z",
+      "kingdeeTransferDoc": "ZJDB-261223-000034",
+      "kingdeeTransferItem": "1005QT00343 | Spec: 75504112AA",
+      "kingdeeTransferFromBin": "CC-07-04A (800)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "800 EA",
+      "kingdeeTransferredAt": "23/12/2026 10:40:21",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261223-000034)",
       "deleted": false,
       "h9Location": "H9-L1-24 (ชั้น 1 · ช่อง 24)",
       "cancelledBy": "",
