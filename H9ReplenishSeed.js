@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T11:22:02.877Z",
+  "updatedAt": "2026-12-23T14:26:35.518Z",
   "items": [
+    {
+      "sheetRow": 415,
+      "repId": "H9R-20261223-19884",
+      "requestDate": "23/12/2026​ 19:17:58",
+      "materialCode": "1005QT00552",
+      "materialName": "FILLER PLATE FOR LOAD CENTER BLACK COLOR",
+      "specification": "75022-900-01",
+      "requestQty": 4000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "23/12/2026​ 21:26:18",
+      "status": "pending",
+      "locationsSummary": "#1: CI-04-04B (4000 EA) [Lot: 2026121501]",
+      "locations": [
+        {
+          "location": "CI-04-04B",
+          "qty": 4000,
+          "lot": "2026121501"
+        }
+      ],
+      "updatedAt": "23/12/2026​ 21:26:25",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "23/12/2026 21:26:08",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 414,
       "repId": "H9R-20261223-81456",
