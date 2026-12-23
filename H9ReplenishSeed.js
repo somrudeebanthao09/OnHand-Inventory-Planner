@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:12:16.135Z",
+  "updatedAt": "2026-12-23T03:12:59.623Z",
   "items": [
     {
       "sheetRow": 407,
@@ -1455,7 +1455,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 10:49:19",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-03-08A (2000 EA) [Lot: 2026121001]",
       "locations": [
         {
@@ -1464,14 +1464,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:28",
+      "updatedAt": "2026-12-23T03:12:59.912Z",
       "kingdeeTransferDoc": "ZJDB-261221-000093",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-03-08A สำหรับ Spec 75022-892-52 (พบ Bin: Public area, L1-30) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L1-30 (ชั้น 1 · ช่อง 30)",
       "cancelledBy": "",
