@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-23T20:59:15.374Z",
+  "updatedAt": "2026-12-23T21:01:52.757Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -53,18 +53,18 @@ window.PART_REQUISITIONS_SEED = {
       "shift": "A",
       "requesterNote": "",
       "requestedAt": "24/12/2026 03:59:08",
-      "status": "pending",
-      "locationsSummary": "",
-      "locationsJson": "[]",
-      "issuerName": "",
-      "issuerUsername": "",
+      "status": "issued",
+      "locationsSummary": "Loc#1: Public area (11 PCS) [Lot: 2026121901]",
+      "locationsJson": "[{\"location\":\"Public area\",\"qty\":11,\"lot\":\"2026121901\"}]",
+      "issuerName": "อุทิศ",
+      "issuerUsername": "wh",
       "issuerNote": "",
-      "issuedAt": "",
-      "hasPhoto": false,
-      "photoTakenAt": "",
-      "updatedAt": "24/12/2026 03:59:09",
-      "photoUrl": "",
-      "leadTimeSummary": "",
+      "issuedAt": "24/12/2026 04:01:39",
+      "hasPhoto": true,
+      "photoTakenAt": "24/12/2026 04:01:39",
+      "updatedAt": "24/12/2026 04:01:39",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1tPakvH8KpgO-lORvLa8Lfs7Wv7iTuvKu&sz=w1200",
+      "leadTimeSummary": "2 นาที 31 วินาที",
       "onHandLocation": "",
       "lotSummary": "",
       "kingdeeTransferDoc": "",
@@ -77,9 +77,15 @@ window.PART_REQUISITIONS_SEED = {
       "sheetRow": 383,
       "deleted": false,
       "deletedAt": "",
-      "locations": [],
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 11,
+          "lot": "2026121901"
+        }
+      ],
       "issuePhotoDataUrl": "",
-      "photoAttachmentUrl": ""
+      "photoAttachmentUrl": "https://drive.google.com/thumbnail?id=1tPakvH8KpgO-lORvLa8Lfs7Wv7iTuvKu&sz=w1200"
     },
     {
       "reqId": "REQ-20261218-40655",
