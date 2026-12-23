@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T10:01:12.246Z",
+  "updatedAt": "2026-12-23T11:22:02.877Z",
   "items": [
+    {
+      "sheetRow": 414,
+      "repId": "H9R-20261223-81456",
+      "requestDate": "23/12/2026​ 16:38:46",
+      "materialCode": "1005QT00728",
+      "materialName": "Product Warning label of LC",
+      "specification": "JYT41012",
+      "requestQty": 10000,
+      "unit": "EA",
+      "staffName": "ภิญโญ",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "23/12/2026​ 18:21:28",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (10000 EA) [Lot: 2026122301]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 10000,
+          "lot": "2026122301"
+        }
+      ],
+      "updatedAt": "23/12/2026​ 18:21:30",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L8-09 (ชั้น 8 · ช่อง 9)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "23/12/2026 18:21:24",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1g8ClThQiyCVin-HKm2jIVU7TaAln6FTj&sz=w1200"
+    },
     {
       "sheetRow": 413,
       "repId": "H9R-20261223-74418",
