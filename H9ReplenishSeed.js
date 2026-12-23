@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:27:36.362Z",
+  "updatedAt": "2026-12-23T03:27:50.570Z",
   "items": [
     {
       "sheetRow": 407,
@@ -2215,7 +2215,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "20/12/2026​ 14:41:30",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: Public area (5600 EA) [Lot: 2026121701, 2026121801]",
       "locations": [
         {
@@ -2224,14 +2224,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701, 2026121801"
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:31",
+      "updatedAt": "2026-12-23T03:27:50.877Z",
       "kingdeeTransferDoc": "ZJDB-261220-000009",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin Public area สำหรับ Spec NVE96547 (พบ Bin: CO-06-14A, CC-06-14A, CG-03-03B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L5-20 (ชั้น 5 · ช่อง 20)",
       "cancelledBy": "",
