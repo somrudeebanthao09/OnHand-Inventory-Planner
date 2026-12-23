@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T14:27:32.683Z",
+  "updatedAt": "2026-12-23T16:18:43.042Z",
   "items": [
+    {
+      "sheetRow": 416,
+      "repId": "H9R-20261223-52118",
+      "requestDate": "23/12/2026​ 21:26:19",
+      "materialCode": "1005QT00387",
+      "materialName": "CENTER CONNECTOR",
+      "specification": "75170118AA",
+      "requestQty": 9000,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "23/12/2026​ 23:18:21",
+      "status": "saved",
+      "locationsSummary": "#1: CO-04-15A (9000 EA) [Lot: 2026120301]",
+      "locations": [
+        {
+          "location": "CO-04-15A",
+          "qty": 9000,
+          "lot": "2026120301"
+        }
+      ],
+      "updatedAt": "23/12/2026​ 23:18:24",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "23/12/2026 23:18:18",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1fkdbUci6yfKZOWleMIcPusyyz5eG9TGi&sz=w1200"
+    },
     {
       "sheetRow": 415,
       "repId": "H9R-20261223-19884",
