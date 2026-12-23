@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:37:34.121Z",
+  "updatedAt": "2026-12-23T03:38:07.889Z",
   "items": [
     {
       "sheetRow": 407,
@@ -7783,7 +7783,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121001"
         }
       ],
-      "updatedAt": "2026-12-23T03:37:15.869Z",
+      "updatedAt": "23/12/2026​ 10:37:17",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -9878,7 +9878,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299, 2026112501"
         }
       ],
-      "updatedAt": "2026-12-23T03:37:34.454Z",
+      "updatedAt": "23/12/2026​ 10:37:35",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -11071,7 +11071,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "12/12/2026​ 20:29:05",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: Public area (1296 EA) [Lot: 2026121201]",
       "locations": [
         {
@@ -11080,14 +11080,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121201"
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:41",
+      "updatedAt": "2026-12-23T03:38:08.211Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin Public area สำหรับ Spec 75022-892-92 (พบ Bin: L2-21) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L2-21 (ชั้น 2 · ช่อง 21)",
       "cancelledBy": "",
