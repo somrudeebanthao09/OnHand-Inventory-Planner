@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:24:46.233Z",
+  "updatedAt": "2026-12-23T03:25:24.931Z",
   "items": [
     {
       "sheetRow": 407,
@@ -2024,7 +2024,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "2026-12-23T03:24:46.514Z",
+      "updatedAt": "23/12/2026​ 10:24:48",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -2055,7 +2055,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "20/12/2026​ 17:50:11",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CO-02-16A (1758 EA) [Lot: 2026091501, 2026111802]",
       "locations": [
         {
@@ -2064,14 +2064,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026091501, 2026111802"
         }
       ],
-      "updatedAt": "2026-12-22T03:44:28.969Z",
+      "updatedAt": "2026-12-23T03:25:25.231Z",
       "kingdeeTransferDoc": "ZJDB-261220-000015",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CO-02-16A สำหรับ Spec 75170038AA (พบ Bin: CD-04-02A, Public area, L1-27, CH-06-04B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L1-27 (ชั้น 1 · ช่อง 27)",
       "cancelledBy": "",
