@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T21:29:33.707Z",
+  "updatedAt": "2026-12-23T21:29:43.524Z",
   "items": [
     {
       "sheetRow": 418,
@@ -24,7 +24,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "2026-12-23T21:29:34.732Z",
+      "updatedAt": "24/12/2026​ 04:29:36",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
