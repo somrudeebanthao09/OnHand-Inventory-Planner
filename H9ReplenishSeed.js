@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T09:59:11.684Z",
+  "updatedAt": "2026-12-23T09:59:29.788Z",
   "items": [
     {
       "sheetRow": 413,
@@ -135,7 +135,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "23/12/2026​ 16:01:12",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CH-07-07B (2000 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -144,14 +144,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "23/12/2026​ 16:55:53",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-23T09:59:30.634Z",
+      "kingdeeTransferDoc": "ZJDB-261223-000133",
+      "kingdeeTransferItem": "1005QT00552 | Spec: 75022-900-01",
+      "kingdeeTransferFromBin": "CH-07-07B (2000)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "2000 EA",
+      "kingdeeTransferredAt": "23/12/2026 16:59:30",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261223-000133)",
       "deleted": false,
       "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
       "cancelledBy": "",
