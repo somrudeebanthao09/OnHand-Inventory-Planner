@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T10:00:41.892Z",
+  "updatedAt": "2026-12-23T10:01:07.291Z",
   "items": [
     {
       "sheetRow": 413,
@@ -215,7 +215,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "23/12/2026​ 15:51:01",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CF-01-06A (700 EA) [Lot: 2026083001, 2026100999]",
       "locations": [
         {
@@ -224,14 +224,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026083001, 2026100999"
         }
       ],
-      "updatedAt": "23/12/2026​ 16:56:00",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-23T10:01:08.112Z",
+      "kingdeeTransferDoc": "ZJDB-261223-000135",
+      "kingdeeTransferItem": "1005QT00342 | Spec: 75170040AA",
+      "kingdeeTransferFromBin": "CF-01-06A (700)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "700 EA",
+      "kingdeeTransferredAt": "23/12/2026 17:01:08",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261223-000135)",
       "deleted": false,
       "h9Location": "H9-L1-23 (ชั้น 1 · ช่อง 23)",
       "cancelledBy": "",
