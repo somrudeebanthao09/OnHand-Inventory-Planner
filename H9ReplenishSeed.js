@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:52:18.219Z",
+  "updatedAt": "2026-12-23T03:52:42.895Z",
   "items": [
     {
       "sheetRow": 407,
@@ -1735,7 +1735,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "21/12/2026​ 02:09:42",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CD-04-05B (700 EA)",
       "locations": [
         {
@@ -1744,14 +1744,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "23/12/2026​ 10:31:12",
+      "updatedAt": "2026-12-23T03:52:43.222Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CD-04-05B สำหรับ Spec BRU30900 (พบ Bin: Public area, CO-03-05A, L5-24, CJ-01-10A, CO-05-15A, CO-06-11B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L5-24 (ชั้น 5 · ช่อง 24)",
       "cancelledBy": "",
