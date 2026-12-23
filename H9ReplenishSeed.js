@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:55:06.598Z",
+  "updatedAt": "2026-12-23T03:56:31.302Z",
   "items": [
     {
       "sheetRow": 407,
@@ -1895,7 +1895,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "20/12/2026​ 20:27:59",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CD-03-04A (1363 EA) [Lot: 2026100101, 2026100299]",
       "locations": [
         {
@@ -1904,14 +1904,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100101, 2026100299"
         }
       ],
-      "updatedAt": "23/12/2026​ 10:31:20",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-23T03:56:31.573Z",
+      "kingdeeTransferDoc": "ZJDB-261223-000053",
+      "kingdeeTransferItem": "1005QT00802 | Spec: 75022-892-51",
+      "kingdeeTransferFromBin": "CD-03-04A (1363)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "1363 EA",
+      "kingdeeTransferredAt": "23/12/2026 10:56:31",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261223-000053)",
       "deleted": false,
       "h9Location": "H9-L1-31 (ชั้น 1 · ช่อง 31)",
       "cancelledBy": "",
