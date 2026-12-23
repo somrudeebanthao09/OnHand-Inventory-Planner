@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:31:45.395Z",
+  "updatedAt": "2026-12-23T03:32:20.323Z",
   "items": [
     {
       "sheetRow": 407,
@@ -295,7 +295,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "บันทึกจาก H9 Part Location (Big)",
       "requestedAt": "22/12/2026​ 14:20:55",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CC-07-04A (600 EA) [Lot: 2026121601]",
       "locations": [
         {
@@ -304,14 +304,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "22/12/2026​ 14:20:55",
+      "updatedAt": "23/12/2026​ 10:30:52",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L1-24",
       "cancelledBy": "",
@@ -335,7 +335,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "บันทึกจาก H9 Part Location (Big)",
       "requestedAt": "22/12/2026​ 13:40:31",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: Public area (4000 EA)",
       "locations": [
         {
@@ -344,14 +344,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "22/12/2026​ 13:40:31",
+      "updatedAt": "23/12/2026​ 10:30:50",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-21",
       "cancelledBy": "",
@@ -375,7 +375,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "บันทึกจาก H9 Part Location (Big)",
       "requestedAt": "22/12/2026​ 11:46:27",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CC-05-04A (720 EA) [Lot: 2026121601]",
       "locations": [
         {
@@ -384,14 +384,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "22/12/2026​ 11:46:27",
+      "updatedAt": "23/12/2026​ 10:30:42",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L2-20",
       "cancelledBy": "",
@@ -415,7 +415,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "บันทึกจาก H9 Part Location (Nu)",
       "requestedAt": "22/12/2026​ 10:52:31",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CG-03-03B (700 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -424,14 +424,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "22/12/2026​ 10:52:31",
+      "updatedAt": "23/12/2026​ 10:30:45",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-20",
       "cancelledBy": "",
@@ -455,7 +455,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "บันทึกจาก H9 Part Location (Nu)",
       "requestedAt": "22/12/2026​ 10:50:10",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CG-03-03B (6000 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -464,14 +464,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "22/12/2026​ 10:50:10",
+      "updatedAt": "23/12/2026​ 10:30:37",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-20",
       "cancelledBy": "",
@@ -575,7 +575,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "22/12/2026​ 01:44:18",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CH-06-06A (4000 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -584,14 +584,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "23/12/2026​ 09:16:31",
+      "updatedAt": "23/12/2026​ 10:30:32",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L2-31 (ชั้น 2 · ช่อง 31)",
       "cancelledBy": "",
@@ -615,7 +615,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "21/12/2026​ 21:47:19",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CH-05-08B (500 EA) [Lot: 2026121802]",
       "locations": [
         {
@@ -624,14 +624,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121802"
         }
       ],
-      "updatedAt": "21/12/2026​ 21:47:23",
+      "updatedAt": "23/12/2026​ 10:30:27",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L4-05 (ชั้น 4 · ช่อง 5)",
       "cancelledBy": "",
@@ -655,7 +655,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "21/12/2026​ 21:45:05",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CC-03-07B (77 EA) [Lot: 2026100299]",
       "locations": [
         {
@@ -664,14 +664,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100299"
         }
       ],
-      "updatedAt": "21/12/2026​ 21:45:09",
+      "updatedAt": "23/12/2026​ 10:30:24",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L4-05 (ชั้น 4 · ช่อง 5)",
       "cancelledBy": "",
@@ -1695,7 +1695,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "21/12/2026​ 04:28:53",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CQ-05-11A (1350 EA) [Lot: 2026103002]",
       "locations": [
         {
@@ -1704,14 +1704,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026103002"
         }
       ],
-      "updatedAt": "21/12/2026​ 04:28:55",
+      "updatedAt": "23/12/2026​ 10:31:09",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L1-22 (ชั้น 1 · ช่อง 22)",
       "cancelledBy": "",
@@ -1735,7 +1735,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "21/12/2026​ 02:09:42",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CD-04-05B (700 EA)",
       "locations": [
         {
@@ -1744,14 +1744,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "21/12/2026​ 02:09:44",
+      "updatedAt": "23/12/2026​ 10:31:12",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-24 (ชั้น 5 · ช่อง 24)",
       "cancelledBy": "",
@@ -1775,7 +1775,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "20/12/2026​ 23:01:29",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CC-08-04B (1387 EA) [Lot: 2026120101]",
       "locations": [
         {
@@ -1784,14 +1784,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120101"
         }
       ],
-      "updatedAt": "20/12/2026​ 23:01:32",
+      "updatedAt": "23/12/2026​ 10:31:16",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-26 (ชั้น 5 · ช่อง 26)",
       "cancelledBy": "",
@@ -1895,7 +1895,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "20/12/2026​ 20:27:59",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CD-03-04A (1363 EA) [Lot: 2026100101, 2026100299]",
       "locations": [
         {
@@ -1904,14 +1904,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100101, 2026100299"
         }
       ],
-      "updatedAt": "20/12/2026​ 20:28:02",
+      "updatedAt": "23/12/2026​ 10:31:20",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L1-31 (ชั้น 1 · ช่อง 31)",
       "cancelledBy": "",
@@ -2420,7 +2420,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "20/12/2026​ 06:42:21",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CC-01-07A (3200 EA) [Lot: 2026120901]",
       "locations": [
         {
@@ -2429,14 +2429,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "20/12/2026​ 06:42:24",
+      "updatedAt": "23/12/2026​ 10:31:24",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-13 (ชั้น 5 · ช่อง 13)",
       "cancelledBy": "",
@@ -2540,7 +2540,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "20/12/2026​ 01:55:20",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: Public area (882 EA) [Lot: 2026121701, 2026121801]",
       "locations": [
         {
@@ -2549,14 +2549,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701, 2026121801"
         }
       ],
-      "updatedAt": "20/12/2026​ 01:55:24",
+      "updatedAt": "23/12/2026​ 10:31:30",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L2-24 (ชั้น 2 · ช่อง 24)",
       "cancelledBy": "",
@@ -3509,7 +3509,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901, 20261102"
         }
       ],
-      "updatedAt": "2026-12-23T03:30:46.088Z",
+      "updatedAt": "23/12/2026​ 10:31:47",
       "kingdeeTransferDoc": "ZJDB-261223-000026",
       "kingdeeTransferItem": "1005QT00054 | Spec: 23001-00170",
       "kingdeeTransferFromBin": "Public area (10872)",
@@ -3700,7 +3700,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "19/12/2026​ 05:48:06",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-03-13B (1620 EA)",
       "locations": [
         {
@@ -3709,14 +3709,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:37",
+      "updatedAt": "2026-12-23T03:32:20.624Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-03-13B สำหรับ Spec 75503580BA (พบ Bin: Public area, CF-02-04B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "cancelledBy": "",
