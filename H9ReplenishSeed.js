@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:44:48.135Z",
+  "updatedAt": "2026-12-23T03:45:10.590Z",
   "items": [
     {
       "sheetRow": 407,
@@ -335,7 +335,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "บันทึกจาก H9 Part Location (Big)",
       "requestedAt": "22/12/2026​ 13:40:31",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: Public area (4000 EA)",
       "locations": [
         {
@@ -344,14 +344,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "23/12/2026​ 10:30:50",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-23T03:45:10.890Z",
+      "kingdeeTransferDoc": "ZJDB-261223-000042",
+      "kingdeeTransferItem": "1005QT00552 | Spec: 75022-900-01",
+      "kingdeeTransferFromBin": "Public area (4000)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "4000 EA",
+      "kingdeeTransferredAt": "23/12/2026 10:45:10",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261223-000042)",
       "deleted": false,
       "h9Location": "H9-L5-21",
       "cancelledBy": "",
