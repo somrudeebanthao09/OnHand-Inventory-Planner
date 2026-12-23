@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:46:17.771Z",
+  "updatedAt": "2026-12-23T03:46:48.202Z",
   "items": [
     {
       "sheetRow": 407,
@@ -415,7 +415,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "บันทึกจาก H9 Part Location (Nu)",
       "requestedAt": "22/12/2026​ 10:52:31",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CG-03-03B (700 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -424,14 +424,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "23/12/2026​ 10:30:45",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-23T03:46:48.528Z",
+      "kingdeeTransferDoc": "ZJDB-261223-000044",
+      "kingdeeTransferItem": "1005QT00511 | Spec: NVE96547",
+      "kingdeeTransferFromBin": "CG-03-03B (700)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "700 EA",
+      "kingdeeTransferredAt": "23/12/2026 10:46:48",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261223-000044)",
       "deleted": false,
       "h9Location": "H9-L5-20",
       "cancelledBy": "",
