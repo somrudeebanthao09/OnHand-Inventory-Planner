@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:45:17.393Z",
+  "updatedAt": "2026-12-23T03:45:59.787Z",
   "items": [
     {
       "sheetRow": 407,
@@ -375,7 +375,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "บันทึกจาก H9 Part Location (Big)",
       "requestedAt": "22/12/2026​ 11:46:27",
-      "status": "pending",
+      "status": "transferred",
       "locationsSummary": "#1: CC-05-04A (720 EA) [Lot: 2026121601]",
       "locations": [
         {
@@ -384,14 +384,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "23/12/2026​ 10:30:42",
-      "kingdeeTransferDoc": "",
-      "kingdeeTransferItem": "",
-      "kingdeeTransferFromBin": "",
+      "updatedAt": "2026-12-23T03:46:00.095Z",
+      "kingdeeTransferDoc": "ZJDB-261223-000043",
+      "kingdeeTransferItem": "1005QT00805 | Spec: 75022-892-68",
+      "kingdeeTransferFromBin": "CC-05-04A (720)",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferQty": "720 EA",
+      "kingdeeTransferredAt": "23/12/2026 10:46:00",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (ZJDB-261223-000043)",
       "deleted": false,
       "h9Location": "H9-L2-20",
       "cancelledBy": "",
