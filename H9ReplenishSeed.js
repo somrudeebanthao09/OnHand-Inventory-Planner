@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T09:55:44.587Z",
+  "updatedAt": "2026-12-23T09:55:51.738Z",
   "items": [
     {
       "sheetRow": 413,
@@ -95,7 +95,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "23/12/2026​ 16:36:19",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: Public area (2160 EA) [Lot: 2026121801, 2026121901]",
       "locations": [
         {
@@ -104,14 +104,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801, 2026121901"
         }
       ],
-      "updatedAt": "23/12/2026​ 16:36:21",
+      "updatedAt": "2026-12-23T09:55:47.664Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L2-26 (ชั้น 2 · ช่อง 26)",
       "cancelledBy": "",
@@ -135,7 +135,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "23/12/2026​ 16:01:12",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: CH-07-07B (2000 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -144,14 +144,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "23/12/2026​ 16:01:14",
+      "updatedAt": "2026-12-23T09:55:51.727Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-21 (ชั้น 5 · ช่อง 21)",
       "cancelledBy": "",
