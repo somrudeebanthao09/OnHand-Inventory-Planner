@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:36:18.457Z",
+  "updatedAt": "2026-12-23T03:36:40.606Z",
   "items": [
     {
       "sheetRow": 407,
@@ -7237,7 +7237,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "15/12/2026​ 11:11:48",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CQ-02-01b (867 EA)",
       "locations": [
         {
@@ -7246,14 +7246,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:39",
+      "updatedAt": "2026-12-23T03:36:40.903Z",
       "kingdeeTransferDoc": "ZJDB-261215-000105",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CQ-02-01b สำหรับ Spec 75503580BA (พบ Bin: Public area, CF-02-04B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "cancelledBy": "",
