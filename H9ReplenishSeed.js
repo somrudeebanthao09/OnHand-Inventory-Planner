@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T02:47:50.336Z",
+  "updatedAt": "2026-12-23T02:48:17.044Z",
   "items": [
     {
       "sheetRow": 407,
@@ -544,7 +544,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121601"
         }
       ],
-      "updatedAt": "2026-12-23T02:47:50.145Z",
+      "updatedAt": "23/12/2026​ 09:47:52",
       "kingdeeTransferDoc": "ZJDB-261223-000003",
       "kingdeeTransferItem": "1005QT00772 | Spec: 75503762AA",
       "kingdeeTransferFromBin": "CI-02-01B (9000)",
