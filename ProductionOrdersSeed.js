@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-23T14:32:45.392Z",
+  "snapshotAt": "2026-12-23T14:52:40.813Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24900,
   "orders": [
@@ -10,7 +10,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6001BZ00033",
       "productName": "SPHINX-GV2P-L_BUTTON_LOCKING_LEVER Packing(GV2Latch Lever Cleaning Packing)",
       "department": "Electrical Post-Processing Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Complete",
       "pickStatus": "Fully Issued",
       "materialCode": "1005QT00248",
       "materialName": "SPHINX-GV2P-L_BUTTON_LOCKING_LEVER SEMI FG",
@@ -6820,7 +6820,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6001BZ00015",
       "productName": "Mechanism Left Side Plate(L) Tapping Plating Packing",
       "department": "Electrical Post-Processing Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5004BM00079",
       "materialName": "Mechanism Left Side Plate(L) Tapping Plating",
