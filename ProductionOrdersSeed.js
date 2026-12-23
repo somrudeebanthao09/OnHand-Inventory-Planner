@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-23T09:54:12.114Z",
+  "snapshotAt": "2026-12-23T10:09:09.251Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24686,
   "orders": [
@@ -11,7 +11,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "GV2Terminal Copper Plating Packing(Steel)Terminal Connexion Steel Stamping Plating Packing",
       "department": "Electrical Post-Processing Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Not Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5004BM00099",
       "materialName": "GV2Terminal Copper Plating(Steel)Terminal Connexion Steel Stamping Plating",
       "specification": "W116365250211",
@@ -23,13 +23,13 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 37000,
-      "ppbomIssuedQty": 0,
-      "ppbomUnissuedQty": 37000,
+      "ppbomIssuedQty": 37000,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
       "consumedQty": 0,
-      "wipQty": 0,
+      "wipQty": 37000,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-23 17:38:19"
     },
