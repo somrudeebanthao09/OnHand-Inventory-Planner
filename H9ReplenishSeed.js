@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:17:05.103Z",
+  "updatedAt": "2026-12-23T03:17:28.267Z",
   "items": [
     {
       "sheetRow": 407,
@@ -1615,7 +1615,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 09:47:21",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CD-02-02B (750 EA) [Lot: 2026100901]",
       "locations": [
         {
@@ -1624,14 +1624,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026100901"
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:29",
+      "updatedAt": "2026-12-23T03:17:28.556Z",
       "kingdeeTransferDoc": "ZJDB-261221-000099",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CD-02-02B สำหรับ Spec NVE14528 (พบ Bin: ไม่มี) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L2-01 (ชั้น 2 · ช่อง 1)",
       "cancelledBy": "",
