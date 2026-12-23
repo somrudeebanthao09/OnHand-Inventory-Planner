@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:39:17.727Z",
+  "updatedAt": "2026-12-23T03:39:33.532Z",
   "items": [
     {
       "sheetRow": 407,
@@ -55,7 +55,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "22/12/2026​ 23:32:21",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-03-03B (1080 EA)",
       "locations": [
         {
@@ -64,14 +64,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "23/12/2026​ 09:16:14",
+      "updatedAt": "2026-12-23T03:39:33.829Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-03-03B สำหรับ Spec 75503580BA (พบ Bin: Public area, CF-02-04B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L3-15 (ชั้น 3 · ช่อง 15)",
       "cancelledBy": "",
