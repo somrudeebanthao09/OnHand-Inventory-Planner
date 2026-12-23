@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-23T03:00:45.286Z",
+  "updatedAt": "2026-12-23T03:02:33.552Z",
   "items": [
     {
       "sheetRow": 407,
@@ -1135,7 +1135,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "21/12/2026​ 14:18:41",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: Public area (1000 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -1144,14 +1144,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "22/12/2026​ 10:44:26",
-      "kingdeeTransferDoc": "ZJDB-261221-000081",
+      "updatedAt": "2026-12-23T03:02:33.803Z",
+      "kingdeeTransferDoc": "ZJDB-261223-000010",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "",
+      "kingdeeTransferStatus": "ข้าม (มี Draft: ZJDB-261223-000010): สต็อกใน Bin Public area มีไม่พอ (1 < 1000) · สร้าง Draft ZJDB-261223-000010 ไว้ให้แก้ไขแล้ว",
       "deleted": false,
       "h9Location": "H9-L7-25 (ชั้น 7 · ช่อง 25)",
       "cancelledBy": "",
