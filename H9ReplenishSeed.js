@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T03:28:25.530Z",
+  "updatedAt": "2026-12-24T03:56:55.541Z",
   "items": [
+    {
+      "sheetRow": 421,
+      "repId": "H9R-20261224-23947",
+      "requestDate": "24/12/2026​ 10:55:08",
+      "materialCode": "1005QT00550",
+      "materialName": "EZ250A LINK (connector)",
+      "specification": "75170114AA",
+      "requestQty": 2400,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "24/12/2026​ 10:56:38",
+      "status": "pending",
+      "locationsSummary": "#1: CG-03-03A (2400 EA) [Lot: 2026100601]",
+      "locations": [
+        {
+          "location": "CG-03-03A",
+          "qty": 2400,
+          "lot": "2026100601"
+        }
+      ],
+      "updatedAt": "24/12/2026​ 10:56:46",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-07 (ชั้น 5 · ช่อง 7)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "24/12/2026 10:56:29",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1rbuhelYw9-EHRN_BBXFOMFDd3IiK7_i9&sz=w1200"
+    },
     {
       "sheetRow": 420,
       "repId": "H9R-20261224-59248",
