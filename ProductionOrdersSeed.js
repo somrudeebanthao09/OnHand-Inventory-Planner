@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-24T04:30:29.404Z",
+  "snapshotAt": "2026-12-24T04:52:44.150Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24903,
   "orders": [
@@ -4091,7 +4091,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "Bracket042-2 Welding Packing",
       "department": "Automotive Post-Processing Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Not Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5002HJ00091",
       "materialName": "Bracket042-2 Welding",
       "specification": "SB-042B-2",
@@ -4103,12 +4103,12 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 400,
-      "ppbomIssuedQty": 0,
-      "ppbomUnissuedQty": 400,
+      "ppbomIssuedQty": 400,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
+      "consumedQty": 400,
       "wipQty": 0,
       "issuingWarehouse": "Automobile Semi-finished Product Warehouse-Waiting Packaging",
       "requiredTime": "2026-12-23 19:16:10"
@@ -9148,8 +9148,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 12180,
-      "wipQty": 4024,
+      "consumedQty": 12784,
+      "wipQty": 3420,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-23 09:31:24"
     },
