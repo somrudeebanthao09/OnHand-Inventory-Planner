@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-24T01:52:05.959Z",
+  "snapshotAt": "2026-12-24T02:11:46.191Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24902,
   "orders": [
@@ -6791,7 +6791,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "BRKT RR DIFF MTGDie casting Deburr CNC PAKCING",
       "department": "Automotive Post-Processing Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Not Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5003JJ00020",
       "materialName": "BRKT RR DIFF MTGDie casting Deburr CNC",
       "specification": "TH-403B-1",
@@ -6803,12 +6803,12 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 200,
-      "ppbomIssuedQty": 0,
-      "ppbomUnissuedQty": 200,
+      "ppbomIssuedQty": 200,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
+      "consumedQty": 200,
       "wipQty": 0,
       "issuingWarehouse": "Aluminum Die Casting Semi-Finished Product Warehouse-Waiting Packaging",
       "requiredTime": "2026-12-23 15:18:29"
