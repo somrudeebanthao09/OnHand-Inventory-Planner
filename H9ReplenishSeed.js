@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T07:56:29.959Z",
+  "updatedAt": "2026-12-24T14:22:49.572Z",
   "items": [
+    {
+      "sheetRow": 425,
+      "repId": "H9R-20261224-26378",
+      "requestDate": "24/12/2026​ 10:56:38",
+      "materialCode": "1005QT00687",
+      "materialName": "NEUTRAL TERMINAL 14H; 12SCR",
+      "specification": "75503580CA",
+      "requestQty": 611,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "24/12/2026​ 21:22:40",
+      "status": "saved",
+      "locationsSummary": "#1: CI-03-09B (611 EA) [Lot: 2026120501]",
+      "locations": [
+        {
+          "location": "CI-03-09B",
+          "qty": 611,
+          "lot": "2026120501"
+        }
+      ],
+      "updatedAt": "24/12/2026​ 21:22:43",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L3-16 (ชั้น 3 · ช่อง 16)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "24/12/2026 21:22:38",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1wN5uoKjhPt95yGgU8cttZnn13WT9SKj5&sz=w1200"
+    },
     {
       "sheetRow": 424,
       "repId": "H9R-20261224-89791",
