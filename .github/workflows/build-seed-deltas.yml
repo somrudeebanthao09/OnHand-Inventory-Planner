@@ -15,6 +15,7 @@ on:
       - ProductionExecutionSeed.js
       - scripts/build_seed_deltas.mjs
       - scripts/build_box_source.mjs
+      - scripts/build_plan_orders.mjs
       - .github/workflows/build-seed-deltas.yml
   # commit ที่ทำด้วย GITHUB_TOKEN ไม่ปลุก workflow แบบ push จึงต่อท้าย Kingdee Auto-Sync บน Cloud ด้วย
   workflow_run:
@@ -66,6 +67,10 @@ jobs:
       # ถ้าพลาดให้คงไฟล์เดิมไว้ ไม่ทำให้ delta ของแอพนี้ค้าง
       - name: Build box source
         run: node main/scripts/build_box_source.mjs --seed-dir main --out-dir out || echo "::warning::build_box_source failed; keeping the previous box-source.json"
+
+      # Order งานประกอบ H9 ที่ยังไม่จบ ให้หน้า Job Monitor ดึงไปลงแท็บ Plan
+      - name: Build plan orders
+        run: node main/scripts/build_plan_orders.mjs --seed-dir main --out-dir out || echo "::warning::build_plan_orders failed; keeping the previous plan-orders.json"
 
       - name: Push to seed-deltas
         run: |
