@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T19:46:30.327Z",
+  "updatedAt": "2026-12-24T19:47:05.631Z",
   "items": [
     {
       "sheetRow": 428,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "25/12/2026​ 02:46:10",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CH-02-09B (2500 EA) [Lot: 2026121901]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121901"
         }
       ],
-      "updatedAt": "25/12/2026​ 02:46:24",
+      "updatedAt": "2026-12-24T19:47:06.560Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CH-02-09B สำหรับ Spec QGH51561 (พบ Bin: CI-02-03D, L6-21, Public area) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L6-21 (ชั้น 6 · ช่อง 21)",
       "cancelledBy": "",
