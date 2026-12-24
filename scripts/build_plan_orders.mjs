@@ -11,6 +11,11 @@ import { partKind, partSource } from './build_box_source.mjs';
 
 const OUT_FILE = 'plan-orders.json';
 
+// ปิด / จบ / ยกเลิกแล้ว ("Partially Completed" ยังไม่จบ จึงต้องขึ้นต้นคำพอดี)
+export function isEndedStatus(status) {
+  return /^(complete|closed?\b|cancel|void|terminat|ยกเลิก|ปิด)/i.test(String(status ?? '').trim());
+}
+
 export function buildPlanOrders(issueSeed, executionSeed, bomSeed) {
   const col = Object.fromEntries(issueSeed.fields.map((f, i) => [f, i]));
   for (const f of ['moNumber', 'docStatus', 'department', 'productCode', 'productName', 'taskStatus', 'materialCode', 'materialName', 'orderQty']) {
@@ -24,9 +29,10 @@ export function buildPlanOrders(issueSeed, executionSeed, bomSeed) {
     const mo = text(row[col.moNumber]).toUpperCase(), code = text(row[col.productCode]);
     // 6001ZZ = สินค้าสำเร็จรูป (งานกึ่งสำเร็จไม่ได้ลง Plan)
     if (!/^MO-\d{8}-\d+$/.test(mo) || !/^6001ZZ/i.test(code) || !/^H9 Assembly/i.test(text(row[col.department]))) continue;
-    if (/^(complete|completed|closed)$/i.test(text(row[col.taskStatus]))) continue;
+    const e = execution[mo] || {};
+    // สองไฟล์อัปเดตไม่พร้อมกัน ไฟล์ใดบอกว่าจบหรือยกเลิกก็ไม่ต้องดึง
+    if ([row[col.taskStatus], row[col.docStatus], e.taskStatus, e.docStatus].some(isEndedStatus)) continue;
     if (!byMo.has(mo)) {
-      const e = execution[mo] || {};
       byMo.set(mo, {
         mo, code, name: text(row[col.productName]),
         spec: text(e.specification) || specByCode[code] || '',
