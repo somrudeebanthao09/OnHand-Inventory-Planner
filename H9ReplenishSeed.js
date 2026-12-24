@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T03:27:02.773Z",
+  "updatedAt": "2026-12-24T03:27:59.826Z",
   "items": [
     {
       "sheetRow": 420,
@@ -184,7 +184,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120301"
         }
       ],
-      "updatedAt": "2026-12-24T03:27:02.901Z",
+      "updatedAt": "24/12/2026​ 10:27:04",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
@@ -255,7 +255,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "23/12/2026​ 18:21:28",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: Public area (10000 EA) [Lot: 2026122301]",
       "locations": [
         {
@@ -264,14 +264,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026122301"
         }
       ],
-      "updatedAt": "24/12/2026​ 10:25:49",
+      "updatedAt": "2026-12-24T03:27:59.928Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบเอกสารตัวอย่าง Entrusted Processing Direct Transfer ในหน้ารายการ",
       "deleted": false,
       "h9Location": "H9-L8-09 (ชั้น 8 · ช่อง 9)",
       "cancelledBy": "",
