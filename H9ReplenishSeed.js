@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T14:24:49.893Z",
+  "updatedAt": "2026-12-24T14:29:19.608Z",
   "items": [
+    {
+      "sheetRow": 426,
+      "repId": "H9R-20261224-28852",
+      "requestDate": "24/12/2026​ 14:54:13",
+      "materialCode": "1005QT00524",
+      "materialName": "DOOR CATCH (CURVE DOOR)",
+      "specification": "75170172AA",
+      "requestQty": 263,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "24/12/2026​ 21:29:03",
+      "status": "saved",
+      "locationsSummary": "#1: CD-01-02A (263 EA) [Lot: 2026100201]",
+      "locations": [
+        {
+          "location": "CD-01-02A",
+          "qty": 263,
+          "lot": "2026100201"
+        }
+      ],
+      "updatedAt": "24/12/2026​ 21:29:06",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L3-21 (ชั้น 3 · ช่อง 21)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "24/12/2026 21:28:57",
+      "photoUrl": "https://drive.google.com/thumbnail?id=10-nWFKoeXhDMhjTl4uqA-Zi3wvGX7EFs&sz=w1200"
+    },
     {
       "sheetRow": 425,
       "repId": "H9R-20261224-26378",
