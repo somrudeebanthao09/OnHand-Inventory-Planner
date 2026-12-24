@@ -3989,6 +3989,10 @@
           🏷️ กลุ่ม Label จ่ายยกม้วน (<span id="poModalLabelPartsBadge">0</span> Part)
         </button>
       </div>
+      <div style="display:flex;align-items:center;gap:8px;flex:1 1 260px;max-width:460px;min-width:0">
+        <input id="poModalPartSearch" class="field" type="search" autocomplete="off" aria-label="ค้นหา Part ใน Order นี้" placeholder="🔍 ค้นหารหัส Part, ชื่อ Part, สเปก..." style="flex:1;min-width:0;height:32px;min-height:32px;padding:4px 12px;font-size:12.5px;border-radius:16px">
+        <span id="poModalPartSearchCount" aria-live="polite" style="font-size:12px;font-weight:700;color:#0369a1;white-space:nowrap"></span>
+      </div>
       <div id="poModalTableSummary" style="font-size:12.5px;color:#475569;font-weight:600"></div>
     </div>
 
@@ -9415,6 +9419,7 @@
   let poTrackingFilteredCount = 0;
   let currentPoModalMo = '';
   let poModalFilterMode = 'all';
+  let poModalPartSearch = '';
   let poTrackingCache = null;
   let poTrackingCacheSig = null;
   // computePoTracking() คำนวณทุก Order (หลายพัน MO × BOM) ใช้เวลาหลายวินาที
@@ -11792,6 +11797,8 @@
     }
 
     poModalFilterMode = 'all';
+    poModalPartSearch = '';
+    if (el('poModalPartSearch')) el('poModalPartSearch').value = '';
     renderPoModalTable();
     el('poTrackingDetailModal').classList.add('show');
   }
@@ -11819,11 +11826,22 @@
     if (el('poModalFilterUnissuedBtn')) el('poModalFilterUnissuedBtn').className = poModalFilterMode === 'unissued' ? 'btn primary' : 'btn soft';
     if (el('poModalFilterLabelBtn')) el('poModalFilterLabelBtn').className = poModalFilterMode === 'label' ? 'btn primary' : 'btn soft';
 
-    const displayItems = poModalFilterMode === 'no_zjdb'
+    const modeItems = poModalFilterMode === 'no_zjdb'
       ? noZjdbItems
       : (poModalFilterMode === 'unissued'
         ? unissuedItems
         : (poModalFilterMode === 'label' ? labelItems : allItems));
+    // ค้นหาแบบหลายคำ (ต้องตรงทุกคำ) ภายในกลุ่มที่เลือกอยู่
+    const searchTerms = poModalPartSearch.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const displayItems = searchTerms.length
+      ? modeItems.filter(it => {
+        const hay = [it.materialCode, it.materialName, it.specification].map(v => String(v ?? '')).join(' ').toLowerCase();
+        return searchTerms.every(t => hay.includes(t));
+      })
+      : modeItems;
+    if (el('poModalPartSearchCount')) {
+      el('poModalPartSearchCount').textContent = searchTerms.length ? `พบ ${displayItems.length} / ${modeItems.length} Part` : '';
+    }
 
     if (el('poModalTableSummary')) {
       const labelNote = mo.labelRollPartsCount > 0
@@ -11842,7 +11860,9 @@
     }
 
     if (!displayItems.length) {
-      const emptyMsg = poModalFilterMode === 'label'
+      const emptyMsg = searchTerms.length && modeItems.length
+        ? `ไม่พบ Part ที่ตรงกับ "${esc(poModalPartSearch.trim())}"${poModalFilterMode === 'all' ? ' ใน Order นี้' : ' ในกลุ่มที่เลือก — ลองกด "ดู BOM ทั้งหมดของ Order นี้"'}`
+        : poModalFilterMode === 'label'
         ? 'ไม่มีรายการกลุ่ม Label ใน Order นี้'
         : (poModalFilterMode === 'no_zjdb'
           ? '🎉 ไม่มีรหัสใน BOM ที่ตกหล่นจาก Direct Transfer (ทุกรหัสใน BOM ถูกโอน ZJDB หรือเป็นม้วน Common ที่มีของพร้อมใช้แล้ว)'
@@ -13911,6 +13931,7 @@
   el('poModalCloseBtn')?.addEventListener('click', () => el('poTrackingDetailModal').classList.remove('show'));
   el('poModalDoneBtn')?.addEventListener('click', () => el('poTrackingDetailModal').classList.remove('show'));
   el('poTrackingDetailModal')?.addEventListener('click', e => { if (e.target === el('poTrackingDetailModal')) el('poTrackingDetailModal').classList.remove('show'); });
+  el('poModalPartSearch')?.addEventListener('input', e => { poModalPartSearch = e.target.value; renderPoModalTable(); });
   el('poModalFilterAllBtn')?.addEventListener('click', () => { poModalFilterMode = 'all'; renderPoModalTable(); });
   el('poModalFilterNoZjdbBtn')?.addEventListener('click', () => { poModalFilterMode = 'no_zjdb'; renderPoModalTable(); });
   el('poModalFilterUnissuedBtn')?.addEventListener('click', () => { poModalFilterMode = 'unissued'; renderPoModalTable(); });
