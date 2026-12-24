@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-24T03:12:39.286Z",
+  "snapshotAt": "2026-12-24T03:34:06.262Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24902,
   "orders": [
@@ -6790,7 +6790,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "6003BZ00019",
       "productName": "BRKT RR DIFF MTGDie casting Deburr CNC PAKCING",
       "department": "Automotive Post-Processing Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Fully Issued",
       "materialCode": "5003JJ00020",
       "materialName": "BRKT RR DIFF MTGDie casting Deburr CNC",
