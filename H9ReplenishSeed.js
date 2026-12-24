@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T19:18:34.509Z",
+  "updatedAt": "2026-12-24T19:46:30.327Z",
   "items": [
+    {
+      "sheetRow": 428,
+      "repId": "H9R-20261224-63512",
+      "requestDate": "25/12/2026​ 02:18:06",
+      "materialCode": "1005QT00743",
+      "materialName": "QR CODE LABEL CLASSIC +",
+      "specification": "QGH51561",
+      "requestQty": 2500,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "25/12/2026​ 02:46:10",
+      "status": "pending",
+      "locationsSummary": "#1: CH-02-09B (2500 EA) [Lot: 2026121901]",
+      "locations": [
+        {
+          "location": "CH-02-09B",
+          "qty": 2500,
+          "lot": "2026121901"
+        }
+      ],
+      "updatedAt": "25/12/2026​ 02:46:24",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L6-21 (ชั้น 6 · ช่อง 21)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "25/12/2026 02:45:58",
+      "photoUrl": "https://drive.google.com/thumbnail?id=18k30W8Q3jAfLuiTCrrFyuKmnKV0CruYO&sz=w1200"
+    },
     {
       "sheetRow": 427,
       "repId": "H9R-20261224-60620",
