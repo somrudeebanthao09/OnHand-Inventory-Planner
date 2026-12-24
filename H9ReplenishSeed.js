@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T07:52:03.774Z",
+  "updatedAt": "2026-12-24T07:54:30.161Z",
   "items": [
+    {
+      "sheetRow": 424,
+      "repId": "H9R-20261224-89791",
+      "requestDate": "24/12/2026​ 14:51:27",
+      "materialCode": "1005QT00181",
+      "materialName": "Center cover 18way",
+      "specification": "75170109AA",
+      "requestQty": 330,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "24/12/2026​ 14:54:12",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (330 EA) [Lot: 2026121501]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 330,
+          "lot": "2026121501"
+        }
+      ],
+      "updatedAt": "24/12/2026​ 14:54:17",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L6-03 (ชั้น 6 · ช่อง 3)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "24/12/2026 14:54:06",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1ypFGUO65Qu35ESaJmWKmH6nGIw6E38Iv&sz=w1200"
+    },
     {
       "sheetRow": 423,
       "repId": "H9R-20261224-77373",
@@ -15,7 +55,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "24/12/2026​ 14:51:26",
-      "status": "saved",
+      "status": "pending",
       "locationsSummary": "#1: Public area (1080 EA) [Lot: 2026121501]",
       "locations": [
         {
@@ -24,14 +64,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121501"
         }
       ],
-      "updatedAt": "24/12/2026​ 14:51:29",
+      "updatedAt": "24/12/2026​ 14:52:04",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L6-01 (ชั้น 6 · ช่อง 1)",
       "cancelledBy": "",
