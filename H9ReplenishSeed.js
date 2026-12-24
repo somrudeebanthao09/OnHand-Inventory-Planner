@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T06:06:19.149Z",
+  "updatedAt": "2026-12-24T06:23:10.853Z",
   "items": [
     {
       "sheetRow": 422,
@@ -175,7 +175,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "24/12/2026​ 04:28:38",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: CI-03-07B (1080 EA) [Lot: 2026121701]",
       "locations": [
         {
@@ -184,14 +184,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121701"
         }
       ],
-      "updatedAt": "24/12/2026​ 04:29:36",
+      "updatedAt": "24/12/2026​ 13:22:52",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): หน้า Direct Transfer โหลดไม่ทัน (ไม่พบ Query Inventory)",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L1-31 (ชั้น 1 · ช่อง 31)",
       "cancelledBy": "",
@@ -199,7 +199,7 @@ window.H9_REPLENISH_SEED = {
       "cancelReason": "",
       "hasPhoto": true,
       "photoTakenAt": "24/12/2026 04:28:27",
-      "photoUrl": ""
+      "photoUrl": "https://drive.google.com/thumbnail?id=1g-N2H35f8MlMO4Qlb2LLahoZCt1Sf56R&sz=w1200"
     },
     {
       "sheetRow": 417,
@@ -255,7 +255,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "23/12/2026​ 23:18:21",
-      "status": "failed",
+      "status": "pending",
       "locationsSummary": "#1: CO-04-15A (9000 EA) [Lot: 2026120301]",
       "locations": [
         {
@@ -264,14 +264,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120301"
         }
       ],
-      "updatedAt": "24/12/2026​ 10:27:04",
+      "updatedAt": "24/12/2026​ 13:22:38",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบเอกสารตัวอย่าง Entrusted Processing Direct Transfer ในหน้ารายการ",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
       "deleted": false,
       "h9Location": "H9-L5-04 (ชั้น 5 · ช่อง 4)",
       "cancelledBy": "",
