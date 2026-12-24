@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T14:29:19.608Z",
+  "updatedAt": "2026-12-24T19:18:34.509Z",
   "items": [
+    {
+      "sheetRow": 427,
+      "repId": "H9R-20261224-60620",
+      "requestDate": "24/12/2026​ 21:29:04",
+      "materialCode": "1005QT00356",
+      "materialName": "BUSBAR 48",
+      "specification": "75170126AA",
+      "requestQty": 320,
+      "unit": "EA",
+      "staffName": "ธนวัฒน์",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "25/12/2026​ 02:18:06",
+      "status": "saved",
+      "locationsSummary": "#1: CC-08-09B (320 EA)",
+      "locations": [
+        {
+          "location": "CC-08-09B",
+          "qty": 320,
+          "lot": ""
+        }
+      ],
+      "updatedAt": "25/12/2026​ 02:18:08",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L2-02 (ชั้น 2 · ช่อง 2)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "25/12/2026 02:18:02",
+      "photoUrl": "https://drive.google.com/thumbnail?id=14eY5EiG5keyqcan3ydpIZUrmr5JoR9Nq&sz=w1200"
+    },
     {
       "sheetRow": 426,
       "repId": "H9R-20261224-28852",
