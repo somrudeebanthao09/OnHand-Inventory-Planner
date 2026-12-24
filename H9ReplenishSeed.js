@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-24T04:47:19.408Z",
+  "updatedAt": "2026-12-24T04:47:47.519Z",
   "items": [
     {
       "sheetRow": 422,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "24/12/2026​ 11:47:06",
-      "status": "saved",
+      "status": "transferred",
       "locationsSummary": "#1: CO-05-08B (1200 EA) [Lot: 2026103101]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026103101"
         }
       ],
-      "updatedAt": "24/12/2026​ 11:47:08",
+      "updatedAt": "24/12/2026​ 11:47:18",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
-      "kingdeeTransferQty": "",
-      "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "kingdeeTransferQty": "1200 EA",
+      "kingdeeTransferredAt": "24/12/2026 11:47:14",
+      "kingdeeTransferStatus": "โอนเข้า CK032 แล้ว (Manual)",
       "deleted": false,
       "h9Location": "H9-L2-01 (ชั้น 2 · ช่อง 1)",
       "cancelledBy": "",
