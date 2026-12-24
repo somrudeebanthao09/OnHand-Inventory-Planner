@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-24T00:52:24.711Z",
+  "snapshotAt": "2026-12-24T01:12:30.686Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 24900,
   "orders": [
@@ -6790,7 +6790,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5002CY00054",
       "productName": "OUTER STAMPING",
       "department": "Automotive Stamping Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Partially Completed",
       "pickStatus": "Over Issued",
       "materialCode": "1002QT00107",
       "materialName": "SPC270D",
@@ -6808,8 +6808,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 4696,
+      "consumedQty": 2017.428,
+      "wipQty": 2678.572,
       "issuingWarehouse": "Raw Material Warehouse",
       "requiredTime": "2026-12-23 14:44:24"
     },
@@ -6838,8 +6838,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 5088,
-      "wipQty": 22912,
+      "consumedQty": 11088,
+      "wipQty": 16912,
       "issuingWarehouse": "Semi-finished Product Warehouse After Plating",
       "requiredTime": "2026-12-23 14:34:02"
     },
