@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-25T07:53:10.874Z",
+  "updatedAt": "2026-12-25T10:36:12.871Z",
   "items": [
+    {
+      "sheetRow": 441,
+      "repId": "H9R-20261225-69103",
+      "requestDate": "25/12/2026​ 17:34:56",
+      "materialCode": "1005QT00625",
+      "materialName": "LUG ASSY 200 AM",
+      "specification": "48010-083-50",
+      "requestQty": 800,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "25/12/2026​ 17:35:54",
+      "status": "pending",
+      "locationsSummary": "#1: CI-07-04A (800 EA) [Lot: 2026121001]",
+      "locations": [
+        {
+          "location": "CI-07-04A",
+          "qty": 800,
+          "lot": "2026121001"
+        }
+      ],
+      "updatedAt": "25/12/2026​ 17:36:02",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L6-18 (ชั้น 6 · ช่อง 18)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "25/12/2026 17:35:48",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 440,
       "repId": "H9R-20261225-54132",
