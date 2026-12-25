@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-25T07:29:42.299Z",
+  "snapshotAt": "2026-12-25T07:49:39.110Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 25147,
   "orders": [
@@ -12880,7 +12880,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productCode": "5001ZW00002",
       "productName": "600 CURVE DOOR Bending",
       "department": "Electrical Stamping Production Line",
-      "taskStatus": "Start",
+      "taskStatus": "Complete",
       "pickStatus": "Fully Issued",
       "materialCode": "1005QT00111",
       "materialName": "LC600 CURVE DOOR",
@@ -12898,8 +12898,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 182,
+      "consumedQty": 182,
+      "wipQty": 0,
       "issuingWarehouse": "Purchased parts warehouse",
       "requiredTime": "2026-12-23 18:14:37"
     },
