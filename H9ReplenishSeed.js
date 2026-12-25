@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-25T10:55:15.507Z",
+  "updatedAt": "2026-12-25T10:55:58.858Z",
   "items": [
     {
       "sheetRow": 442,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "25/12/2026​ 17:55:00",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-05-17A (1000 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "25/12/2026​ 17:55:07",
+      "updatedAt": "2026-12-25T10:55:59.343Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-05-17A สำหรับ Spec 75503809AA (พบ Bin: CH-08-04B, CG-04-01A, CG-08-08B, CI-04-08B, CD-03-06B, CG-05-02B, CE-04-05B, CH-04-12B, CH-02-09E, CE-04-03A, CF-06-01A, CI-06-15A, CC-05-15B, CH-09-01A, CI-05-15B, CH-09-03B, CH-05-16A, CE-08-01A, CC-08-17A, CF-05-04A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
       "cancelledBy": "",
