@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-25T07:43:45.498Z",
+  "updatedAt": "2026-12-25T07:48:45.922Z",
   "items": [
+    {
+      "sheetRow": 439,
+      "repId": "H9R-20261225-62714",
+      "requestDate": "25/12/2026​ 14:42:12",
+      "materialCode": "1005QT00678",
+      "materialName": "NEUTRAL BUS BAR",
+      "specification": "75170035AA",
+      "requestQty": 3600,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "25/12/2026​ 14:48:17",
+      "status": "pending",
+      "locationsSummary": "#1: CH-05-02B (3600 EA) [Lot: 2026101901, 2026112701]",
+      "locations": [
+        {
+          "location": "CH-05-02B",
+          "qty": 3600,
+          "lot": "2026101901, 2026112701"
+        }
+      ],
+      "updatedAt": "25/12/2026​ 14:48:30",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L2-28 (ชั้น 2 · ช่อง 28)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "25/12/2026 14:48:15",
+      "photoUrl": "https://drive.google.com/thumbnail?id=16AjglFpgiW8sx-mYMf7QakfoZ7zA5aDm&sz=w1200"
+    },
     {
       "sheetRow": 438,
       "repId": "H9R-20261225-86041",
