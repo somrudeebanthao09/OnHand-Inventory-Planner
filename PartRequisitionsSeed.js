@@ -1,5 +1,5 @@
 window.PART_REQUISITIONS_SEED = {
-  "updatedAt": "2026-12-25T21:39:19.254Z",
+  "updatedAt": "2026-12-25T21:53:16.231Z",
   "spreadsheetId": "1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg",
   "spreadsheetName": "On-Hand Inventory Planner - H9 Assembly",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1at35N5AItBVGiwRmgF74JAB2u6w4ZQ5MZJX1ExgNJHg/edit",
@@ -53,18 +53,18 @@ window.PART_REQUISITIONS_SEED = {
       "shift": "A",
       "requesterNote": "",
       "requestedAt": "26/12/2026 04:39:10",
-      "status": "pending",
-      "locationsSummary": "",
-      "locationsJson": "[]",
-      "issuerName": "",
-      "issuerUsername": "",
+      "status": "issued",
+      "locationsSummary": "Loc#1: Public area (1 PCS) [Lot: 2026121906, 2026121907, 2026122401]",
+      "locationsJson": "[{\"location\":\"Public area\",\"qty\":1,\"lot\":\"2026121906, 2026121907, 2026122401\"}]",
+      "issuerName": "เจ้าหน้าที่คลังจ่าย Part (Warehouse)",
+      "issuerUsername": "wh",
       "issuerNote": "",
-      "issuedAt": "",
-      "hasPhoto": false,
-      "photoTakenAt": "",
-      "updatedAt": "26/12/2026 04:39:11",
-      "photoUrl": "",
-      "leadTimeSummary": "",
+      "issuedAt": "26/12/2026 04:53:01",
+      "hasPhoto": true,
+      "photoTakenAt": "26/12/2026 04:53:01",
+      "updatedAt": "26/12/2026 04:53:01",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1fMYuKvZ2-Wh7Q5KEcizNTDT9rx5JuLu2&sz=w1200",
+      "leadTimeSummary": "13 นาที 51 วินาที",
       "onHandLocation": "",
       "lotSummary": "",
       "kingdeeTransferDoc": "",
@@ -77,9 +77,15 @@ window.PART_REQUISITIONS_SEED = {
       "sheetRow": 384,
       "deleted": false,
       "deletedAt": "",
-      "locations": [],
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 1,
+          "lot": "2026121906, 2026121907, 2026122401"
+        }
+      ],
       "issuePhotoDataUrl": "",
-      "photoAttachmentUrl": ""
+      "photoAttachmentUrl": "https://drive.google.com/thumbnail?id=1fMYuKvZ2-Wh7Q5KEcizNTDT9rx5JuLu2&sz=w1200"
     },
     {
       "reqId": "REQ-20261224-49625",
