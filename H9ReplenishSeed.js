@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-25T02:09:20.553Z",
+  "updatedAt": "2026-12-25T02:09:54.979Z",
   "items": [
     {
       "sheetRow": 435,
@@ -335,7 +335,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "25/12/2026​ 02:18:06",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CC-08-09B (320 EA)",
       "locations": [
         {
@@ -344,14 +344,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "25/12/2026​ 09:08:51",
+      "updatedAt": "2026-12-25T02:09:55.076Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CC-08-09B สำหรับ Spec 75170126AA (พบ Bin: L2-02, CD-03-02B, CF-05-03A, CH-04-14B) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L2-02 (ชั้น 2 · ช่อง 2)",
       "cancelledBy": "",
