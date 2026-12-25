@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-25T06:48:50.613Z",
+  "updatedAt": "2026-12-25T07:37:14.645Z",
   "items": [
+    {
+      "sheetRow": 437,
+      "repId": "H9R-20261225-97044",
+      "requestDate": "25/12/2026​ 14:36:15",
+      "materialCode": "1005QT00511",
+      "materialName": "DOLLY COVER HINGE",
+      "specification": "NVE96547",
+      "requestQty": 2800,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "A",
+      "note": "",
+      "requestedAt": "25/12/2026​ 14:36:59",
+      "status": "pending",
+      "locationsSummary": "#1: CG-03-03B (2800 EA) [Lot: 2026121801]",
+      "locations": [
+        {
+          "location": "CG-03-03B",
+          "qty": 2800,
+          "lot": "2026121801"
+        }
+      ],
+      "updatedAt": "25/12/2026​ 14:37:08",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L5-20 (ชั้น 5 · ช่อง 20)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "25/12/2026 14:36:55",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1vWJEhn5y17EbPk3AxBloeNcXCehVI_FL&sz=w1200"
+    },
     {
       "sheetRow": 436,
       "repId": "H9R-20261225-15640",
