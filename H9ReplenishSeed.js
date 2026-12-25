@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-25T01:55:57.400Z",
+  "updatedAt": "2026-12-25T01:56:50.062Z",
   "items": [
+    {
+      "sheetRow": 434,
+      "repId": "H9R-20261225-89699",
+      "requestDate": "25/12/2026​ 08:53:46",
+      "materialCode": "1005QT00798",
+      "materialName": "SQUARE D LOGO PLATE",
+      "specification": "75503796AA",
+      "requestQty": 420,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "25/12/2026​ 08:56:22",
+      "status": "saved",
+      "locationsSummary": "#1: Public area (420 EA) [Lot: 2026121801, 2026121501]",
+      "locations": [
+        {
+          "location": "Public area",
+          "qty": 420,
+          "lot": "2026121801, 2026121501"
+        }
+      ],
+      "updatedAt": "25/12/2026​ 08:56:25",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L1-19 (ชั้น 1 · ช่อง 19)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "25/12/2026 08:56:18",
+      "photoUrl": "https://drive.google.com/thumbnail?id=18E9cIno5-QA_3X9uC5H-hzucsdpp_8D2&sz=w1200"
+    },
     {
       "sheetRow": 433,
       "repId": "H9R-20261225-67773",
@@ -64,7 +104,7 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026120901"
         }
       ],
-      "updatedAt": "2026-12-25T01:55:57.498Z",
+      "updatedAt": "25/12/2026​ 08:55:59",
       "kingdeeTransferDoc": "ZJDB-261225-000005",
       "kingdeeTransferItem": "1005QT00584 | Spec: 48010-036-03",
       "kingdeeTransferFromBin": "CE-02-02B (1400)",
