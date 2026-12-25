@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-25T06:47:50.107Z",
+  "updatedAt": "2026-12-25T06:48:34.252Z",
   "items": [
     {
       "sheetRow": 436,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "B",
       "note": "",
       "requestedAt": "25/12/2026​ 13:47:19",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CE-03-03A (1440 EA)",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": ""
         }
       ],
-      "updatedAt": "25/12/2026​ 13:47:32",
+      "updatedAt": "2026-12-25T06:48:34.587Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CE-03-03A สำหรับ Spec 75022-892-51 (พบ Bin: CH-08-04B, CG-04-01A, CG-08-08B, CI-04-08B, CD-03-06B, CG-05-02B, CE-04-05B, CH-04-12B, CH-02-09E, CE-04-03A, CF-06-01A, CI-06-15A, CC-05-15B, CH-09-01A, CI-05-15B, CH-09-03B, CH-05-16A, CE-08-01A, CC-08-17A, CF-05-04A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L1-31 (ชั้น 1 · ช่อง 31)",
       "cancelledBy": "",
