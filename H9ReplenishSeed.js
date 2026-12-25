@@ -1,5 +1,5 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-25T07:37:14.645Z",
+  "updatedAt": "2026-12-25T07:37:57.315Z",
   "items": [
     {
       "sheetRow": 437,
@@ -15,7 +15,7 @@ window.H9_REPLENISH_SEED = {
       "shift": "A",
       "note": "",
       "requestedAt": "25/12/2026​ 14:36:59",
-      "status": "pending",
+      "status": "failed",
       "locationsSummary": "#1: CG-03-03B (2800 EA) [Lot: 2026121801]",
       "locations": [
         {
@@ -24,14 +24,14 @@ window.H9_REPLENISH_SEED = {
           "lot": "2026121801"
         }
       ],
-      "updatedAt": "25/12/2026​ 14:37:08",
+      "updatedAt": "2026-12-25T07:37:57.673Z",
       "kingdeeTransferDoc": "",
       "kingdeeTransferItem": "",
       "kingdeeTransferFromBin": "",
       "kingdeeTransferToWh": "CK032",
       "kingdeeTransferQty": "",
       "kingdeeTransferredAt": "",
-      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "kingdeeTransferStatus": "ข้าม (ไม่มี Draft): ไม่พบ Storage Bin CG-03-03B สำหรับ Spec NVE96547 (พบ Bin: CH-08-04B, CG-04-01A, CG-08-08B, CI-04-08B, CD-03-06B, CG-05-02B, CE-04-05B, CH-04-12B, CH-02-09E, CE-04-03A, CF-06-01A, CI-06-15A, CC-05-15B, CH-09-01A, CI-05-15B, CH-09-03B, CH-05-16A, CE-08-01A, CC-08-17A, CF-05-04A) (ตรวจทั้ง Standard และ Entrusted Processing แล้ว)",
       "deleted": false,
       "h9Location": "H9-L5-20 (ชั้น 5 · ช่อง 20)",
       "cancelledBy": "",
