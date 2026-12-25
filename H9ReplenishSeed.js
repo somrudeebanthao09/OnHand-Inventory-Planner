@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-25T10:37:12.961Z",
+  "updatedAt": "2026-12-25T10:55:15.507Z",
   "items": [
+    {
+      "sheetRow": 442,
+      "repId": "H9R-20261225-58438",
+      "requestDate": "25/12/2026​ 17:35:54",
+      "materialCode": "1005QT00716",
+      "materialName": "Plastic with glue size A4",
+      "specification": "75503809AA",
+      "requestQty": 1000,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "25/12/2026​ 17:55:00",
+      "status": "pending",
+      "locationsSummary": "#1: CC-05-17A (1000 EA) [Lot: 2026121801]",
+      "locations": [
+        {
+          "location": "CC-05-17A",
+          "qty": 1000,
+          "lot": "2026121801"
+        }
+      ],
+      "updatedAt": "25/12/2026​ 17:55:07",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "รอระบบ Transfer เข้า CK032",
+      "deleted": false,
+      "h9Location": "H9-L4-17 (ชั้น 4 · ช่อง 17)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "25/12/2026 17:54:51",
+      "photoUrl": ""
+    },
     {
       "sheetRow": 441,
       "repId": "H9R-20261225-69103",
