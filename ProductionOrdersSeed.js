@@ -1,5 +1,5 @@
 window.PRODUCTION_ORDERS_SEED = {
-  "snapshotAt": "2026-12-26T01:11:07.867Z",
+  "snapshotAt": "2026-12-26T01:31:13.282Z",
   "filename": "Export list_Production Material List-Latest.xlsx + Export Data_Direct Transfers-Latest.xlsx",
   "count": 25202,
   "orders": [
@@ -28,8 +28,8 @@ window.PRODUCTION_ORDERS_SEED = {
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
-      "consumedQty": 0,
-      "wipQty": 182,
+      "consumedQty": 128,
+      "wipQty": 54,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Powder Coating",
       "requiredTime": "2026-12-25 20:31:37"
     },
@@ -13601,7 +13601,7 @@ window.PRODUCTION_ORDERS_SEED = {
       "productName": "COVER 100EZ 600 (CREAM) Stamping Process 2 Bending Coating",
       "department": "Painting Production Line",
       "taskStatus": "Start",
-      "pickStatus": "Not Issued",
+      "pickStatus": "Fully Issued",
       "materialCode": "5001ZW00256",
       "materialName": "COVER 100EZ 600 Stamping Process 2 Bending",
       "specification": "75170154",
@@ -13613,13 +13613,13 @@ window.PRODUCTION_ORDERS_SEED = {
       "directTransferQty": 0,
       "directTransferDocs": "",
       "ppbomDemandQty": 150,
-      "ppbomIssuedQty": 0,
-      "ppbomUnissuedQty": 150,
+      "ppbomIssuedQty": 150,
+      "ppbomUnissuedQty": 0,
       "ppbomIssueQtyAvailable": true,
       "materialIssueDocs": "",
       "onlyZjdbMode": true,
       "consumedQty": 0,
-      "wipQty": 0,
+      "wipQty": 150,
       "issuingWarehouse": "Semi-finished Product Warehouse-Waiting Powder Coating",
       "requiredTime": "2026-12-23 18:40:46"
     },
