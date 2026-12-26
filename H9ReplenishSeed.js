@@ -1,6 +1,46 @@
 window.H9_REPLENISH_SEED = {
-  "updatedAt": "2026-12-26T01:32:15.618Z",
+  "updatedAt": "2026-12-26T02:55:11.735Z",
   "items": [
+    {
+      "sheetRow": 445,
+      "repId": "H9R-20261226-91920",
+      "requestDate": "26/12/2026​ 09:53:46",
+      "materialCode": "1005QT00177",
+      "materialName": "Center cover 12way",
+      "specification": "75170108AA",
+      "requestQty": 540,
+      "unit": "EA",
+      "staffName": "สาวิตรี",
+      "staffUsername": "wh",
+      "shift": "B",
+      "note": "",
+      "requestedAt": "26/12/2026​ 09:54:44",
+      "status": "saved",
+      "locationsSummary": "#1: CC-04-14A (540 EA) [Lot: 2026120901]",
+      "locations": [
+        {
+          "location": "CC-04-14A",
+          "qty": 540,
+          "lot": "2026120901"
+        }
+      ],
+      "updatedAt": "26/12/2026​ 09:54:48",
+      "kingdeeTransferDoc": "",
+      "kingdeeTransferItem": "",
+      "kingdeeTransferFromBin": "",
+      "kingdeeTransferToWh": "CK032",
+      "kingdeeTransferQty": "",
+      "kingdeeTransferredAt": "",
+      "kingdeeTransferStatus": "บันทึกแล้ว (ยังไม่กด Transfer)",
+      "deleted": false,
+      "h9Location": "H9-L6-01 (ชั้น 6 · ช่อง 1)",
+      "cancelledBy": "",
+      "cancelledAt": "",
+      "cancelReason": "",
+      "hasPhoto": true,
+      "photoTakenAt": "26/12/2026 09:54:42",
+      "photoUrl": "https://drive.google.com/thumbnail?id=1KSyE9bVQNvudA7guZM8GGgo1_N__SdkN&sz=w1200"
+    },
     {
       "sheetRow": 444,
       "repId": "H9R-20261226-66105",
